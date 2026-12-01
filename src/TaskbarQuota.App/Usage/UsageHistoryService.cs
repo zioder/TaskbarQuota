@@ -140,12 +140,25 @@ namespace TaskbarQuota.Usage
         {
             var info = new FileInfo(path);
             // SQLite in WAL mode appends to the -wal companion and leaves the main file unchanged until a checkpoint.
+            // Skip probing a synthetic "<path>-wal" for non-database files (e.g. .jsonl, -wal, -shm).
+            if (!SupportsSqliteWalCompanion(path))
+                return new FileVersion(info.Length, info.LastWriteTimeUtc.Ticks, 0, 0);
+
             var wal = new FileInfo(path + "-wal");
             return new FileVersion(
                 info.Length,
                 info.LastWriteTimeUtc.Ticks,
                 wal.Exists ? wal.Length : 0,
                 wal.Exists ? wal.LastWriteTimeUtc.Ticks : 0);
+        }
+
+        private static bool SupportsSqliteWalCompanion(string path)
+        {
+            var extension = Path.GetExtension(path);
+            return extension.Equals(".db", StringComparison.OrdinalIgnoreCase)
+                || extension.Equals(".sqlite", StringComparison.OrdinalIgnoreCase)
+                || extension.Equals(".sqlite3", StringComparison.OrdinalIgnoreCase)
+                || extension.Equals(".vscdb", StringComparison.OrdinalIgnoreCase);
         }
 
         private static void PruneFileEvents(ProviderId providerId, IReadOnlyCollection<string> files)

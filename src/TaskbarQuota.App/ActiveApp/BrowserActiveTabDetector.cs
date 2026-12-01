@@ -163,6 +163,7 @@ namespace TaskbarQuota.ActiveApp
         {
             lock (_automationGate)
             {
+                IUIAutomationElement? root = null;
                 try
                 {
                     _automation ??= new CUIAutomation();
@@ -171,12 +172,14 @@ namespace TaskbarQuota.ActiveApp
                         var value = TryReadValue(_addressField);
                         if (!string.IsNullOrWhiteSpace(value) && LooksLikeUrl(value))
                             return value;
+                        ReleaseCom(_addressField);
                         _addressField = null;
                     }
 
+                    ReleaseCom(_addressField);
                     _addressField = null;
                     _addressHwnd = hwnd;
-                    var root = _automation.ElementFromHandle(hwnd);
+                    root = _automation.ElementFromHandle(hwnd);
                     if (root is null)
                         return null;
 
@@ -186,6 +189,10 @@ namespace TaskbarQuota.ActiveApp
                 catch (Exception ex)
                 {
                     Diagnostics.Log.Debug($"[browser] URL UIA read failed: {ex.Message}");
+                }
+                finally
+                {
+                    ReleaseCom(root);
                 }
 
                 return null;
@@ -198,39 +205,64 @@ namespace TaskbarQuota.ActiveApp
             if (automation is null)
                 return null;
 
-            IUIAutomationElementArray edits;
+            IUIAutomationCondition? editCond = null;
+            IUIAutomationElementArray? edits = null;
             try
             {
-                var editCond = automation.CreatePropertyCondition(
-                    UIA_PropertyIds.UIA_ControlTypePropertyId,
-                    UIA_ControlTypeIds.UIA_EditControlTypeId);
-                edits = root.FindAll(TreeScope.TreeScope_Descendants, editCond);
-            }
-            catch { return null; }
-
-            int count = edits.Length;
-            for (int i = 0; i < count; i++)
-            {
-                IUIAutomationElement el;
-                try { el = edits.GetElement(i); }
-                catch { continue; }
-
-                string name;
-                try { name = el.CurrentName ?? string.Empty; }
-                catch { continue; }
-
-                string? value = TryReadValue(el);
-                if (string.IsNullOrWhiteSpace(value))
-                    continue;
-
-                if (LooksLikeUrl(value) && LooksLikeAddressField(name, value))
+                try
                 {
-                    _addressField = el;
-                    return value;
+                    editCond = automation.CreatePropertyCondition(
+                        UIA_PropertyIds.UIA_ControlTypePropertyId,
+                        UIA_ControlTypeIds.UIA_EditControlTypeId);
+                    edits = root.FindAll(TreeScope.TreeScope_Descendants, editCond);
                 }
-            }
+                catch { return null; }
 
-            return null;
+                if (edits is null)
+                    return null;
+
+                int count = edits.Length;
+                for (int i = 0; i < count; i++)
+                {
+                    IUIAutomationElement? el = null;
+                    bool retained = false;
+                    try
+                    {
+                        try { el = edits.GetElement(i); }
+                        catch { continue; }
+                        if (el is null)
+                            continue;
+
+                        string name;
+                        try { name = el.CurrentName ?? string.Empty; }
+                        catch { continue; }
+
+                        string? value = TryReadValue(el);
+                        if (string.IsNullOrWhiteSpace(value))
+                            continue;
+
+                        if (LooksLikeUrl(value) && LooksLikeAddressField(name, value))
+                        {
+                            ReleaseCom(_addressField);
+                            _addressField = el;
+                            retained = true;
+                            return value;
+                        }
+                    }
+                    finally
+                    {
+                        if (!retained)
+                            ReleaseCom(el);
+                    }
+                }
+
+                return null;
+            }
+            finally
+            {
+                ReleaseCom(edits);
+                ReleaseCom(editCond);
+            }
         }
 
         private static bool LooksLikeAddressField(string name, string value)
@@ -245,16 +277,33 @@ namespace TaskbarQuota.ActiveApp
 
         private static string? TryReadValue(IUIAutomationElement el)
         {
+            object? raw = null;
             try
             {
-                var raw = el.GetCurrentPattern(UIA_PatternIds.UIA_ValuePatternId);
+                raw = el.GetCurrentPattern(UIA_PatternIds.UIA_ValuePatternId);
                 if (raw is IUIAutomationValuePattern valuePattern)
                     return valuePattern.CurrentValue;
             }
             catch { }
+            finally
+            {
+                ReleaseCom(raw);
+            }
 
             try { return el.CurrentName; }
             catch { return null; }
+        }
+
+        private static void ReleaseCom(object? obj)
+        {
+            if (obj is null)
+                return;
+            try
+            {
+                if (System.Runtime.InteropServices.Marshal.IsComObject(obj))
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(obj);
+            }
+            catch { }
         }
 
         private static bool LooksLikeSupportedChatUrl(string value)

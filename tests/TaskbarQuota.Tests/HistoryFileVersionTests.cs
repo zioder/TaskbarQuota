@@ -39,4 +39,34 @@ public class HistoryFileVersionTests : IDisposable
         Assert.Equal(0, version.WalLength);
         Assert.Equal(0, version.WalWriteTicks);
     }
+
+    [Fact]
+    public void Wal_companion_itself_skips_synthetic_double_wal_probe()
+    {
+        string wal = Path.Combine(_directory, "usage.db-wal");
+        File.WriteAllBytes(wal, new byte[64]);
+        File.WriteAllBytes(wal + "-wal", new byte[128]);
+
+        var version = UsageHistoryService.ReadFileVersion(wal);
+
+        Assert.Equal(64, version.Length);
+        Assert.Equal(0, version.WalLength);
+        Assert.Equal(0, version.WalWriteTicks);
+    }
+
+    [Fact]
+    public void Log_RotateIfOversized_moves_large_file_to_backup()
+    {
+        string log = Path.Combine(_directory, "taskbarquota.log");
+        File.WriteAllBytes(log, new byte[2048]);
+
+        TaskbarQuota.Diagnostics.Log.RotateIfOversized(log, maxBytes: 4096);
+        Assert.True(File.Exists(log));
+        Assert.False(File.Exists(log + ".1"));
+
+        TaskbarQuota.Diagnostics.Log.RotateIfOversized(log, maxBytes: 1024);
+        Assert.False(File.Exists(log));
+        Assert.True(File.Exists(log + ".1"));
+        Assert.Equal(2048, new FileInfo(log + ".1").Length);
+    }
 }

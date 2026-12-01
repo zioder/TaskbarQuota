@@ -23,13 +23,16 @@ internal sealed class AgentActivityScanner
 {
     private static readonly TimeSpan RecentWindow = TimeSpan.FromHours(6);
     private static readonly TimeSpan BusyWindow = TimeSpan.FromSeconds(30);
-    private static readonly TimeSpan CandidateDiscoveryInterval = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan CandidateDiscoveryInterval = TimeSpan.FromSeconds(15);
+    private static readonly TimeSpan ScanLogHeartbeatInterval = TimeSpan.FromSeconds(60);
     private readonly string _home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
     private CodexThreadNameResolver _threadNames = new();
     private readonly object _candidateGate = new();
     private readonly Dictionary<string, (ProviderId Provider, string Path, DateTimeOffset Modified)> _knownCandidates =
         new(StringComparer.OrdinalIgnoreCase);
     private DateTimeOffset _lastCandidateDiscovery = DateTimeOffset.MinValue;
+    private string? _lastScanLogSummary;
+    private DateTimeOffset _lastScanLogAt = DateTimeOffset.MinValue;
 
     public IReadOnlyList<AgentActivityItem> Scan(CancellationToken cancellationToken = default)
     {
@@ -160,8 +163,16 @@ internal sealed class AgentActivityScanner
             .ThenByDescending(item => item.UpdatedAt)
             .ToArray();
         var compactCount = new AgentActivitySnapshot(result).CompactItems.Count;
-        Log.Debug($"[activity] scan: desktop={desktopApps.Values.Sum()}, terminal={terminalAgents.Values.Sum()}, "
-            + $"sessions={result.Length}, live={result.Count(item => item.IsLive)}, compact={compactCount}");
+        var summary = $"desktop={desktopApps.Values.Sum()}, terminal={terminalAgents.Values.Sum()}, "
+            + $"sessions={result.Length}, live={result.Count(item => item.IsLive)}, compact={compactCount}";
+        var logNow = DateTimeOffset.UtcNow;
+        if (!string.Equals(summary, _lastScanLogSummary, StringComparison.Ordinal)
+            || logNow - _lastScanLogAt >= ScanLogHeartbeatInterval)
+        {
+            _lastScanLogSummary = summary;
+            _lastScanLogAt = logNow;
+            Log.Debug($"[activity] scan: {summary}");
+        }
         return result;
     }
 
@@ -233,7 +244,13 @@ internal sealed class AgentActivityScanner
             _knownCandidates.Clear();
         lock (_tailParseCache)
             _tailParseCache.Clear();
+        lock (_antigravityGuiParseCache)
+            _antigravityGuiParseCache.Clear();
+        lock (_antigravityDbParseCache)
+            _antigravityDbParseCache.Clear();
         _lastCandidateDiscovery = DateTimeOffset.MinValue;
+        _lastScanLogSummary = null;
+        _lastScanLogAt = DateTimeOffset.MinValue;
         _threadNames = new CodexThreadNameResolver();
     }
 
@@ -844,7 +861,7 @@ internal sealed class AgentActivityScanner
         var candidates = new ProcessBackedCandidateAccumulator(output);
         try
         {
-            foreach (var path in Directory.EnumerateFiles(root, "transcript.jsonl", SearchOption.AllDirectories))
+            foreach (var path in EnumerateAntigravityGuiTranscripts(root))
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var modified = File.GetLastWriteTimeUtc(path);
@@ -856,23 +873,59 @@ internal sealed class AgentActivityScanner
         candidates.Complete();
     }
 
+    /// <summary>
+    /// Locates Antigravity GUI transcripts directly under each top-level conversation folder
+    /// (<c>&lt;brain&gt;\&lt;id&gt;\.system_generated\logs\transcript.jsonl</c>) without recursing
+    /// into <c>.system_generated\steps\*</c> or <c>scratch\*</c>, which can contain tens of
+    /// thousands of directories and make .NET's BFS FileSystemEnumerator hold 50k+ directory handles.
+    /// </summary>
+    internal static IEnumerable<string> EnumerateAntigravityGuiTranscripts(string brainRoot)
+    {
+        if (!Directory.Exists(brainRoot))
+            yield break;
+
+        IEnumerable<string> conversationDirectories;
+        try
+        {
+            conversationDirectories = Directory.EnumerateDirectories(brainRoot, "*", SearchOption.TopDirectoryOnly);
+        }
+        catch (IOException) { yield break; }
+        catch (UnauthorizedAccessException) { yield break; }
+
+        foreach (var conversationDirectory in conversationDirectories)
+        {
+            var standard = Path.Combine(conversationDirectory, ".system_generated", "logs", "transcript.jsonl");
+            if (File.Exists(standard))
+            {
+                yield return standard;
+                continue;
+            }
+
+            var direct = Path.Combine(conversationDirectory, "transcript.jsonl");
+            if (File.Exists(direct))
+                yield return direct;
+        }
+    }
+
     private static bool IsAntigravityGuiTranscript(string path)
         => Path.GetFileName(path).Equals("transcript.jsonl", StringComparison.OrdinalIgnoreCase)
             && path.Contains($"{Path.DirectorySeparatorChar}brain{Path.DirectorySeparatorChar}",
                 StringComparison.OrdinalIgnoreCase);
 
-    private static AntigravityConversationMetadata? ReadAntigravityMetadata(string root, string id)
+    private static bool TryReadAntigravityMetadata(string root, string id, out AntigravityConversationMetadata? metadata)
     {
         var path = Path.Combine(root, "cache", "conversation_metadata.json");
+        metadata = null;
         try
         {
-            if (!File.Exists(path))
-                return null;
-            return ParseAntigravityMetadata(File.ReadAllText(path), id);
+            metadata = ParseAntigravityMetadata(File.ReadAllText(path), id);
+            return true;
         }
-        catch (IOException) { return null; }
-        catch (UnauthorizedAccessException) { return null; }
-        catch (JsonException) { return null; }
+        catch (FileNotFoundException) { return true; }
+        catch (DirectoryNotFoundException) { return true; }
+        catch (IOException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+        catch (JsonException) { return false; }
     }
 
     private static AntigravityConversationMetadata? ParseAntigravityMetadata(string json, string id)
@@ -934,44 +987,131 @@ internal sealed class AgentActivityScanner
         return value;
     }
 
-    private static bool TryReadAntigravitySession(string dbPath, DateTimeOffset modified,
+    private readonly record struct AntigravityDbVersion(
+        long DbLength, long DbWriteTicksUtc,
+        long WalLength, long WalWriteTicksUtc,
+        long MetaLength, long MetaWriteTicksUtc);
+
+    private sealed record AntigravityDbParsedSession(
+        bool HasSession, string Id, string Title, string ActiveStep, string Prompt,
+        string Model, string ParentId, DateTimeOffset? MetadataUpdatedAt,
+        bool Waiting, bool Failed, int SubagentCount);
+
+    private sealed record AntigravityDbParseEntry(AntigravityDbVersion Version, AntigravityDbParsedSession Parsed);
+
+    private readonly Dictionary<string, AntigravityDbParseEntry> _antigravityDbParseCache =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    internal int AntigravityDbParseCountForTesting { get; private set; }
+
+    internal bool TryReadAntigravitySessionForCacheTesting(string dbPath, DateTimeOffset modified,
+        bool claimLive, out AgentActivityItem item, string? cliHome = null)
+        => TryReadAntigravitySessionCore(dbPath, modified, claimLive, cliHome ?? GetAntigravityCliHome(), _antigravityDbParseCache, out item);
+
+    private bool TryReadAntigravitySession(string dbPath, DateTimeOffset modified,
         bool claimLive, out AgentActivityItem item)
+        => TryReadAntigravitySessionCore(dbPath, modified, claimLive, GetAntigravityCliHome(), _antigravityDbParseCache, out item);
+
+    private static AntigravityDbVersion ReadAntigravityDbVersion(string dbPath, string cliHome)
+    {
+        var dbInfo = new FileInfo(dbPath);
+        var walInfo = new FileInfo(dbPath + "-wal");
+        var metaInfo = new FileInfo(Path.Combine(cliHome, "cache", "conversation_metadata.json"));
+        return new AntigravityDbVersion(
+            dbInfo.Exists ? dbInfo.Length : -1,
+            dbInfo.Exists ? dbInfo.LastWriteTimeUtc.Ticks : 0,
+            walInfo.Exists ? walInfo.Length : 0,
+            walInfo.Exists ? walInfo.LastWriteTimeUtc.Ticks : 0,
+            metaInfo.Exists ? metaInfo.Length : 0,
+            metaInfo.Exists ? metaInfo.LastWriteTimeUtc.Ticks : 0);
+    }
+
+    private bool TryReadAntigravitySessionCore(string dbPath, DateTimeOffset modified,
+        bool claimLive, string cliHome, Dictionary<string, AntigravityDbParseEntry>? cache, out AgentActivityItem item)
     {
         item = default!;
         try
         {
-            var id = Path.GetFileNameWithoutExtension(dbPath);
-            var metadata = ReadAntigravityMetadata(GetAntigravityCliHome(), id);
-            var rows = ReadAntigravitySteps(dbPath);
-            if (rows.Count == 0 && metadata is null)
+            var version = ReadAntigravityDbVersion(dbPath, cliHome);
+            if (version.DbLength < 0)
                 return false;
 
-            var blobs = rows.SelectMany(row => row.Blobs).ToArray();
-            var toolSummary = ExtractAntigravityField(blobs, "toolSummary");
-            var toolAction = ExtractAntigravityField(blobs, "toolAction");
-            var toolName = ExtractAntigravityField(blobs, "toolName", "tool_name", "name");
-            var prompt = FirstNonEmpty(
-                metadata?.Preview ?? "",
-                ExtractAntigravityField(blobs, "prompt", "userMessage", "user_message"));
-            var model = ExtractAntigravityField(blobs, "model", "model_id", "modelId");
-            var parentId = ExtractAntigravityField(blobs,
-                "parent_conversation_id", "parentConversationId", "parent_thread_id");
-            var lastActivity = Max(modified, metadata?.UpdatedAt ?? modified);
+            AntigravityDbParsedSession? parsed = null;
+            if (cache is not null)
+            {
+                lock (cache)
+                {
+                    if (cache.TryGetValue(dbPath, out var cached) && cached.Version == version)
+                        parsed = cached.Parsed;
+                }
+            }
+
+            if (parsed is null)
+            {
+                var id = Path.GetFileNameWithoutExtension(dbPath);
+                bool metadataRead = TryReadAntigravityMetadata(cliHome, id, out var metadata);
+                var rows = ReadAntigravitySteps(dbPath);
+                AntigravityDbParseCountForTesting++;
+                if (rows.Count == 0 && metadata is null)
+                {
+                    parsed = new AntigravityDbParsedSession(false, id, "", "", "", "", "", null, false, false, 0);
+                }
+                else
+                {
+                    var blobs = rows.SelectMany(row => row.Blobs).ToArray();
+                    var toolSummary = ExtractAntigravityField(blobs, "toolSummary");
+                    var toolAction = ExtractAntigravityField(blobs, "toolAction");
+                    var toolName = ExtractAntigravityField(blobs, "toolName", "tool_name", "name");
+                    var prompt = FirstNonEmpty(
+                        metadata?.Preview ?? "",
+                        ExtractAntigravityField(blobs, "prompt", "userMessage", "user_message"));
+                    var model = ExtractAntigravityField(blobs, "model", "model_id", "modelId");
+                    var parentId = ExtractAntigravityField(blobs,
+                        "parent_conversation_id", "parentConversationId", "parent_thread_id");
+                    var waiting = AntigravityContainsAny(rows.Select(row => row.Permissions),
+                        "permission", "approval", "confirmation", "waiting_for_user", "request_user_input")
+                        || AntigravityContainsAny(blobs,
+                            "waiting_for_user", "request_confirmation", "permission_requested", "needs_confirmation");
+                    var failed = AntigravityContainsAny(rows.Select(row => row.ErrorDetails),
+                        "error", "failed", "failure", "exception");
+                    var action = FirstNonEmpty(Clean(toolSummary), Clean(toolAction));
+                    var activeStep = action.Length > 0
+                        ? action
+                        : DescribeAntigravityAction(toolName, ExtractAntigravityField(blobs, "command", "input"));
+                    var title = FirstNonEmpty(
+                        metadata?.Title ?? "",
+                        metadata?.Preview ?? "",
+                        SummarizeTitle(prompt) ?? "",
+                        metadata?.AgentName ?? "",
+                        "Antigravity");
+                    parsed = new AntigravityDbParsedSession(
+                        true, id, Trim(Clean(title), 72), activeStep, prompt,
+                        Clean(model), Clean(parentId), metadata?.UpdatedAt,
+                        waiting, failed, rows.Count(row => row.HasSubtrajectory));
+                }
+
+                if (cache is not null && metadataRead)
+                {
+                    lock (cache)
+                    {
+                        if (cache.Count >= TailParseCacheLimit)
+                            cache.Clear();
+                        cache[dbPath] = new AntigravityDbParseEntry(version, parsed);
+                    }
+                }
+            }
+
+            if (!parsed.HasSession)
+                return false;
+
+            var lastActivity = Max(modified, parsed.MetadataUpdatedAt ?? modified);
             var fresh = DateTimeOffset.Now - lastActivity < BusyWindow;
             var live = claimLive;
-            var waiting = AntigravityContainsAny(rows.Select(row => row.Permissions),
-                "permission", "approval", "confirmation", "waiting_for_user", "request_user_input")
-                || AntigravityContainsAny(blobs,
-                    "waiting_for_user", "request_confirmation", "permission_requested", "needs_confirmation");
-            var failed = AntigravityContainsAny(rows.Select(row => row.ErrorDetails),
-                "error", "failed", "failure", "exception");
             var state = !live
-                ? failed ? AgentActivityStatus.Failed : AgentActivityStatus.Completed
-                : waiting
+                ? parsed.Failed ? AgentActivityStatus.Failed : AgentActivityStatus.Completed
+                : parsed.Waiting
                     ? AgentActivityStatus.Waiting
                     : fresh ? AgentActivityStatus.Working : AgentActivityStatus.Idle;
-
-            var action = FirstNonEmpty(Clean(toolSummary), Clean(toolAction));
             var step = state == AgentActivityStatus.Completed
                 ? "Completed"
                 : state == AgentActivityStatus.Failed
@@ -980,23 +1120,15 @@ internal sealed class AgentActivityScanner
                         ? "Waiting for input"
                     : state == AgentActivityStatus.Idle
                         ? "Waiting for the next prompt"
-                    : action.Length > 0
-                        ? action
-                        : DescribeAntigravityAction(toolName, ExtractAntigravityField(blobs, "command", "input"));
-            var title = FirstNonEmpty(
-                metadata?.Title ?? "",
-                metadata?.Preview ?? "",
-                SummarizeTitle(prompt) ?? "",
-                metadata?.AgentName ?? "",
-                "Antigravity");
+                    : parsed.ActiveStep;
             item = new AgentActivityItem(
-                $"antigravity:{id}", ProviderId.Antigravity, Trim(Clean(title), 72), step, state,
-                metadata?.UpdatedAt ?? modified, lastActivity,
-                SubagentCount: rows.Count(row => row.HasSubtrajectory),
-                Detail: prompt,
-                Model: Clean(model),
-                ThreadId: id,
-                ParentThreadId: Clean(parentId));
+                $"antigravity:{parsed.Id}", ProviderId.Antigravity, parsed.Title, step, state,
+                parsed.MetadataUpdatedAt ?? modified, lastActivity,
+                SubagentCount: parsed.SubagentCount,
+                Detail: parsed.Prompt,
+                Model: parsed.Model,
+                ThreadId: parsed.Id,
+                ParentThreadId: parsed.ParentId);
             return true;
         }
         catch (SqliteException) { return false; }
@@ -1010,21 +1142,69 @@ internal sealed class AgentActivityScanner
         bool claimLive = true)
     {
         var modified = File.GetLastWriteTimeUtc(dbPath);
-        return TryReadAntigravitySession(dbPath,
+        return new AgentActivityScanner().TryReadAntigravitySessionCore(dbPath,
             new DateTimeOffset(modified, TimeSpan.Zero).ToLocalTime(), claimLive,
-            out var item)
+            cliHome: GetAntigravityCliHome(), cache: null, out var item)
             ? new[] { item }
             : Array.Empty<AgentActivityItem>();
     }
 
-    private static bool TryReadAntigravityGuiSession(string transcriptPath, DateTimeOffset modified,
+    private sealed record AntigravityGuiParseEntry(long Length, long LastWriteTicksUtc, AntigravityGuiTranscriptInfo Info);
+    private readonly Dictionary<string, AntigravityGuiParseEntry> _antigravityGuiParseCache =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    private bool TryReadAntigravityGuiSession(string transcriptPath, DateTimeOffset modified,
         bool claimLive, out AgentActivityItem item)
+        => TryReadAntigravityGuiSessionCore(transcriptPath, modified, claimLive, _antigravityGuiParseCache, out item);
+
+    internal bool TryReadAntigravityGuiSessionForCacheTesting(string transcriptPath, DateTimeOffset modified,
+        bool claimLive, out AgentActivityItem item)
+        => TryReadAntigravityGuiSession(transcriptPath, modified, claimLive, out item);
+
+    internal int AntigravityGuiParseCountForTesting { get; private set; }
+
+    private bool TryReadAntigravityGuiSessionCore(string transcriptPath, DateTimeOffset modified,
+        bool claimLive, Dictionary<string, AntigravityGuiParseEntry>? cache, out AgentActivityItem item)
     {
         item = default!;
         try
         {
-            var transcript = ReadAntigravityGuiTranscript(transcriptPath);
-            var info = ParseAntigravityGuiTranscript(transcript);
+            var fileInfo = new FileInfo(transcriptPath);
+            if (!fileInfo.Exists)
+                return false;
+
+            var length = fileInfo.Length;
+            var writeTicksUtc = fileInfo.LastWriteTimeUtc.Ticks;
+            AntigravityGuiTranscriptInfo? info = null;
+            if (cache is not null)
+            {
+                lock (cache)
+                {
+                    if (cache.TryGetValue(transcriptPath, out var cached)
+                        && cached.Length == length
+                        && cached.LastWriteTicksUtc == writeTicksUtc)
+                    {
+                        info = cached.Info;
+                    }
+                }
+            }
+
+            if (info is null)
+            {
+                var transcript = ReadAntigravityGuiTranscript(transcriptPath);
+                info = ParseAntigravityGuiTranscript(transcript);
+                AntigravityGuiParseCountForTesting++;
+                if (cache is not null)
+                {
+                    lock (cache)
+                    {
+                        if (cache.Count >= TailParseCacheLimit)
+                            cache.Clear();
+                        cache[transcriptPath] = new AntigravityGuiParseEntry(length, writeTicksUtc, info);
+                    }
+                }
+            }
+
             if (!info.HasConversation)
                 return false;
 
@@ -1065,30 +1245,33 @@ internal sealed class AgentActivityScanner
         string transcriptPath, bool claimLive = true)
     {
         var modified = File.GetLastWriteTimeUtc(transcriptPath);
-        return TryReadAntigravityGuiSession(transcriptPath,
+        return new AgentActivityScanner().TryReadAntigravityGuiSessionCore(transcriptPath,
             new DateTimeOffset(modified, TimeSpan.Zero).ToLocalTime(), claimLive,
-            out var item)
+            cache: null, out var item)
             ? new[] { item }
             : Array.Empty<AgentActivityItem>();
     }
 
     private static string ReadAntigravityGuiTranscript(string path)
     {
+        const int ioBufferSize = 65_536;
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read,
-            FileShare.ReadWrite | FileShare.Delete);
+            FileShare.ReadWrite | FileShare.Delete, bufferSize: ioBufferSize);
         if (stream.Length <= 524_288)
         {
-            using var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
+            using var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true,
+                bufferSize: ioBufferSize);
             return reader.ReadToEnd();
         }
 
         const int headBytes = 131_072;
         using var headReader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true,
-            bufferSize: 16_384, leaveOpen: true);
+            bufferSize: ioBufferSize, leaveOpen: true);
         var head = new char[headBytes];
         var headCount = headReader.ReadBlock(head, 0, head.Length);
         stream.Seek(-393_216, SeekOrigin.End);
-        using var tailReader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: false);
+        using var tailReader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: false,
+            bufferSize: ioBufferSize);
         return new string(head, 0, headCount) + Environment.NewLine + tailReader.ReadToEnd();
     }
 
