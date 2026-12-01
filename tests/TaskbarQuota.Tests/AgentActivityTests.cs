@@ -933,4 +933,46 @@ public sealed class AgentActivityTests
             Directory.Delete(root, recursive: true);
         }
     }
+
+    [Fact]
+    public void AntigravityDbSession_CachesParseUntilDbChangesOrCacheCleared()
+    {
+        var root = Directory.CreateTempSubdirectory("taskbarquota-ag-dbcache-").FullName;
+        var dbPath = Path.Combine(root, "session-1.db");
+        try
+        {
+            using (var con = new SqliteConnection($"Data Source={dbPath};Pooling=False"))
+            {
+                con.Open();
+                using var cmd = con.CreateCommand();
+                cmd.CommandText = """
+                    CREATE TABLE steps (
+                        idx INTEGER, step_type INTEGER, status INTEGER, has_subtrajectory INTEGER,
+                        metadata BLOB, error_details BLOB, permissions BLOB, task_details BLOB,
+                        render_info BLOB, step_payload BLOB
+                    );
+                    INSERT INTO steps VALUES (0, 1, 1, 0, NULL, NULL, NULL, NULL, NULL, CAST('{"prompt":"Check cache","toolSummary":"Inspecting"}' AS BLOB));
+                    """;
+                cmd.ExecuteNonQuery();
+            }
+
+            var scanner = new AgentActivityScanner();
+            var modified = new DateTimeOffset(File.GetLastWriteTimeUtc(dbPath), TimeSpan.Zero).ToLocalTime();
+
+            Assert.True(scanner.TryReadAntigravitySessionForCacheTesting(dbPath, modified, claimLive: true, out var first));
+            Assert.True(scanner.TryReadAntigravitySessionForCacheTesting(dbPath, modified, claimLive: true, out var second));
+            Assert.Equal(1, scanner.AntigravityDbParseCountForTesting);
+            Assert.Equal("Inspecting", first.Step);
+            Assert.Equal(first.Step, second.Step);
+
+            scanner.ClearCache();
+            Assert.True(scanner.TryReadAntigravitySessionForCacheTesting(dbPath, modified, claimLive: true, out _));
+            Assert.Equal(2, scanner.AntigravityDbParseCountForTesting);
+        }
+        finally
+        {
+            SqliteConnection.ClearAllPools();
+            Directory.Delete(root, recursive: true);
+        }
+    }
 }
