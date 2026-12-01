@@ -23,6 +23,7 @@ internal sealed class UsagePublicationCache
         DateTimeOffset? ObservedAt,
         DateTimeOffset? FetchedAt,
         long UsageHistorySignature,
+        int? ResetCreditsSignature,
         ProviderSourceKind SourceKind,
         string? SourceName);
 
@@ -57,8 +58,26 @@ internal sealed class UsagePublicationCache
             result.ObservedAt,
             result.Fetch?.FetchedAt,
             HistorySignature(result.Fetch?.Usage.UsageHistory),
+            ResetCreditsSignature(result.Fetch?.Usage.ResetCredits),
             result.Source.Kind,
             result.Source.Name);
+    }
+
+    private static int? ResetCreditsSignature(ResetCreditsSnapshot? credits)
+    {
+        if (credits is null)
+            return null;
+
+        var hash = new HashCode();
+        hash.Add(credits.AvailableCount);
+        hash.Add(credits.CachedAt);
+        foreach (var grant in credits.Credits)
+        {
+            hash.Add(grant.Status);
+            hash.Add(grant.GrantedAt);
+            hash.Add(grant.ExpiresAt);
+        }
+        return hash.ToHashCode();
     }
 
     private static long HistorySignature(UsageHistory? history)

@@ -155,7 +155,7 @@ public class CodexResetCreditsFallbackTests
         {
             handler.ReleaseOlder.TrySetResult();
         }
-        Assert.Equal(2, (await olderRequest).Usage.ResetCredits!.AvailableCount);
+        Assert.Equal(0, (await olderRequest).Usage.ResetCredits!.AvailableCount);
 
         var failed = await provider.FetchUsageAsync(creds, baseUrl);
         Assert.Equal(0, failed.Usage.ResetCredits!.AvailableCount);

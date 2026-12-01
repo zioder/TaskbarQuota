@@ -91,7 +91,9 @@ namespace TaskbarQuota.Usage.Providers
             {
                 // A delayed old response must never replace a newer explicit zero or account switch.
                 if (sequence < _completedResetCreditsSequence)
-                    return requestSucceeded ? fetched : null;
+                    return string.Equals(_resetCreditsIdentity, identity, StringComparison.Ordinal)
+                        ? CachedResetCredits(now)
+                        : null;
                 _completedResetCreditsSequence = sequence;
                 if (!string.Equals(_resetCreditsIdentity, identity, StringComparison.Ordinal))
                 {
@@ -107,12 +109,14 @@ namespace TaskbarQuota.Usage.Providers
                     return fetched;
                 }
 
-                if (_lastResetCredits is not { } previous)
-                    return null;
-
-                return new ResetCreditsSnapshot(previous.AvailableCount, previous.Credits, _lastResetCreditsAt).CurrentAt(now);
+                return CachedResetCredits(now);
             }
         }
+
+        private ResetCreditsSnapshot? CachedResetCredits(DateTimeOffset now)
+            => _lastResetCredits is { } previous
+                ? new ResetCreditsSnapshot(previous.AvailableCount, previous.Credits, _lastResetCreditsAt).CurrentAt(now)
+                : null;
 
         internal static ProviderFetchResult BuildResult(
             JsonElement json,

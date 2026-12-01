@@ -45,6 +45,27 @@ public class UsagePublicationCacheTests
         Assert.True(cache.ShouldPublish(second, force: false));
     }
 
+    [Fact]
+    public void ExpiredCachedResetCreditTriggersRepublishWithoutNewQuotaObservation()
+    {
+        var now = DateTimeOffset.UtcNow;
+        var usage = new UsageSnapshot(new RateWindow(34))
+        {
+            ResetCredits = new ResetCreditsSnapshot(1,
+                [new("available", now.AddDays(-1), now.AddSeconds(-1))], now.AddMinutes(-1)),
+        };
+        var original = UsageResult.Success(ProviderId.Codex, new StubProvider(),
+            new ProviderFetchResult(usage, "test", now));
+        var cache = new UsagePublicationCache();
+        cache.RecordPublished(original);
+
+        var updated = original.AsMemoryCache();
+        Assert.Equal(0, updated.Fetch!.Usage.ResetCredits!.AvailableCount);
+        Assert.True(cache.ShouldPublish(updated, force: false));
+        cache.RecordPublished(updated);
+        Assert.False(cache.ShouldPublish(updated, force: false));
+    }
+
     private sealed class StubProvider : IUsageProvider
     {
         public ProviderId Id => ProviderId.Codex;
