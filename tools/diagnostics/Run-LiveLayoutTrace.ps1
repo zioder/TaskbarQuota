@@ -10,7 +10,7 @@ $traceRoot=Join-Path $workspaceRoot 'artifacts/layout-traces'
 $ancestor=$traceRoot
 while($ancestor){
     if(Test-Path -LiteralPath $ancestor){
-        $item=Get-Item -LiteralPath $ancestor
+        $item=Get-Item -LiteralPath $ancestor -Force
         if(!$item.PSIsContainer -or $item.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Unexpected trace path'}
     }
     $ancestor=[IO.Path]::GetDirectoryName($ancestor)

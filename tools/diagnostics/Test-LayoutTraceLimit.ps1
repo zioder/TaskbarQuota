@@ -3,7 +3,7 @@ $toolRoot=[IO.Path]::GetFullPath($PSScriptRoot)
 $traceRoot=[IO.Path]::GetFullPath((Join-Path $toolRoot '../../artifacts/layout-trace-tests'))
 $ancestor=$traceRoot
 while($ancestor){
-    if(Test-Path -LiteralPath $ancestor){$item=Get-Item -LiteralPath $ancestor; if(!$item.PSIsContainer -or $item.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Unexpected test path'}}
+    if(Test-Path -LiteralPath $ancestor){$item=Get-Item -LiteralPath $ancestor -Force; if(!$item.PSIsContainer -or $item.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Unexpected test path'}}
     $ancestor=[IO.Path]::GetDirectoryName($ancestor)
 }
 New-Item -ItemType Directory -Path $traceRoot -Force | Out-Null
