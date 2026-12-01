@@ -934,8 +934,10 @@ public sealed class AgentActivityTests
         }
     }
 
-    [Fact]
-    public void AntigravityDbSession_CachesParseUntilDbChangesOrCacheCleared()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AntigravityDbSession_CachesSuccessfulReadsAndRetriesMetadataFailures(bool lockMetadata)
     {
         var root = Directory.CreateTempSubdirectory("taskbarquota-ag-dbcache-").FullName;
         var dbPath = Path.Combine(root, "session-1.db");
@@ -956,18 +958,30 @@ public sealed class AgentActivityTests
                 cmd.ExecuteNonQuery();
             }
 
+            string metadataPath = Path.Combine(Directory.CreateDirectory(Path.Combine(root, "cache")).FullName,
+                "conversation_metadata.json");
+            File.WriteAllText(metadataPath, """{"conversations":{"session-1":{"summary":{"Title":"Recovered title"}}}}""");
+
             var scanner = new AgentActivityScanner();
             var modified = new DateTimeOffset(File.GetLastWriteTimeUtc(dbPath), TimeSpan.Zero).ToLocalTime();
 
-            Assert.True(scanner.TryReadAntigravitySessionForCacheTesting(dbPath, modified, claimLive: true, out var first));
-            Assert.True(scanner.TryReadAntigravitySessionForCacheTesting(dbPath, modified, claimLive: true, out var second));
-            Assert.Equal(1, scanner.AntigravityDbParseCountForTesting);
+
+            if (lockMetadata)
+            {
+                using var locked = File.Open(metadataPath, FileMode.Open, FileAccess.Read, FileShare.None);
+                Assert.True(scanner.TryReadAntigravitySessionForCacheTesting(dbPath, modified, claimLive: true, out var fallback, cliHome: root));
+                Assert.NotEqual("Recovered title", fallback.Title);
+            }
+            Assert.True(scanner.TryReadAntigravitySessionForCacheTesting(dbPath, modified, claimLive: true, out var first, cliHome: root));
+            Assert.True(scanner.TryReadAntigravitySessionForCacheTesting(dbPath, modified, claimLive: true, out var second, cliHome: root));
+            Assert.Equal(lockMetadata ? 2 : 1, scanner.AntigravityDbParseCountForTesting);
+            Assert.Equal("Recovered title", first.Title);
             Assert.Equal("Inspecting", first.Step);
             Assert.Equal(first.Step, second.Step);
 
             scanner.ClearCache();
-            Assert.True(scanner.TryReadAntigravitySessionForCacheTesting(dbPath, modified, claimLive: true, out _));
-            Assert.Equal(2, scanner.AntigravityDbParseCountForTesting);
+            Assert.True(scanner.TryReadAntigravitySessionForCacheTesting(dbPath, modified, claimLive: true, out _, cliHome: root));
+            Assert.Equal(lockMetadata ? 3 : 2, scanner.AntigravityDbParseCountForTesting);
         }
         finally
         {

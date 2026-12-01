@@ -912,18 +912,20 @@ internal sealed class AgentActivityScanner
             && path.Contains($"{Path.DirectorySeparatorChar}brain{Path.DirectorySeparatorChar}",
                 StringComparison.OrdinalIgnoreCase);
 
-    private static AntigravityConversationMetadata? ReadAntigravityMetadata(string root, string id)
+    private static bool TryReadAntigravityMetadata(string root, string id, out AntigravityConversationMetadata? metadata)
     {
         var path = Path.Combine(root, "cache", "conversation_metadata.json");
+        metadata = null;
         try
         {
-            if (!File.Exists(path))
-                return null;
-            return ParseAntigravityMetadata(File.ReadAllText(path), id);
+            metadata = ParseAntigravityMetadata(File.ReadAllText(path), id);
+            return true;
         }
-        catch (IOException) { return null; }
-        catch (UnauthorizedAccessException) { return null; }
-        catch (JsonException) { return null; }
+        catch (FileNotFoundException) { return true; }
+        catch (DirectoryNotFoundException) { return true; }
+        catch (IOException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+        catch (JsonException) { return false; }
     }
 
     private static AntigravityConversationMetadata? ParseAntigravityMetadata(string json, string id)
@@ -1003,12 +1005,12 @@ internal sealed class AgentActivityScanner
     internal int AntigravityDbParseCountForTesting { get; private set; }
 
     internal bool TryReadAntigravitySessionForCacheTesting(string dbPath, DateTimeOffset modified,
-        bool claimLive, out AgentActivityItem item)
-        => TryReadAntigravitySession(dbPath, modified, claimLive, out item);
+        bool claimLive, out AgentActivityItem item, string? cliHome = null)
+        => TryReadAntigravitySessionCore(dbPath, modified, claimLive, cliHome ?? GetAntigravityCliHome(), _antigravityDbParseCache, out item);
 
     private bool TryReadAntigravitySession(string dbPath, DateTimeOffset modified,
         bool claimLive, out AgentActivityItem item)
-        => TryReadAntigravitySessionCore(dbPath, modified, claimLive, _antigravityDbParseCache, out item);
+        => TryReadAntigravitySessionCore(dbPath, modified, claimLive, GetAntigravityCliHome(), _antigravityDbParseCache, out item);
 
     private static AntigravityDbVersion ReadAntigravityDbVersion(string dbPath, string cliHome)
     {
@@ -1025,12 +1027,11 @@ internal sealed class AgentActivityScanner
     }
 
     private bool TryReadAntigravitySessionCore(string dbPath, DateTimeOffset modified,
-        bool claimLive, Dictionary<string, AntigravityDbParseEntry>? cache, out AgentActivityItem item)
+        bool claimLive, string cliHome, Dictionary<string, AntigravityDbParseEntry>? cache, out AgentActivityItem item)
     {
         item = default!;
         try
         {
-            var cliHome = GetAntigravityCliHome();
             var version = ReadAntigravityDbVersion(dbPath, cliHome);
             if (version.DbLength < 0)
                 return false;
@@ -1048,7 +1049,7 @@ internal sealed class AgentActivityScanner
             if (parsed is null)
             {
                 var id = Path.GetFileNameWithoutExtension(dbPath);
-                var metadata = ReadAntigravityMetadata(cliHome, id);
+                bool metadataRead = TryReadAntigravityMetadata(cliHome, id, out var metadata);
                 var rows = ReadAntigravitySteps(dbPath);
                 AntigravityDbParseCountForTesting++;
                 if (rows.Count == 0 && metadata is null)
@@ -1089,7 +1090,7 @@ internal sealed class AgentActivityScanner
                         waiting, failed, rows.Count(row => row.HasSubtrajectory));
                 }
 
-                if (cache is not null)
+                if (cache is not null && metadataRead)
                 {
                     lock (cache)
                     {
@@ -1143,7 +1144,7 @@ internal sealed class AgentActivityScanner
         var modified = File.GetLastWriteTimeUtc(dbPath);
         return new AgentActivityScanner().TryReadAntigravitySessionCore(dbPath,
             new DateTimeOffset(modified, TimeSpan.Zero).ToLocalTime(), claimLive,
-            cache: null, out var item)
+            cliHome: GetAntigravityCliHome(), cache: null, out var item)
             ? new[] { item }
             : Array.Empty<AgentActivityItem>();
     }

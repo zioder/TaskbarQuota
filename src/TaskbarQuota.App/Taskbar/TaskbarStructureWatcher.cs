@@ -159,7 +159,6 @@ namespace TaskbarQuota.Taskbar
                 // here makes the caller anchor the widget at x=0 — right on top of the weather/Widgets pill.
                 // Fall back to the last known-good rect so a transient failure never causes the overlap (#17).
                 Diagnostics.Log.Debug($"widgets-button UIA lookup failed: {ex.Message}");
-                ReleaseCom(_automation);
                 _automation = null;
                 return CachedWidgetsButtonRect();
             }
@@ -254,7 +253,6 @@ namespace TaskbarQuota.Taskbar
             catch (Exception ex)
             {
                 Diagnostics.Log.Debug($"taskbar-button UIA scan failed: {ex.Message}");
-                ReleaseCom(_automation);
                 _automation = null;
                 return CachedTaskButtonRects();
             }
@@ -339,11 +337,7 @@ namespace TaskbarQuota.Taskbar
         {
             _timer?.Dispose();
             _timer = null;
-            if (_automation is not null)
-            {
-                try { System.Runtime.InteropServices.Marshal.FinalReleaseComObject(_automation); } catch { }
-                _automation = null;
-            }
+            _automation = null;
         }
     }
 
