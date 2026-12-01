@@ -122,16 +122,19 @@ namespace TaskbarQuota.Taskbar
 
             int generation = _geometryGeneration;
             int scanId = Interlocked.Increment(ref _widgetsScanId);
+            IUIAutomationElement? root = null;
+            IUIAutomationCondition? condition = null;
+            IUIAutomationElement? button = null;
             try
             {
                 _automation ??= new CUIAutomation();
-                var root = _automation.ElementFromHandle(hwndTaskbar);
+                root = _automation.ElementFromHandle(hwndTaskbar);
                 if (root is null)
                     return CachedWidgetsButtonRect();
 
-                var condition = _automation.CreatePropertyCondition(
+                condition = _automation.CreatePropertyCondition(
                     UIA_PropertyIds.UIA_AutomationIdPropertyId, WidgetsButtonAutomationId);
-                var button = root.FindFirst(TreeScope.TreeScope_Descendants, condition);
+                button = root.FindFirst(TreeScope.TreeScope_Descendants, condition);
                 if (button is null)
                     return CachedWidgetsButtonRect();
 
@@ -156,8 +159,15 @@ namespace TaskbarQuota.Taskbar
                 // here makes the caller anchor the widget at x=0 — right on top of the weather/Widgets pill.
                 // Fall back to the last known-good rect so a transient failure never causes the overlap (#17).
                 Diagnostics.Log.Debug($"widgets-button UIA lookup failed: {ex.Message}");
+                ReleaseCom(_automation);
                 _automation = null;
                 return CachedWidgetsButtonRect();
+            }
+            finally
+            {
+                ReleaseCom(button);
+                ReleaseCom(condition);
+                ReleaseCom(root);
             }
         }
 
@@ -188,41 +198,52 @@ namespace TaskbarQuota.Taskbar
 
             int generation = _geometryGeneration;
             int scanId = Interlocked.Increment(ref _taskRectsScanId);
+            IUIAutomationElement? root = null;
+            IUIAutomationCondition? condition = null;
+            IUIAutomationElementArray? buttons = null;
             try
             {
                 _automation ??= new CUIAutomation();
-                var root = _automation.ElementFromHandle(hwndTaskbar);
+                root = _automation.ElementFromHandle(hwndTaskbar);
                 if (root is null)
                     return CachedTaskButtonRects();
 
-                var condition = _automation.CreatePropertyCondition(
+                condition = _automation.CreatePropertyCondition(
                     UIA_PropertyIds.UIA_ControlTypePropertyId, UIA_ControlTypeIds.UIA_ButtonControlTypeId);
-                var buttons = root.FindAll(TreeScope.TreeScope_Descendants, condition);
+                buttons = root.FindAll(TreeScope.TreeScope_Descendants, condition);
                 if (buttons is null)
                     return CachedTaskButtonRects();
 
                 var rects = new List<RECT>(buttons.Length);
                 for (int i = 0; i < buttons.Length; i++)
                 {
-                    var button = buttons.GetElement(i);
-                    // Nút trong cửa sổ Agent Activity cũng nằm dưới cây UIA của taskbar.
-                    if (button.CurrentProcessId == Environment.ProcessId)
-                        continue;
-                    var r = button.CurrentBoundingRectangle;
-                    if (r.right <= r.left || r.bottom <= r.top)
-                        continue;
+                    IUIAutomationElement? button = null;
+                    try
+                    {
+                        button = buttons.GetElement(i);
+                        // Nút trong cửa sổ Agent Activity cũng nằm dưới cây UIA của taskbar.
+                        if (button.CurrentProcessId == Environment.ProcessId)
+                            continue;
+                        var r = button.CurrentBoundingRectangle;
+                        if (r.right <= r.left || r.bottom <= r.top)
+                            continue;
 
-                    var rect = new RECT { left = r.left, top = r.top, right = r.right, bottom = r.bottom };
-                    // The taskbar UIA tree also carries buttons that are not ON the bar: the Widgets/weather
-                    // flyout, the hidden-icons overflow popup, jump lists and tooltips all hang off the same
-                    // root. Their bounds sit above the taskbar but span wide horizontal ranges, so treating
-                    // them as obstacles erases whole zones and the widget can no longer be dragged into them
-                    // (issue #21 follow-up: drag moved right but never left while the Widgets flyout tree was
-                    // present). Keep only elements that actually live in the taskbar band.
-                    if (!IsOnTaskbarBand(rect))
-                        continue;
+                        var rect = new RECT { left = r.left, top = r.top, right = r.right, bottom = r.bottom };
+                        // The taskbar UIA tree also carries buttons that are not ON the bar: the Widgets/weather
+                        // flyout, the hidden-icons overflow popup, jump lists and tooltips all hang off the same
+                        // root. Their bounds sit above the taskbar but span wide horizontal ranges, so treating
+                        // them as obstacles erases whole zones and the widget can no longer be dragged into them
+                        // (issue #21 follow-up: drag moved right but never left while the Widgets flyout tree was
+                        // present). Keep only elements that actually live in the taskbar band.
+                        if (!IsOnTaskbarBand(rect))
+                            continue;
 
-                    rects.Add(rect);
+                        rects.Add(rect);
+                    }
+                    finally
+                    {
+                        ReleaseCom(button);
+                    }
                 }
 
                 if (!TryCommitTaskRects(scanId, generation, rects))
@@ -233,8 +254,15 @@ namespace TaskbarQuota.Taskbar
             catch (Exception ex)
             {
                 Diagnostics.Log.Debug($"taskbar-button UIA scan failed: {ex.Message}");
+                ReleaseCom(_automation);
                 _automation = null;
                 return CachedTaskButtonRects();
+            }
+            finally
+            {
+                ReleaseCom(buttons);
+                ReleaseCom(condition);
+                ReleaseCom(root);
             }
         }
 
@@ -294,6 +322,18 @@ namespace TaskbarQuota.Taskbar
 
         internal static bool IsAutoHideTaskbarOffscreen(int taskbarBottom, int displayTop, int displayHeight)
             => taskbarBottom > displayTop + displayHeight;
+
+        private static void ReleaseCom(object? obj)
+        {
+            if (obj is null)
+                return;
+            try
+            {
+                if (System.Runtime.InteropServices.Marshal.IsComObject(obj))
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(obj);
+            }
+            catch { }
+        }
 
         public void Dispose()
         {

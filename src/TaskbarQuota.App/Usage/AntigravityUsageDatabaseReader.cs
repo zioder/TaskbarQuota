@@ -58,11 +58,13 @@ namespace TaskbarQuota.Usage
         public static IReadOnlyList<AntigravityRecordedUsage> Read(string path)
         {
             var sessionId = Path.GetFileNameWithoutExtension(path);
-            var fallbackTimestamp = ReadTrajectoryTimestamp(path) ?? new DateTimeOffset(File.GetLastWriteTimeUtc(path), TimeSpan.Zero);
             var candidates = new List<AntigravityRecordedUsage>();
 
             using var connection = new SqliteConnection($"Data Source={path};Mode=ReadOnly;Cache=Private;Pooling=False");
             connection.Open();
+
+            var fallbackTimestamp = ReadTrajectoryTimestamp(connection)
+                ?? new DateTimeOffset(File.GetLastWriteTimeUtc(path), TimeSpan.Zero);
 
             var steps = TableExists(connection, "steps")
                 ? ReadRows(connection, "steps", "metadata", ParseStepRow)
@@ -280,12 +282,10 @@ namespace TaskbarQuota.Usage
             });
         }
 
-        private static DateTimeOffset? ReadTrajectoryTimestamp(string path)
+        private static DateTimeOffset? ReadTrajectoryTimestamp(SqliteConnection connection)
         {
             try
             {
-                using var connection = new SqliteConnection($"Data Source={path};Mode=ReadOnly;Cache=Private;Pooling=False");
-                connection.Open();
                 if (!TableExists(connection, "trajectory_metadata_blob"))
                     return null;
                 using var command = connection.CreateCommand();

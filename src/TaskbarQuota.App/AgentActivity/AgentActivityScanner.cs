@@ -23,13 +23,16 @@ internal sealed class AgentActivityScanner
 {
     private static readonly TimeSpan RecentWindow = TimeSpan.FromHours(6);
     private static readonly TimeSpan BusyWindow = TimeSpan.FromSeconds(30);
-    private static readonly TimeSpan CandidateDiscoveryInterval = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan CandidateDiscoveryInterval = TimeSpan.FromSeconds(15);
+    private static readonly TimeSpan ScanLogHeartbeatInterval = TimeSpan.FromSeconds(60);
     private readonly string _home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
     private CodexThreadNameResolver _threadNames = new();
     private readonly object _candidateGate = new();
     private readonly Dictionary<string, (ProviderId Provider, string Path, DateTimeOffset Modified)> _knownCandidates =
         new(StringComparer.OrdinalIgnoreCase);
     private DateTimeOffset _lastCandidateDiscovery = DateTimeOffset.MinValue;
+    private string? _lastScanLogSummary;
+    private DateTimeOffset _lastScanLogAt = DateTimeOffset.MinValue;
 
     public IReadOnlyList<AgentActivityItem> Scan(CancellationToken cancellationToken = default)
     {
@@ -160,8 +163,16 @@ internal sealed class AgentActivityScanner
             .ThenByDescending(item => item.UpdatedAt)
             .ToArray();
         var compactCount = new AgentActivitySnapshot(result).CompactItems.Count;
-        Log.Debug($"[activity] scan: desktop={desktopApps.Values.Sum()}, terminal={terminalAgents.Values.Sum()}, "
-            + $"sessions={result.Length}, live={result.Count(item => item.IsLive)}, compact={compactCount}");
+        var summary = $"desktop={desktopApps.Values.Sum()}, terminal={terminalAgents.Values.Sum()}, "
+            + $"sessions={result.Length}, live={result.Count(item => item.IsLive)}, compact={compactCount}";
+        var logNow = DateTimeOffset.UtcNow;
+        if (!string.Equals(summary, _lastScanLogSummary, StringComparison.Ordinal)
+            || logNow - _lastScanLogAt >= ScanLogHeartbeatInterval)
+        {
+            _lastScanLogSummary = summary;
+            _lastScanLogAt = logNow;
+            Log.Debug($"[activity] scan: {summary}");
+        }
         return result;
     }
 
@@ -233,7 +244,11 @@ internal sealed class AgentActivityScanner
             _knownCandidates.Clear();
         lock (_tailParseCache)
             _tailParseCache.Clear();
+        lock (_antigravityGuiParseCache)
+            _antigravityGuiParseCache.Clear();
         _lastCandidateDiscovery = DateTimeOffset.MinValue;
+        _lastScanLogSummary = null;
+        _lastScanLogAt = DateTimeOffset.MinValue;
         _threadNames = new CodexThreadNameResolver();
     }
 
@@ -844,7 +859,7 @@ internal sealed class AgentActivityScanner
         var candidates = new ProcessBackedCandidateAccumulator(output);
         try
         {
-            foreach (var path in Directory.EnumerateFiles(root, "transcript.jsonl", SearchOption.AllDirectories))
+            foreach (var path in EnumerateAntigravityGuiTranscripts(root))
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var modified = File.GetLastWriteTimeUtc(path);
@@ -854,6 +869,40 @@ internal sealed class AgentActivityScanner
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
         candidates.Complete();
+    }
+
+    /// <summary>
+    /// Locates Antigravity GUI transcripts directly under each top-level conversation folder
+    /// (<c>&lt;brain&gt;\&lt;id&gt;\.system_generated\logs\transcript.jsonl</c>) without recursing
+    /// into <c>.system_generated\steps\*</c> or <c>scratch\*</c>, which can contain tens of
+    /// thousands of directories and make .NET's BFS FileSystemEnumerator hold 50k+ directory handles.
+    /// </summary>
+    internal static IEnumerable<string> EnumerateAntigravityGuiTranscripts(string brainRoot)
+    {
+        if (!Directory.Exists(brainRoot))
+            yield break;
+
+        IEnumerable<string> conversationDirectories;
+        try
+        {
+            conversationDirectories = Directory.EnumerateDirectories(brainRoot, "*", SearchOption.TopDirectoryOnly);
+        }
+        catch (IOException) { yield break; }
+        catch (UnauthorizedAccessException) { yield break; }
+
+        foreach (var conversationDirectory in conversationDirectories)
+        {
+            var standard = Path.Combine(conversationDirectory, ".system_generated", "logs", "transcript.jsonl");
+            if (File.Exists(standard))
+            {
+                yield return standard;
+                continue;
+            }
+
+            var direct = Path.Combine(conversationDirectory, "transcript.jsonl");
+            if (File.Exists(direct))
+                yield return direct;
+        }
     }
 
     private static bool IsAntigravityGuiTranscript(string path)
@@ -1017,14 +1066,62 @@ internal sealed class AgentActivityScanner
             : Array.Empty<AgentActivityItem>();
     }
 
-    private static bool TryReadAntigravityGuiSession(string transcriptPath, DateTimeOffset modified,
+    private sealed record AntigravityGuiParseEntry(long Length, long LastWriteTicksUtc, AntigravityGuiTranscriptInfo Info);
+    private readonly Dictionary<string, AntigravityGuiParseEntry> _antigravityGuiParseCache =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    private bool TryReadAntigravityGuiSession(string transcriptPath, DateTimeOffset modified,
         bool claimLive, out AgentActivityItem item)
+        => TryReadAntigravityGuiSessionCore(transcriptPath, modified, claimLive, _antigravityGuiParseCache, out item);
+
+    internal bool TryReadAntigravityGuiSessionForCacheTesting(string transcriptPath, DateTimeOffset modified,
+        bool claimLive, out AgentActivityItem item)
+        => TryReadAntigravityGuiSession(transcriptPath, modified, claimLive, out item);
+
+    internal int AntigravityGuiParseCountForTesting { get; private set; }
+
+    private bool TryReadAntigravityGuiSessionCore(string transcriptPath, DateTimeOffset modified,
+        bool claimLive, Dictionary<string, AntigravityGuiParseEntry>? cache, out AgentActivityItem item)
     {
         item = default!;
         try
         {
-            var transcript = ReadAntigravityGuiTranscript(transcriptPath);
-            var info = ParseAntigravityGuiTranscript(transcript);
+            var fileInfo = new FileInfo(transcriptPath);
+            if (!fileInfo.Exists)
+                return false;
+
+            var length = fileInfo.Length;
+            var writeTicksUtc = fileInfo.LastWriteTimeUtc.Ticks;
+            AntigravityGuiTranscriptInfo? info = null;
+            if (cache is not null)
+            {
+                lock (cache)
+                {
+                    if (cache.TryGetValue(transcriptPath, out var cached)
+                        && cached.Length == length
+                        && cached.LastWriteTicksUtc == writeTicksUtc)
+                    {
+                        info = cached.Info;
+                    }
+                }
+            }
+
+            if (info is null)
+            {
+                var transcript = ReadAntigravityGuiTranscript(transcriptPath);
+                info = ParseAntigravityGuiTranscript(transcript);
+                AntigravityGuiParseCountForTesting++;
+                if (cache is not null)
+                {
+                    lock (cache)
+                    {
+                        if (cache.Count >= TailParseCacheLimit)
+                            cache.Clear();
+                        cache[transcriptPath] = new AntigravityGuiParseEntry(length, writeTicksUtc, info);
+                    }
+                }
+            }
+
             if (!info.HasConversation)
                 return false;
 
@@ -1065,30 +1162,33 @@ internal sealed class AgentActivityScanner
         string transcriptPath, bool claimLive = true)
     {
         var modified = File.GetLastWriteTimeUtc(transcriptPath);
-        return TryReadAntigravityGuiSession(transcriptPath,
+        return new AgentActivityScanner().TryReadAntigravityGuiSessionCore(transcriptPath,
             new DateTimeOffset(modified, TimeSpan.Zero).ToLocalTime(), claimLive,
-            out var item)
+            cache: null, out var item)
             ? new[] { item }
             : Array.Empty<AgentActivityItem>();
     }
 
     private static string ReadAntigravityGuiTranscript(string path)
     {
+        const int ioBufferSize = 65_536;
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read,
-            FileShare.ReadWrite | FileShare.Delete);
+            FileShare.ReadWrite | FileShare.Delete, bufferSize: ioBufferSize);
         if (stream.Length <= 524_288)
         {
-            using var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
+            using var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true,
+                bufferSize: ioBufferSize);
             return reader.ReadToEnd();
         }
 
         const int headBytes = 131_072;
         using var headReader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true,
-            bufferSize: 16_384, leaveOpen: true);
+            bufferSize: ioBufferSize, leaveOpen: true);
         var head = new char[headBytes];
         var headCount = headReader.ReadBlock(head, 0, head.Length);
         stream.Seek(-393_216, SeekOrigin.End);
-        using var tailReader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: false);
+        using var tailReader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: false,
+            bufferSize: ioBufferSize);
         return new string(head, 0, headCount) + Environment.NewLine + tailReader.ReadToEnd();
     }
 

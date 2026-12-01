@@ -857,4 +857,80 @@ public sealed class AgentActivityTests
         Assert.True(item.IsLive);
         Assert.Equal("Idle", item.StatusText);
     }
+
+    [Fact]
+    public void EnumerateAntigravityGuiTranscripts_FindsStandardAndDirect_SkipsDeepStepsAndScratch()
+    {
+        var brainRoot = Directory.CreateTempSubdirectory("taskbarquota-brain-").FullName;
+        try
+        {
+            var standardDir = Path.Combine(brainRoot, "conv-standard", ".system_generated", "logs");
+            var stepsDecoyDir = Path.Combine(brainRoot, "conv-standard", ".system_generated", "steps", "step-1");
+            var scratchDecoyDir = Path.Combine(brainRoot, "conv-standard", "scratch", "sub");
+            var directDir = Path.Combine(brainRoot, "conv-direct");
+            Directory.CreateDirectory(standardDir);
+            Directory.CreateDirectory(stepsDecoyDir);
+            Directory.CreateDirectory(scratchDecoyDir);
+            Directory.CreateDirectory(directDir);
+
+            var standardTranscript = Path.Combine(standardDir, "transcript.jsonl");
+            var directTranscript = Path.Combine(directDir, "transcript.jsonl");
+            File.WriteAllText(standardTranscript, "{}\n");
+            File.WriteAllText(directTranscript, "{}\n");
+            File.WriteAllText(Path.Combine(stepsDecoyDir, "transcript.jsonl"), "{}\n");
+            File.WriteAllText(Path.Combine(scratchDecoyDir, "transcript.jsonl"), "{}\n");
+
+            var found = AgentActivityScanner.EnumerateAntigravityGuiTranscripts(brainRoot).ToArray();
+
+            Assert.Equal(2, found.Length);
+            Assert.Contains(standardTranscript, found);
+            Assert.Contains(directTranscript, found);
+        }
+        finally
+        {
+            Directory.Delete(brainRoot, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void AntigravityGuiTranscript_CachesParseUntilFileChangesOrCacheCleared()
+    {
+        var root = Directory.CreateTempSubdirectory("taskbarquota-ag-cache-").FullName;
+        var logsDir = Path.Combine(root, ".system_generated", "logs");
+        Directory.CreateDirectory(logsDir);
+        var path = Path.Combine(logsDir, "transcript.jsonl");
+        try
+        {
+            var now = DateTimeOffset.UtcNow.ToString("O");
+            File.WriteAllText(path, $$$"""
+                {"step_index":0,"source":"user","type":"USER_INPUT","status":"SUCCESS","created_at":"{{{now}}}","content":"First prompt"}
+                """);
+
+            var scanner = new AgentActivityScanner();
+            var modified = new DateTimeOffset(File.GetLastWriteTimeUtc(path), TimeSpan.Zero).ToLocalTime();
+
+            Assert.True(scanner.TryReadAntigravityGuiSessionForCacheTesting(path, modified, claimLive: true, out var first));
+            Assert.True(scanner.TryReadAntigravityGuiSessionForCacheTesting(path, modified, claimLive: true, out var second));
+            Assert.Equal(1, scanner.AntigravityGuiParseCountForTesting);
+            Assert.Equal("First prompt", first.Detail);
+            Assert.Equal(first.Detail, second.Detail);
+
+            File.AppendAllText(path, "\n" + $$$"""
+                {"step_index":1,"source":"tool","type":"RUN_COMMAND","status":"SUCCESS","created_at":"{{{now}}}","content":"ok"}
+                """);
+            var updatedModified = new DateTimeOffset(File.GetLastWriteTimeUtc(path), TimeSpan.Zero).ToLocalTime();
+
+            Assert.True(scanner.TryReadAntigravityGuiSessionForCacheTesting(path, updatedModified, claimLive: true, out var third));
+            Assert.Equal(2, scanner.AntigravityGuiParseCountForTesting);
+            Assert.Equal("Running command", third.Step);
+
+            scanner.ClearCache();
+            Assert.True(scanner.TryReadAntigravityGuiSessionForCacheTesting(path, updatedModified, claimLive: true, out _));
+            Assert.Equal(3, scanner.AntigravityGuiParseCountForTesting);
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
 }
