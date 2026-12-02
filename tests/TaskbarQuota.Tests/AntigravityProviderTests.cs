@@ -121,41 +121,58 @@ public class AntigravityProviderTests
         }
     }
 
-    [Fact]
-    public async Task FetchUsage_TransientReadFailureKeepsOnlyUnexpiredQuota()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task FetchUsage_ReadFailureKeepsQuotaOnlyForAnUnchangedFile(bool replaced)
     {
+        var path = Path.GetTempFileName();
         var service = new UsageService();
-        service.Register(new AntigravityWithReadFailure());
-        Assert.NotNull((await service.FetchAsync(ProviderId.Antigravity)).Fetch?.Usage.ModelSpecific);
+        service.Register(new AntigravityProvider(path));
+        try
+        {
+            await File.WriteAllTextAsync(path, """{"account_id":"A","quota":{"gemini-weekly":{"remaining_fraction":0.2}}}""");
+            var initial = await service.FetchAsync(ProviderId.Antigravity);
+            Assert.True(initial.Ok);
 
-        var fallback = await service.FetchAsync(ProviderId.Antigravity, force: true);
-        Assert.True(fallback.IsStale);
-        Assert.Equal(80, fallback.Fetch!.Usage.Primary.UsedPercent, 3);
-        Assert.Null(fallback.Fetch.Usage.ModelSpecific);
+            if (replaced)
+            {
+                await File.WriteAllTextAsync(path, """{"account_id":"B","quota":""");
+                File.SetLastWriteTimeUtc(path, initial.Fetch!.FetchedAt.UtcDateTime.AddSeconds(1));
+                var failure = await service.FetchAsync(ProviderId.Antigravity, force: true);
+                Assert.False(failure.Ok);
+                Assert.Contains("/usage", failure.Error);
+                Assert.False(service.TryGetLastSuccessfulLiveResult(ProviderId.Antigravity, out _));
+            }
+            else
+            {
+                await using var locked = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+                var fallback = await service.FetchAsync(ProviderId.Antigravity, force: true);
+                Assert.True(fallback.IsStale);
+                Assert.Equal(initial.Fetch!.FetchedAt, fallback.Fetch!.FetchedAt);
+                Assert.Equal(80, fallback.Fetch.Usage.Primary.UsedPercent, 3);
+            }
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
-    private sealed class AntigravityWithReadFailure : IUsageProvider
+    [Fact]
+    public void QuotaTooltip_IncludesFiveHourPercentageAndResetWithoutAWeeklyWindow()
     {
-        private bool _read;
-
-        public ProviderId Id => ProviderId.Antigravity;
-        public string DisplayName => "Antigravity";
-        public string SessionLabel => "Gemini";
-        public string WeeklyLabel => "Non-Gemini";
-        public BillingKind Billing => BillingKind.Subscription;
-
-        public Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
+        var usage = new UsageSnapshot(new RateWindow(25))
         {
-            if (_read)
-                throw new ProviderException(ProviderErrorKind.Parse, "Transient read error.");
-            _read = true;
+            HasPrimaryWindow = false,
+            ModelSpecific = new RateWindow(50, 300, Now.AddHours(2), "2h"),
+        };
 
-            var cached = new UsageSnapshot(new RateWindow(80))
-            {
-                ModelSpecific = new RateWindow(70, 300, DateTimeOffset.UtcNow.AddMinutes(-1)),
-            };
-            return Task.FromResult(new ProviderFetchResult(cached, "CLI"));
-        }
+        Assert.Equal("Gemini 5h: 50% (resets 2h)", WidgetSummary.BuildAntigravityQuotaTooltip(usage, false));
+
+        usage.HasPrimaryWindow = true;
+        Assert.Equal(new[] { "Gemini Weekly: 25%", "Gemini 5h: 50% (resets 2h)" },
+            WidgetSummary.BuildAntigravityQuotaTooltip(usage, false).Split('\n'));
     }
 
     [Theory]

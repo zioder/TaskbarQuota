@@ -1080,26 +1080,35 @@ namespace TaskbarQuota.Controls
             // Header and body are built separately because `cond ? a : b + c` binds the concatenation to
             // the false branch only — inlining these dropped the whole body whenever plan was empty.
             var header = string.IsNullOrEmpty(plan) ? $"{title}\n" : $"{title} · {plan}\n";
-            var body =
-                (usage.HasPrimaryWindow
-                    ? $"Gemini: {WindowDisplayValue(usage.Primary)}" +
-                      (usage.Primary.ResetDescription is { } r1 ? $" (resets {r1})" : "") + "\n"
-                    : "") +
-                (usage.Secondary is { } secondary
-                    ? $"Non-Gemini: {WindowDisplayValue(secondary)}" +
-                      (secondary.ResetDescription is { } r2 ? $" (resets {r2})" : "")
-                    : "");
-            if (WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowExtra))
-            {
-                foreach (var extra in usage.ExtraRateWindows.Where(AntigravityProvider.IsSummaryExtraWindow))
-                {
-                    body += $"\n{extra.Title}: {WindowDisplayValue(extra.Window)}" +
-                        (extra.Window.IsIncluded && extra.Window.ResetDescription is { } rx ? $" (resets {rx})" : "");
-                }
-            }
+            var body = BuildAntigravityQuotaTooltip(usage,
+                WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowExtra));
             ToolTipService.SetToolTip(
                 this,
                 header + body + WidgetUsageHistoryTooltipLine(usage.UsageHistory) + StaleTooltipLine(result));
+        }
+
+        internal static string BuildAntigravityQuotaTooltip(UsageSnapshot usage, bool showExtras)
+        {
+            var lines = new List<string>();
+            if (usage.HasPrimaryWindow)
+                lines.Add(FormatWindow("Gemini Weekly", usage.Primary));
+            if (usage.ModelSpecific is { } model)
+                lines.Add(FormatWindow("Gemini 5h", model));
+            if (usage.Secondary is { } secondary)
+                lines.Add(FormatWindow("Non-Gemini Weekly", secondary));
+            if (usage.Monthly is { } monthly)
+                lines.Add(FormatWindow("Non-Gemini 5h", monthly));
+            if (showExtras)
+            {
+                foreach (var extra in usage.ExtraRateWindows.Where(AntigravityProvider.IsSummaryExtraWindow))
+                    lines.Add(FormatWindow(extra.Title, extra.Window));
+            }
+
+            return string.Join("\n", lines);
+
+            static string FormatWindow(string title, RateWindow window)
+                => $"{title}: {WindowDisplayValue(window)}" +
+                   (window.IsIncluded && window.ResetDescription is { } reset ? $" (resets {reset})" : "");
         }
 
         private void OnWidgetSettingsChanged(object? sender, EventArgs e)

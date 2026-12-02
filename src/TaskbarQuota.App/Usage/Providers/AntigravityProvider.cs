@@ -56,11 +56,13 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         internal bool IsCurrentSnapshot(ProviderFetchResult fetch, DateTimeOffset now)
+            => HasSnapshotWriteTime(fetch.FetchedAt) && ReferenceEquals(CurrentQuota(fetch.Usage, now), fetch.Usage);
+
+        internal bool HasSnapshotWriteTime(DateTimeOffset observedAt)
         {
             try
             {
-                return File.GetLastWriteTimeUtc(_snapshotPath) == fetch.FetchedAt.UtcDateTime
-                    && ReferenceEquals(CurrentQuota(fetch.Usage, now), fetch.Usage);
+                return File.GetLastWriteTimeUtc(_snapshotPath) == observedAt.UtcDateTime;
             }
             catch (IOException) { return false; }
             catch (UnauthorizedAccessException) { return false; }

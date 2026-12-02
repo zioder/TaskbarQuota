@@ -211,8 +211,10 @@ namespace TaskbarQuota.Usage
             var now = DateTimeOffset.UtcNow;
             bool invalidated = kind is ProviderErrorKind.NotRunning or ProviderErrorKind.QuotaAwaitingRefresh;
             UsageResult result;
-            if (!invalidated && TryGetStoredSuccessfulResult(id, out var previous) &&
-                previous.Fetch is { } fetch && AntigravityProvider.CurrentQuota(fetch.Usage, now) is { } current)
+            if (!invalidated && provider is AntigravityProvider antigravity &&
+                TryGetStoredSuccessfulResult(id, out var previous) && previous.Fetch is { } fetch &&
+                antigravity.HasSnapshotWriteTime(fetch.FetchedAt) &&
+                AntigravityProvider.CurrentQuota(fetch.Usage, now) is { } current)
             {
                 result = UsageResult.Success(id, provider,
                         new ProviderFetchResult(current, fetch.SourceLabel, fetch.FetchedAt))
