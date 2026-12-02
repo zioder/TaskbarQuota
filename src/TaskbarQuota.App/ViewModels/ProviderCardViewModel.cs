@@ -321,7 +321,7 @@ namespace TaskbarQuota.ViewModels
                 }
                 else if (r.Id == ProviderId.Antigravity)
                 {
-                    bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowPrimary, "Gemini Weekly", u.Primary));
+                    if (u.HasPrimaryWindow) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowPrimary, "Gemini Weekly", u.Primary));
                     if (u.ModelSpecific != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowModelSpecific, "Gemini 5h", u.ModelSpecific));
                     if (u.Secondary != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowSecondary, "Non-Gemini Weekly", u.Secondary));
                     if (u.Monthly != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowMonthly, "Non-Gemini 5h", u.Monthly));

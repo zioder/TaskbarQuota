@@ -128,7 +128,7 @@ Cookie headers are session credentials. Do not paste them into issues or public 
 TaskbarQuota reads quota published by the official Antigravity CLI for Windows. If you use the Antigravity desktop app or IDE, open the CLI with the same Google account to update the TaskbarQuota display. The desktop app and IDE do not publish the CLI status-line data. Antigravity token history is read separately from local conversation databases.
 
 1. Save [antigravity-statusline.ps1](tools/antigravity-statusline.ps1) in `%LOCALAPPDATA%\TaskbarQuota`. If you saved it from your browser, select **Unblock** in the file properties after reviewing it.
-2. Run the following in PowerShell. It prints the configuration to add under the top-level `statusLine` key in `%USERPROFILE%\.gemini\antigravity-cli\settings.json`. Save any existing status-line configuration before replacing it.
+2. Run the following in PowerShell. It prints a JSON object with a `statusLine` property. Copy that property and its value into the root object of `%USERPROFILE%\.gemini\antigravity-cli\settings.json`, preserving all other properties. Save any existing `statusLine` value before replacing it.
 
    ```powershell
    $command = '& (Join-Path ([Environment]::GetFolderPath("LocalApplicationData")) "TaskbarQuota/antigravity-statusline.ps1")'
@@ -137,7 +137,7 @@ TaskbarQuota reads quota published by the official Antigravity CLI for Windows. 
        ConvertTo-Json
    ```
 
-3. Restart `agy` and run `/usage` to refresh the CLI's quota. TaskbarQuota displays the most recent snapshot the CLI publishes. The script stores the plan tier, quota fractions, and reset times in `%LOCALAPPDATA%\TaskbarQuota\antigravity-quota.json`. When switching accounts, run `/usage` from the newly signed-in CLI to replace the previous account's quota snapshot.
+3. Restart `agy` and run `/usage` to refresh the CLI's quota. TaskbarQuota displays the most recent snapshot the CLI publishes. The script stores the plan tier, quota fractions, reset times, and a hash of the signed-in account email for replenishment alerts in `%LOCALAPPDATA%\TaskbarQuota\antigravity-quota.json`. When switching accounts, run `/usage` from the newly signed-in CLI to replace the previous account's quota snapshot.
 
 See [Google's status line documentation](https://antigravity.google/docs/cli/statusline/) for the supported interface.
 

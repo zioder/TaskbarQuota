@@ -27,7 +27,7 @@ public class AntigravityProviderTests
     public void StatusLine_MapsWeeklyFiveHourAndStandaloneBuckets()
     {
         using var document = JsonDocument.Parse(ProStatusLine);
-        Assert.True(AntigravityProvider.TryParseStatusLine(document.RootElement, Now, out var snapshot));
+        Assert.True(AntigravityProvider.TryParseStatusLine(document.RootElement, out var snapshot));
 
         Assert.Equal("Pro", snapshot.LoginMethod);
         Assert.Equal(40, snapshot.Primary.UsedPercent, 3);
@@ -51,7 +51,8 @@ public class AntigravityProviderTests
                 "3p-5h":{"remaining_fraction":-0.1}
             }}
             """);
-        Assert.False(AntigravityProvider.TryParseStatusLine(document.RootElement, Now, out _));
+        Assert.True(AntigravityProvider.TryParseStatusLine(document.RootElement, out var snapshot));
+        Assert.Null(AntigravityProvider.CurrentQuota(snapshot, Now));
     }
 
     [Fact]
@@ -73,13 +74,132 @@ public class AntigravityProviderTests
     }
 
     [Fact]
+    public void StatusLine_OmitsExpiredWeeklyWhileFiveHourRemains()
+    {
+        using var document = JsonDocument.Parse("""
+            {"quota":{
+                "gemini-weekly":{"remaining_fraction":0.2,"reset_time":"2026-12-02T09:00:00Z"},
+                "gemini-5h":{"remaining_fraction":0.5,"reset_time":"2026-12-02T14:00:00Z"}
+            }}
+            """);
+        Assert.True(AntigravityProvider.TryParseStatusLine(document.RootElement, out var snapshot));
+        var current = Assert.IsType<UsageSnapshot>(AntigravityProvider.CurrentQuota(snapshot, Now));
+        Assert.False(current.HasPrimaryWindow);
+        var result = UsageResult.Success(ProviderId.Antigravity, new AntigravityProvider(),
+            new ProviderFetchResult(current, "Antigravity CLI status line"));
+        Assert.Equal(new[] { "5h" }, WidgetSummary.BuildRowLabelsForTesting(result, current));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task FetchUsage_ReplacingSnapshotInvalidatesCachedQuota(bool expired)
+    {
+        var path = Path.GetTempFileName();
+        var service = new UsageService();
+        service.Register(new AntigravityProvider(path));
+        try
+        {
+            await File.WriteAllTextAsync(path, """{"account_id":"A","quota":{"gemini-weekly":{"remaining_fraction":0.2}}}""");
+            Assert.True((await service.FetchAsync(ProviderId.Antigravity)).Ok);
+
+            var replacement = expired
+                ? """{"account_id":"A","quota":{"gemini-weekly":{"remaining_fraction":0.2,"reset_time":"2026-12-01T08:00:00Z"}}}"""
+                : """{"account_id":"B","quota":{}}""";
+            await File.WriteAllTextAsync(path, replacement);
+            File.SetLastWriteTimeUtc(path, DateTime.UtcNow.AddSeconds(1));
+            Assert.False(service.TryGetCached(ProviderId.Antigravity, out _));
+            var current = await service.FetchAsync(ProviderId.Antigravity);
+            Assert.False(current.Ok);
+            Assert.Equal(expired ? ProviderErrorKind.QuotaAwaitingRefresh : ProviderErrorKind.NotRunning, current.ErrorKind);
+            Assert.Contains("/usage", current.Error);
+            Assert.False(service.TryGetLastSuccessfulLiveResult(ProviderId.Antigravity, out _));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public async Task FetchUsage_TransientReadFailureKeepsOnlyUnexpiredQuota()
+    {
+        var service = new UsageService();
+        service.Register(new AntigravityWithReadFailure());
+        Assert.NotNull((await service.FetchAsync(ProviderId.Antigravity)).Fetch?.Usage.ModelSpecific);
+
+        var fallback = await service.FetchAsync(ProviderId.Antigravity, force: true);
+        Assert.True(fallback.IsStale);
+        Assert.Equal(80, fallback.Fetch!.Usage.Primary.UsedPercent, 3);
+        Assert.Null(fallback.Fetch.Usage.ModelSpecific);
+    }
+
+    private sealed class AntigravityWithReadFailure : IUsageProvider
+    {
+        private bool _read;
+
+        public ProviderId Id => ProviderId.Antigravity;
+        public string DisplayName => "Antigravity";
+        public string SessionLabel => "Gemini";
+        public string WeeklyLabel => "Non-Gemini";
+        public BillingKind Billing => BillingKind.Subscription;
+
+        public Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
+        {
+            if (_read)
+                throw new ProviderException(ProviderErrorKind.Parse, "Transient read error.");
+            _read = true;
+
+            var cached = new UsageSnapshot(new RateWindow(80))
+            {
+                ModelSpecific = new RateWindow(70, 300, DateTimeOffset.UtcNow.AddMinutes(-1)),
+            };
+            return Task.FromResult(new ProviderFetchResult(cached, "CLI"));
+        }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Replenishment_AfterQuotaDisappearsFollowsOnlyTheSameAccount(bool switchAccount)
+    {
+        var tracker = new QuotaReplenishmentTracker();
+        var provider = new AntigravityProvider();
+        var reset = Now.AddMinutes(1);
+        var next = Now.AddMinutes(2);
+
+        UsageResult Observation(string accountId, long sequence, RateWindow? fiveHour)
+        {
+            var usage = new UsageSnapshot(new RateWindow(20, 10080, Now.AddDays(1)))
+            {
+                QuotaAccountId = accountId,
+                ModelSpecific = fiveHour,
+            };
+            return UsageResult.Success(provider.Id, provider, new ProviderFetchResult(usage, "CLI"))
+                .AsLiveObservation(sequence, sequence == 1 ? Now : next);
+        }
+
+        Assert.Empty(tracker.Observe(Observation("A", 1, new RateWindow(80, 300, reset)), Now));
+        Assert.Empty(tracker.Observe(Observation("A", 2, null), next));
+        Assert.Empty(tracker.Observe(
+            UsageResult.Failure(provider.Id, "Refresh quota", provider, ProviderErrorKind.QuotaAwaitingRefresh), next));
+        var events = tracker.Observe(
+            Observation(switchAccount ? "B" : "A", 3, new RateWindow(10, 300, reset.AddHours(5))), next);
+
+        if (switchAccount)
+            Assert.Empty(events);
+        else
+            Assert.Equal(QuotaReplenishmentKind.ConfirmedCycleRenewal, Assert.Single(events).Kind);
+    }
+
+    [Fact]
     public void WidgetRows_ForAntigravity_ShowsArgonSummaryExtraByDefaultAndRespectsRowExtraToggle()
     {
         WidgetSettingsService.ResetRowVisibilityForTesting();
         try
         {
             using var document = JsonDocument.Parse(ProStatusLine);
-            Assert.True(AntigravityProvider.TryParseStatusLine(document.RootElement, Now, out var usage));
+            Assert.True(AntigravityProvider.TryParseStatusLine(document.RootElement, out var usage));
             // Simulate a legacy per-model window alongside the summary extra window; the widget only renders summary extras.
             usage.ExtraRateWindows.Add(new NamedRateWindow("model-0", "Gemini 4 Hydrogen (High)", new RateWindow(10)));
             var result = UsageResult.Success(ProviderId.Antigravity, new AntigravityProvider(), new ProviderFetchResult(usage, "local"));

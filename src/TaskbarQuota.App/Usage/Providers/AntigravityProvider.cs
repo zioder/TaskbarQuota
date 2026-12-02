@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -19,6 +20,9 @@ namespace TaskbarQuota.Usage.Providers
 
         internal AntigravityProvider(string snapshotPath) => _snapshotPath = snapshotPath;
 
+        internal const string RefreshMessage =
+            "Waiting for quota from the Antigravity CLI status line. Open the configured CLI and run /usage.";
+
         public ProviderId Id => ProviderId.Antigravity;
         public string DisplayName => "Antigravity";
         public string SessionLabel => "Gemini";
@@ -33,8 +37,13 @@ namespace TaskbarQuota.Usage.Providers
                     FileShare.Read | FileShare.Delete, bufferSize: 4096, useAsync: true);
                 var observedAt = File.GetLastWriteTimeUtc(stream.SafeFileHandle);
                 using var document = await JsonDocument.ParseAsync(stream, cancellationToken: ct).ConfigureAwait(false);
-                if (TryParseStatusLine(document.RootElement, DateTimeOffset.UtcNow, out var snapshot))
-                    return new ProviderFetchResult(snapshot, "Antigravity CLI status line", observedAt);
+                if (TryParseStatusLine(document.RootElement, out var snapshot))
+                {
+                    var current = CurrentQuota(snapshot, DateTimeOffset.UtcNow);
+                    if (current is null)
+                        throw new ProviderException(ProviderErrorKind.QuotaAwaitingRefresh, RefreshMessage);
+                    return new ProviderFetchResult(current, "Antigravity CLI status line", observedAt);
+                }
             }
             catch (FileNotFoundException) { }
             catch (DirectoryNotFoundException) { }
@@ -43,15 +52,57 @@ namespace TaskbarQuota.Usage.Providers
                 throw new ProviderException(ProviderErrorKind.Parse, "Antigravity CLI quota snapshot is invalid.", ex);
             }
 
-            throw new ProviderException(ProviderErrorKind.NotRunning,
-                "Waiting for quota from the Antigravity CLI status line. Open the configured CLI and run /usage.");
+            throw new ProviderException(ProviderErrorKind.NotRunning, RefreshMessage);
+        }
+
+        internal bool IsCurrentSnapshot(ProviderFetchResult fetch, DateTimeOffset now)
+        {
+            try
+            {
+                return File.GetLastWriteTimeUtc(_snapshotPath) == fetch.FetchedAt.UtcDateTime
+                    && ReferenceEquals(CurrentQuota(fetch.Usage, now), fetch.Usage);
+            }
+            catch (IOException) { return false; }
+            catch (UnauthorizedAccessException) { return false; }
+        }
+
+        internal static UsageSnapshot? CurrentQuota(UsageSnapshot snapshot, DateTimeOffset now)
+        {
+            static bool IsCurrent(RateWindow? window, DateTimeOffset time) =>
+                window is not null && (window.ResetAt is not { } reset || reset > time);
+
+            var primary = snapshot.HasPrimaryWindow && snapshot.Primary.IsIncluded && IsCurrent(snapshot.Primary, now);
+            var secondary = IsCurrent(snapshot.Secondary, now) ? snapshot.Secondary : null;
+            var model = IsCurrent(snapshot.ModelSpecific, now) ? snapshot.ModelSpecific : null;
+            var monthly = IsCurrent(snapshot.Monthly, now) ? snapshot.Monthly : null;
+            if (primary == snapshot.HasPrimaryWindow && secondary == snapshot.Secondary &&
+                model == snapshot.ModelSpecific && monthly == snapshot.Monthly &&
+                snapshot.ExtraRateWindows.All(extra => IsCurrent(extra.Window, now)))
+                return snapshot;
+
+            var extras = snapshot.ExtraRateWindows.Where(extra => IsCurrent(extra.Window, now)).ToArray();
+            if (!primary && secondary is null && model is null && monthly is null && extras.Length == 0)
+                return null;
+
+            var filtered = new UsageSnapshot(primary ? snapshot.Primary : new RateWindow(0) { IsIncluded = false })
+            {
+                HasPrimaryWindow = primary,
+                Secondary = secondary,
+                ModelSpecific = model,
+                Monthly = monthly,
+                LoginMethod = snapshot.LoginMethod,
+                QuotaAccountId = snapshot.QuotaAccountId,
+                UsageHistory = snapshot.UsageHistory,
+            };
+            filtered.ExtraRateWindows.AddRange(extras);
+            return filtered;
         }
 
         // Keep old per-model rows out of the UI when loading snapshots saved by earlier versions.
         internal static bool IsSummaryExtraWindow(NamedRateWindow window)
             => !window.Id.StartsWith("model-", StringComparison.Ordinal);
 
-        internal static bool TryParseStatusLine(JsonElement root, DateTimeOffset now, out UsageSnapshot snapshot)
+        internal static bool TryParseStatusLine(JsonElement root, out UsageSnapshot snapshot)
         {
             snapshot = null!;
             if (root.ValueKind != JsonValueKind.Object ||
@@ -82,7 +133,6 @@ namespace TaskbarQuota.Usage.Providers
                     DateTimeOffset.TryParse(reset.GetString(), CultureInfo.InvariantCulture,
                         DateTimeStyles.AssumeUniversal, out var parsedReset))
                 {
-                    if (parsedReset <= now) continue;
                     resetAt = parsedReset;
                 }
 
@@ -108,6 +158,9 @@ namespace TaskbarQuota.Usage.Providers
 
             snapshot = new UsageSnapshot(geminiWeekly ?? new RateWindow(0) { IsIncluded = false })
             {
+                HasPrimaryWindow = geminiWeekly is not null,
+                QuotaAccountId = root.TryGetProperty("account_id", out var account) && account.ValueKind == JsonValueKind.String
+                    ? account.GetString() : null,
                 Secondary = otherWeekly,
                 ModelSpecific = geminiFiveHour,
                 Monthly = otherFiveHour,

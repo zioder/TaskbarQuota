@@ -733,7 +733,7 @@ namespace TaskbarQuota.Controls
         {
             var rows = new List<WidgetUsageRow>();
             // Icon already conveys the model family (Gemini vs Non-Gemini), so the widget row only needs the window.
-            if (WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowPrimary))
+            if (usage.HasPrimaryWindow && WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowPrimary))
             {
                 rows.Add(WindowRow("Weekly", usage.Primary, ProviderGlyphs.Gemini));
             }
@@ -1081,10 +1081,14 @@ namespace TaskbarQuota.Controls
             // the false branch only — inlining these dropped the whole body whenever plan was empty.
             var header = string.IsNullOrEmpty(plan) ? $"{title}\n" : $"{title} · {plan}\n";
             var body =
-                $"Gemini: {WindowDisplayValue(usage.Primary)}" +
-                (usage.Primary.IsIncluded && usage.Primary.ResetDescription is { } r1 ? $" (resets {r1})" : "") + "\n" +
-                $"Non-Gemini: {(usage.Secondary is { } secondary ? WindowDisplayValue(secondary) : "Not included")}" +
-                (usage.Secondary is { IsIncluded: true, ResetDescription: { } r2 } ? $" (resets {r2})" : "");
+                (usage.HasPrimaryWindow
+                    ? $"Gemini: {WindowDisplayValue(usage.Primary)}" +
+                      (usage.Primary.ResetDescription is { } r1 ? $" (resets {r1})" : "") + "\n"
+                    : "") +
+                (usage.Secondary is { } secondary
+                    ? $"Non-Gemini: {WindowDisplayValue(secondary)}" +
+                      (secondary.ResetDescription is { } r2 ? $" (resets {r2})" : "")
+                    : "");
             if (WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowExtra))
             {
                 foreach (var extra in usage.ExtraRateWindows.Where(AntigravityProvider.IsSummaryExtraWindow))
