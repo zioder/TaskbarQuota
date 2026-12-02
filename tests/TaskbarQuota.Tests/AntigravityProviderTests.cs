@@ -1,162 +1,212 @@
+using System.Text.Json;
 using TaskbarQuota.Controls;
 using TaskbarQuota.Services;
 using TaskbarQuota.Usage;
 using TaskbarQuota.Usage.Providers;
-using System.Text;
 
 namespace TaskbarQuota.Tests;
 
-[Collection(WidgetRowSettingsCollection.Name)]
 public class AntigravityProviderTests
 {
-    // Free / starter tiers expose only a weekly bucket per group.
-    private const string StarterSummary = """
-    {"response":{"groups":[
-      {"displayName":"Gemini Models","buckets":[
-        {"bucketId":"gemini-weekly","displayName":"Weekly Limit","window":"weekly","remainingFraction":0.4,"resetTime":"2026-06-18T20:29:05Z"}]},
-      {"displayName":"Claude and GPT models","buckets":[
-        {"bucketId":"3p-weekly","displayName":"Weekly Limit","window":"weekly","remainingFraction":1,"resetTime":"2026-06-18T20:29:05Z"}]}
-    ]}}
-    """;
+    private static readonly DateTimeOffset Now = new(2026, 12, 2, 10, 0, 0, TimeSpan.Zero);
 
-    // Plus / Pro / Ultra tiers add a 5-hour bucket to each group.
-    private const string ProSummary = """
-    {"response":{"groups":[
-      {"displayName":"Gemini Models","buckets":[
-        {"bucketId":"gemini-weekly","displayName":"Weekly Limit","window":"weekly","remainingFraction":0.06,"resetTime":"2026-06-18T20:29:05Z"},
-        {"bucketId":"gemini-5h","displayName":"Five Hour Limit","window":"five_hour","remainingFraction":0.31,"resetTime":"2026-06-12T01:00:00Z"}]},
-      {"displayName":"Claude and GPT models","buckets":[
-        {"bucketId":"3p-weekly","displayName":"Weekly Limit","window":"weekly","remainingFraction":1,"resetTime":"2026-06-18T20:29:05Z"},
-        {"bucketId":"3p-5h","displayName":"Five Hour Limit","window":"five_hour","remainingFraction":1,"resetTime":"2026-06-12T01:00:00Z"}]}
-    ]}}
-    """;
+    private const string ProStatusLine = """
+        {
+          "plan_tier": "Pro",
+          "quota": {
+            "gemini-weekly": { "remaining_fraction": 0.6, "reset_time": "2026-12-06T10:00:00Z" },
+            "gemini-5h": { "remaining_fraction": 0.25, "reset_time": "2026-12-02T14:00:00Z" },
+            "3p-weekly": { "remaining_fraction": 0, "reset_time": "2026-12-06T10:00:00Z" },
+            "3p-5h": { "remaining_fraction": 1, "reset_time": "2026-12-02T14:00:00Z" },
+            "argon-weekly": { "remaining_fraction": 0.7, "reset_time": "2026-12-06T10:00:00Z" }
+          }
+        }
+        """;
 
     [Fact]
-    public void TryParseQuotaSummary_StarterPlan_HasWeeklyOnly()
+    public void StatusLine_MapsWeeklyFiveHourAndStandaloneBuckets()
     {
-        Assert.True(AntigravityProvider.TryParseQuotaSummary(StarterSummary, out var snap));
-        Assert.Equal(60, snap.Primary.UsedPercent, 3);       // Gemini weekly (1 - 0.4)
-        Assert.Null(snap.ModelSpecific);                     // no Gemini 5h
-        Assert.NotNull(snap.Secondary);
-        Assert.Equal(0, snap.Secondary!.UsedPercent, 3);     // Non-Gemini weekly (1 - 1)
-        Assert.Null(snap.Monthly);                           // no Non-Gemini 5h
-    }
+        using var document = JsonDocument.Parse(ProStatusLine);
+        Assert.True(AntigravityProvider.TryParseStatusLine(document.RootElement, out var snapshot));
 
-    [Fact]
-    public void TryParseQuotaSummary_ProPlan_HasWeeklyAndFiveHourForBothGroups()
-    {
-        Assert.True(AntigravityProvider.TryParseQuotaSummary(ProSummary, out var snap));
-        Assert.Equal(94, snap.Primary.UsedPercent, 3);          // Gemini weekly
-        Assert.NotNull(snap.ModelSpecific);
-        Assert.Equal(69, snap.ModelSpecific!.UsedPercent, 3);   // Gemini 5h
-        Assert.NotNull(snap.Secondary);
-        Assert.Equal(0, snap.Secondary!.UsedPercent, 3);        // Non-Gemini weekly
-        Assert.NotNull(snap.Monthly);
-        Assert.Equal(0, snap.Monthly!.UsedPercent, 3);          // Non-Gemini 5h
-    }
-
-    [Fact]
-    public void TryParseQuotaSummary_GarbageJson_ReturnsFalse()
-    {
-        Assert.False(AntigravityProvider.TryParseQuotaSummary("{\"foo\":1}", out _));
-    }
-
-    // Paid Pro plans with separate Gemini 4 Argon quota add a third group.
-    private const string ProWithArgonSummary = """
-    {"response":{"groups":[
-      {"displayName":"Gemini Models","buckets":[
-        {"bucketId":"gemini-weekly","displayName":"Weekly Limit Remaining","window":"weekly","remainingFraction":0.8,"resetTime":"2026-11-20T23:28:03Z"},
-        {"bucketId":"gemini-5h","displayName":"Five Hour Limit Remaining","window":"5h","remainingFraction":0.6,"resetTime":"2026-11-14T04:28:03Z"}]},
-      {"displayName":"Claude and GPT models","buckets":[
-        {"bucketId":"3p-weekly","displayName":"Weekly Limit Remaining","window":"weekly","remainingFraction":1,"resetTime":"2026-11-21T03:55:36Z"},
-        {"bucketId":"3p-5h","displayName":"Five Hour Limit Remaining","window":"5h","remainingFraction":1,"resetTime":"2026-11-14T08:55:36Z"}]},
-      {"displayName":"Gemini 4 Argon","buckets":[
-        {"bucketId":"gemini-argon-wtu-weekly","displayName":"Gemini 4 Argon Weekly Limit","window":"weekly","remainingFraction":0.3,"resetTime":"2026-11-21T00:05:48Z"}]}
-    ]}}
-    """;
-
-    [Fact]
-    public void TryParseQuotaSummary_ProPlanWithArgon_KeepsGeminiWeeklyAndAddsArgonExtra()
-    {
-        Assert.True(AntigravityProvider.TryParseQuotaSummary(ProWithArgonSummary, out var snap));
-        Assert.Equal(20, snap.Primary.UsedPercent, 3);          // Gemini weekly (1 - 0.8), NOT overwritten by Argon
-        Assert.NotNull(snap.ModelSpecific);
-        Assert.Equal(40, snap.ModelSpecific!.UsedPercent, 3);   // Gemini 5h (1 - 0.6)
-        Assert.NotNull(snap.Secondary);
-        Assert.Equal(0, snap.Secondary!.UsedPercent, 3);        // Non-Gemini weekly
-        Assert.NotNull(snap.Monthly);
-        Assert.Equal(0, snap.Monthly!.UsedPercent, 3);          // Non-Gemini 5h
-
-        var argon = Assert.Single(snap.ExtraRateWindows, AntigravityProvider.IsSummaryExtraWindow);
-        Assert.Equal("gemini-argon-wtu-weekly", argon.Id);
+        Assert.Equal("Pro", snapshot.LoginMethod);
+        Assert.Equal(40, snapshot.Primary.UsedPercent, 3);
+        Assert.Equal(75, snapshot.ModelSpecific!.UsedPercent, 3);
+        Assert.Equal(100, snapshot.Secondary!.UsedPercent, 3);
+        Assert.Equal(0, snapshot.Monthly!.UsedPercent, 3);
+        Assert.Equal(new DateTimeOffset(2026, 12, 2, 14, 0, 0, TimeSpan.Zero), snapshot.ModelSpecific.ResetAt);
+        var argon = Assert.Single(snapshot.ExtraRateWindows);
         Assert.Equal("Argon Weekly", argon.Title);
-        Assert.Equal(70, argon.Window.UsedPercent, 3);          // Argon weekly (1 - 0.3)
-        Assert.Equal(QuotaWindowLength.Weekly, argon.Window.WindowMinutes);
+        Assert.Equal(30, argon.Window.UsedPercent, 3);
+    }
+
+    [Fact]
+    public void StatusLine_SkipsExpiredDisabledAndAmountOnlyBuckets()
+    {
+        using var document = JsonDocument.Parse("""
+            {"quota":{
+                "gemini-weekly":{"remaining_fraction":0,"reset_time":"2026-12-02T09:00:00Z"},
+                "gemini-5h":{"remaining_fraction":0.5,"disabled":true},
+                "3p-weekly":{"remaining_amount":25},
+                "3p-5h":{"remaining_fraction":-0.1}
+            }}
+            """);
+        Assert.True(AntigravityProvider.TryParseStatusLine(document.RootElement, out var snapshot));
+        Assert.Null(AntigravityProvider.CurrentQuota(snapshot, Now));
+    }
+
+    [Fact]
+    public async Task FetchUsage_ReadsSnapshotAndPreservesItsObservationTime()
+    {
+        var path = Path.GetTempFileName();
+        try
+        {
+            await File.WriteAllTextAsync(path, """{"quota":{"gemini-weekly":{"remaining_fraction":0.5}}}""");
+            var result = await new AntigravityProvider(path).FetchUsageAsync();
+            Assert.Equal(50, result.Usage.Primary.UsedPercent, 3);
+            Assert.Equal(File.GetLastWriteTimeUtc(path), result.FetchedAt.UtcDateTime);
+            Assert.Equal("Antigravity CLI status line", result.SourceLabel);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void StatusLine_OmitsExpiredWeeklyWhileFiveHourRemains()
+    {
+        using var document = JsonDocument.Parse("""
+            {"quota":{
+                "gemini-weekly":{"remaining_fraction":0.2,"reset_time":"2026-12-02T09:00:00Z"},
+                "gemini-5h":{"remaining_fraction":0.5,"reset_time":"2026-12-02T14:00:00Z"}
+            }}
+            """);
+        Assert.True(AntigravityProvider.TryParseStatusLine(document.RootElement, out var snapshot));
+        var current = Assert.IsType<UsageSnapshot>(AntigravityProvider.CurrentQuota(snapshot, Now));
+        Assert.False(current.HasPrimaryWindow);
+        var result = UsageResult.Success(ProviderId.Antigravity, new AntigravityProvider(),
+            new ProviderFetchResult(current, "Antigravity CLI status line"));
+        Assert.Equal(new[] { "5h" }, WidgetSummary.BuildRowLabelsForTesting(result, current));
     }
 
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void TryParseQuotaSummary_ArgonBucketNeverReplacesGeminiInRestResponse(bool sameGroup)
+    public async Task FetchUsage_ReplacingSnapshotInvalidatesCachedQuota(bool expired)
     {
-        const string gemini = """{"bucketId":"gemini-weekly","window":"weekly","remainingFraction":0.8}""";
-        const string argon = """{"bucketId":"gemini-argon-wtu-weekly","window":"weekly","remainingFraction":0.3}""";
-        const string disabled = """{"bucketId":"gemini-5h","window":"5h","remainingFraction":0.1,"disabled":true}""";
-        string groups = sameGroup
-            ? $$"""{"displayName":"Localized","buckets":[{{gemini}},{{argon}},{{disabled}}]}"""
-            : $$"""{"displayName":"Localized","buckets":[{{gemini}},{{disabled}}]},{"displayName":"Gemini 4 Argon","buckets":[{{argon}}]}""";
-
-        Assert.True(AntigravityProvider.TryParseQuotaSummary($$"""{"groups":[{{groups}}]}""", out var snapshot));
-        Assert.Equal(20, snapshot.Primary.UsedPercent, 3);
-        Assert.Null(snapshot.ModelSpecific);
-        var extra = Assert.Single(snapshot.ExtraRateWindows);
-        Assert.Equal("Argon Weekly", extra.Title);
-        Assert.Equal(70, extra.Window.UsedPercent, 3);
-    }
-
-    [Fact]
-    public void ParseUserStatus_WithOnlyArgon_LeavesGeminiUnavailable()
-    {
-        const string json = """
-            {"userStatus":{"cascadeModelConfigData":{"clientModelConfigs":[
-                {"label":"Gemini 4 Argon","quotaInfo":{"remainingFraction":0.3}}
-            ]}}}
-            """;
-
-        var snapshot = AntigravityProvider.ParseUserStatusForTesting(json);
-
-        Assert.False(snapshot.Primary.IsIncluded);
-        var argon = Assert.Single(snapshot.ExtraRateWindows, AntigravityProvider.IsSummaryExtraWindow);
-        Assert.Equal(70, argon.Window.UsedPercent, 3);
-    }
-
-    [Fact]
-    public void ParseUserStatus_SeparatesArgonAndOrchestratorArgonFromGeminiAndNonGemini()
-    {
-        const string json = """
+        var path = Path.GetTempFileName();
+        var service = new UsageService();
+        service.Register(new AntigravityProvider(path));
+        try
         {
-          "userStatus": {
-            "cascadeModelConfigData": {
-              "clientModelConfigs": [
-                {"label": "Gemini 4 Hydrogen (High)", "quotaInfo": {"remainingFraction": 0.9, "resetTime": "2026-11-14T04:28:03Z"}},
-                {"label": "Gemini 4 Argon (High)", "quotaInfo": {"remainingFraction": 0.5, "resetTime": "2026-11-21T00:05:48Z"}},
-                {"label": "Orchestrator (Argon)", "quotaInfo": {"remainingFraction": 0.4, "resetTime": "2026-11-21T00:05:48Z"}},
-                {"label": "Claude Opus 5.5 (High)", "quotaInfo": {"remainingFraction": 1.0, "resetTime": "2026-11-14T09:15:57Z"}}
-              ]
-            }
-          }
+            await File.WriteAllTextAsync(path, """{"account_id":"A","quota":{"gemini-weekly":{"remaining_fraction":0.2}}}""");
+            Assert.True((await service.FetchAsync(ProviderId.Antigravity)).Ok);
+
+            var replacement = expired
+                ? """{"account_id":"A","quota":{"gemini-weekly":{"remaining_fraction":0.2,"reset_time":"2026-12-01T08:00:00Z"}}}"""
+                : """{"account_id":"B","quota":{}}""";
+            await File.WriteAllTextAsync(path, replacement);
+            File.SetLastWriteTimeUtc(path, DateTime.UtcNow.AddSeconds(1));
+            Assert.False(service.TryGetCached(ProviderId.Antigravity, out _));
+            var current = await service.FetchAsync(ProviderId.Antigravity);
+            Assert.False(current.Ok);
+            Assert.Equal(expired ? ProviderErrorKind.QuotaAwaitingRefresh : ProviderErrorKind.NotRunning, current.ErrorKind);
+            Assert.Contains("/usage", current.Error);
+            Assert.False(service.TryGetLastSuccessfulLiveResult(ProviderId.Antigravity, out _));
         }
-        """;
+        finally
+        {
+            File.Delete(path);
+        }
+    }
 
-        var snap = AntigravityProvider.ParseUserStatusForTesting(json);
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task FetchUsage_ReadFailureKeepsQuotaOnlyForAnUnchangedFile(bool replaced)
+    {
+        var path = Path.GetTempFileName();
+        var service = new UsageService();
+        service.Register(new AntigravityProvider(path));
+        try
+        {
+            await File.WriteAllTextAsync(path, """{"account_id":"A","quota":{"gemini-weekly":{"remaining_fraction":0.2}}}""");
+            var initial = await service.FetchAsync(ProviderId.Antigravity);
+            Assert.True(initial.Ok);
 
-        Assert.Equal(10, snap.Primary.UsedPercent, 3);          // Hydrogen (1 - 0.9)
-        Assert.NotNull(snap.Secondary);
-        Assert.Equal(0, snap.Secondary!.UsedPercent, 3);        // Claude only, NOT Orchestrator (Argon)
-        var argon = Assert.Single(snap.ExtraRateWindows, AntigravityProvider.IsSummaryExtraWindow);
-        Assert.Equal("argon-weekly", argon.Id);
-        Assert.Equal("Argon Weekly", argon.Title);
-        Assert.Equal(60, argon.Window.UsedPercent, 3);          // max Argon (1 - 0.4)
+            if (replaced)
+            {
+                await File.WriteAllTextAsync(path, """{"account_id":"B","quota":""");
+                File.SetLastWriteTimeUtc(path, initial.Fetch!.FetchedAt.UtcDateTime.AddSeconds(1));
+                var failure = await service.FetchAsync(ProviderId.Antigravity, force: true);
+                Assert.False(failure.Ok);
+                Assert.Contains("/usage", failure.Error);
+                Assert.False(service.TryGetLastSuccessfulLiveResult(ProviderId.Antigravity, out _));
+            }
+            else
+            {
+                await using var locked = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+                var fallback = await service.FetchAsync(ProviderId.Antigravity, force: true);
+                Assert.True(fallback.IsStale);
+                Assert.Equal(initial.Fetch!.FetchedAt, fallback.Fetch!.FetchedAt);
+                Assert.Equal(80, fallback.Fetch.Usage.Primary.UsedPercent, 3);
+            }
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void QuotaTooltip_IncludesFiveHourPercentageAndResetWithoutAWeeklyWindow()
+    {
+        var usage = new UsageSnapshot(new RateWindow(25))
+        {
+            HasPrimaryWindow = false,
+            ModelSpecific = new RateWindow(50, 300, Now.AddHours(2), "2h"),
+        };
+
+        Assert.Equal("Gemini 5h: 50% (resets 2h)", WidgetSummary.BuildAntigravityQuotaTooltip(usage, false));
+
+        usage.HasPrimaryWindow = true;
+        Assert.Equal(new[] { "Gemini Weekly: 25%", "Gemini 5h: 50% (resets 2h)" },
+            WidgetSummary.BuildAntigravityQuotaTooltip(usage, false).Split('\n'));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Replenishment_AfterQuotaDisappearsFollowsOnlyTheSameAccount(bool switchAccount)
+    {
+        var tracker = new QuotaReplenishmentTracker();
+        var provider = new AntigravityProvider();
+        var reset = Now.AddMinutes(1);
+        var next = Now.AddMinutes(2);
+
+        UsageResult Observation(string accountId, long sequence, RateWindow? fiveHour)
+        {
+            var usage = new UsageSnapshot(new RateWindow(20, 10080, Now.AddDays(1)))
+            {
+                QuotaAccountId = accountId,
+                ModelSpecific = fiveHour,
+            };
+            return UsageResult.Success(provider.Id, provider, new ProviderFetchResult(usage, "CLI"))
+                .AsLiveObservation(sequence, sequence == 1 ? Now : next);
+        }
+
+        Assert.Empty(tracker.Observe(Observation("A", 1, new RateWindow(80, 300, reset)), Now));
+        Assert.Empty(tracker.Observe(Observation("A", 2, null), next));
+        Assert.Empty(tracker.Observe(
+            UsageResult.Failure(provider.Id, "Refresh quota", provider, ProviderErrorKind.QuotaAwaitingRefresh), next));
+        var events = tracker.Observe(
+            Observation(switchAccount ? "B" : "A", 3, new RateWindow(10, 300, reset.AddHours(5))), next);
+
+        if (switchAccount)
+            Assert.Empty(events);
+        else
+            Assert.Equal(QuotaReplenishmentKind.ConfirmedCycleRenewal, Assert.Single(events).Kind);
     }
 
     [Fact]
@@ -165,7 +215,8 @@ public class AntigravityProviderTests
         WidgetSettingsService.ResetRowVisibilityForTesting();
         try
         {
-            Assert.True(AntigravityProvider.TryParseQuotaSummary(ProWithArgonSummary, out var usage));
+            using var document = JsonDocument.Parse(ProStatusLine);
+            Assert.True(AntigravityProvider.TryParseStatusLine(document.RootElement, out var usage));
             // Simulate a legacy per-model window alongside the summary extra window; the widget only renders summary extras.
             usage.ExtraRateWindows.Add(new NamedRateWindow("model-0", "Gemini 4 Hydrogen (High)", new RateWindow(10)));
             var result = UsageResult.Success(ProviderId.Antigravity, new AntigravityProvider(), new ProviderFetchResult(usage, "local"));
@@ -185,107 +236,4 @@ public class AntigravityProviderTests
         }
     }
 
-    [Theory]
-    [InlineData(false, false)]
-    [InlineData(true, false)]
-    [InlineData(false, true)]
-    [InlineData(true, true)]
-    public void ParseKeyringOAuthCreds_DecodesNestedGoToken(bool unicode, bool base64)
-    {
-        const string json = """
-        {"token":{"access_token":"test-access","refresh_token":"test-refresh","expiry":"2026-01-01T00:00:00Z"},"auth_method":"oauth"}
-        """;
-        var payload = base64 ? "go-keyring-base64:" + Convert.ToBase64String(Encoding.UTF8.GetBytes(json)) : json;
-        var bytes = (unicode ? Encoding.Unicode : Encoding.UTF8).GetBytes(payload + "\0");
-        var creds = AntigravityProvider.ParseKeyringOAuthCreds(bytes);
-        Assert.NotNull(creds);
-        Assert.Equal("test-access", creds.AccessToken);
-        Assert.Equal("test-refresh", creds.RefreshToken);
-        Assert.Equal(2026, creds.Expiry!.Value.Year);
-        Assert.Null(creds.ClientId);
-    }
-
-    [Fact]
-    public void ParseKeyringOAuthCreds_PreservesFlatAndRootClientFields()
-    {
-        var creds = AntigravityProvider.ParseKeyringOAuthCreds(Encoding.UTF8.GetBytes(
-            """{"accessToken":"test-access","refreshToken":"test-refresh","clientId":"test-client","clientSecret":"test-secret"}"""));
-        Assert.Equal("test-client", creds!.ClientId);
-        Assert.Equal("test-secret", creds.ClientSecret);
-        creds = AntigravityProvider.ParseKeyringOAuthCreds(Encoding.UTF8.GetBytes(
-            """{"token":{"access_token":"test-access"},"client_id":"root-client"}"""));
-        Assert.Equal("root-client", creds!.ClientId);
-    }
-
-    [Theory]
-    [InlineData(null, null, "installed-id", "installed-secret")]
-    [InlineData("installed-id", null, "installed-id", "installed-secret")]
-    [InlineData("installed-id", "explicit-secret", "installed-id", "explicit-secret")]
-    [InlineData("other-id", null, "other-id", null)]
-    public void WithInstalledOAuthClient_FillsOnlyMatchingMissingFields(
-        string? id, string? secret, string? expectedId, string? expectedSecret)
-    {
-        var creds = new AntigravityProvider.KeyringOAuthCreds("test-access", "test-refresh", id, secret, null);
-        var result = AntigravityProvider.WithInstalledOAuthClient(creds, ("installed-id", "installed-secret"));
-        Assert.Equal(expectedId, result.ClientId);
-        Assert.Equal(expectedSecret, result.ClientSecret);
-        Assert.Equal(creds.RefreshToken, result.RefreshToken);
-    }
-
-    [Fact]
-    public void ParseKeyringOAuthCreds_InvalidEnvelope_ReturnsNull()
-    {
-        Assert.Null(AntigravityProvider.ParseKeyringOAuthCreds(Encoding.UTF8.GetBytes("go-keyring-base64:invalid")));
-        Assert.Null(AntigravityProvider.ParseKeyringOAuthCreds(Encoding.UTF8.GetBytes("[]")));
-    }
-
-    [Fact]
-    public void CachedGoogleAccessToken_RequiresTheCurrentCredentialAndAUsableExpiry()
-    {
-        var now = new DateTimeOffset(2026, 11, 26, 12, 0, 0, TimeSpan.Zero);
-        var credential = new AntigravityProvider.KeyringOAuthCreds("access-a", "refresh-a", null, null, now);
-        var cache = new AntigravityProvider.CachedGoogleAccessToken(credential, "refreshed-a", now.AddHours(1));
-
-        Assert.Equal("refreshed-a", cache.GetFor(credential with { }, now));
-        Assert.Null(cache.GetFor(credential with { AccessToken = "access-b", RefreshToken = "refresh-b" }, now));
-        Assert.Null(cache.GetFor(credential, now.AddMinutes(59)));
-    }
-
-    [Fact]
-    public void TryParseQuotaSummary_LiveRestSchema_UsesIdsAndSkipsDisabledFiveHour()
-    {
-        const string json = """
-        {"groups":[{"displayName":"Localized group","buckets":[
-          {"bucketId":"gemini-weekly","window":"weekly","remainingFraction":0.8977753,"resetTime":"2026-12-03T09:40:11Z"},
-          {"bucketId":"gemini-5h","window":"5h","remainingFraction":0.59110105,"resetTime":"2026-11-26T14:40:11Z"}]},
-          {"displayName":"Claude and GPT models","buckets":[
-          {"bucketId":"3p-weekly","window":"weekly","remainingFraction":0,"resetTime":"2026-11-28T07:28:56Z"},
-          {"bucketId":"3p-5h","window":"5h","remainingFraction":1,"disabled":true}]}]}
-        """;
-        Assert.True(AntigravityProvider.TryParseQuotaSummary(json, out var snap));
-        Assert.Equal(10.22247, snap.Primary.UsedPercent, 5);
-        Assert.Equal(40.889895, snap.ModelSpecific!.UsedPercent, 4);
-        Assert.Equal(100, snap.Secondary!.UsedPercent);
-        Assert.Null(snap.Monthly);
-        Assert.NotNull(snap.Primary.ResetAt);
-    }
-
-    [Theory]
-    [InlineData("agy.exe", "\"C:\\Users\\ziedk\\AppData\\Local\\agy\\bin\\agy.exe\"")]
-    [InlineData("antigravity-cli.exe", "\"C:\\Program Files\\Antigravity\\antigravity-cli.exe\"")]
-    [InlineData("powershell.exe", "C:\\Users\\ziedk\\AppData\\Local\\agy\\bin\\agy.exe")]
-    [InlineData("bash", "/home/user/.local/bin/agy")]
-    public void IsAntigravityCliProcess_DetectsTerminalOnlyAgyHosts(string name, string commandLine)
-    {
-        Assert.True(AntigravityProvider.IsAntigravityCliProcess(name, commandLine));
-    }
-
-    [Theory]
-    [InlineData("language_server.exe", "\"C:\\tools\\language_server.exe\"")]
-    [InlineData("powershell.exe", "claude")]
-    [InlineData("cmd.exe", "grok")]
-    public void IsAntigravityCliProcess_IgnoresUnrelatedProcesses(string name, string commandLine)
-    {
-        Assert.False(AntigravityProvider.IsAntigravityCliProcess(name, commandLine));
-    }
 }

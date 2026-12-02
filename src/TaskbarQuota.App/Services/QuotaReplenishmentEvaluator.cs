@@ -107,6 +107,11 @@ internal sealed class QuotaReplenishmentTracker
     {
         if (result.ObservationOrigin != UsageObservationOrigin.Live)
         {
+            if (result.Id == ProviderId.Antigravity &&
+                (result.ErrorKind == ProviderErrorKind.QuotaAwaitingRefresh ||
+                 result.ObservationOrigin == UsageObservationOrigin.FailureFallback))
+                return Array.Empty<QuotaReplenishmentEvent>();
+
             if (result.ObservationOrigin == UsageObservationOrigin.FailureFallback)
             {
                 ResetProvider(result.Id, "failure-fallback");
@@ -131,7 +136,12 @@ internal sealed class QuotaReplenishmentTracker
             return Array.Empty<QuotaReplenishmentEvent>();
         }
 
-        var identity = NormalizeIdentity(usage.Email);
+        var identity = NormalizeIdentity(usage.QuotaAccountId ?? usage.Email);
+        if (result.Id == ProviderId.Antigravity && identity is null)
+        {
+            ResetProvider(result.Id, "identity-missing");
+            return Array.Empty<QuotaReplenishmentEvent>();
+        }
         var hadKnownIdentity = _providerIdentities.TryGetValue(result.Id, out var previousIdentity);
         if (hasPreviousLiveObservation && !hadKnownIdentity && identity is not null)
         {
@@ -159,6 +169,10 @@ internal sealed class QuotaReplenishmentTracker
                      .Where(key => key.Provider == result.Id && !currentKeys.Contains(key))
                      .ToArray())
         {
+            // The CLI can publish a new quota cycle after the previous one is no longer displayable.
+            if (result.Id == ProviderId.Antigravity &&
+                _windows[missing].LowWater.ResetAt is { } reset && reset <= now)
+                continue;
             _windows.Remove(missing);
         }
 
