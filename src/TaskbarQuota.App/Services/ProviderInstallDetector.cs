@@ -99,7 +99,7 @@ internal static class ProviderInstallDetector
 
     public static string WaitingMessage(ProviderId id) => id switch
     {
-        ProviderId.Antigravity => "Waiting for Antigravity to be open.",
+        ProviderId.Antigravity => "Waiting for Antigravity CLI quota.",
         ProviderId.Devin => "Waiting for the Devin app to be open.",
         ProviderId.Claude => "Waiting for Claude to be open.",
         ProviderId.Cursor => "Waiting for Cursor to be open.",
@@ -108,7 +108,7 @@ internal static class ProviderInstallDetector
 
     public static string NotInstalledMessage(ProviderId id) => id switch
     {
-        ProviderId.Antigravity => "Install Antigravity to see usage here.",
+        ProviderId.Antigravity => "Install Antigravity CLI and sign in to see your quota.",
         ProviderId.Grok => "Install the Grok CLI and run grok login.",
         ProviderId.Devin => "Install the Devin CLI or app, then sign in.",
         ProviderId.Codex => "Install the Codex CLI and run codex login.",
@@ -238,6 +238,9 @@ internal static class ProviderInstallDetector
 
     private static bool IsAntigravityInstalledWithoutCli()
     {
+        if (AntigravityProvider.FindCli() is not null)
+            return true;
+
         foreach (var root in AntigravityInstallRoots())
         {
             if (!Directory.Exists(root))

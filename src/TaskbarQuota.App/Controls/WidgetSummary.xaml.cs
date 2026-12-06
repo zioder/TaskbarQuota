@@ -332,7 +332,8 @@ namespace TaskbarQuota.Controls
                 RenderRows();
                 AnimateRender(isFirstReveal, providerSwitch: providerChanged);
                 var sourceText = result.Source.IsKnown ? $" {result.Source.ShortViaText}" : "";
-                ToolTipService.SetToolTip(this, $"{widgetName}{sourceText}: {result.Error ?? "Unavailable"}");
+                ToolTipService.SetToolTip(this, $"{widgetName}{sourceText}: {result.Error ?? "Unavailable"}" +
+                    WidgetUsageHistoryTooltipLine(result.LocalHistory));
                 return;
             }
 
@@ -1841,7 +1842,10 @@ namespace TaskbarQuota.Controls
             };
 
             if (result.Fetch is not { } fetch)
+            {
+                parts.Add(WidgetUsageHistoryTooltipLine(result.LocalHistory));
                 return string.Join("|", parts);
+            }
 
             var usage = fetch.Usage;
             parts.Add(fetch.SourceLabel);

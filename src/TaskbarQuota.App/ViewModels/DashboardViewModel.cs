@@ -541,6 +541,20 @@ namespace TaskbarQuota.ViewModels
                 .Append(r.Source.Kind).Append('|')
                 .Append(r.Source.DisplayName);
 
+            if ((r.Fetch?.Usage.UsageHistory ?? r.LocalHistory) is { } history)
+            {
+                AppendUsagePeriod(sb, history.Today);
+                AppendUsagePeriod(sb, history.Yesterday);
+                AppendUsagePeriod(sb, history.Last30Days);
+                foreach (var day in history.Daily)
+                {
+                    sb.Append('|').Append(day.Date)
+                      .Append('|').Append(day.Tokens)
+                      .Append('|').Append(day.EstimatedCostUsd)
+                      .Append('|').Append(day.EstimateComplete);
+                }
+            }
+
             if (r.Fetch is not { } fetch)
                 return sb.ToString();
 
@@ -577,20 +591,6 @@ namespace TaskbarQuota.ViewModels
                     sb.Append('|').Append(credit.Status)
                       .Append('|').Append(credit.GrantedAt)
                       .Append('|').Append(credit.ExpiresAt);
-                }
-            }
-
-            if (usage.UsageHistory is { } history)
-            {
-                AppendUsagePeriod(sb, history.Today);
-                AppendUsagePeriod(sb, history.Yesterday);
-                AppendUsagePeriod(sb, history.Last30Days);
-                foreach (var day in history.Daily)
-                {
-                    sb.Append('|').Append(day.Date)
-                      .Append('|').Append(day.Tokens)
-                      .Append('|').Append(day.EstimatedCostUsd)
-                      .Append('|').Append(day.EstimateComplete);
                 }
             }
 

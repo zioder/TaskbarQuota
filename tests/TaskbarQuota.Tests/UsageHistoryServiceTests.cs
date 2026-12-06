@@ -2,12 +2,44 @@ using System;
 using System.IO;
 using Microsoft.Data.Sqlite;
 using TaskbarQuota.Usage;
+using TaskbarQuota.Usage.Providers;
 using Xunit;
 
 namespace TaskbarQuota.Tests
 {
+    [Collection(WidgetRowSettingsCollection.Name)]
     public sealed class UsageHistoryServiceTests
     {
+        [Fact]
+        public async Task AntigravityHistory_RemainsAvailableWhenQuotaIsMissing()
+        {
+            var directory = CreateTemporaryDirectory();
+            var originalDiscovery = UsageHistoryService.DiscoverFilesOverrideForTesting;
+            try
+            {
+                var path = Path.Combine(directory, "session.db");
+                CreateAntigravityDatabase(path, AntigravityGenerationBlob(
+                    "gemini-3.8-flash", 1319, DateTimeOffset.Now.AddMinutes(-5),
+                    AntigravityUsageBlob(100, 80, 20, 30, 25, 55, "response")));
+                UsageHistoryService.DiscoverFilesOverrideForTesting = id => id == ProviderId.Antigravity
+                    ? new[] { path } : Array.Empty<string>();
+                var service = new UsageService();
+                service.Register(new AntigravityProvider(Path.Combine(directory, "missing-quota.json")));
+
+                var result = await service.FetchAsync(ProviderId.Antigravity);
+
+                Assert.False(result.Ok);
+                Assert.Null(result.Fetch);
+                Assert.Equal(230UL, result.LocalHistory!.Last30Days!.Tokens);
+                Assert.False(service.TryGetLastSuccessfulLiveResult(ProviderId.Antigravity, out _));
+            }
+            finally
+            {
+                UsageHistoryService.DiscoverFilesOverrideForTesting = originalDiscovery;
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
         [Fact]
         public void CodexTokenEvents_AggregateIntoTodayAndModelBreakdown()
         {

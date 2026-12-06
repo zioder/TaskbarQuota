@@ -427,6 +427,7 @@ namespace TaskbarQuota.Usage
     public sealed class ProviderException : Exception
     {
         public ProviderErrorKind Kind { get; }
+        internal string? QuotaAccountId { get; init; }
         public ProviderException(ProviderErrorKind kind, string message) : base(message) => Kind = kind;
         public ProviderException(ProviderErrorKind kind, string message, Exception innerException)
             : base(message, innerException) => Kind = kind;

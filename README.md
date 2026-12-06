@@ -93,7 +93,7 @@ Notifications use the coordinator's existing provider refreshes. They work with 
 | Codex | Session and weekly windows, credits | Codex OAuth session |
 | GitHub Copilot | Chat and completion quotas | Environment, saved token, or GitHub CLI |
 | Claude | Session, weekly, and model windows | Claude OAuth session |
-| Antigravity | Quota from the CLI status line | [One-time CLI setup](#antigravity-quota-setup) |
+| Antigravity | Quota from `agy usage --json` | [Antigravity CLI](#antigravity-quota-setup) |
 | Cursor | Plan usage and limits | Local app data or browser session |
 | OpenCode Zen | Spend and balance | Browser session or manual cookie |
 | OpenCode Go | Rolling, weekly, and monthly windows | Browser session or local data |
@@ -125,7 +125,12 @@ Cookie headers are session credentials. Do not paste them into issues or public 
 
 ## Antigravity quota setup
 
-TaskbarQuota reads quota published by the official Antigravity CLI for Windows. If you use the Antigravity desktop app or IDE, open the CLI with the same Google account to update the TaskbarQuota display. The desktop app and IDE do not publish the CLI status-line data. Antigravity token history is read separately from local conversation databases.
+Install Antigravity CLI **1.5.22 or later** and sign in with `agy`. Use the same Google account as your desktop app or IDE. TaskbarQuota runs `agy usage --json` to refresh quota automatically. Local conversation history is available independently. Replenishment alerts require an account identifier, which the direct CLI output currently lacks.
+
+<details>
+<summary>Status-line setup for older CLI versions</summary>
+
+TaskbarQuota reads a local snapshot on older CLI versions. Upgrade the CLI to use automatic refresh.
 
 1. Save [antigravity-statusline.ps1](tools/antigravity-statusline.ps1) in `%LOCALAPPDATA%\TaskbarQuota`. If you saved it from your browser, select **Unblock** in the file properties after reviewing it.
 2. Run the following in PowerShell. It prints a JSON object with a `statusLine` property. Copy that property and its value into the root object of `%USERPROFILE%\.gemini\antigravity-cli\settings.json`, preserving all other properties. Save any existing `statusLine` value before replacing it.
@@ -140,6 +145,8 @@ TaskbarQuota reads quota published by the official Antigravity CLI for Windows. 
 3. Restart `agy` and run `/usage` to refresh the CLI's quota. TaskbarQuota displays the most recent snapshot the CLI publishes. The script stores the plan tier, quota fractions, reset times, and a hash of the signed-in account email for replenishment alerts in `%LOCALAPPDATA%\TaskbarQuota\antigravity-quota.json`. When switching accounts, run `/usage` from the newly signed-in CLI to replace the previous account's quota snapshot.
 
 See [Google's status line documentation](https://antigravity.google/docs/cli/statusline/) for the supported interface.
+
+</details>
 
 ## Build from source
 

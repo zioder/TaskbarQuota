@@ -108,8 +108,10 @@ internal sealed class QuotaReplenishmentTracker
         if (result.ObservationOrigin != UsageObservationOrigin.Live)
         {
             if (result.Id == ProviderId.Antigravity &&
-                (result.ErrorKind == ProviderErrorKind.QuotaAwaitingRefresh ||
-                 result.ObservationOrigin == UsageObservationOrigin.FailureFallback))
+                (result.ObservationOrigin == UsageObservationOrigin.FailureFallback ||
+                 (result.ErrorKind == ProviderErrorKind.QuotaAwaitingRefresh &&
+                  _providerIdentities.TryGetValue(result.Id, out var knownIdentity) &&
+                  string.Equals(knownIdentity, NormalizeIdentity(result.QuotaAccountId), StringComparison.OrdinalIgnoreCase))))
                 return Array.Empty<QuotaReplenishmentEvent>();
 
             if (result.ObservationOrigin == UsageObservationOrigin.FailureFallback)

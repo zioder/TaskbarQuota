@@ -41,6 +41,38 @@ public class AntigravityProviderTests
     }
 
     [Fact]
+    public void CliOutput_UsesQuotaBucketsFromAllGroups()
+    {
+        using var document = JsonDocument.Parse("""
+            {"status":"SUCCESS","usage":{"total_tokens":0},"command":{"name":"usage","data":{"groups":[
+                {"buckets":[{"id":"gemini-weekly","remaining_fraction":0.4,"reset_time":"2026-12-06T10:00:00Z"},
+                            {"id":"gemini-5h","remaining_fraction":0.25}]},
+                {"buckets":[{"id":"3p-weekly","remaining_fraction":0.8},
+                            {"id":"3p-5h","remaining_amount":50}]}
+            ]}}}
+            """);
+
+        Assert.True(AntigravityProvider.TryParseCliOutput(document.RootElement, out var snapshot));
+        Assert.Equal(60, snapshot.Primary.UsedPercent, 3);
+        Assert.Equal(Now.AddDays(4), snapshot.Primary.ResetAt);
+        Assert.Equal(75, snapshot.ModelSpecific!.UsedPercent, 3);
+        Assert.Equal(20, snapshot.Secondary!.UsedPercent, 3);
+        Assert.Null(snapshot.Monthly);
+        Assert.Null(snapshot.QuotaAccountId);
+    }
+
+    [Fact]
+    public void CliOutput_EmptyGroupsHaveNoQuotaWindows()
+    {
+        using var document = JsonDocument.Parse("""
+            {"status":"SUCCESS","command":{"name":"usage","data":{"groups":[]}}}
+            """);
+
+        Assert.True(AntigravityProvider.TryParseCliOutput(document.RootElement, out var snapshot));
+        Assert.Null(AntigravityProvider.CurrentQuota(snapshot, Now));
+    }
+
+    [Fact]
     public void StatusLine_SkipsExpiredDisabledAndAmountOnlyBuckets()
     {
         using var document = JsonDocument.Parse("""
@@ -111,7 +143,8 @@ public class AntigravityProviderTests
             Assert.False(service.TryGetCached(ProviderId.Antigravity, out _));
             var current = await service.FetchAsync(ProviderId.Antigravity);
             Assert.False(current.Ok);
-            Assert.Equal(expired ? ProviderErrorKind.QuotaAwaitingRefresh : ProviderErrorKind.NotRunning, current.ErrorKind);
+            Assert.Equal(ProviderErrorKind.QuotaAwaitingRefresh, current.ErrorKind);
+            Assert.Equal(expired ? "A" : "B", current.QuotaAccountId);
             Assert.Contains("/usage", current.Error);
             Assert.False(service.TryGetLastSuccessfulLiveResult(ProviderId.Antigravity, out _));
         }
@@ -198,10 +231,10 @@ public class AntigravityProviderTests
 
         Assert.Empty(tracker.Observe(Observation("A", 1, new RateWindow(80, 300, reset)), Now));
         Assert.Empty(tracker.Observe(Observation("A", 2, null), next));
-        Assert.Empty(tracker.Observe(
-            UsageResult.Failure(provider.Id, "Refresh quota", provider, ProviderErrorKind.QuotaAwaitingRefresh), next));
+        Assert.Empty(tracker.Observe(UsageResult.QuotaUnavailable(provider, "Refresh quota",
+            ProviderErrorKind.QuotaAwaitingRefresh, history: null, accountId: switchAccount ? "B" : "A"), next));
         var events = tracker.Observe(
-            Observation(switchAccount ? "B" : "A", 3, new RateWindow(10, 300, reset.AddHours(5))), next);
+            Observation("A", 3, new RateWindow(10, 300, reset.AddHours(5))), next);
 
         if (switchAccount)
             Assert.Empty(events);

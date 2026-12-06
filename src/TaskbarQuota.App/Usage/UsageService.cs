@@ -163,7 +163,7 @@ namespace TaskbarQuota.Usage
             catch (ProviderException pe)
             {
                 if (id == ProviderId.Antigravity)
-                    return StoreAntigravityFailure(provider, pe.Kind, pe.Message, observationSequence);
+                    return StoreAntigravityFailure(provider, pe.Kind, pe.Message, observationSequence, pe.QuotaAccountId);
 
                 if (ShouldReuseLastSuccessfulResult(pe.Kind) && TryGetLastSuccessfulLiveResult(id, out var lastSuccess))
                 {
@@ -190,7 +190,7 @@ namespace TaskbarQuota.Usage
             catch (Exception ex)
             {
                 if (id == ProviderId.Antigravity)
-                    return StoreAntigravityFailure(provider, null, AntigravityProvider.RefreshMessage, observationSequence);
+                    return StoreAntigravityFailure(provider, null, "Could not read Antigravity quota.", observationSequence);
 
                 if (TryCreateLocalHistoryResult(id, provider, out var localResult))
                 {
@@ -205,15 +205,14 @@ namespace TaskbarQuota.Usage
         }
 
         private UsageResult StoreAntigravityFailure(
-            IUsageProvider provider, ProviderErrorKind? kind, string message, long sequence)
+            IUsageProvider provider, ProviderErrorKind? kind, string message, long sequence, string? accountId = null)
         {
             var id = provider.Id;
             var now = DateTimeOffset.UtcNow;
-            bool invalidated = kind is ProviderErrorKind.NotRunning or ProviderErrorKind.QuotaAwaitingRefresh;
             UsageResult result;
-            if (!invalidated && provider is AntigravityProvider antigravity &&
+            if (kind == ProviderErrorKind.Parse && provider is AntigravityProvider antigravity &&
                 TryGetStoredSuccessfulResult(id, out var previous) && previous.Fetch is { } fetch &&
-                antigravity.HasSnapshotWriteTime(fetch.FetchedAt) &&
+                antigravity.IsUnchangedStatusLine(fetch) &&
                 AntigravityProvider.CurrentQuota(fetch.Usage, now) is { } current)
             {
                 result = UsageResult.Success(id, provider,
@@ -224,8 +223,8 @@ namespace TaskbarQuota.Usage
             {
                 lock (_lock)
                     _lastSuccessfulLiveResults.Remove(id);
-                result = UsageResult.Failure(id,
-                    invalidated ? message : AntigravityProvider.RefreshMessage, provider, kind);
+                var history = UsageHistoryService.TryLoad(id, out var localHistory) ? localHistory : null;
+                result = UsageResult.QuotaUnavailable(provider, message, kind, history, accountId);
             }
 
             Store(id, result, FetchCachePolicy.TtlForFailure(kind));
@@ -369,7 +368,7 @@ namespace TaskbarQuota.Usage
         {
             if (_cache.TryGetValue(id, out entry!) && entry.IsValid &&
                 (Get(id) is not AntigravityProvider antigravity ||
-                    (entry.Result.Fetch is { } fetch && antigravity.IsCurrentSnapshot(fetch, DateTimeOffset.UtcNow))))
+                    entry.Result.Fetch is not { } fetch || antigravity.IsCurrentSnapshot(fetch, DateTimeOffset.UtcNow)))
                 return true;
 
             entry = default;
@@ -616,6 +615,8 @@ namespace TaskbarQuota.Usage
         public ProviderFetchResult? Fetch { get; private init; }
         public string? Error { get; private init; }
         public ProviderErrorKind? ErrorKind { get; private init; }
+        internal UsageHistory? LocalHistory { get; private init; }
+        internal string? QuotaAccountId { get; private init; }
         public ProviderSource Source { get; private init; } = ProviderSource.Unknown;
         /// <summary>
         /// True for a placeholder created before any fetch has completed. Distinguishes "no data yet"
@@ -640,6 +641,14 @@ namespace TaskbarQuota.Usage
         public static UsageResult Failure(ProviderId id, string error, IUsageProvider? provider = null, ProviderErrorKind? kind = null)
             => new() { Id = id, Provider = provider, Error = error, ErrorKind = kind };
 
+        internal static UsageResult QuotaUnavailable(IUsageProvider provider, string error, ProviderErrorKind? kind,
+            UsageHistory? history, string? accountId)
+            => new()
+            {
+                Id = provider.Id, Provider = provider, Error = error, ErrorKind = kind,
+                LocalHistory = history, QuotaAccountId = accountId,
+            };
+
         public static UsageResult Pending(ProviderId id, IUsageProvider provider, string message)
             => new() { Id = id, Provider = provider, Error = message, IsPending = true };
 
@@ -651,6 +660,8 @@ namespace TaskbarQuota.Usage
                 Fetch = Fetch,
                 Error = Error,
                 ErrorKind = ErrorKind,
+                LocalHistory = LocalHistory,
+                QuotaAccountId = QuotaAccountId,
                 IsPending = IsPending,
                 IsStale = IsStale,
                 ObservationOrigin = ObservationOrigin,
@@ -704,6 +715,8 @@ namespace TaskbarQuota.Usage
                 Fetch = CurrentFetch(Fetch),
                 Error = Error,
                 ErrorKind = ErrorKind,
+                LocalHistory = LocalHistory,
+                QuotaAccountId = QuotaAccountId,
                 IsPending = IsPending,
                 IsStale = isStale,
                 ObservationOrigin = origin,

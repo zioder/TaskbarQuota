@@ -418,7 +418,7 @@ namespace TaskbarQuota.ViewModels
             TextMetricsVisibility = textMetrics.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             ResetCreditItems = resetCreditItems;
 
-            var usageHistory = r.Fetch?.Usage.UsageHistory ?? usageHistoryOverride;
+            var usageHistory = r.Fetch?.Usage.UsageHistory ?? r.LocalHistory ?? usageHistoryOverride;
             UsageHistoryDetails = ProviderUsageHistoryViewModel.From(usageHistory);
 
             var modelList = new List<ModelUsageItemViewModel>();
