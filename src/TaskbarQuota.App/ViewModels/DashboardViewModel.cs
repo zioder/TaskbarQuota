@@ -541,7 +541,7 @@ namespace TaskbarQuota.ViewModels
                 .Append(r.Source.Kind).Append('|')
                 .Append(r.Source.DisplayName);
 
-            if ((r.Fetch?.Usage.UsageHistory ?? r.LocalHistory) is { } history)
+            if (r.History is { } history)
             {
                 AppendUsagePeriod(sb, history.Today);
                 AppendUsagePeriod(sb, history.Yesterday);

@@ -212,7 +212,6 @@ namespace TaskbarQuota.Usage
         public List<NamedRateWindow> ExtraRateWindows { get; } = new();
         public string? LoginMethod { get; set; }
         public string? Email { get; set; }
-        internal string? QuotaAccountId { get; set; }
         public CostSnapshot? Cost { get; set; }
         public UsagePricingSnapshot? Pricing { get; set; }
         public AdditionalUsageSnapshot? AdditionalUsage { get; set; }
@@ -421,13 +420,11 @@ namespace TaskbarQuota.Usage
         RateLimited,
         Parse,
         Other,
-        QuotaAwaitingRefresh,
     }
 
     public sealed class ProviderException : Exception
     {
         public ProviderErrorKind Kind { get; }
-        internal string? QuotaAccountId { get; init; }
         public ProviderException(ProviderErrorKind kind, string message) : base(message) => Kind = kind;
         public ProviderException(ProviderErrorKind kind, string message, Exception innerException)
             : base(message, innerException) => Kind = kind;

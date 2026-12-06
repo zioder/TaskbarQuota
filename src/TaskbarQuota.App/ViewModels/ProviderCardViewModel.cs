@@ -327,8 +327,7 @@ namespace TaskbarQuota.ViewModels
                     if (u.Monthly != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowMonthly, "Non-Gemini 5h", u.Monthly));
                     foreach (var extra in u.ExtraRateWindows)
                     {
-                        if (TaskbarQuota.Usage.Providers.AntigravityProvider.IsSummaryExtraWindow(extra))
-                            bars.Add(new BarViewModel(r.Id, extra));
+                        bars.Add(new BarViewModel(r.Id, extra));
                     }
                     CostText = u.Cost != null ? $"{u.Cost.Label}: {u.Cost.Display}" : string.Empty;
                 }
@@ -418,7 +417,7 @@ namespace TaskbarQuota.ViewModels
             TextMetricsVisibility = textMetrics.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             ResetCreditItems = resetCreditItems;
 
-            var usageHistory = r.Fetch?.Usage.UsageHistory ?? r.LocalHistory ?? usageHistoryOverride;
+            var usageHistory = r.History ?? usageHistoryOverride;
             UsageHistoryDetails = ProviderUsageHistoryViewModel.From(usageHistory);
 
             var modelList = new List<ModelUsageItemViewModel>();

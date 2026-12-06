@@ -127,27 +127,6 @@ Cookie headers are session credentials. Do not paste them into issues or public 
 
 Install Antigravity CLI **1.5.22 or later** and sign in with `agy`. Use the same Google account as your desktop app or IDE. TaskbarQuota runs `agy usage --json` to refresh quota automatically. Local conversation history is available independently. Replenishment alerts require an account identifier, which the direct CLI output currently lacks.
 
-<details>
-<summary>Status-line setup for older CLI versions</summary>
-
-TaskbarQuota reads a local snapshot on older CLI versions. Upgrade the CLI to use automatic refresh.
-
-1. Save [antigravity-statusline.ps1](tools/antigravity-statusline.ps1) in `%LOCALAPPDATA%\TaskbarQuota`. If you saved it from your browser, select **Unblock** in the file properties after reviewing it.
-2. Run the following in PowerShell. It prints a JSON object with a `statusLine` property. Copy that property and its value into the root object of `%USERPROFILE%\.gemini\antigravity-cli\settings.json`, preserving all other properties. Save any existing `statusLine` value before replacing it.
-
-   ```powershell
-   $command = '& (Join-Path ([Environment]::GetFolderPath("LocalApplicationData")) "TaskbarQuota/antigravity-statusline.ps1")'
-   $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
-   @{statusLine = @{type = 'command'; command = "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -EncodedCommand $encoded"}} |
-       ConvertTo-Json
-   ```
-
-3. Restart `agy` and run `/usage` to refresh the CLI's quota. TaskbarQuota displays the most recent snapshot the CLI publishes. The script stores the plan tier, quota fractions, reset times, and a hash of the signed-in account email for replenishment alerts in `%LOCALAPPDATA%\TaskbarQuota\antigravity-quota.json`. When switching accounts, run `/usage` from the newly signed-in CLI to replace the previous account's quota snapshot.
-
-See [Google's status line documentation](https://antigravity.google/docs/cli/statusline/) for the supported interface.
-
-</details>
-
 ## Build from source
 
 Requirements:

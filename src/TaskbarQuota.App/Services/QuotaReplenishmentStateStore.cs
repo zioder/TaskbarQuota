@@ -359,7 +359,7 @@ internal sealed class QuotaReplenishmentCrossSessionTracker
 
         return new PersistedQuotaProvider(
             result.Id,
-            usage.QuotaAccountId ?? QuotaReplenishmentStateStore.HashIdentity(usage.Email),
+            QuotaReplenishmentStateStore.HashIdentity(usage.Email),
             observedAt,
             windows);
     }

@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using Microsoft.Data.Sqlite;
 using TaskbarQuota.Usage;
-using TaskbarQuota.Usage.Providers;
 using Xunit;
 
 namespace TaskbarQuota.Tests
@@ -24,13 +23,13 @@ namespace TaskbarQuota.Tests
                 UsageHistoryService.DiscoverFilesOverrideForTesting = id => id == ProviderId.Antigravity
                     ? new[] { path } : Array.Empty<string>();
                 var service = new UsageService();
-                service.Register(new AntigravityProvider(Path.Combine(directory, "missing-quota.json")));
+                service.Register(new UnavailableAntigravityProvider());
 
                 var result = await service.FetchAsync(ProviderId.Antigravity);
 
                 Assert.False(result.Ok);
                 Assert.Null(result.Fetch);
-                Assert.Equal(230UL, result.LocalHistory!.Last30Days!.Tokens);
+                Assert.Equal(230UL, result.History!.Last30Days!.Tokens);
                 Assert.False(service.TryGetLastSuccessfulLiveResult(ProviderId.Antigravity, out _));
             }
             finally
@@ -38,6 +37,18 @@ namespace TaskbarQuota.Tests
                 UsageHistoryService.DiscoverFilesOverrideForTesting = originalDiscovery;
                 Directory.Delete(directory, recursive: true);
             }
+        }
+
+        private sealed class UnavailableAntigravityProvider : IUsageProvider
+        {
+            public ProviderId Id => ProviderId.Antigravity;
+            public string DisplayName => "Antigravity";
+            public string SessionLabel => "Gemini";
+            public string WeeklyLabel => "Non-Gemini";
+            public BillingKind Billing => BillingKind.Subscription;
+
+            public Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
+                => throw new ProviderException(ProviderErrorKind.NotInstalled, "CLI unavailable");
         }
 
         [Fact]

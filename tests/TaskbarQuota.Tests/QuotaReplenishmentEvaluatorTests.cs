@@ -382,23 +382,6 @@ public class QuotaReplenishmentEvaluatorTests
         Assert.Equal(["Weekly", "Daily", "Code review", "Monthly"], titles);
     }
 
-    [Fact]
-    public void Catalog_UsesAntigravityWindowConventions()
-    {
-        var provider = new LabelProvider(ProviderId.Antigravity, "Gemini", "Non-Gemini");
-        var usage = new UsageSnapshot(new RateWindow(20))
-        {
-            Secondary = new RateWindow(30),
-            ModelSpecific = new RateWindow(40),
-            Monthly = new RateWindow(50),
-        };
-        var result = UsageResult.Success(provider.Id, provider, new ProviderFetchResult(usage, "test"));
-
-        var titles = QuotaAlertWindowCatalog.Enumerate(result).Select(window => window.Title).ToArray();
-
-        Assert.Equal(["Gemini Weekly", "Non-Gemini Weekly", "Gemini 5h", "Non-Gemini 5h"], titles);
-    }
-
     private static QuotaWindowObservation Observation(
         double used,
         long sequence,

@@ -108,7 +108,7 @@ internal static class ProviderInstallDetector
 
     public static string NotInstalledMessage(ProviderId id) => id switch
     {
-        ProviderId.Antigravity => "Install Antigravity CLI and sign in to see your quota.",
+        ProviderId.Antigravity => AntigravityProvider.InstallMessage,
         ProviderId.Grok => "Install the Grok CLI and run grok login.",
         ProviderId.Devin => "Install the Devin CLI or app, then sign in.",
         ProviderId.Codex => "Install the Codex CLI and run codex login.",

@@ -333,7 +333,7 @@ namespace TaskbarQuota.Controls
                 AnimateRender(isFirstReveal, providerSwitch: providerChanged);
                 var sourceText = result.Source.IsKnown ? $" {result.Source.ShortViaText}" : "";
                 ToolTipService.SetToolTip(this, $"{widgetName}{sourceText}: {result.Error ?? "Unavailable"}" +
-                    WidgetUsageHistoryTooltipLine(result.LocalHistory));
+                    WidgetUsageHistoryTooltipLine(result.History));
                 return;
             }
 
@@ -752,7 +752,7 @@ namespace TaskbarQuota.Controls
             }
             if (WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowExtra))
             {
-                foreach (var extra in usage.ExtraRateWindows.Where(AntigravityProvider.IsSummaryExtraWindow))
+                foreach (var extra in usage.ExtraRateWindows)
                 {
                     rows.Add(WindowRow(extra.Title, extra.Window, ProviderGlyphs.Gemini));
                 }
@@ -1101,7 +1101,7 @@ namespace TaskbarQuota.Controls
                 lines.Add(FormatWindow("Non-Gemini 5h", monthly));
             if (showExtras)
             {
-                foreach (var extra in usage.ExtraRateWindows.Where(AntigravityProvider.IsSummaryExtraWindow))
+                foreach (var extra in usage.ExtraRateWindows)
                     lines.Add(FormatWindow(extra.Title, extra.Window));
             }
 
@@ -1843,7 +1843,7 @@ namespace TaskbarQuota.Controls
 
             if (result.Fetch is not { } fetch)
             {
-                parts.Add(WidgetUsageHistoryTooltipLine(result.LocalHistory));
+                parts.Add(WidgetUsageHistoryTooltipLine(result.History));
                 return string.Join("|", parts);
             }
 

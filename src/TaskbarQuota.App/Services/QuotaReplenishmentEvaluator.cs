@@ -107,13 +107,6 @@ internal sealed class QuotaReplenishmentTracker
     {
         if (result.ObservationOrigin != UsageObservationOrigin.Live)
         {
-            if (result.Id == ProviderId.Antigravity &&
-                (result.ObservationOrigin == UsageObservationOrigin.FailureFallback ||
-                 (result.ErrorKind == ProviderErrorKind.QuotaAwaitingRefresh &&
-                  _providerIdentities.TryGetValue(result.Id, out var knownIdentity) &&
-                  string.Equals(knownIdentity, NormalizeIdentity(result.QuotaAccountId), StringComparison.OrdinalIgnoreCase))))
-                return Array.Empty<QuotaReplenishmentEvent>();
-
             if (result.ObservationOrigin == UsageObservationOrigin.FailureFallback)
             {
                 ResetProvider(result.Id, "failure-fallback");
@@ -138,12 +131,7 @@ internal sealed class QuotaReplenishmentTracker
             return Array.Empty<QuotaReplenishmentEvent>();
         }
 
-        var identity = NormalizeIdentity(usage.QuotaAccountId ?? usage.Email);
-        if (result.Id == ProviderId.Antigravity && identity is null)
-        {
-            ResetProvider(result.Id, "identity-missing");
-            return Array.Empty<QuotaReplenishmentEvent>();
-        }
+        var identity = NormalizeIdentity(usage.Email);
         var hadKnownIdentity = _providerIdentities.TryGetValue(result.Id, out var previousIdentity);
         if (hasPreviousLiveObservation && !hadKnownIdentity && identity is not null)
         {
@@ -171,10 +159,6 @@ internal sealed class QuotaReplenishmentTracker
                      .Where(key => key.Provider == result.Id && !currentKeys.Contains(key))
                      .ToArray())
         {
-            // The CLI can publish a new quota cycle after the previous one is no longer displayable.
-            if (result.Id == ProviderId.Antigravity &&
-                _windows[missing].LowWater.ResetAt is { } reset && reset <= now)
-                continue;
             _windows.Remove(missing);
         }
 
@@ -330,7 +314,7 @@ internal static class QuotaAlertWindowCatalog
             yield return new QuotaAlertWindow("model", ModelTitle(result.Id, model), model);
 
         if (usage.Monthly is { IsIncluded: true } monthly)
-            yield return new QuotaAlertWindow("monthly", MonthlyTitle(result.Id, monthly), monthly);
+            yield return new QuotaAlertWindow("monthly", monthly.Label ?? "Monthly", monthly);
 
         var duplicateExtraIds = usage.ExtraRateWindows
             .Where(extra => !string.IsNullOrWhiteSpace(extra.Id))
@@ -351,24 +335,16 @@ internal static class QuotaAlertWindowCatalog
     }
 
     private static string PrimaryTitle(UsageResult result, RateWindow window)
-        => result.Id == ProviderId.Antigravity
-            ? "Gemini Weekly"
-            : window.Label ?? result.Provider?.SessionLabel ?? "Session";
+        => window.Label ?? result.Provider?.SessionLabel ?? "Session";
 
     private static string SecondaryTitle(UsageResult result, RateWindow window)
-        => result.Id == ProviderId.Antigravity
-            ? "Non-Gemini Weekly"
-            : window.Label ?? result.Provider?.WeeklyLabel ?? "Weekly";
+        => window.Label ?? result.Provider?.WeeklyLabel ?? "Weekly";
 
     private static string ModelTitle(ProviderId provider, RateWindow window)
         => window.Label ?? (provider switch
         {
-            ProviderId.Antigravity => "Gemini 5h",
             ProviderId.Cursor => "API Usage",
             ProviderId.Copilot => "Completions",
             _ => "Model",
         });
-
-    private static string MonthlyTitle(ProviderId provider, RateWindow window)
-        => window.Label ?? (provider == ProviderId.Antigravity ? "Non-Gemini 5h" : "Monthly");
 }
