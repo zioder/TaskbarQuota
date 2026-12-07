@@ -94,12 +94,12 @@ public class AntigravityProviderTests
             var result = UsageResult.Success(ProviderId.Antigravity, new AntigravityProvider(), new ProviderFetchResult(usage, "local"));
 
             var defaultLabels = WidgetSummary.BuildRowLabelsForTesting(result, usage);
-            Assert.Equal(new[] { "Weekly", "5h", "Weekly", "5h", "Argon Weekly" }, defaultLabels);
+            Assert.Equal(new[] { "5h", "Weekly", "5h", "Weekly", "Argon Weekly" }, defaultLabels);
             Assert.Equal(5, WidgetSummary.CountRenderedRows(result));
 
             WidgetSettingsService.SetRowVisibleForTesting(ProviderId.Antigravity, WidgetSettingsService.RowExtra, false);
             var hiddenExtraLabels = WidgetSummary.BuildRowLabelsForTesting(result, usage);
-            Assert.Equal(new[] { "Weekly", "5h", "Weekly", "5h" }, hiddenExtraLabels);
+            Assert.Equal(new[] { "5h", "Weekly", "5h", "Weekly" }, hiddenExtraLabels);
             Assert.Equal(4, WidgetSummary.CountRenderedRows(result));
         }
         finally

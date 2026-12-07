@@ -84,6 +84,12 @@ namespace TaskbarQuota.Views
                 WidgetDisplayMode.BarsAndPercentages => 2,
                 _ => 0,
             };
+            WidgetDensityCombo.SelectedIndex = WidgetSettingsService.CurrentDensity switch
+            {
+                WidgetDensityMode.Compact => 1,
+                WidgetDensityMode.UltraCompact => 2,
+                _ => 0,
+            };
             PercentageModeCombo.SelectedIndex = WidgetSettingsService.CurrentPercentageMode == PercentageDisplayMode.Remaining ? 1 : 0;
             UsageBarColorModeCombo.SelectedIndex = WidgetSettingsService.CurrentUsageBarColorMode == UsageBarColorMode.QuotaLevel ? 0 : 1;
             StartupToggle.IsEnabled = false;
@@ -896,6 +902,23 @@ namespace TaskbarQuota.Views
                     _ => WidgetDisplayMode.BarsOnly,
                 };
                 WidgetSettingsService.Apply(mode);
+            }
+        }
+
+        private void OnWidgetDensityChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_isInitializing)
+                return;
+
+            if (WidgetDensityCombo.SelectedItem is ComboBoxItem item && item.Tag is string tag)
+            {
+                var density = tag switch
+                {
+                    "Compact" => WidgetDensityMode.Compact,
+                    "UltraCompact" => WidgetDensityMode.UltraCompact,
+                    _ => WidgetDensityMode.Normal,
+                };
+                WidgetSettingsService.ApplyDensity(density);
             }
         }
 

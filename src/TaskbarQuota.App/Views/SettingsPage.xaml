@@ -53,6 +53,17 @@
                 </ComboBox>
             </tk:SettingsCard>
 
+            <tk:SettingsCard Header="Widget density" Description="Choose how compact each taskbar usage tile is (Normal, Compact, or Ultra compact).">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE762;"/>
+                </tk:SettingsCard.HeaderIcon>
+                <ComboBox x:Name="WidgetDensityCombo" SelectionChanged="OnWidgetDensityChanged" MinWidth="180">
+                    <ComboBoxItem Content="Normal" Tag="Normal"/>
+                    <ComboBoxItem Content="Compact" Tag="Compact"/>
+                    <ComboBoxItem Content="Ultra compact" Tag="UltraCompact"/>
+                </ComboBox>
+            </tk:SettingsCard>
+
             <tk:SettingsCard Header="Percentage display" Description="Choose whether usage percentages show consumed or remaining quota.">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE9D2;"/>

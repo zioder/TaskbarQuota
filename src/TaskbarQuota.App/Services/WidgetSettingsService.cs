@@ -16,6 +16,13 @@ public enum WidgetDisplayMode
     BarsAndPercentages = 2,
 }
 
+public enum WidgetDensityMode
+{
+    Normal = 0,
+    Compact = 1,
+    UltraCompact = 2,
+}
+
 public enum PercentageDisplayMode
 {
     Consumed = 0,
@@ -67,6 +74,9 @@ public static class WidgetSettingsService
 
     private static readonly string WidgetDisplayModePath =
         Path.Combine(AppStorage.AppDataDirectory, "widget-display-mode.txt");
+
+    private static string WidgetDensityModePath =>
+        Path.Combine(AppStorage.AppDataDirectory, "widget-density-mode.txt");
 
     private static string WidgetSurfaceModePath =>
         Path.Combine(AppStorage.AppDataDirectory, "widget-surface-mode.txt");
@@ -144,6 +154,7 @@ public static class WidgetSettingsService
     public const double FloatingWindowOpacityMax = 1.0;
 
     public static WidgetDisplayMode Current { get; private set; } = LoadWidgetDisplayMode();
+    public static WidgetDensityMode CurrentDensity { get; private set; } = LoadWidgetDensityMode();
     public static WidgetSurfaceMode CurrentSurface { get; private set; } = LoadWidgetSurfaceMode();
     public static TaskbarPlacementMode CurrentTaskbarPlacement { get; private set; } = LoadTaskbarPlacementMode();
     public static string SelectedTaskbarDisplayKey { get; private set; } = LoadSelectedTaskbarDisplayKey();
@@ -374,6 +385,21 @@ public static class WidgetSettingsService
         Current = mode;
         Save(WidgetDisplayModePath, (int)mode);
         Changed?.Invoke(null, EventArgs.Empty);
+    }
+
+    public static void ApplyDensity(WidgetDensityMode mode)
+    {
+        if (CurrentDensity == mode)
+            return;
+
+        CurrentDensity = mode;
+        Save(WidgetDensityModePath, (int)mode);
+        Changed?.Invoke(null, EventArgs.Empty);
+    }
+
+    internal static void SetDensityForTesting(WidgetDensityMode mode)
+    {
+        CurrentDensity = mode;
     }
 
     public static void ApplySurface(WidgetSurfaceMode mode)
@@ -950,6 +976,25 @@ public static class WidgetSettingsService
         catch
         {
             return WidgetDisplayMode.BarsOnly;
+        }
+    }
+
+    private static WidgetDensityMode LoadWidgetDensityMode()
+    {
+        try
+        {
+            if (!File.Exists(WidgetDensityModePath))
+                return WidgetDensityMode.Normal;
+
+            string raw = File.ReadAllText(WidgetDensityModePath);
+            return int.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value)
+                && Enum.IsDefined(typeof(WidgetDensityMode), value)
+                ? (WidgetDensityMode)value
+                : WidgetDensityMode.Normal;
+        }
+        catch
+        {
+            return WidgetDensityMode.Normal;
         }
     }
 
