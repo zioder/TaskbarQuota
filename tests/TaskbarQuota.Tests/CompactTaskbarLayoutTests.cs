@@ -6,7 +6,7 @@ using Xunit;
 
 namespace TaskbarQuota.Tests;
 
-[Collection("WidgetSettings")]
+[Collection(WidgetRowSettingsCollection.Name)]
 public class CompactTaskbarLayoutTests : IDisposable
 {
     private readonly WidgetDensityMode _originalDensity;
@@ -54,35 +54,60 @@ public class CompactTaskbarLayoutTests : IDisposable
             withNonGemini);
     }
 
+    [Fact]
+    public void AntigravityTooltip_IncludesFamilyQualifiedFiveHourAndWeeklyLabels()
+    {
+        var usage = new UsageSnapshot(new RateWindow(26, 10080, null, "6d 4h"))
+        {
+            Secondary = new RateWindow(10, 10080, null, "5d 2h"),
+            ModelSpecific = new RateWindow(36, 300, null, "3h 15m"),
+            Monthly = new RateWindow(12, 300, null, "2h 10m"),
+        };
+
+        var body = WidgetSummary.BuildAntigravityTooltipBody(usage);
+        Assert.Contains("Gemini 5h:", body);
+        Assert.Contains("Gemini Weekly:", body);
+        Assert.Contains("Non-Gemini 5h:", body);
+        Assert.Contains("Non-Gemini Weekly:", body);
+        Assert.Contains("(resets 3h 15m)", body);
+        Assert.Contains("(resets 6d 4h)", body);
+        Assert.Contains("(resets 2h 10m)", body);
+        Assert.Contains("(resets 5d 2h)", body);
+    }
+
     [Theory]
     // Normal mode preserves upstream label formatting.
-    [InlineData("Session", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Normal, "Session:")]
-    [InlineData("5-hour", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Normal, "5-hour:")]
-    [InlineData("Weekly", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Normal, "Weekly:")]
-    [InlineData("Session", WidgetDisplayMode.BarsOnly, WidgetDensityMode.Normal, "Session")]
-    [InlineData("Weekly", WidgetDisplayMode.BarsAndPercentages, WidgetDensityMode.Normal, "Weekly")]
-    // Compact mode (Plan 1) shortens standard window labels and drops colons.
-    [InlineData("Session", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "5h")]
-    [InlineData("5-hour", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "5h")]
-    [InlineData("5h", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "5h")]
-    [InlineData("Weekly", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "7d")]
-    [InlineData("Weekly", WidgetDisplayMode.BarsOnly, WidgetDensityMode.Compact, "7d")]
-    [InlineData("Credits", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "Credits")]
-    // Ultra compact mode (Plan 2) omits standard short/weekly window labels while preserving non-standard rows.
-    [InlineData("Session", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "")]
-    [InlineData("5-hour", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "")]
-    [InlineData("5h", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "")]
-    [InlineData("Weekly", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "")]
-    [InlineData("Weekly", WidgetDisplayMode.BarsOnly, WidgetDensityMode.UltraCompact, "")]
-    [InlineData("Credits", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "Credits")]
-    [InlineData("Balance", WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "Balance")]
-    public void BaseLabelText_MatchesDensityMode(
+    [InlineData("Session", 300, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Normal, "Session:")]
+    [InlineData("5-hour", 300, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Normal, "5-hour:")]
+    [InlineData("Weekly", 10080, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Normal, "Weekly:")]
+    [InlineData("Session", 300, WidgetDisplayMode.BarsOnly, WidgetDensityMode.Normal, "Session")]
+    [InlineData("Weekly", 10080, WidgetDisplayMode.BarsAndPercentages, WidgetDensityMode.Normal, "Weekly")]
+    // Compact mode uses actual window duration for Session so weekly-only providers (e.g. Kimi) are not labeled "5h".
+    [InlineData("Session", 300, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "5h")]
+    [InlineData("Session", 10080, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "7d")]
+    [InlineData("Session", 1440, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "1d")]
+    [InlineData("Session", null, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "Session")]
+    [InlineData("5-hour", 300, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "5h")]
+    [InlineData("5h", 300, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "5h")]
+    [InlineData("Weekly", 10080, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "7d")]
+    [InlineData("Weekly", 10080, WidgetDisplayMode.BarsOnly, WidgetDensityMode.Compact, "7d")]
+    [InlineData("Credits", null, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.Compact, "Credits")]
+    // Ultra compact mode omits standard short/weekly window labels while preserving non-standard rows.
+    [InlineData("Session", 300, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "")]
+    [InlineData("5-hour", 300, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "")]
+    [InlineData("5h", 300, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "")]
+    [InlineData("Weekly", 10080, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "")]
+    [InlineData("Weekly", 10080, WidgetDisplayMode.BarsOnly, WidgetDensityMode.UltraCompact, "")]
+    [InlineData("Credits", null, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "Credits")]
+    [InlineData("Balance", null, WidgetDisplayMode.PercentagesOnly, WidgetDensityMode.UltraCompact, "Balance")]
+    public void BaseLabelText_MatchesDensityModeAndWindowDuration(
         string rawLabel,
+        int? windowMinutes,
         WidgetDisplayMode mode,
         WidgetDensityMode density,
         string expected)
     {
-        Assert.Equal(expected, WidgetSummary.BaseLabelText(rawLabel, mode, density));
+        Assert.Equal(expected, WidgetSummary.BaseLabelText(rawLabel, mode, density, windowMinutes));
     }
 
     [Theory]

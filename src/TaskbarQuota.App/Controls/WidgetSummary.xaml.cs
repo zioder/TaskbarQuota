@@ -703,7 +703,8 @@ namespace TaskbarQuota.Controls
                 GlyphData: glyphData,
                 Pace: pace,
                 PaceTip: paceTip,
-                PaceTickPercent: paceTick);
+                PaceTickPercent: paceTick,
+                WindowMinutes: window.WindowMinutes);
         }
 
         private static string WindowDisplayValue(RateWindow window)
@@ -832,7 +833,8 @@ namespace TaskbarQuota.Controls
                         usage.Primary.ResetDescription,
                         Pace: primaryPace,
                         PaceTip: primaryPaceTip,
-                        PaceTickPercent: primaryPaceTick));
+                        PaceTickPercent: primaryPaceTick,
+                        WindowMinutes: usage.Primary.WindowMinutes));
                 }
             }
             if (usage.Secondary != null && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowSecondary))
@@ -1108,17 +1110,22 @@ namespace TaskbarQuota.Controls
                 header + body + WidgetUsageHistoryTooltipLine(usage.UsageHistory) + StaleTooltipLine(result));
         }
 
+        internal static string BuildAntigravityTooltipBody(UsageSnapshot usage)
+            => BuildAntigravityQuotaTooltip(
+                usage,
+                WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowExtra));
+
         internal static string BuildAntigravityQuotaTooltip(UsageSnapshot usage, bool showExtras)
         {
             var lines = new List<string>();
-            if (usage.HasPrimaryWindow)
-                lines.Add(FormatWindow("Gemini Weekly", usage.Primary));
             if (usage.ModelSpecific is { } model)
                 lines.Add(FormatWindow("Gemini 5h", model));
-            if (usage.Secondary is { } secondary)
-                lines.Add(FormatWindow("Non-Gemini Weekly", secondary));
+            if (usage.HasPrimaryWindow)
+                lines.Add(FormatWindow("Gemini Weekly", usage.Primary));
             if (usage.Monthly is { } monthly)
                 lines.Add(FormatWindow("Non-Gemini 5h", monthly));
+            if (usage.Secondary is { } secondary)
+                lines.Add(FormatWindow("Non-Gemini Weekly", secondary));
             if (showExtras)
             {
                 foreach (var extra in usage.ExtraRateWindows)
@@ -2068,17 +2075,16 @@ namespace TaskbarQuota.Controls
             return $"{row.Label}: {row.Value} - {reset}";
         }
 
-        internal static string BaseLabelText(string label, WidgetDisplayMode mode, WidgetDensityMode density)
+        internal static string BaseLabelText(
+            string label,
+            WidgetDisplayMode mode,
+            WidgetDensityMode density,
+            int? windowMinutes = null)
         {
             return density switch
             {
                 WidgetDensityMode.Normal => mode == WidgetDisplayMode.PercentagesOnly ? label + ":" : label,
-                WidgetDensityMode.Compact => label switch
-                {
-                    "Session" or "5-hour" or "5h" => "5h",
-                    "Weekly" => "7d",
-                    _ => label,
-                },
+                WidgetDensityMode.Compact => CompactWindowLabel(label, windowMinutes),
                 WidgetDensityMode.UltraCompact => label switch
                 {
                     "Session" or "5-hour" or "5h" or "Weekly" => string.Empty,
@@ -2088,8 +2094,27 @@ namespace TaskbarQuota.Controls
             };
         }
 
+        private static string CompactWindowLabel(string label, int? windowMinutes) => label switch
+        {
+            "5-hour" or "5h" => "5h",
+            "Weekly" => "7d",
+            "Session" => FormatWindowDurationLabel(windowMinutes) ?? "Session",
+            _ => label,
+        };
+
+        private static string? FormatWindowDurationLabel(int? windowMinutes)
+        {
+            if (windowMinutes is not > 0)
+                return null;
+            if (windowMinutes % 1440 == 0)
+                return $"{windowMinutes / 1440}d";
+            if (windowMinutes % 60 == 0)
+                return $"{windowMinutes / 60}h";
+            return null;
+        }
+
         private static string BaseLabelText(WidgetUsageRow row, WidgetDisplayMode mode, WidgetDensityMode density)
-            => BaseLabelText(row.Label, mode, density);
+            => BaseLabelText(row.Label, mode, density, row.WindowMinutes);
 
         internal static string FormatResetText(string? resetDescription, WidgetDensityMode density)
         {
@@ -2211,7 +2236,8 @@ namespace TaskbarQuota.Controls
             PaceSeverity? Pace = null,
             string? PaceTip = null,
             double? PaceTickPercent = null,
-            bool IsCodexResetCredit = false);
+            bool IsCodexResetCredit = false,
+            int? WindowMinutes = null);
 
         /// <summary>Pace verdict for a window. Forecast mode marks even pace on the track whenever it can be
         /// calculated; the detail text lives in the tooltip so the tile never grows.</summary>
