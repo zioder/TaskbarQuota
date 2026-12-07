@@ -355,6 +355,7 @@ public sealed class GeminiWebProviderTests : IDisposable
                     ('', 'PATH_MISS', 'wrong', 'gemini.google.com', '/mail', 2000000000, 1),
                     ('', 'MAIL_SUBDOMAIN', 'leak', 'mail.google.com', '/', 2000000000, 1),
                     ('', 'ACCOUNTS_SUBDOMAIN', 'leak', 'accounts.google.com', '/', 2000000000, 1),
+                    ('', 'HOST_ONLY_PARENT', 'leak', 'google.com', '/', 2000000000, 1),
                     ('', 'EXPIRED', 'old', '.google.com', '/', 1000, 1),
                     ('^userContextId=1', 'CONTAINER_SID', 'other-account', '.google.com', '/', 2000000000, 1);
                 """;
@@ -371,6 +372,7 @@ public sealed class GeminiWebProviderTests : IDisposable
         Assert.DoesNotContain("PATH_MISS", map.Keys);
         Assert.DoesNotContain("MAIL_SUBDOMAIN", map.Keys);
         Assert.DoesNotContain("ACCOUNTS_SUBDOMAIN", map.Keys);
+        Assert.DoesNotContain("HOST_ONLY_PARENT", map.Keys);
         Assert.DoesNotContain("EXPIRED", map.Keys);
         Assert.DoesNotContain("CONTAINER_SID", map.Keys);
     }
@@ -399,26 +401,43 @@ public sealed class GeminiWebProviderTests : IDisposable
 
         // Start slow request for slot 0.
         var slowSlot0Task = service.FetchAsync(ProviderId.Gemini, force: true);
-        await slot0Started.Task;
+        try
+        {
+            var startOutcome = await Task.WhenAny(slot0Started.Task, slowSlot0Task, Task.Delay(TimeSpan.FromSeconds(5)));
+            if (!ReferenceEquals(startOutcome, slot0Started.Task))
+            {
+                if (ReferenceEquals(startOutcome, slowSlot0Task))
+                {
+                    var early = await slowSlot0Task;
+                    Assert.Fail($"Expected controlled slot 0 fetch to block, but it finished early (Ok={early.Ok}, Error={early.Error}).");
+                }
 
-        // Switch to slot 1 and invalidate before slot 0 finishes.
-        GeminiWebSettingsService.SetAccountIndex(1);
-        service.InvalidateProvider(ProviderId.Gemini);
+                Assert.Fail("Timed out waiting for controlled slot 0 fetch to start.");
+            }
 
-        // Fetch slot 1 — completes cleanly.
-        var slot1Result = await service.FetchAsync(ProviderId.Gemini, force: true);
-        Assert.True(slot1Result.Ok);
-        Assert.Equal(12d, slot1Result.Fetch!.Usage.Primary.UsedPercent);
-        Assert.Equal("firefox:prof-1:u1", slot1Result.Fetch.Usage.AccountKey);
+            // Switch to slot 1 and invalidate before slot 0 finishes.
+            GeminiWebSettingsService.SetAccountIndex(1);
+            service.InvalidateProvider(ProviderId.Gemini);
 
-        // Release late slot 0 response — must be superseded and NOT pollute slot 1 cache.
-        releaseSlot0.TrySetResult();
-        var lateSlot0Result = await slowSlot0Task;
-        Assert.True(lateSlot0Result.IsSuperseded);
+            // Fetch slot 1 — completes cleanly.
+            var slot1Result = await service.FetchAsync(ProviderId.Gemini, force: true);
+            Assert.True(slot1Result.Ok);
+            Assert.Equal(12d, slot1Result.Fetch!.Usage.Primary.UsedPercent);
+            Assert.Equal("firefox:prof-1:u1", slot1Result.Fetch.Usage.AccountKey);
 
-        Assert.True(service.TryGetCached(ProviderId.Gemini, out var cached));
-        Assert.Equal(12d, cached.Fetch!.Usage.Primary.UsedPercent);
-        Assert.Equal("firefox:prof-1:u1", cached.Fetch.Usage.AccountKey);
+            // Release late slot 0 response — must be superseded and NOT pollute slot 1 cache.
+            releaseSlot0.TrySetResult();
+            var lateSlot0Result = await slowSlot0Task;
+            Assert.True(lateSlot0Result.IsSuperseded);
+
+            Assert.True(service.TryGetCached(ProviderId.Gemini, out var cached));
+            Assert.Equal(12d, cached.Fetch!.Usage.Primary.UsedPercent);
+            Assert.Equal("firefox:prof-1:u1", cached.Fetch.Usage.AccountKey);
+        }
+        finally
+        {
+            releaseSlot0.TrySetResult();
+        }
     }
 
     [Fact]
@@ -467,12 +486,13 @@ public sealed class GeminiWebProviderTests : IDisposable
             CrossSessionReplenishmentEnabled = true,
         };
 
+        var alertStatePath = Path.Combine(_tempDir, "quota-alert-state.json");
         var alertService = new QuotaAlertService(
             notifier,
             clock: () => FixedNow,
             settingsProvider: () => settings,
             crossSessionTracker: new QuotaReplenishmentCrossSessionTracker(new QuotaReplenishmentStateStore(statePath)),
-            state: new QuotaAlertState());
+            state: new QuotaAlertState(alertStatePath));
 
         var provider = new GeminiWebProvider();
         var resetAt = FixedNow.AddHours(3);
@@ -511,7 +531,7 @@ public sealed class GeminiWebProviderTests : IDisposable
             clock: () => FixedNow.AddHours(1),
             settingsProvider: () => settings,
             crossSessionTracker: new QuotaReplenishmentCrossSessionTracker(new QuotaReplenishmentStateStore(statePath)),
-            state: new QuotaAlertState());
+            state: new QuotaAlertState(alertStatePath));
         var nextSessionLow = UsageResult.Success(
                 ProviderId.Gemini,
                 provider,
@@ -548,11 +568,168 @@ public sealed class GeminiWebProviderTests : IDisposable
         Assert.Null(BrowserActiveTabDetector.TryResolveProviderFromTitle("Gemini - Mozilla Firefox"));
     }
 
+    [Fact]
+    public void AllowedCookieHostsForUri_ExcludesHostOnlyParentDomain()
+    {
+        var hosts = CookieExtractor.AllowedCookieHostsForUri(GeminiWebProvider.BuildRequestUri(0));
+        Assert.Contains("gemini.google.com", hosts);
+        Assert.Contains(".gemini.google.com", hosts);
+        Assert.Contains(".google.com", hosts);
+        Assert.DoesNotContain("google.com", hosts);
+        Assert.DoesNotContain(".com", hosts);
+    }
+
+    [Fact]
+    public void FindFirefoxProfile_DoesNotResolveShortIdToUnrelatedProfileFolderElsewhere()
+    {
+        var firefoxRoot = Path.Combine(_tempDir, "ff-strict-id");
+        var externalProfile = Path.Combine(_tempDir, "elsewhere", "abcd.work");
+        Directory.CreateDirectory(Path.Combine(firefoxRoot, "Profiles"));
+        Directory.CreateDirectory(externalProfile);
+        File.WriteAllText(Path.Combine(externalProfile, "cookies.sqlite"), string.Empty);
+        File.WriteAllText(
+            Path.Combine(firefoxRoot, "profiles.ini"),
+            $"[Profile0]\nName=WorkExternal\nIsRelative=0\nPath={externalProfile}\n");
+
+        // Saved short ID from a deleted default-root profile must NOT silently match an external folder with the same name.
+        Assert.Null(CookieExtractor.FindFirefoxProfile("abcd.work", firefoxRoot));
+
+        // Exact canonical full path still resolves cleanly.
+        var matched = CookieExtractor.FindFirefoxProfile(externalProfile, firefoxRoot);
+        Assert.NotNull(matched);
+        Assert.Equal(externalProfile, matched!.ProfilePath);
+    }
+
+    [Fact]
+    public async Task FetchUsage_StalledResponseBody_TimesOutAsTimeoutAndRetries()
+    {
+        int attempts = 0;
+        var handler = new FakeHttpHandler(_ =>
+        {
+            attempts++;
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StreamContent(new StallingStream()),
+            };
+        });
+
+        var provider = CreateProvider(handler, requestTimeout: TimeSpan.FromMilliseconds(120));
+        var ex = await Assert.ThrowsAsync<ProviderException>(() => provider.FetchUsageAsync());
+        Assert.Equal(ProviderErrorKind.Timeout, ex.Kind);
+        Assert.Equal(2, attempts);
+    }
+
+    [Fact]
+    public async Task FetchUsage_BodyReadIoException_IsClassifiedAndRetried()
+    {
+        int attempts = 0;
+        var validBody = LoadFixture("usage-tier1-xssi.json");
+        var handler = new FakeHttpHandler(_ =>
+        {
+            attempts++;
+            if (attempts == 1)
+            {
+                return new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StreamContent(new FailingReadStream()),
+                };
+            }
+
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(validBody, Encoding.UTF8, "application/json"),
+            };
+        });
+
+        var provider = CreateProvider(handler);
+        var result = await provider.FetchUsageAsync();
+        Assert.Equal(2, attempts);
+        Assert.Equal(24.0, result.Usage.Primary.UsedPercent, precision: 2);
+    }
+
+    [Fact]
+    public void SettingsPersistence_FailedRevocationSave_RetriesOnSecondRevocationCall()
+    {
+        GeminiWebSettingsService.Configure(authorized: true, profileId: "prof-retry", accountIndex: 0);
+        Assert.False(GeminiWebSettingsService.LastSaveFailed);
+
+        bool shouldFail = true;
+        GeminiWebSettingsService.SaveWriterOverrideForTesting = (path, json) =>
+        {
+            if (shouldFail)
+                throw new IOException("Simulated disk write failure.");
+            File.WriteAllText(path, json);
+        };
+
+        // First revocation fails to write to disk.
+        GeminiWebSettingsService.SetAuthorized(false);
+        Assert.False(GeminiWebSettingsService.IsAuthorized);
+        Assert.True(GeminiWebSettingsService.LastSaveFailed);
+
+        // Disk recovers; calling SetAuthorized(false) again must retry writing Authorized=false.
+        shouldFail = false;
+        GeminiWebSettingsService.SetAuthorized(false);
+        Assert.False(GeminiWebSettingsService.LastSaveFailed);
+
+        // Simulate restart: revocation persisted cleanly.
+        GeminiWebSettingsService.ResetForTesting();
+        Assert.False(GeminiWebSettingsService.IsAuthorized);
+    }
+
+    [Fact]
+    public async Task UsageService_StaleSnapshotRevision_DoesNotOverwriteInvalidation()
+    {
+        var snapshotDir = Path.Combine(_tempDir, "rev-snapshots");
+        GeminiWebSettingsService.Configure(authorized: true, profileId: "prof-rev", accountIndex: 0);
+
+        var service = new UsageService(snapshotDir);
+        service.Register(new ControlledGeminiProvider((ctx, _) =>
+            Task.FromResult(MakeSnapshot(66, 33, ctx.AccountKey!))));
+
+        var live = await service.FetchAsync(ProviderId.Gemini, force: true);
+        Assert.True(live.Ok);
+        long oldRevision = service.CurrentSnapshotRevisionForTesting;
+
+        // Account reset invalidates and bumps the snapshot revision.
+        service.InvalidateProvider(ProviderId.Gemini);
+        Assert.True(service.CurrentSnapshotRevisionForTesting > oldRevision);
+
+        // Wait for the invalidation write to finish, then try to flush the stale pre-reset revision.
+        await service.SaveSnapshotRevisionAsync(snapshotDir, new Dictionary<ProviderId, UsageResult>(), service.CurrentSnapshotRevisionForTesting);
+        await service.SaveSnapshotRevisionAsync(
+            snapshotDir,
+            new Dictionary<ProviderId, UsageResult> { [ProviderId.Gemini] = live },
+            oldRevision);
+
+        // Reloading from disk must NOT resurrect the pre-reset Gemini snapshot.
+        var restarted = new UsageService(snapshotDir);
+        Assert.False(restarted.TryGetLastSuccessfulLiveResult(ProviderId.Gemini, out _));
+    }
+
+    [Fact]
+    public async Task UsageService_IsResultCurrent_RejectsCompletedResultAfterInvalidation()
+    {
+        GeminiWebSettingsService.Configure(authorized: true, profileId: "prof-gen", accountIndex: 0);
+
+        var service = new UsageService();
+        service.Register(new ControlledGeminiProvider((ctx, _) =>
+            Task.FromResult(MakeSnapshot(42, 18, ctx.AccountKey!))));
+
+        var completedBeforeReset = await service.FetchAsync(ProviderId.Gemini, force: true);
+        Assert.False(completedBeforeReset.IsSuperseded);
+        Assert.True(service.IsResultCurrent(completedBeforeReset));
+
+        // Account reset happens after FetchAsync returned but before caller publishes the result.
+        service.InvalidateProvider(ProviderId.Gemini);
+        Assert.False(service.IsResultCurrent(completedBeforeReset));
+    }
+
     private static GeminiWebProvider CreateProvider(
         HttpMessageHandler handler,
         Func<GeminiWebAccountContext>? contextReader = null,
         Func<GeminiWebAccountContext, bool>? isCurrent = null,
-        Func<string, Uri, IReadOnlyList<(string Name, string Value)>>? cookieReader = null)
+        Func<string, Uri, IReadOnlyList<(string Name, string Value)>>? cookieReader = null,
+        TimeSpan? requestTimeout = null)
     {
         var http = new HttpClient(handler);
         var defaultCtx = new GeminiWebAccountContext(Authorized: true, ProfileId: "prof-1", AccountIndex: 0, Generation: 1);
@@ -563,7 +740,8 @@ public sealed class GeminiWebProviderTests : IDisposable
             id => new CookieExtractor.FirefoxProfileInfo(id, id, Path.Combine(Path.GetTempPath(), id), HasCookiesDb: true),
             cookieReader ?? ((_, _) => new[] { ("SID", "synthetic-test-cookie") }),
             () => FixedNow,
-            retryDelay: TimeSpan.Zero);
+            retryDelay: TimeSpan.Zero,
+            requestTimeout: requestTimeout);
     }
 
     private static UsageSnapshot MakeSnapshot(double used5h, double usedWeekly, string accountKey, DateTimeOffset? resetAt = null)
@@ -607,5 +785,40 @@ public sealed class GeminiWebProviderTests : IDisposable
             Notifications.Add(notification);
             return true;
         }
+    }
+
+    private sealed class StallingStream : Stream
+    {
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+        public override void Flush() { }
+        public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken).ConfigureAwait(false);
+            return 0;
+        }
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+    }
+
+    private sealed class FailingReadStream : Stream
+    {
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+        public override void Flush() { }
+        public override int Read(byte[] buffer, int offset, int count) => throw new IOException("Premature EOF");
+        public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+            => ValueTask.FromException<int>(new IOException("Premature EOF"));
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
     }
 }

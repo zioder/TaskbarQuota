@@ -319,25 +319,42 @@ internal static class QuotaAlertEvaluator
 
 internal sealed class QuotaAlertState
 {
-    private static readonly string StatePath =
-        Path.Combine(AppStorage.AppDataDirectory, "quota-alert-state.json");
+    private readonly string? _statePathOverride;
+    private string ResolvedStatePath => _statePathOverride ?? Path.Combine(AppStorage.AppDataDirectory, "quota-alert-state.json");
+
+    public QuotaAlertState()
+    {
+    }
+
+    internal QuotaAlertState(string statePath)
+    {
+        _statePathOverride = statePath;
+    }
 
     public Dictionary<string, DateTimeOffset> LastAlertedAt { get; init; } = new();
     internal bool HasUnsavedChanges { get; private set; }
     internal void ResetUnsavedChangesForTesting() => HasUnsavedChanges = false;
 
-    public static QuotaAlertState Load()
+    public static QuotaAlertState Load(string? statePath = null)
     {
+        var path = statePath ?? Path.Combine(AppStorage.AppDataDirectory, "quota-alert-state.json");
         try
         {
-            if (!File.Exists(StatePath))
-                return new QuotaAlertState();
+            if (!File.Exists(path))
+                return statePath is null ? new QuotaAlertState() : new QuotaAlertState(statePath);
 
-            return JsonSerializer.Deserialize<QuotaAlertState>(File.ReadAllText(StatePath)) ?? new QuotaAlertState();
+            var loaded = JsonSerializer.Deserialize<QuotaAlertState>(File.ReadAllText(path));
+            if (loaded is null)
+                return statePath is null ? new QuotaAlertState() : new QuotaAlertState(statePath);
+
+            if (statePath is null)
+                return loaded;
+
+            return new QuotaAlertState(statePath) { LastAlertedAt = loaded.LastAlertedAt };
         }
         catch
         {
-            return new QuotaAlertState();
+            return statePath is null ? new QuotaAlertState() : new QuotaAlertState(statePath);
         }
     }
 
@@ -371,8 +388,9 @@ internal sealed class QuotaAlertState
     {
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(StatePath)!);
-            File.WriteAllText(StatePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+            var path = ResolvedStatePath;
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
             HasUnsavedChanges = false;
         }
         catch (Exception ex)

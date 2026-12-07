@@ -373,21 +373,36 @@ namespace TaskbarQuota.Browser
                 return null;
 
             var target = profileId.Trim();
-            var profiles = EnumerateFirefoxProfileInfos(firefoxRootOverride);
-            foreach (var profile in profiles)
+            string? canonicalTargetPath = null;
+            if (Path.IsPathRooted(target))
             {
-                if (string.Equals(profile.Id, target, StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(profile.ProfilePath, target, StringComparison.OrdinalIgnoreCase))
+                try
                 {
-                    return profile;
+                    canonicalTargetPath = Path.GetFullPath(target)
+                        .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                }
+                catch
+                {
+                    canonicalTargetPath = null;
                 }
             }
 
-            // Fallback match by folder name if unambiguous.
-            var byFolder = profiles
-                .Where(p => string.Equals(Path.GetFileName(p.ProfilePath), target, StringComparison.OrdinalIgnoreCase))
-                .ToArray();
-            return byFolder.Length == 1 ? byFolder[0] : null;
+            var profiles = EnumerateFirefoxProfileInfos(firefoxRootOverride);
+            foreach (var profile in profiles)
+            {
+                if (string.Equals(profile.Id, target, StringComparison.OrdinalIgnoreCase))
+                    return profile;
+
+                if (canonicalTargetPath is not null)
+                {
+                    var canonicalProfilePath = profile.ProfilePath
+                        .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                    if (string.Equals(canonicalProfilePath, canonicalTargetPath, StringComparison.OrdinalIgnoreCase))
+                        return profile;
+                }
+            }
+
+            return null;
         }
 
         /// <summary>
@@ -509,12 +524,12 @@ namespace TaskbarQuota.Browser
 
             var hosts = new List<string> { host, "." + host };
             var labels = host.Split('.', StringSplitOptions.RemoveEmptyEntries);
-            // Include parent domains down to registrable two-label domain (e.g. google.com for gemini.google.com).
-            // Never include single-label TLDs (.com) and never include sibling subdomains (mail.google.com).
+            // Include dotted parent domains down to registrable two-label domain (e.g. .google.com for gemini.google.com).
+            // Never include bare parent hosts (host-only google.com cookies must not be sent to subdomains),
+            // never include single-label TLDs (.com), and never include sibling subdomains (mail.google.com).
             for (int start = 1; start <= labels.Length - 2; start++)
             {
                 var parent = string.Join('.', labels, start, labels.Length - start);
-                hosts.Add(parent);
                 hosts.Add("." + parent);
             }
 

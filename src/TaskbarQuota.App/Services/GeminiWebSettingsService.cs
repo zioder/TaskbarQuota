@@ -39,6 +39,8 @@ public static class GeminiWebSettingsService
     private static string _profileId = string.Empty;
     private static int _accountIndex;
     private static long _generation = 1;
+    private static bool _savePending;
+    internal static Action<string, string>? SaveWriterOverrideForTesting;
 
     /// <summary>
     /// Raised whenever authorization, profile, account slot, or explicit account-state reset changes.
@@ -46,6 +48,15 @@ public static class GeminiWebSettingsService
     /// cached snapshots and alert baselines immediately.
     /// </summary>
     public static event EventHandler? ContextChanged;
+
+    public static bool LastSaveFailed
+    {
+        get
+        {
+            lock (Gate)
+                return _savePending;
+        }
+    }
 
     public static bool IsAuthorized
     {
@@ -134,15 +145,19 @@ public static class GeminiWebSettingsService
         {
             EnsureLoaded();
             changed = _authorized != authorized;
-            if (!changed)
+            if (!changed && !_savePending)
                 return;
 
-            _authorized = authorized;
-            _generation++;
+            if (changed)
+            {
+                _authorized = authorized;
+                _generation++;
+            }
             Save();
         }
 
-        ContextChanged?.Invoke(null, EventArgs.Empty);
+        if (changed)
+            ContextChanged?.Invoke(null, EventArgs.Empty);
     }
 
     public static void SetProfileId(string? profileId)
@@ -153,15 +168,19 @@ public static class GeminiWebSettingsService
         {
             EnsureLoaded();
             changed = !string.Equals(_profileId, normalized, StringComparison.Ordinal);
-            if (!changed)
+            if (!changed && !_savePending)
                 return;
 
-            _profileId = normalized;
-            _generation++;
+            if (changed)
+            {
+                _profileId = normalized;
+                _generation++;
+            }
             Save();
         }
 
-        ContextChanged?.Invoke(null, EventArgs.Empty);
+        if (changed)
+            ContextChanged?.Invoke(null, EventArgs.Empty);
     }
 
     public static void SetAccountIndex(int accountIndex)
@@ -172,15 +191,19 @@ public static class GeminiWebSettingsService
         {
             EnsureLoaded();
             changed = _accountIndex != clamped;
-            if (!changed)
+            if (!changed && !_savePending)
                 return;
 
-            _accountIndex = clamped;
-            _generation++;
+            if (changed)
+            {
+                _accountIndex = clamped;
+                _generation++;
+            }
             Save();
         }
 
-        ContextChanged?.Invoke(null, EventArgs.Empty);
+        if (changed)
+            ContextChanged?.Invoke(null, EventArgs.Empty);
     }
 
     public static void Configure(bool authorized, string? profileId, int accountIndex)
@@ -194,17 +217,21 @@ public static class GeminiWebSettingsService
             changed = _authorized != authorized
                 || !string.Equals(_profileId, normalizedProfile, StringComparison.Ordinal)
                 || _accountIndex != clampedIndex;
-            if (!changed)
+            if (!changed && !_savePending)
                 return;
 
-            _authorized = authorized;
-            _profileId = normalizedProfile;
-            _accountIndex = clampedIndex;
-            _generation++;
+            if (changed)
+            {
+                _authorized = authorized;
+                _profileId = normalizedProfile;
+                _accountIndex = clampedIndex;
+                _generation++;
+            }
             Save();
         }
 
-        ContextChanged?.Invoke(null, EventArgs.Empty);
+        if (changed)
+            ContextChanged?.Invoke(null, EventArgs.Empty);
     }
 
     /// <summary>
@@ -236,6 +263,8 @@ public static class GeminiWebSettingsService
             _authorized = false;
             _profileId = string.Empty;
             _accountIndex = 0;
+            _savePending = false;
+            SaveWriterOverrideForTesting = null;
             _generation++;
         }
     }
@@ -250,6 +279,7 @@ public static class GeminiWebSettingsService
         _authorized = false;
         _profileId = string.Empty;
         _accountIndex = 0;
+        _savePending = false;
 
         try
         {
@@ -283,11 +313,21 @@ public static class GeminiWebSettingsService
                 ProfileId = _profileId,
                 AccountIndex = _accountIndex,
             };
-            File.WriteAllText(tempPath, JsonSerializer.Serialize(payload, JsonOptions));
-            File.Move(tempPath, path, overwrite: true);
+            var json = JsonSerializer.Serialize(payload, JsonOptions);
+            if (SaveWriterOverrideForTesting is { } customWriter)
+            {
+                customWriter(path, json);
+            }
+            else
+            {
+                File.WriteAllText(tempPath, json);
+                File.Move(tempPath, path, overwrite: true);
+            }
+            _savePending = false;
         }
         catch (Exception ex)
         {
+            _savePending = true;
             Diagnostics.Log.Warning(ex, "Failed to persist Gemini Web settings");
         }
         finally

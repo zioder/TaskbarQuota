@@ -29,13 +29,18 @@ namespace TaskbarQuota
         /// Clears cached snapshots, publication dedupe state, and alert/replenishment baselines for a
         /// provider (for example when switching accounts, revoking authorization, or disabling it).
         /// </summary>
+        public bool IsResultCurrent(UsageResult result) => _service.IsResultCurrent(result);
+
         public void InvalidateProvider(ProviderId id)
         {
-            _service.InvalidateProvider(id);
-            _publications.Invalidate(id);
-            QuotaAlertService.Instance.ResetProvider(id);
-            if (LastState?.Id == id)
-                LastState = null;
+            lock (_publishGate)
+            {
+                _service.InvalidateProvider(id);
+                _publications.Invalidate(id);
+                QuotaAlertService.Instance.ResetProvider(id);
+                if (LastState?.Id == id)
+                    LastState = null;
+            }
         }
 
         private void OnGeminiWebContextChanged(object? sender, EventArgs e)
@@ -49,6 +54,7 @@ namespace TaskbarQuota
             if (provider is null)
                 return;
 
+            long generation = _service.GetProviderGeneration(ProviderId.Gemini);
             if (!GeminiWebSettingsService.IsConfiguredAndAuthorized)
             {
                 PublishState(
@@ -56,12 +62,12 @@ namespace TaskbarQuota
                         ProviderId.Gemini,
                         "Firefox session access for Gemini is not authorized. Enable it in Settings.",
                         provider,
-                        ProviderErrorKind.AuthRequired),
+                        ProviderErrorKind.AuthRequired).WithGeneration(generation),
                     force: true);
                 return;
             }
 
-            PublishState(UsageResult.Pending(ProviderId.Gemini, provider, "Loading..."), force: true);
+            PublishState(UsageResult.Pending(ProviderId.Gemini, provider, "Loading...").WithGeneration(generation), force: true);
             _ = RefreshWidgetProviderAsync(ProviderId.Gemini);
         }
 
@@ -77,10 +83,10 @@ namespace TaskbarQuota
         private readonly SemaphoreSlim _detectGate = new(1, 1);
         private readonly object _recentLock = new();
         private readonly List<ProviderId> _recentProviders = new();
-        // Providers with a pinned-tile refresh in flight, so the 5s health timer never stacks a second
-        // fetch for one that is still running — a slow or offline endpoint would otherwise accumulate
-        // concurrent requests and could publish an older snapshot out of order.
-        private readonly HashSet<ProviderId> _widgetRefreshInFlight = new();
+        // Providers with a pinned-tile refresh in flight (keyed to their fetch generation), so the 5s health
+        // timer never stacks a duplicate fetch for the same generation while an account switch / invalidation
+        // can immediately start a fresh refresh for the newer generation.
+        private readonly Dictionary<ProviderId, long> _widgetRefreshInFlight = new();
         private readonly object _openCodeModelStateLock = new();
         private Timer? _timer;
         // Synara persists provider switches through a 300 ms-debounced localStorage writer, and Chromium
@@ -1001,16 +1007,18 @@ namespace TaskbarQuota
             if (ProviderDiscoveryService.IsExplicitlyDisabled(id))
                 return;
 
+            long generation = _service.GetProviderGeneration(id);
             lock (_widgetRefreshInFlight)
             {
-                if (!_widgetRefreshInFlight.Add(id))
+                if (_widgetRefreshInFlight.TryGetValue(id, out var inFlightGeneration) && inFlightGeneration == generation)
                     return;
+                _widgetRefreshInFlight[id] = generation;
             }
 
             try
             {
                 var result = (await _service.FetchAsync(id).ConfigureAwait(false)).WithSource(SourceFor(id));
-                if (result.IsSuperseded || ProviderDiscoveryService.IsExplicitlyDisabled(id))
+                if (!_service.IsResultCurrent(result) || ProviderDiscoveryService.IsExplicitlyDisabled(id))
                     return;
                 PublishState(result);
             }
@@ -1021,7 +1029,10 @@ namespace TaskbarQuota
             finally
             {
                 lock (_widgetRefreshInFlight)
-                    _widgetRefreshInFlight.Remove(id);
+                {
+                    if (_widgetRefreshInFlight.TryGetValue(id, out var inFlightGeneration) && inFlightGeneration == generation)
+                        _widgetRefreshInFlight.Remove(id);
+                }
             }
         }
 
@@ -1053,9 +1064,12 @@ namespace TaskbarQuota
                 var completed = await Task.WhenAny(tasks).ConfigureAwait(false);
                 tasks.Remove(completed);
                 var result = await completed.ConfigureAwait(false);
-                if (result.IsSuperseded || ProviderDiscoveryService.IsExplicitlyDisabled(result.Id))
+                if (!_service.IsResultCurrent(result) || ProviderDiscoveryService.IsExplicitlyDisabled(result.Id))
                     continue;
-                onResult(result.WithSource(SourceFor(result.Id)));
+                var sourced = result.WithSource(SourceFor(result.Id));
+                if (!_service.IsResultCurrent(sourced))
+                    continue;
+                onResult(sourced);
             }
         }
 
@@ -1298,11 +1312,11 @@ namespace TaskbarQuota
 
         private void PublishState(UsageResult result, bool force = false)
         {
-            if (result.IsSuperseded)
-                return;
-
             lock (_publishGate)
             {
+                if (!_service.IsResultCurrent(result))
+                    return;
+
                 if (!_publications.ShouldPublish(result, force))
                     return;
 

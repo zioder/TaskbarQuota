@@ -322,6 +322,19 @@ namespace TaskbarQuota.Views
                 RefreshProviderRow(item);
             }
 
+            void UpdateSaveFailureNotice()
+            {
+                if (GeminiWebSettingsService.LastSaveFailed)
+                {
+                    resetStatus.Text = "Failed to save settings to disk. Try again.";
+                    resetStatus.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    resetStatus.Visibility = Visibility.Collapsed;
+                }
+            }
+
             authToggle.Toggled += (_, _) =>
             {
                 if (_isInitializing || _suppressGeminiConfigEvents)
@@ -329,10 +342,15 @@ namespace TaskbarQuota.Views
 
                 bool authorized = authToggle.IsOn;
                 GeminiWebSettingsService.SetAuthorized(authorized);
-                if (authorized && GeminiWebSettingsService.IsConfiguredAndAuthorized && !item.IsDashboardVisible)
+                if (authorized
+                    && GeminiWebSettingsService.IsConfiguredAndAuthorized
+                    && !item.IsDashboardVisible
+                    && !ProviderDiscoveryService.IsExplicitlyDisabled(ProviderId.Gemini))
+                {
                     ViewModel.ApplyDashboardVisibility(item, true);
+                }
 
-                resetStatus.Visibility = Visibility.Collapsed;
+                UpdateSaveFailureNotice();
                 SyncGeminiStatusAndRow();
             };
 
@@ -351,7 +369,7 @@ namespace TaskbarQuota.Views
                     ViewModel.ApplyDashboardVisibility(item, true);
                 }
 
-                resetStatus.Visibility = Visibility.Collapsed;
+                UpdateSaveFailureNotice();
                 SyncGeminiStatusAndRow();
             };
 
@@ -365,7 +383,7 @@ namespace TaskbarQuota.Views
                     return;
 
                 GeminiWebSettingsService.SetAccountIndex(slot);
-                resetStatus.Visibility = Visibility.Collapsed;
+                UpdateSaveFailureNotice();
                 SyncGeminiStatusAndRow();
             };
 

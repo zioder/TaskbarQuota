@@ -41,6 +41,7 @@ namespace TaskbarQuota.Usage.Providers
         internal const int MaxResponseBytes = 512 * 1024;
 
         private const int MaxTransientAttempts = 2;
+        private static readonly TimeSpan DefaultRequestTimeout = TimeSpan.FromSeconds(15);
         private static readonly TimeSpan TransientRetryDelay = TimeSpan.FromMilliseconds(400);
 
         private static readonly Regex GoogleSorryRedirectRe = new(
@@ -78,6 +79,7 @@ namespace TaskbarQuota.Usage.Providers
         private readonly Func<string, Uri, IReadOnlyList<(string Name, string Value)>> _cookieReader;
         private readonly Func<DateTimeOffset> _clock;
         private readonly TimeSpan _retryDelay;
+        private readonly TimeSpan _requestTimeout;
 
         public ProviderId Id => ProviderId.Gemini;
         public string DisplayName => "Gemini";
@@ -93,7 +95,8 @@ namespace TaskbarQuota.Usage.Providers
                 id => CookieExtractor.FindFirefoxProfile(id),
                 (profilePath, uri) => CookieExtractor.ReadFirefoxCookiesForRequestUrl(profilePath, uri),
                 () => DateTimeOffset.UtcNow,
-                TransientRetryDelay)
+                TransientRetryDelay,
+                DefaultRequestTimeout)
         {
         }
 
@@ -104,7 +107,8 @@ namespace TaskbarQuota.Usage.Providers
             Func<string, CookieExtractor.FirefoxProfileInfo?> profileResolver,
             Func<string, Uri, IReadOnlyList<(string Name, string Value)>> cookieReader,
             Func<DateTimeOffset>? clock = null,
-            TimeSpan? retryDelay = null)
+            TimeSpan? retryDelay = null,
+            TimeSpan? requestTimeout = null)
         {
             _http = http;
             _contextReader = contextReader;
@@ -113,6 +117,7 @@ namespace TaskbarQuota.Usage.Providers
             _cookieReader = cookieReader;
             _clock = clock ?? (() => DateTimeOffset.UtcNow);
             _retryDelay = retryDelay ?? TimeSpan.Zero;
+            _requestTimeout = requestTimeout ?? DefaultRequestTimeout;
         }
 
         public async Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
@@ -219,22 +224,13 @@ namespace TaskbarQuota.Usage.Providers
                 "User-Agent",
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:138.0) Gecko/20100101 Firefox/138.0");
 
-            HttpResponseMessage response;
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(_requestTimeout);
+            var requestCt = timeoutCts.Token;
+
             try
             {
-                response = await _http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
-            }
-            catch (TaskCanceledException ex) when (!ct.IsCancellationRequested)
-            {
-                throw new TransientFetchException(ProviderErrorKind.Timeout, "Gemini usage request timed out.", ex);
-            }
-            catch (HttpRequestException ex)
-            {
-                throw new TransientFetchException(ProviderErrorKind.Other, "Gemini usage network request failed.", ex);
-            }
-
-            using (response)
-            {
+                using var response = await _http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, requestCt).ConfigureAwait(false);
                 int statusCode = (int)response.StatusCode;
 
                 if (statusCode is 301 or 302 or 303 or 307 or 308)
@@ -287,7 +283,19 @@ namespace TaskbarQuota.Usage.Providers
                         $"Gemini returned HTTP {statusCode}.");
                 }
 
-                return await ReadBoundedUtf8Async(response.Content, MaxResponseBytes, ct).ConfigureAwait(false);
+                return await ReadBoundedUtf8Async(response.Content, MaxResponseBytes, requestCt).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException ex) when (!ct.IsCancellationRequested)
+            {
+                throw new TransientFetchException(ProviderErrorKind.Timeout, "Gemini usage request timed out.", ex);
+            }
+            catch (HttpRequestException ex)
+            {
+                throw new TransientFetchException(ProviderErrorKind.Other, "Gemini usage network request failed.", ex);
+            }
+            catch (IOException ex)
+            {
+                throw new TransientFetchException(ProviderErrorKind.Other, "Gemini usage network request failed.", ex);
             }
         }
 

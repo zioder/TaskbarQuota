@@ -56,6 +56,7 @@ namespace TaskbarQuota.ViewModels
             WidgetSettingsService.DashboardCompositionChanged += OnDashboardCompositionChanged;
             UsageCoordinator.Instance.StateChanged += OnCoordinatorStateChanged;
             UsageCoordinator.Instance.ActiveProviderChanged += OnActiveProviderChanged;
+            Services.GeminiWebSettingsService.ContextChanged += OnGeminiWebContextChanged;
         }
 
         partial void OnSelectedCardChanged(ProviderCardViewModel? value)
@@ -197,7 +198,7 @@ namespace TaskbarQuota.ViewModels
                     force,
                     result =>
                     {
-                        if (ct.IsCancellationRequested)
+                        if (ct.IsCancellationRequested || !UsageCoordinator.Instance.IsResultCurrent(result))
                             return;
 
                         var index = results.FindIndex(r => r.Id == result.Id);
@@ -207,7 +208,7 @@ namespace TaskbarQuota.ViewModels
                             results.Add(result);
 
                         var current = UsageCoordinator.Instance.ActiveProvider;
-                        var snapshot = results.ToList();
+                        var snapshot = results.Where(UsageCoordinator.Instance.IsResultCurrent).ToList();
                         _ = Task.Run(() =>
                         {
                             var merged = BuildDashboardResults(current, snapshot);
@@ -224,7 +225,7 @@ namespace TaskbarQuota.ViewModels
                 if (!ct.IsCancellationRequested && ReferenceEquals(_loadCts, cts))
                 {
                     var finalActive = UsageCoordinator.Instance.ActiveProvider;
-                    var finalResults = results.ToList();
+                    var finalResults = results.Where(UsageCoordinator.Instance.IsResultCurrent).ToList();
                     var completed = await Task.Run(() =>
                     {
                         var merged = BuildDashboardResults(finalActive, finalResults);
@@ -626,6 +627,15 @@ namespace TaskbarQuota.ViewModels
               .Append('|').Append(window.ResetAt);
         }
 
+        private void OnGeminiWebContextChanged(object? sender, EventArgs e)
+            => _dispatcher.TryEnqueue(() =>
+            {
+                _loadCts?.Cancel();
+                _loadCts?.Dispose();
+                _loadCts = null;
+                _lastResults = _lastResults.Where(r => r.Id != ProviderId.Gemini).ToList();
+            });
+
         public void Dispose()
         {
             WidgetSettingsService.PercentageModeChanged -= OnPercentageModeChanged;
@@ -634,6 +644,7 @@ namespace TaskbarQuota.ViewModels
             WidgetSettingsService.DashboardCompositionChanged -= OnDashboardCompositionChanged;
             UsageCoordinator.Instance.StateChanged -= OnCoordinatorStateChanged;
             UsageCoordinator.Instance.ActiveProviderChanged -= OnActiveProviderChanged;
+            Services.GeminiWebSettingsService.ContextChanged -= OnGeminiWebContextChanged;
             _loadCts?.Cancel();
             _loadCts?.Dispose();
         }
