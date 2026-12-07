@@ -203,6 +203,7 @@ public static class WidgetSettingsService
         ProviderId.ClinePass => "#B084F5",
         ProviderId.Zai => "#2D6BFF",
         ProviderId.Kimi => "#1783FF",
+        ProviderId.Gemini => "#4285F4",
         _ => null,
     };
 
@@ -870,6 +871,11 @@ public static class WidgetSettingsService
                 new(RowCredits, "Credits"),
                 new(RowResetCredits, "Reset credits"),
                 new(RowExtra, "Extra model rows"),
+            ],
+            ProviderId.Gemini =>
+            [
+                new(RowPrimary, "5-hour"),
+                new(RowSecondary, "Weekly"),
             ],
             _ =>
             [

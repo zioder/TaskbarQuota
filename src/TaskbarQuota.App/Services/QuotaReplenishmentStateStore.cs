@@ -67,6 +67,13 @@ internal sealed class QuotaReplenishmentStateStore
         return Save();
     }
 
+    public bool Remove(ProviderId provider)
+    {
+        if (!_providers.Remove(provider))
+            return true;
+        return Save();
+    }
+
     public bool Clear()
     {
         _providers.Clear();
@@ -274,6 +281,13 @@ internal sealed class QuotaReplenishmentCrossSessionTracker
         _lastSequences.Clear();
         if (clearPersisted)
             _store.Clear();
+    }
+
+    public void ResetProvider(ProviderId provider)
+    {
+        _evaluatedProviders.Remove(provider);
+        _lastSequences.Remove(provider);
+        _store.Remove(provider);
     }
 
     private IReadOnlyList<QuotaReplenishmentEvent> CompareWithPrevious(

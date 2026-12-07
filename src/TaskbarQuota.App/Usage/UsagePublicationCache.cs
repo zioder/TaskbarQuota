@@ -14,8 +14,10 @@ internal sealed class UsagePublicationCache
 
     private readonly record struct UsageFingerprint(
         bool Ok,
+        bool HasPrimaryWindow,
         double PrimaryPercent,
         double? SecondaryPercent,
+        string? AccountKey,
         string? Error,
         bool Pending,
         bool Stale,
@@ -43,14 +45,24 @@ internal sealed class UsagePublicationCache
             _last[result.Id] = Fingerprint(result);
     }
 
+    internal void Invalidate(ProviderId id)
+    {
+        lock (_gate)
+            _last.Remove(id);
+    }
+
     private static UsageFingerprint Fingerprint(UsageResult result)
     {
+        bool hasPrimary = result.Fetch?.Usage.HasPrimaryWindow ?? true;
         double primary = result.Fetch?.Usage.Primary.UsedPercent ?? -1;
         double? secondary = result.Fetch?.Usage.Secondary?.UsedPercent;
+        string? accountKey = result.Fetch?.Usage.AccountKey;
         return new(
             result.Ok,
+            hasPrimary,
             primary,
             secondary,
+            accountKey,
             result.Error,
             result.IsPending,
             result.IsStale,

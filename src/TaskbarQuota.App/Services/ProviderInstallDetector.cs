@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using TaskbarQuota.Services;
 using TaskbarQuota.Usage;
 using TaskbarQuota.Usage.Providers;
 
@@ -66,6 +67,8 @@ internal static class ProviderInstallDetector
             || !string.IsNullOrWhiteSpace(CredentialStore.Instance.For(ProviderId.OpenCode).CookieHeader),
         ProviderId.OpenCodeGo => IsCliAvailable("opencode") || HasOpenCodeGoKey(),
         ProviderId.Cline or ProviderId.ClinePass => IsCliAvailable("cline") || File.Exists(ClineProvidersPath()),
+        // Gemini Web never reads browser cookies until the user explicitly authorizes Firefox access and chooses a profile.
+        ProviderId.Gemini => GeminiWebSettingsService.IsConfiguredAndAuthorized,
         _ => true,
     };
 
@@ -88,6 +91,7 @@ internal static class ProviderInstallDetector
             || HasCachedCli("opencode"),
         ProviderId.OpenCodeGo => HasOpenCodeGoKey() || HasCachedCli("opencode"),
         ProviderId.Cline or ProviderId.ClinePass => File.Exists(ClineProvidersPath()) || HasCachedCli("cline"),
+        ProviderId.Gemini => GeminiWebSettingsService.IsConfiguredAndAuthorized,
         _ => true,
     };
 
@@ -118,6 +122,7 @@ internal static class ProviderInstallDetector
         ProviderId.OpenCode => "Sign in at opencode.ai or paste cookies via Fix.",
         ProviderId.OpenCodeGo => "Sign in to OpenCode Go or set OPENCODE_API_KEY.",
         ProviderId.Cline or ProviderId.ClinePass => "Install the Cline CLI (npm i -g cline) and sign in.",
+        ProviderId.Gemini => "Authorize Firefox session access and select a profile for Gemini in Settings.",
         _ => "Set up this provider to see usage here.",
     };
 

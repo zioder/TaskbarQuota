@@ -131,7 +131,7 @@ internal sealed class QuotaReplenishmentTracker
             return Array.Empty<QuotaReplenishmentEvent>();
         }
 
-        var identity = NormalizeIdentity(usage.Email);
+        var identity = NormalizeIdentity(usage.Email) ?? NormalizeIdentity(usage.AccountKey);
         var hadKnownIdentity = _providerIdentities.TryGetValue(result.Id, out var previousIdentity);
         if (hasPreviousLiveObservation && !hadKnownIdentity && identity is not null)
         {
@@ -248,7 +248,7 @@ internal sealed class QuotaReplenishmentTracker
         _providerIdentities.Clear();
     }
 
-    private void ResetProvider(ProviderId provider, string reason)
+    internal void ResetProvider(ProviderId provider, string reason)
     {
         foreach (var entry in _windows
                      .Where(entry => entry.Key.Provider == provider)

@@ -73,6 +73,7 @@ namespace TaskbarQuota.Usage
             ProviderId.ClinePass => ["Cline Pass ", "ClinePass ", "Cline "],
             ProviderId.Zai => ["Z.ai "],
             ProviderId.Kimi => ["Kimi "],
+            ProviderId.Gemini => ["Gemini ", "Google AI "],
             _ => Array.Empty<string>(),
         };
     }

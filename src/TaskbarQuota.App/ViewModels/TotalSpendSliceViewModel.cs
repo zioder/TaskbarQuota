@@ -59,6 +59,7 @@ namespace TaskbarQuota.ViewModels
             ProviderId.ClinePass => Color.FromArgb(255, 241, 138, 84),
             ProviderId.Zai => Color.FromArgb(255, 45, 212, 191),
             ProviderId.Kimi => Color.FromArgb(255, 47, 84, 235),
+            ProviderId.Gemini => Color.FromArgb(255, 66, 133, 244),
             _ => Color.FromArgb(255, 128, 128, 128),
         };
     }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using TaskbarQuota.Diagnostics;
+using TaskbarQuota.Services;
 using TaskbarQuota.Usage.Providers;
 
 namespace TaskbarQuota.Usage
@@ -18,6 +19,8 @@ namespace TaskbarQuota.Usage
         private readonly Dictionary<ProviderId, IUsageProvider> _providers = new();
         private readonly Dictionary<ProviderId, CacheEntry> _cache = new();
         private readonly Dictionary<ProviderId, UsageResult> _lastSuccessfulLiveResults = new();
+        private readonly Dictionary<ProviderId, long> _generations = new();
+        private readonly Dictionary<ProviderId, long> _lastCompletedSequences = new();
         private readonly object _lock = new();
         private readonly string? _snapshotDirectory;
         private readonly Action<UsageResult>? _fetchObserver;
@@ -56,12 +59,19 @@ namespace TaskbarQuota.Usage
             Register(new ClinePassProvider());
             Register(new ZaiProvider());
             Register(new KimiProvider());
+            Register(new GeminiWebProvider());
 
             // Rehydrate the previous session's values so the widget can paint real numbers at boot
             // instead of a placeholder while the first fetch runs (issue #21).
             if (_snapshotDirectory is { } directory)
+            {
                 foreach (var (id, result) in UsageSnapshotStore.Load(directory, Get))
+                {
+                    if (!CanRestorePersistedSnapshot(id, result))
+                        continue;
                     _lastSuccessfulLiveResults[id] = result;
+                }
+            }
         }
 
         public void Register(IUsageProvider provider) => _providers[provider.Id] = provider;
@@ -90,6 +100,62 @@ namespace TaskbarQuota.Usage
             return false;
         }
 
+        /// <summary>
+        /// Advances the provider's generation counter and clears cached/persisted snapshots so an
+        /// account/profile switch or revoked authorization never reuses stale data or lets an
+        /// in-flight request overwrite newer state.
+        /// </summary>
+        public void InvalidateProvider(ProviderId id)
+        {
+            Dictionary<ProviderId, UsageResult>? toPersist = null;
+            lock (_lock)
+            {
+                _generations[id] = GetGenerationUnlocked(id) + 1;
+                _lastCompletedSequences.Remove(id);
+                _cache.Remove(id);
+                bool removedLive = _lastSuccessfulLiveResults.Remove(id);
+                if (removedLive && _snapshotDirectory is not null)
+                    toPersist = new Dictionary<ProviderId, UsageResult>(_lastSuccessfulLiveResults);
+            }
+
+            if (toPersist is not null && _snapshotDirectory is { } directory)
+                QueueSnapshotSave(directory, toPersist);
+        }
+
+        private long GetGeneration(ProviderId id)
+        {
+            lock (_lock)
+                return GetGenerationUnlocked(id);
+        }
+
+        private long GetGenerationUnlocked(ProviderId id)
+            => _generations.TryGetValue(id, out var generation) ? generation : 0;
+
+        private bool IsSupersededFetch(ProviderId id, long startGeneration, long observationSequence)
+        {
+            lock (_lock)
+            {
+                if (GetGenerationUnlocked(id) != startGeneration)
+                    return true;
+                return _lastCompletedSequences.TryGetValue(id, out var completed)
+                    && observationSequence < completed;
+            }
+        }
+
+        private static bool CanRestorePersistedSnapshot(ProviderId id, UsageResult result)
+        {
+            if (id != ProviderId.Gemini)
+                return true;
+
+            if (!GeminiWebSettingsService.IsConfiguredAndAuthorized)
+                return false;
+
+            var currentKey = GeminiWebSettingsService.CurrentAccountKey;
+            var snapshotKey = result.Fetch?.Usage.AccountKey;
+            return !string.IsNullOrEmpty(currentKey)
+                && string.Equals(snapshotKey, currentKey, StringComparison.Ordinal);
+        }
+
         // Callers include UI-thread timers, and the cache-hit path can parse session history for seconds.
         public Task<UsageResult> FetchAsync(ProviderId id, bool force = false, CancellationToken ct = default)
             => Task.Run(() => FetchCoreAsync(id, force, ct), CancellationToken.None);
@@ -100,8 +166,10 @@ namespace TaskbarQuota.Usage
                 return UsageResult.Failure(id, "Provider not available yet.");
 
             UsageResult? cachedResult = null;
+            long startGeneration;
             lock (_lock)
             {
+                startGeneration = GetGenerationUnlocked(id);
                 if (!force && TryGetValidEntry(id, out var cached))
                     cachedResult = cached.Result.AsMemoryCache();
             }
@@ -112,7 +180,10 @@ namespace TaskbarQuota.Usage
             var observationSequence = Interlocked.Increment(ref _nextObservationSequence);
             try
             {
-                var fetch = await FetchProviderAsync(provider, ct).ConfigureAwait(false);
+                var fetch = await FetchProviderAsync(provider, startGeneration, ct).ConfigureAwait(false);
+                if (IsSupersededFetch(id, startGeneration, observationSequence))
+                    return UsageResult.Superseded(id, provider);
+
                 if (fetch.Usage.UsageHistory is null && UsageHistoryService.TryLoad(id, out var history))
                     fetch.Usage.UsageHistory = history;
                 var observedAt = DateTimeOffset.Now;
@@ -125,8 +196,8 @@ namespace TaskbarQuota.Usage
                     // carried over from a snapshot restored at startup.
                     lastSuccess = lastSuccess.AsFresh()
                         .AsLiveObservation(observationSequence, observedAt);
-                    Store(id, lastSuccess, FetchCachePolicy.TtlForSuccess());
-                    StoreLastSuccessfulLiveResult(id, lastSuccess);
+                    if (!TryStoreForGeneration(id, startGeneration, observationSequence, lastSuccess, FetchCachePolicy.TtlForSuccess(), persistAsLastSuccess: true))
+                        return UsageResult.Superseded(id, provider);
                     return lastSuccess;
                 }
 
@@ -134,54 +205,71 @@ namespace TaskbarQuota.Usage
                 {
                     lastSuccess = lastSuccess.AsFresh()
                         .AsLiveObservation(observationSequence, observedAt);
-                    Store(id, lastSuccess, FetchCachePolicy.TtlForSuccess());
-                    StoreLastSuccessfulLiveResult(id, lastSuccess);
+                    if (!TryStoreForGeneration(id, startGeneration, observationSequence, lastSuccess, FetchCachePolicy.TtlForSuccess(), persistAsLastSuccess: true))
+                        return UsageResult.Superseded(id, provider);
                     return lastSuccess;
                 }
 
-                Store(id, result, FetchCachePolicy.TtlForSuccess());
-                StoreLastSuccessfulLiveResult(id, result);
+                if (!TryStoreForGeneration(id, startGeneration, observationSequence, result, FetchCachePolicy.TtlForSuccess(), persistAsLastSuccess: true))
+                    return UsageResult.Superseded(id, provider);
                 return result;
             }
             catch (ProviderException pe)
             {
-                if (ShouldReuseLastSuccessfulResult(pe.Kind) && TryGetLastSuccessfulLiveResult(id, out var lastSuccess))
+                if (IsSupersededFetch(id, startGeneration, observationSequence))
+                    return UsageResult.Superseded(id, provider);
+
+                if (ShouldReuseLastSuccessfulResult(pe.Kind)
+                    && TryGetLastSuccessfulLiveResult(id, out var lastSuccess)
+                    && CanReuseLastSuccessForCurrentContext(id, lastSuccess))
                 {
                     var fallback = lastSuccess.AsFailureFallback(observationSequence, DateTimeOffset.Now);
-                    Store(id, fallback, FetchCachePolicy.TtlForFailure(pe.Kind));
+                    if (!TryStoreForGeneration(id, startGeneration, observationSequence, fallback, FetchCachePolicy.TtlForFailure(pe.Kind), persistAsLastSuccess: false))
+                        return UsageResult.Superseded(id, provider);
                     return fallback;
                 }
 
                 if (pe.Kind is not ProviderErrorKind.AuthRequired and not ProviderErrorKind.NotInstalled
                     && TryCreateLocalHistoryResult(id, provider, out var localResult))
                 {
-                    Store(id, localResult, FetchCachePolicy.TtlForFailure(pe.Kind));
+                    if (!TryStoreForGeneration(id, startGeneration, observationSequence, localResult, FetchCachePolicy.TtlForFailure(pe.Kind), persistAsLastSuccess: false))
+                        return UsageResult.Superseded(id, provider);
                     return localResult;
                 }
 
                 var result = UsageResult.Failure(id, pe.Message, provider, pe.Kind);
-                Store(id, result, FetchCachePolicy.TtlForFailure(pe.Kind));
+                if (!TryStoreForGeneration(id, startGeneration, observationSequence, result, FetchCachePolicy.TtlForFailure(pe.Kind), persistAsLastSuccess: false))
+                    return UsageResult.Superseded(id, provider);
                 return result;
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
                 throw;
             }
+            catch (OperationCanceledException) when (IsSupersededFetch(id, startGeneration, observationSequence))
+            {
+                return UsageResult.Superseded(id, provider);
+            }
             catch (Exception ex)
             {
+                if (IsSupersededFetch(id, startGeneration, observationSequence))
+                    return UsageResult.Superseded(id, provider);
+
                 if (TryCreateLocalHistoryResult(id, provider, out var localResult))
                 {
-                    Store(id, localResult, FetchCachePolicy.TtlForFailure(null));
+                    if (!TryStoreForGeneration(id, startGeneration, observationSequence, localResult, FetchCachePolicy.TtlForFailure(null), persistAsLastSuccess: false))
+                        return UsageResult.Superseded(id, provider);
                     return localResult;
                 }
 
                 var result = UsageResult.Failure(id, ex.Message, provider);
-                Store(id, result, FetchCachePolicy.TtlForFailure(null));
+                if (!TryStoreForGeneration(id, startGeneration, observationSequence, result, FetchCachePolicy.TtlForFailure(null), persistAsLastSuccess: false))
+                    return UsageResult.Superseded(id, provider);
                 return result;
             }
         }
 
-        private async Task<ProviderFetchResult> FetchProviderAsync(IUsageProvider provider, CancellationToken ct)
+        private async Task<ProviderFetchResult> FetchProviderAsync(IUsageProvider provider, long startGeneration, CancellationToken ct)
         {
             ProviderFetchResult fetch;
             try
@@ -192,21 +280,87 @@ namespace TaskbarQuota.Usage
             {
                 throw;
             }
+            catch (OperationCanceledException) when (GetGeneration(provider.Id) != startGeneration)
+            {
+                throw;
+            }
             catch (ProviderException ex)
             {
-                NotifyFetchObserver(UsageResult.Failure(provider.Id, ex.Message, provider, ex.Kind));
+                if (GetGeneration(provider.Id) == startGeneration)
+                    NotifyFetchObserver(UsageResult.Failure(provider.Id, ex.Message, provider, ex.Kind));
                 throw;
             }
             catch (Exception ex)
             {
-                NotifyFetchObserver(UsageResult.Failure(provider.Id, ex.Message, provider));
+                if (GetGeneration(provider.Id) == startGeneration)
+                    NotifyFetchObserver(UsageResult.Failure(provider.Id, ex.Message, provider));
                 throw;
             }
 
             // Report the provider's actual outcome, before history/cache fallbacks can look successful.
             // Cache hits and restored snapshots never enter this method.
-            NotifyFetchObserver(UsageResult.Success(provider.Id, provider, fetch));
+            if (GetGeneration(provider.Id) == startGeneration)
+                NotifyFetchObserver(UsageResult.Success(provider.Id, provider, fetch));
             return fetch;
+        }
+
+        private bool TryStoreForGeneration(
+            ProviderId id,
+            long startGeneration,
+            long observationSequence,
+            UsageResult result,
+            TimeSpan ttl,
+            bool persistAsLastSuccess)
+        {
+            Dictionary<ProviderId, UsageResult>? toPersist = null;
+            lock (_lock)
+            {
+                if (GetGenerationUnlocked(id) != startGeneration)
+                    return false;
+                if (_lastCompletedSequences.TryGetValue(id, out var completed) && observationSequence < completed)
+                    return false;
+
+                _lastCompletedSequences[id] = observationSequence;
+                _cache[id] = new CacheEntry(DateTimeOffset.Now, result, ttl);
+
+                if (persistAsLastSuccess)
+                {
+                    if (_snapshotDirectory is null)
+                    {
+                        _lastSuccessfulLiveResults[id] = result;
+                    }
+                    else if (_lastSuccessfulLiveResults.TryGetValue(id, out var existing)
+                        && SameUsage(existing, result)
+                        && existing.Fetch is { } existingFetch
+                        && DateTimeOffset.Now - existingFetch.FetchedAt < SnapshotRefreshInterval)
+                    {
+                        _lastSuccessfulLiveResults[id] = result;
+                    }
+                    else
+                    {
+                        _lastSuccessfulLiveResults[id] = result;
+                        toPersist = new Dictionary<ProviderId, UsageResult>(_lastSuccessfulLiveResults);
+                    }
+                }
+            }
+
+            if (toPersist is not null && _snapshotDirectory is { } directory)
+                QueueSnapshotSave(directory, toPersist);
+
+            return true;
+        }
+
+        private static bool CanReuseLastSuccessForCurrentContext(ProviderId id, UsageResult lastSuccess)
+        {
+            if (id != ProviderId.Gemini)
+                return true;
+
+            if (!GeminiWebSettingsService.IsConfiguredAndAuthorized)
+                return false;
+
+            var currentKey = GeminiWebSettingsService.CurrentAccountKey;
+            return !string.IsNullOrEmpty(currentKey)
+                && string.Equals(lastSuccess.Fetch?.Usage.AccountKey, currentKey, StringComparison.Ordinal);
         }
 
         private void NotifyFetchObserver(UsageResult result)
@@ -217,50 +371,6 @@ namespace TaskbarQuota.Usage
                 // Discovery is best effort; an observer must not change the usage result or retry a fetch.
                 Log.Warning(ex, "Provider fetch observer failed");
             }
-        }
-
-        private void Store(ProviderId id, UsageResult result, TimeSpan ttl)
-        {
-            lock (_lock)
-            {
-                _cache[id] = new CacheEntry(DateTimeOffset.Now, result, ttl);
-            }
-        }
-
-        private void StoreLastSuccessfulLiveResult(ProviderId id, UsageResult result)
-        {
-            Dictionary<ProviderId, UsageResult> toPersist;
-            lock (_lock)
-            {
-                if (_snapshotDirectory is null)
-                {
-                    _lastSuccessfulLiveResults[id] = result;
-                    return;
-                }
-
-                // Unchanged usage re-stores an equivalent value every poll, so skip the disk write for
-                // those — but re-persist periodically anyway, because each write refreshes the SavedAt
-                // stamp that UsageSnapshotStore expiry reads. Skipping forever would let a continuously
-                // confirmed entry age past MaxRestoreAge and be discarded on the next boot. The older
-                // instance stays as the comparison baseline: its age is what triggers the next rewrite.
-                if (_lastSuccessfulLiveResults.TryGetValue(id, out var existing)
-                    && SameUsage(existing, result)
-                    && existing.Fetch is { } existingFetch
-                    && DateTimeOffset.Now - existingFetch.FetchedAt < SnapshotRefreshInterval)
-                {
-                    _lastSuccessfulLiveResults[id] = result;
-                    return;
-                }
-
-                _lastSuccessfulLiveResults[id] = result;
-                toPersist = new Dictionary<ProviderId, UsageResult>(_lastSuccessfulLiveResults);
-            }
-
-            // Off the fetch path: persistence is best-effort and must never delay a usage update. Writes
-            // are serialized because Save stages through a single shared temp path — two providers
-            // persisting concurrently would otherwise interleave the write/move and could leave a
-            // truncated file or let an older snapshot land on top of a newer one.
-            QueueSnapshotSave(_snapshotDirectory, toPersist);
         }
 
         /// <summary>
@@ -342,12 +452,14 @@ namespace TaskbarQuota.Usage
 
         private static bool SameSnapshot(UsageSnapshot left, UsageSnapshot right)
         {
-            if (!SameWindow(left.Primary, right.Primary)
+            if (left.HasPrimaryWindow != right.HasPrimaryWindow
+                || !SameWindow(left.Primary, right.Primary)
                 || !SameWindow(left.Secondary, right.Secondary)
                 || !SameWindow(left.ModelSpecific, right.ModelSpecific)
                 || !SameWindow(left.Monthly, right.Monthly)
                 || left.LoginMethod != right.LoginMethod
                 || left.Email != right.Email
+                || left.AccountKey != right.AccountKey
                 || !SameHistory(left.UsageHistory, right.UsageHistory)
                 || !SameCost(left.Cost, right.Cost)
                 || !SameAdditional(left.AdditionalUsage, right.AdditionalUsage)
@@ -562,6 +674,8 @@ namespace TaskbarQuota.Usage
         /// no live fetch has confirmed yet. The widget renders these dimmed with an "as of" tooltip.
         /// </summary>
         public bool IsStale { get; private init; }
+        /// <summary>True when a fetch completed after the provider's account/context generation changed and must be ignored.</summary>
+        internal bool IsSuperseded { get; private init; }
         internal UsageObservationOrigin ObservationOrigin { get; private init; }
         internal long ObservationSequence { get; private init; }
         internal DateTimeOffset? ObservedAt { get; private init; }
@@ -577,6 +691,9 @@ namespace TaskbarQuota.Usage
         public static UsageResult Pending(ProviderId id, IUsageProvider provider, string message)
             => new() { Id = id, Provider = provider, Error = message, IsPending = true };
 
+        internal static UsageResult Superseded(ProviderId id, IUsageProvider? provider = null)
+            => new() { Id = id, Provider = provider, IsSuperseded = true };
+
         public UsageResult WithSource(ProviderSource? source)
             => new()
             {
@@ -587,6 +704,7 @@ namespace TaskbarQuota.Usage
                 ErrorKind = ErrorKind,
                 IsPending = IsPending,
                 IsStale = IsStale,
+                IsSuperseded = IsSuperseded,
                 ObservationOrigin = ObservationOrigin,
                 ObservationSequence = ObservationSequence,
                 ObservedAt = ObservedAt,
@@ -640,6 +758,7 @@ namespace TaskbarQuota.Usage
                 ErrorKind = ErrorKind,
                 IsPending = IsPending,
                 IsStale = isStale,
+                IsSuperseded = IsSuperseded,
                 ObservationOrigin = origin,
                 ObservationSequence = sequence,
                 ObservedAt = observedAt,

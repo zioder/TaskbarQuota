@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using TaskbarQuota.ActiveApp;
 using TaskbarQuota.Interop;
+using TaskbarQuota.Services;
 using TaskbarQuota.Usage;
 
 namespace TaskbarQuota
@@ -18,6 +19,51 @@ namespace TaskbarQuota
     public sealed class UsageCoordinator
     {
         public static UsageCoordinator Instance { get; } = new();
+
+        private UsageCoordinator()
+        {
+            GeminiWebSettingsService.ContextChanged += OnGeminiWebContextChanged;
+        }
+
+        /// <summary>
+        /// Clears cached snapshots, publication dedupe state, and alert/replenishment baselines for a
+        /// provider (for example when switching accounts, revoking authorization, or disabling it).
+        /// </summary>
+        public void InvalidateProvider(ProviderId id)
+        {
+            _service.InvalidateProvider(id);
+            _publications.Invalidate(id);
+            QuotaAlertService.Instance.ResetProvider(id);
+            if (LastState?.Id == id)
+                LastState = null;
+        }
+
+        private void OnGeminiWebContextChanged(object? sender, EventArgs e)
+        {
+            InvalidateProvider(ProviderId.Gemini);
+
+            if (ProviderDiscoveryService.IsExplicitlyDisabled(ProviderId.Gemini))
+                return;
+
+            var provider = _service.Get(ProviderId.Gemini);
+            if (provider is null)
+                return;
+
+            if (!GeminiWebSettingsService.IsConfiguredAndAuthorized)
+            {
+                PublishState(
+                    UsageResult.Failure(
+                        ProviderId.Gemini,
+                        "Firefox session access for Gemini is not authorized. Enable it in Settings.",
+                        provider,
+                        ProviderErrorKind.AuthRequired),
+                    force: true);
+                return;
+            }
+
+            PublishState(UsageResult.Pending(ProviderId.Gemini, provider, "Loading..."), force: true);
+            _ = RefreshWidgetProviderAsync(ProviderId.Gemini);
+        }
 
         private readonly ActiveAppDetector _detector = new();
         private readonly UsagePublicationCache _publications = new();
@@ -964,6 +1010,8 @@ namespace TaskbarQuota
             try
             {
                 var result = (await _service.FetchAsync(id).ConfigureAwait(false)).WithSource(SourceFor(id));
+                if (result.IsSuperseded || ProviderDiscoveryService.IsExplicitlyDisabled(id))
+                    return;
                 PublishState(result);
             }
             catch (Exception ex)
@@ -1005,6 +1053,8 @@ namespace TaskbarQuota
                 var completed = await Task.WhenAny(tasks).ConfigureAwait(false);
                 tasks.Remove(completed);
                 var result = await completed.ConfigureAwait(false);
+                if (result.IsSuperseded || ProviderDiscoveryService.IsExplicitlyDisabled(result.Id))
+                    continue;
                 onResult(result.WithSource(SourceFor(result.Id)));
             }
         }
@@ -1197,6 +1247,8 @@ namespace TaskbarQuota
                 if (!ProviderDiscoveryService.IsExplicitlyDisabled(target))
                 {
                     var result = await _service.FetchAsync(target, force).ConfigureAwait(false);
+                    if (result.IsSuperseded || ProviderDiscoveryService.IsExplicitlyDisabled(target))
+                        return;
                     result = result.WithSource(SourceFor(target));
 
                     // The active provider may have changed while we awaited the network; if so, drop this
@@ -1246,6 +1298,9 @@ namespace TaskbarQuota
 
         private void PublishState(UsageResult result, bool force = false)
         {
+            if (result.IsSuperseded)
+                return;
+
             lock (_publishGate)
             {
                 if (!_publications.ShouldPublish(result, force))

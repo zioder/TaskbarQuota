@@ -27,6 +27,13 @@ namespace TaskbarQuota.Browser
         private sealed record Browser(string Name, string UserDataDir);
         private sealed record FirefoxBrowser(string Name, string ProfilesDir);
 
+        /// <summary>Non-secret metadata for a discovered Firefox profile directory.</summary>
+        internal sealed record FirefoxProfileInfo(
+            string Id,
+            string DisplayName,
+            string ProfilePath,
+            bool HasCookiesDb);
+
         /// <summary>
         /// Cookies collected from one browser profile. Keeping profiles separate is important:
         /// combining cookies from different browsers can create a request made from a stale or
@@ -279,6 +286,362 @@ namespace TaskbarQuota.Browser
             if (Directory.Exists(def)) yield return def;
             foreach (var dir in Directory.GetDirectories(userDataDir, "Profile *"))
                 yield return dir;
+        }
+
+        /// <summary>
+        /// Enumerates Windows Mozilla Firefox profiles from profiles.ini (handling IsRelative=0/1)
+        /// and the Profiles directory (covering Firefox 138+ profile groups and localized names),
+        /// excluding background task profiles. Does not read any cookie values.
+        /// </summary>
+        internal static IReadOnlyList<FirefoxProfileInfo> EnumerateFirefoxProfileInfos(string? firefoxRootOverride = null)
+        {
+            var firefoxRoot = string.IsNullOrWhiteSpace(firefoxRootOverride)
+                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Mozilla", "Firefox")
+                : firefoxRootOverride;
+            if (!Directory.Exists(firefoxRoot))
+                return Array.Empty<FirefoxProfileInfo>();
+
+            var seenPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var discovered = new List<(string FullPath, string? IniName, bool IsDefault)>();
+
+            var profilesIni = Path.Combine(firefoxRoot, "profiles.ini");
+            if (File.Exists(profilesIni))
+            {
+                try
+                {
+                    foreach (var entry in ParseFirefoxProfilesIni(firefoxRoot, File.ReadAllLines(profilesIni)))
+                    {
+                        if (!Directory.Exists(entry.FullPath) || IsBackgroundTaskProfile(entry.FullPath, entry.Name))
+                            continue;
+                        if (seenPaths.Add(entry.FullPath))
+                            discovered.Add((entry.FullPath, entry.Name, entry.IsDefault));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Debug($"Firefox profiles.ini parse failed: {ex.Message}");
+                }
+            }
+
+            var profilesRoot = Path.Combine(firefoxRoot, "Profiles");
+            if (Directory.Exists(profilesRoot))
+            {
+                try
+                {
+                    foreach (var dir in Directory.GetDirectories(profilesRoot).OrderBy(d => d, StringComparer.OrdinalIgnoreCase))
+                    {
+                        var fullPath = Path.GetFullPath(dir);
+                        var folderName = Path.GetFileName(fullPath);
+                        if (IsBackgroundTaskProfile(fullPath, folderName))
+                            continue;
+                        if (seenPaths.Add(fullPath))
+                            discovered.Add((fullPath, null, false));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Debug($"Firefox Profiles directory scan failed: {ex.Message}");
+                }
+            }
+
+            var folderNameCounts = discovered
+                .GroupBy(item => Path.GetFileName(item.FullPath), StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.Count(), StringComparer.OrdinalIgnoreCase);
+
+            var profilesRootFull = Path.GetFullPath(profilesRoot).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                + Path.DirectorySeparatorChar;
+
+            var results = new List<FirefoxProfileInfo>(discovered.Count);
+            foreach (var (fullPath, iniName, _) in discovered)
+            {
+                var folderName = Path.GetFileName(fullPath);
+                bool underProfilesDir = fullPath.StartsWith(profilesRootFull, StringComparison.OrdinalIgnoreCase);
+                string id = underProfilesDir && folderNameCounts.TryGetValue(folderName, out var count) && count == 1
+                    ? folderName
+                    : fullPath;
+                string displayName = DeriveFirefoxProfileDisplayName(folderName, iniName, underProfilesDir, fullPath);
+                bool hasCookies = File.Exists(Path.Combine(fullPath, "cookies.sqlite"));
+                results.Add(new FirefoxProfileInfo(id, displayName, fullPath, hasCookies));
+            }
+
+            return results;
+        }
+
+        internal static FirefoxProfileInfo? FindFirefoxProfile(string? profileId, string? firefoxRootOverride = null)
+        {
+            if (string.IsNullOrWhiteSpace(profileId))
+                return null;
+
+            var target = profileId.Trim();
+            var profiles = EnumerateFirefoxProfileInfos(firefoxRootOverride);
+            foreach (var profile in profiles)
+            {
+                if (string.Equals(profile.Id, target, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(profile.ProfilePath, target, StringComparison.OrdinalIgnoreCase))
+                {
+                    return profile;
+                }
+            }
+
+            // Fallback match by folder name if unambiguous.
+            var byFolder = profiles
+                .Where(p => string.Equals(Path.GetFileName(p.ProfilePath), target, StringComparison.OrdinalIgnoreCase))
+                .ToArray();
+            return byFolder.Length == 1 ? byFolder[0] : null;
+        }
+
+        /// <summary>
+        /// Reads only default-container, unexpired Firefox cookies that a browser would actually send
+        /// to <paramref name="requestUri"/> per RFC 6265 host/path/secure matching. Opens cookies.sqlite
+        /// read-only without copying it to %TEMP%, and never logs cookie names or values.
+        /// </summary>
+        internal static IReadOnlyList<(string Name, string Value)> ReadFirefoxCookiesForRequestUrl(
+            string profilePath,
+            Uri requestUri,
+            DateTimeOffset? nowUtc = null)
+        {
+            if (string.IsNullOrWhiteSpace(profilePath) || requestUri is null)
+                return Array.Empty<(string Name, string Value)>();
+
+            var cookiesDb = Path.Combine(profilePath, "cookies.sqlite");
+            if (!File.Exists(cookiesDb))
+                return Array.Empty<(string Name, string Value)>();
+
+            var allowedHosts = AllowedCookieHostsForUri(requestUri);
+            if (allowedHosts.Count == 0)
+                return Array.Empty<(string Name, string Value)>();
+
+            var nowUnixSeconds = (nowUtc ?? DateTimeOffset.UtcNow).ToUnixTimeSeconds();
+            var requestPath = string.IsNullOrEmpty(requestUri.AbsolutePath) ? "/" : requestUri.AbsolutePath;
+            bool isHttps = string.Equals(requestUri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
+
+            for (int attempt = 0; attempt < 3; attempt++)
+            {
+                try
+                {
+                    using var conn = OpenReadOnlyConnection(cookiesDb);
+                    conn.Open();
+
+                    bool hasOriginAttributes = HasSqliteColumn(conn, "moz_cookies", "originAttributes");
+                    bool hasIsSecure = HasSqliteColumn(conn, "moz_cookies", "isSecure");
+
+                    using var cmd = conn.CreateCommand();
+                    var hostParams = new List<string>(allowedHosts.Count);
+                    for (int i = 0; i < allowedHosts.Count; i++)
+                    {
+                        var paramName = $"$h{i}";
+                        hostParams.Add(paramName);
+                        cmd.Parameters.AddWithValue(paramName, allowedHosts[i]);
+                    }
+
+                    var selectCols = "name, value, host, path, expiry"
+                        + (hasIsSecure ? ", isSecure" : ", 0")
+                        + (hasOriginAttributes ? ", originAttributes" : ", ''");
+                    var oaFilter = hasOriginAttributes
+                        ? " AND (originAttributes IS NULL OR originAttributes = '')"
+                        : string.Empty;
+
+                    cmd.CommandText =
+                        $"SELECT {selectCols} FROM moz_cookies " +
+                        $"WHERE lower(host) IN ({string.Join(", ", hostParams)}){oaFilter}";
+
+                    var matched = new List<((int HostExact, int HostLen, int PathLen) Specificity, string Name, string Value)>();
+                    var targetHost = requestUri.Host.TrimEnd('.').ToLowerInvariant();
+
+                    using var reader = cmd.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        if (reader.IsDBNull(0)) continue;
+                        string name = reader.GetString(0);
+                        if (string.IsNullOrEmpty(name)) continue;
+
+                        string value = reader.IsDBNull(1) ? string.Empty : reader.GetString(1);
+                        string host = reader.IsDBNull(2) ? string.Empty : reader.GetString(2);
+                        string cookiePath = reader.IsDBNull(3) ? "/" : (reader.GetString(3) is { Length: > 0 } p ? p : "/");
+                        long expiry = reader.IsDBNull(4) ? 0 : reader.GetInt64(4);
+                        bool cookieIsSecure = !reader.IsDBNull(5) && reader.GetInt64(5) != 0;
+
+                        if (cookieIsSecure && !isHttps)
+                            continue;
+
+                        if (expiry > 0)
+                        {
+                            long expirySec = expiry > 10_000_000_000L ? expiry / 1000L : expiry;
+                            if (expirySec <= nowUnixSeconds)
+                                continue;
+                        }
+
+                        if (!CookiePathMatches(cookiePath, requestPath))
+                            continue;
+
+                        var normalizedHost = host.Trim().TrimStart('.').TrimEnd('.').ToLowerInvariant();
+                        int hostExact = string.Equals(normalizedHost, targetHost, StringComparison.Ordinal) ? 1 : 0;
+                        matched.Add(((hostExact, normalizedHost.Length, cookiePath.Length), name, value));
+                    }
+
+                    // Apply less-specific cookies first so more-specific host/path cookies win on duplicate names.
+                    matched.Sort((a, b) => a.Specificity.CompareTo(b.Specificity));
+                    var jar = new Dictionary<string, string>(StringComparer.Ordinal);
+                    foreach (var item in matched)
+                        jar[item.Name] = item.Value;
+
+                    return jar.Select(kv => (kv.Key, kv.Value)).ToList();
+                }
+                catch (Exception ex) when (attempt < 2 && IsTransientSqliteLock(ex))
+                {
+                    System.Threading.Thread.Sleep(50 * (attempt + 1));
+                }
+                catch (Exception ex)
+                {
+                    Log.Debug($"Scoped Firefox cookie read failed: {ex.Message}");
+                    break;
+                }
+            }
+
+            return Array.Empty<(string Name, string Value)>();
+        }
+
+        internal static IReadOnlyList<string> AllowedCookieHostsForUri(Uri requestUri)
+        {
+            var host = requestUri.Host.Trim().TrimEnd('.').ToLowerInvariant();
+            if (string.IsNullOrEmpty(host))
+                return Array.Empty<string>();
+
+            var hosts = new List<string> { host, "." + host };
+            var labels = host.Split('.', StringSplitOptions.RemoveEmptyEntries);
+            // Include parent domains down to registrable two-label domain (e.g. google.com for gemini.google.com).
+            // Never include single-label TLDs (.com) and never include sibling subdomains (mail.google.com).
+            for (int start = 1; start <= labels.Length - 2; start++)
+            {
+                var parent = string.Join('.', labels, start, labels.Length - start);
+                hosts.Add(parent);
+                hosts.Add("." + parent);
+            }
+
+            return hosts.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        }
+
+        internal static bool CookiePathMatches(string cookiePath, string requestPath)
+        {
+            if (string.IsNullOrEmpty(cookiePath) || cookiePath == "/")
+                return true;
+            if (string.Equals(requestPath, cookiePath, StringComparison.Ordinal))
+                return true;
+            if (!requestPath.StartsWith(cookiePath, StringComparison.Ordinal))
+                return false;
+            return cookiePath.EndsWith('/') || requestPath[cookiePath.Length] == '/';
+        }
+
+        private static bool HasSqliteColumn(SqliteConnection conn, string table, string column)
+        {
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = $"PRAGMA table_info({table})";
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                if (!reader.IsDBNull(1) && string.Equals(reader.GetString(1), column, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        private static IEnumerable<(string FullPath, string? Name, bool IsDefault)> ParseFirefoxProfilesIni(
+            string firefoxRoot,
+            string[] lines)
+        {
+            string? section = null;
+            string? name = null;
+            string? path = null;
+            bool isRelative = true;
+            bool isDefault = false;
+
+            IEnumerable<(string FullPath, string? Name, bool IsDefault)> Flush()
+            {
+                if (section is not null
+                    && section.StartsWith("Profile", StringComparison.OrdinalIgnoreCase)
+                    && !string.IsNullOrWhiteSpace(path))
+                {
+                    var normalized = path.Trim().Replace('/', Path.DirectorySeparatorChar);
+                    string? resolved = null;
+                    try
+                    {
+                        resolved = isRelative
+                            ? Path.GetFullPath(Path.Combine(firefoxRoot, normalized))
+                            : Path.GetFullPath(normalized);
+                    }
+                    catch
+                    {
+                        resolved = null;
+                    }
+
+                    if (!string.IsNullOrEmpty(resolved))
+                        yield return (resolved, string.IsNullOrWhiteSpace(name) ? null : name.Trim(), isDefault);
+                }
+            }
+
+            foreach (var rawLine in lines)
+            {
+                var line = rawLine.Trim();
+                if (line.Length == 0 || line.StartsWith(';') || line.StartsWith('#'))
+                    continue;
+
+                if (line.StartsWith('[') && line.EndsWith(']'))
+                {
+                    foreach (var item in Flush())
+                        yield return item;
+
+                    section = line[1..^1].Trim();
+                    name = null;
+                    path = null;
+                    isRelative = true;
+                    isDefault = false;
+                    continue;
+                }
+
+                int eq = line.IndexOf('=');
+                if (eq <= 0)
+                    continue;
+
+                var key = line[..eq].Trim();
+                var value = line[(eq + 1)..].Trim();
+                if (key.Equals("Name", StringComparison.OrdinalIgnoreCase))
+                    name = value;
+                else if (key.Equals("Path", StringComparison.OrdinalIgnoreCase))
+                    path = value;
+                else if (key.Equals("IsRelative", StringComparison.OrdinalIgnoreCase))
+                    isRelative = !string.Equals(value, "0", StringComparison.Ordinal);
+                else if (key.Equals("Default", StringComparison.OrdinalIgnoreCase))
+                    isDefault = string.Equals(value, "1", StringComparison.Ordinal);
+            }
+
+            foreach (var item in Flush())
+                yield return item;
+        }
+
+        private static bool IsBackgroundTaskProfile(string fullPath, string? name)
+        {
+            var folder = Path.GetFileName(fullPath);
+            return folder.Contains("MozillaBackgroundTask-", StringComparison.OrdinalIgnoreCase)
+                || (name is not null && name.Contains("MozillaBackgroundTask-", StringComparison.OrdinalIgnoreCase));
+        }
+
+        private static string DeriveFirefoxProfileDisplayName(
+            string folderName,
+            string? iniName,
+            bool underProfilesDir,
+            string fullPath)
+        {
+            if (!string.IsNullOrWhiteSpace(iniName))
+                return underProfilesDir ? $"{iniName} ({folderName})" : $"{iniName} ({fullPath})";
+
+            int dot = folderName.IndexOf('.');
+            if (dot > 0 && dot < folderName.Length - 1)
+            {
+                var friendly = folderName[(dot + 1)..];
+                return $"{friendly} ({folderName})";
+            }
+
+            return underProfilesDir ? folderName : fullPath;
         }
 
         private static IEnumerable<string> EnumerateFirefoxProfiles(string profilesDir)

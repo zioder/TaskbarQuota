@@ -523,6 +523,7 @@ namespace TaskbarQuota.ViewModels
             ProviderId.ClinePass => "https://app.cline.bot/dashboard/subscription",
             ProviderId.Zai => "https://z.ai/manage-apikey/coding-plan/personal/my-plan",
             ProviderId.Kimi => "https://www.kimi.com/code/console",
+            ProviderId.Gemini => "https://gemini.google.com/usage",
             _ => string.Empty,
         };
 

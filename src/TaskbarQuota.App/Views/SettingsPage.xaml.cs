@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
+using TaskbarQuota.Browser;
 using TaskbarQuota.Diagnostics;
 using TaskbarQuota.Helpers;
 using TaskbarQuota.Services;
@@ -21,6 +22,7 @@ namespace TaskbarQuota.Views
         private bool _updatingStartupToggle;
         // Suppresses the Toggled handlers while a row's toggles are synced programmatically.
         private bool _suppressProviderToggleEvents;
+        private bool _suppressGeminiConfigEvents;
         private bool _suppressProviderMuteEvents;
         private bool _suppressTaskbarPlacementEvents;
         private bool _suppressSurfaceEvents;
@@ -166,7 +168,219 @@ namespace TaskbarQuota.Views
                 card.Content = content;
 
                 ProviderSettingsPanel.Children.Add(card);
+
+                if (item.Id == ProviderId.Gemini)
+                    ProviderSettingsPanel.Children.Add(BuildGeminiSessionExpander(item));
             }
+        }
+
+        private CommunityToolkit.WinUI.Controls.SettingsExpander BuildGeminiSessionExpander(ProviderSettingItemViewModel item)
+        {
+            var expander = new CommunityToolkit.WinUI.Controls.SettingsExpander
+            {
+                Header = "Gemini Firefox session",
+                Description = "Authorize reading gemini.google.com cookies in memory from a selected Firefox profile and Google login slot.",
+                Margin = new Thickness(0, 0, 0, 8),
+                IsExpanded = item.IsDashboardVisible || GeminiWebSettingsService.IsAuthorized,
+            };
+
+            var authToggle = new ToggleSwitch
+            {
+                IsOn = GeminiWebSettingsService.IsAuthorized,
+                OnContent = "Authorized",
+                OffContent = "Off",
+            };
+            AutomationProperties.SetName(authToggle, "Authorize Firefox session reuse for Gemini");
+            expander.Content = authToggle;
+
+            var profileCombo = new ComboBox
+            {
+                MinWidth = 240,
+                MaxWidth = 360,
+                PlaceholderText = "Select a Firefox profile",
+            };
+            AutomationProperties.SetName(profileCombo, "Gemini Firefox profile");
+
+            var rescanButton = new Button { Content = "Rescan" };
+            AutomationProperties.SetName(rescanButton, "Rescan Firefox profiles");
+
+            void PopulateProfiles()
+            {
+                _suppressGeminiConfigEvents = true;
+                try
+                {
+                    profileCombo.Items.Clear();
+                    var savedId = GeminiWebSettingsService.ProfileId;
+                    var profiles = CookieExtractor.EnumerateFirefoxProfileInfos();
+                    int selectedIndex = -1;
+
+                    foreach (var profile in profiles)
+                    {
+                        var label = profile.HasCookiesDb
+                            ? profile.DisplayName
+                            : $"{profile.DisplayName} (no cookies DB)";
+                        profileCombo.Items.Add(new ComboBoxItem { Content = label, Tag = profile.Id });
+                        if (!string.IsNullOrEmpty(savedId)
+                            && (string.Equals(profile.Id, savedId, System.StringComparison.OrdinalIgnoreCase)
+                                || string.Equals(profile.ProfilePath, savedId, System.StringComparison.OrdinalIgnoreCase)))
+                        {
+                            selectedIndex = profileCombo.Items.Count - 1;
+                        }
+                    }
+
+                    if (selectedIndex < 0 && !string.IsNullOrEmpty(savedId))
+                    {
+                        profileCombo.Items.Add(new ComboBoxItem
+                        {
+                            Content = $"{savedId} (not found)",
+                            Tag = savedId,
+                        });
+                        selectedIndex = profileCombo.Items.Count - 1;
+                    }
+
+                    if (profileCombo.Items.Count == 0)
+                    {
+                        profileCombo.PlaceholderText = "No Firefox profiles detected";
+                    }
+                    else
+                    {
+                        profileCombo.PlaceholderText = "Select a Firefox profile";
+                    }
+
+                    profileCombo.SelectedIndex = selectedIndex;
+                }
+                finally
+                {
+                    _suppressGeminiConfigEvents = false;
+                }
+            }
+
+            PopulateProfiles();
+
+            var profileRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+            profileRow.Children.Add(profileCombo);
+            profileRow.Children.Add(rescanButton);
+
+            var profileCard = new CommunityToolkit.WinUI.Controls.SettingsCard
+            {
+                Header = "Firefox profile",
+                Description = "Choose the Firefox profile signed in to gemini.google.com/usage.",
+                Content = profileRow,
+            };
+
+            var accountCombo = new ComboBox { MinWidth = 220 };
+            AutomationProperties.SetName(accountCombo, "Gemini Google account slot");
+            for (int slot = GeminiWebSettingsService.MinAccountIndex; slot <= GeminiWebSettingsService.MaxAccountIndex; slot++)
+            {
+                accountCombo.Items.Add(new ComboBoxItem
+                {
+                    Content = GeminiWebSettingsService.AccountSlotDisplayName(slot),
+                    Tag = slot,
+                });
+            }
+            accountCombo.SelectedIndex = System.Math.Clamp(
+                GeminiWebSettingsService.AccountIndex,
+                GeminiWebSettingsService.MinAccountIndex,
+                GeminiWebSettingsService.MaxAccountIndex);
+
+            var accountCard = new CommunityToolkit.WinUI.Controls.SettingsCard
+            {
+                Header = "Google account slot",
+                Description = "Maps to Firefox's Google web sign-in slot (/u/0 through /u/3), not a fixed user ID. TaskbarQuota never switches slots automatically.",
+                Content = accountCombo,
+            };
+
+            var resetStatus = new TextBlock
+            {
+                Opacity = 0.7,
+                VerticalAlignment = VerticalAlignment.Center,
+                Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"],
+                Visibility = Visibility.Collapsed,
+            };
+            var resetButton = new Button { Content = "Reset account state" };
+            AutomationProperties.SetName(resetButton, "Reset Gemini account state and clear cached baseline");
+
+            var resetRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+            resetRow.Children.Add(resetStatus);
+            resetRow.Children.Add(resetButton);
+
+            var resetCard = new CommunityToolkit.WinUI.Controls.SettingsCard
+            {
+                Header = "Reconfirm account state",
+                Description = "Clear cached Gemini snapshots and alert baselines after switching accounts inside Firefox. Cookies are never saved to disk.",
+                Content = resetRow,
+            };
+
+            void SyncGeminiStatusAndRow()
+            {
+                string status = ViewModel.RefreshProviderStatus(ProviderId.Gemini);
+                if (_providerRows.TryGetValue(ProviderId.Gemini, out var row) && row.Status is { } text)
+                    text.Text = status;
+                item.IsDashboardVisible = WidgetSettingsService.IsProviderDashboardVisible(ProviderId.Gemini);
+                item.IsWidgetVisible = WidgetSettingsService.IsProviderVisible(ProviderId.Gemini);
+                item.IsPinned = WidgetSettingsService.IsProviderPinned(ProviderId.Gemini);
+                RefreshProviderRow(item);
+            }
+
+            authToggle.Toggled += (_, _) =>
+            {
+                if (_isInitializing || _suppressGeminiConfigEvents)
+                    return;
+
+                bool authorized = authToggle.IsOn;
+                GeminiWebSettingsService.SetAuthorized(authorized);
+                if (authorized && GeminiWebSettingsService.IsConfiguredAndAuthorized && !item.IsDashboardVisible)
+                    ViewModel.ApplyDashboardVisibility(item, true);
+
+                resetStatus.Visibility = Visibility.Collapsed;
+                SyncGeminiStatusAndRow();
+            };
+
+            profileCombo.SelectionChanged += (_, _) =>
+            {
+                if (_isInitializing || _suppressGeminiConfigEvents)
+                    return;
+                if (profileCombo.SelectedItem is not ComboBoxItem { Tag: string selectedId })
+                    return;
+
+                GeminiWebSettingsService.SetProfileId(selectedId);
+                if (GeminiWebSettingsService.IsConfiguredAndAuthorized
+                    && !item.IsDashboardVisible
+                    && !ProviderDiscoveryService.IsExplicitlyDisabled(ProviderId.Gemini))
+                {
+                    ViewModel.ApplyDashboardVisibility(item, true);
+                }
+
+                resetStatus.Visibility = Visibility.Collapsed;
+                SyncGeminiStatusAndRow();
+            };
+
+            rescanButton.Click += (_, _) => PopulateProfiles();
+
+            accountCombo.SelectionChanged += (_, _) =>
+            {
+                if (_isInitializing || _suppressGeminiConfigEvents)
+                    return;
+                if (accountCombo.SelectedItem is not ComboBoxItem { Tag: int slot })
+                    return;
+
+                GeminiWebSettingsService.SetAccountIndex(slot);
+                resetStatus.Visibility = Visibility.Collapsed;
+                SyncGeminiStatusAndRow();
+            };
+
+            resetButton.Click += (_, _) =>
+            {
+                GeminiWebSettingsService.ResetAccountState();
+                resetStatus.Text = "State reset";
+                resetStatus.Visibility = Visibility.Visible;
+                SyncGeminiStatusAndRow();
+            };
+
+            expander.Items.Add(profileCard);
+            expander.Items.Add(accountCard);
+            expander.Items.Add(resetCard);
+            return expander;
         }
 
         private void RebuildMutedProviderSettings()

@@ -125,6 +125,7 @@ namespace TaskbarQuota.Usage
                 Monthly = ToWindow(stored.Monthly),
                 LoginMethod = stored.LoginMethod,
                 Email = stored.Email,
+                AccountKey = stored.AccountKey,
                 UsageDashboardUrl = stored.UsageDashboardUrl,
                 Cost = ToCost(stored.Cost),
                 Pricing = stored.Pricing is { } pricing
@@ -168,6 +169,7 @@ namespace TaskbarQuota.Usage
                 .ToList(),
             LoginMethod = usage.LoginMethod,
             Email = usage.Email,
+            AccountKey = usage.AccountKey,
             UsageDashboardUrl = usage.UsageDashboardUrl,
             Cost = usage.Cost is { } c
                 ? new StoredCost { Amount = c.Amount, Currency = c.Currency, Label = c.Label, Limit = c.Limit, ResetsAt = c.ResetsAt }
@@ -256,6 +258,7 @@ namespace TaskbarQuota.Usage
             public List<StoredNamedWindow>? ExtraRateWindows { get; set; }
             public string? LoginMethod { get; set; }
             public string? Email { get; set; }
+            public string? AccountKey { get; set; }
             public string? UsageDashboardUrl { get; set; }
             public StoredCost? Cost { get; set; }
             public StoredPricing? Pricing { get; set; }

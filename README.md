@@ -103,6 +103,7 @@ Notifications use the coordinator's existing provider refreshes. They work with 
 | Kimi | Session and weekly quota | Kimi Code OAuth or API key |
 | Grok | Credits and monthly window | Grok CLI session |
 | Devin | Daily and weekly quota, extra usage | Devin CLI or desktop session |
+| Gemini | 5-hour and weekly web windows | User-authorized Firefox session |
 
 TaskbarQuota reuses credentials already stored by supported tools when possible. If automatic detection fails, use **Fix** on the provider card to enter the required token or cookie manually.
 
@@ -122,6 +123,30 @@ Disable **Monitoring** in the activity flyout to stop local process and session 
 Modern Chromium browsers protect cookies with App-Bound Encryption, so TaskbarQuota may not be able to read an OpenCode session from recent versions of Chrome, Edge, or Brave. Firefox-based browsers are supported, or you can paste a copied OpenCode request into the provider's **Fix** dialog. TaskbarQuota accepts either a full cURL command or its `Cookie` header.
 
 Cookie headers are session credentials. Do not paste them into issues or public chat.
+
+## Gemini Web (Firefox)
+
+TaskbarQuota can monitor your **Gemini web app** 5-hour and weekly quotas from `gemini.google.com/usage` as an independent provider. Gemini Web quotas are separate from **Antigravity** and **Gemini CLI** and are never shared with or substituted by them.
+
+### Setup
+
+1. Sign in to `https://gemini.google.com/usage` in Firefox.
+2. Open **Settings → Providers → Gemini → Gemini Firefox session**.
+3. Turn on **Authorize Firefox session reuse**, choose your **Firefox profile**, and pick the **Google account slot** (`Default account (/u/0)` through `Account slot 3 (/u/3)`).
+4. Enable **Dashboard**, **Widget**, or **Pin** on the Gemini provider card as desired.
+
+### Authorization, privacy, and account slots
+
+- **Explicit opt-in**: TaskbarQuota never reads Firefox Google cookies until you explicitly authorize Firefox session access for Gemini. Revoking authorization or disabling the Gemini provider immediately stops fetching and clears cached snapshots and alert baselines.
+- **In-memory only**: Only unexpired, default-container cookies scoped to `gemini.google.com` / `.google.com` are read read-only from the selected Firefox profile's `cookies.sqlite` in memory. Cookies are never saved to `credentials.json`, logs, or snapshots, and HTTP redirects are never followed automatically.
+- **Account slots (`/u/0`–`/u/3`)**: Slots correspond to Firefox's Google web sign-in order rather than a stable Google user identity. TaskbarQuota never switches slots automatically. If you sign into a different Google account inside the same Firefox slot, click **Reset account state** to clear cached data and alert baselines.
+- **Google verification**: If Google requests browser verification (`/sorry`), open `gemini.google.com/usage` in Firefox, complete verification, and refresh TaskbarQuota.
+
+### Known limitations
+
+- Only Firefox-based profiles under `%APPDATA%\Mozilla\Firefox` are supported initially (Chromium App-Bound Encryption decryption and manual cookie input are not included).
+- Gemini Web relies on Google's internal web GraphQL `UsagePageQuery` endpoint, which may change without notice.
+- Firefox itself is not auto-detected as an active Gemini app because Firefox hosts many unrelated sites; pin Gemini in the taskbar if you want it always visible.
 
 ## Build from source
 
@@ -147,6 +172,8 @@ The app is a self-contained WinUI 3 build. It does not require a separate backen
 ## License
 
 TaskbarQuota is available under the [MIT License](LICENSE).
+
+The Gemini Web `UsagePageQuery` protocol and error classification are adapted from [CodexBar](https://github.com/steipete/CodexBar) (Copyright (c) 2026 Peter Steinberger, MIT License).
 
 ## Support
 

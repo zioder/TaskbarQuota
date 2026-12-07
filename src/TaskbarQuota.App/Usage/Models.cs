@@ -20,6 +20,7 @@ namespace TaskbarQuota.Usage
         ClinePass,
         Zai,
         Kimi,
+        Gemini,
     }
 
     /// <summary>A single rate-limit window (for example session or weekly), expressed as percent used.</summary>
@@ -212,6 +213,8 @@ namespace TaskbarQuota.Usage
         public List<NamedRateWindow> ExtraRateWindows { get; } = new();
         public string? LoginMethod { get; set; }
         public string? Email { get; set; }
+        /// <summary>Non-secret account context scope (e.g. browser profile + login slot) for cache and alert isolation when Email is absent.</summary>
+        public string? AccountKey { get; set; }
         public CostSnapshot? Cost { get; set; }
         public UsagePricingSnapshot? Pricing { get; set; }
         public AdditionalUsageSnapshot? AdditionalUsage { get; set; }

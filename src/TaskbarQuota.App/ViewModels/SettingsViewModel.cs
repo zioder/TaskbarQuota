@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using TaskbarQuota.Services;
 using TaskbarQuota.Usage;
 using TaskbarQuota.Usage.Providers;
 
@@ -122,11 +123,22 @@ namespace TaskbarQuota.ViewModels
         }
 
         internal static string GetProviderStatus(ProviderId id)
-            => ProviderDiscoveryService.IsConfigured(id)
+        {
+            if (id == ProviderId.Gemini)
+            {
+                if (!GeminiWebSettingsService.IsAuthorized)
+                    return "Firefox access off";
+                if (string.IsNullOrWhiteSpace(GeminiWebSettingsService.ProfileId))
+                    return "Select Firefox profile";
+                return "Configured";
+            }
+
+            return ProviderDiscoveryService.IsConfigured(id)
                 ? "Configured"
                 : ProviderDiscoveryService.IsProbed(id)
                     ? ProviderInstallDetector.IsInstalled(id) ? "Waiting for app" : "Not set up"
                     : "Unknown";
+        }
 
         public string RefreshProviderStatus(ProviderId id)
         {
@@ -140,9 +152,14 @@ namespace TaskbarQuota.ViewModels
         public void ApplyDashboardVisibility(ProviderSettingItemViewModel item, bool visible)
         {
             if (visible)
+            {
                 ProviderDiscoveryService.EnableProvider(item.Id);
+            }
             else
+            {
                 ProviderDiscoveryService.DisableProvider(item.Id);
+                UsageCoordinator.Instance.InvalidateProvider(item.Id);
+            }
 
             // Enable/DisableProvider also flips widget visibility (and a pin rides on that), so refresh
             // all three so the toggles reflect reality.

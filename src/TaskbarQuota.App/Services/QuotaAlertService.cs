@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Threading;
 using Microsoft.Windows.AppNotifications;
@@ -78,6 +80,9 @@ public sealed class QuotaAlertService
 
     internal void OnStateChanged(UsageResult result)
     {
+        if (result.IsSuperseded)
+            return;
+
         var settings = _settingsProvider();
         if (!settings.Enabled && !settings.ReplenishmentEnabled)
             return;
@@ -163,6 +168,18 @@ public sealed class QuotaAlertService
         }
     }
 
+    internal void ResetProvider(ProviderId provider, string reason = "account-changed")
+    {
+        lock (_lock)
+        {
+            _replenishmentTracker.ResetProvider(provider, reason);
+            _crossSessionTracker.ResetProvider(provider);
+            _state.ClearProvider(provider);
+            if (_state.HasUnsavedChanges)
+                _state.Save();
+        }
+    }
+
     private static string LogPercent(double value)
         => value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
 }
@@ -233,17 +250,18 @@ internal static class QuotaAlertEvaluator
         if (result.ObservationOrigin != UsageObservationOrigin.Live || settings.IsProviderMuted(result.Id))
             yield break;
 
+        var accountScope = string.IsNullOrWhiteSpace(usage.AccountKey) ? null : usage.AccountKey.Trim();
         foreach (var window in EnumerateWindows(usage))
         {
             var thresholds = OrderedThresholds(settings).ToArray();
             foreach (var threshold in thresholds.Where(t => window.Window.UsedPercent < t.Value))
-                state.Clear(QuotaAlertStateKey.For(result.Id, window.Id, threshold.Value, window.Window));
+                state.Clear(QuotaAlertStateKey.For(result.Id, window.Id, threshold.Value, window.Window, accountScope));
 
             var crossed = thresholds.FirstOrDefault(t => window.Window.UsedPercent >= t.Value);
             if (crossed == default)
                 continue;
 
-            var key = QuotaAlertStateKey.For(result.Id, window.Id, crossed.Value, window.Window);
+            var key = QuotaAlertStateKey.For(result.Id, window.Id, crossed.Value, window.Window, accountScope);
             if (suppressedWindowIds?.Contains(window.Id) == true)
             {
                 state.MarkAlerted(key, now);
@@ -337,6 +355,16 @@ internal sealed class QuotaAlertState
     {
         if (LastAlertedAt.Remove(key))
             HasUnsavedChanges = true;
+    }
+
+    public void ClearProvider(ProviderId provider)
+    {
+        var prefix = $"{provider}:";
+        var matching = LastAlertedAt.Keys
+            .Where(key => key.StartsWith(prefix, StringComparison.Ordinal))
+            .ToArray();
+        foreach (var key in matching)
+            Clear(key);
     }
 
     public void Save()
@@ -451,12 +479,16 @@ internal sealed record QuotaAlertNotification(string Title, string Body)
 
 internal static class QuotaAlertStateKey
 {
-    public static string For(ProviderId provider, string windowId, double threshold, RateWindow window)
+    public static string For(ProviderId provider, string windowId, double threshold, RateWindow window, string? accountScope = null)
     {
         var reset = window.ResetAt?.ToUnixTimeSeconds().ToString(System.Globalization.CultureInfo.InvariantCulture)
             ?? "no-reset";
 
-        return $"{provider}:{windowId}:{threshold:0}:{reset}";
+        if (string.IsNullOrWhiteSpace(accountScope))
+            return $"{provider}:{windowId}:{threshold:0}:{reset}";
+
+        var scopeHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(accountScope.Trim().ToUpperInvariant())))[..16];
+        return $"{provider}:{scopeHash}:{windowId}:{threshold:0}:{reset}";
     }
 
     public static string ForResetCreditExpiry(ProviderId provider, DateTimeOffset expiresAt)

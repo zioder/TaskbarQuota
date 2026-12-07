@@ -1,0 +1,52 @@
+[
+  {
+    "data": {
+      "viewer": {
+        "rpcs": {
+          "getUsageInfo": null,
+          "getUserStatus": {
+            "featureGates": [
+              "CAN_ENROLL_IN_AUREUS"
+            ]
+          }
+        }
+      }
+    },
+    "errors": [
+      {
+        "message": "The caller does not have permission",
+        "errorType": "DATA_FETCHING_EXCEPTION",
+        "path": [
+          "viewer",
+          "rpcs",
+          "getUsageInfo"
+        ],
+        "extensions": {
+          "status": {
+            "code": 7
+          }
+        }
+      },
+      {
+        "message": "Request is missing required authentication credential.",
+        "errorType": "DATA_FETCHING_EXCEPTION",
+        "path": [
+          "viewer",
+          "if_workspace_upsell_enabled",
+          "rpcs",
+          "fetchRecommendations"
+        ],
+        "extensions": {
+          "status": {
+            "code": 16,
+            "details": [
+              {
+                "code": "UNAUTHENTICATED"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

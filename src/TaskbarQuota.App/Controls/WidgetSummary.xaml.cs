@@ -324,6 +324,17 @@ namespace TaskbarQuota.Controls
                     return;
                 }
 
+                if (result.Id == ProviderId.Gemini && result.ErrorKind == ProviderErrorKind.AuthRequired)
+                {
+                    _rows = new() { new WidgetUsageRow("Firefox", 0, "sign in", HasBar: false) };
+                    RenderRows();
+                    AnimateRender(isFirstReveal, providerSwitch: providerChanged);
+                    var geminiSourceText = result.Source.IsKnown ? $" {result.Source.ShortViaText}" : "";
+                    ToolTipService.SetToolTip(this,
+                        $"{widgetName}{geminiSourceText}: {result.Error ?? "Authorize Firefox access in Settings or sign in at gemini.google.com/usage."}");
+                    return;
+                }
+
                 _rows = new()
                 {
                     new WidgetUsageRow(CompactLabel(result.Provider?.SessionLabel ?? "Usage"), 0, "--"),

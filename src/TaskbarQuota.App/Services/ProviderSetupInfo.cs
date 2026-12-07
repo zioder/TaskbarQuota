@@ -20,6 +20,7 @@ internal static class ProviderSetupInfo
         ProviderId.ClinePass => "https://app.cline.bot/dashboard/subscription",
         ProviderId.Zai => "https://z.ai",
         ProviderId.Kimi => "https://www.kimi.com/code/console",
+        ProviderId.Gemini => "https://gemini.google.com/usage",
         _ => null,
     };
 }

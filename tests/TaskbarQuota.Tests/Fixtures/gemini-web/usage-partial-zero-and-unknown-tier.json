@@ -1,0 +1,26 @@
+[
+  {
+    "data": {
+      "viewer": {
+        "rpcs": {
+          "getUsageInfo": {
+            "subscriptionTier": "UNRECOGNIZED",
+            "pools": [
+              {
+                "poolType": "GXU_FIVE_HOURLY",
+                "percentageUsed": null
+              },
+              {
+                "poolType": "GXU_WEEKLY",
+                "percentageUsed": 0,
+                "gxu": {
+                  "windowRefreshesAt": "unknown"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+]
