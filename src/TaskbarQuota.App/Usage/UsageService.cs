@@ -113,7 +113,7 @@ namespace TaskbarQuota.Usage
             try
             {
                 var fetch = await FetchProviderAsync(provider, ct).ConfigureAwait(false);
-                if (fetch.Usage.UsageHistory is null && UsageHistoryService.TryLoad(id, out var history))
+                if (fetch.Usage.UsageHistory is null && TryLoadLocalHistorySafe(id, out var history))
                     fetch.Usage.UsageHistory = history;
                 var observedAt = DateTimeOffset.Now;
                 var result = UsageResult.Success(id, provider, fetch)
@@ -367,12 +367,26 @@ namespace TaskbarQuota.Usage
             return true;
         }
 
+        private static bool TryLoadLocalHistorySafe(ProviderId id, out UsageHistory history)
+        {
+            try
+            {
+                return UsageHistoryService.TryLoad(id, out history);
+            }
+            catch (Exception ex)
+            {
+                Diagnostics.Log.Warning(ex, $"[history] failed to load local history for {id}");
+                history = new UsageHistory();
+                return false;
+            }
+        }
+
         private static UsageResult AttachLocalHistory(ProviderId id, UsageResult result)
         {
             if (result.Fetch?.Usage is not { } usage)
                 return result;
 
-            if (usage.UsageHistory is null && UsageHistoryService.TryLoad(id, out var history))
+            if (usage.UsageHistory is null && TryLoadLocalHistorySafe(id, out var history))
             {
                 usage.UsageHistory = history;
             }
@@ -385,7 +399,7 @@ namespace TaskbarQuota.Usage
             IUsageProvider provider,
             out UsageResult result)
         {
-            if (!UsageHistoryService.TryLoad(id, out var history))
+            if (!TryLoadLocalHistorySafe(id, out var history))
             {
                 result = UsageResult.Failure(id, "No local usage history found.", provider);
                 return false;
