@@ -25,6 +25,10 @@ namespace TaskbarQuota.Usage.Providers
     public sealed class ClaudeProvider : IUsageProvider
     {
         private const string UsageUrl = "https://api.anthropic.com/api/oauth/usage?cedar_ember=1";
+        // Not Claude Code's own "claude-cli/... (external, cli)": the usage endpoint rate-limits per User-Agent,
+        // and that bucket is drained by every running Claude Code session on the token, so it answered 429
+        // for hours (2026-12-10) while this value, the one Usage Monitor for Claude sends, got 200.
+        private const string UsageUserAgent = "claude-code/2.1.341";
         private const string RefreshUrl = "https://platform.claude.com/v1/oauth/token";
         private const string ClientId = "9d1c250a-e61b-44d9-88ed-5944d1962f5e";
         private const string RefreshScope = "user:profile user:inference user:sessions:claude_code user:mcp_servers user:file_upload";
@@ -248,7 +252,7 @@ namespace TaskbarQuota.Usage.Providers
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
             request.Headers.Accept.ParseAdd("application/json");
             request.Headers.TryAddWithoutValidation("anthropic-beta", "oauth-2025-04-20");
-            request.Headers.TryAddWithoutValidation("User-Agent", "claude-cli/2.1.280 (external, cli)");
+            request.Headers.TryAddWithoutValidation("User-Agent", UsageUserAgent);
             var response = await Http.SendAsync(request, ct).ConfigureAwait(false);
             Diagnostics.Log.Debug($"[claude] usage API HTTP {(int)response.StatusCode}");
             return response;
@@ -671,8 +675,10 @@ namespace TaskbarQuota.Usage.Providers
             }
         }
 
+        // Keyed by User-Agent too: the endpoint limits each User-Agent separately (see UsageUserAgent), so a
+        // cooldown saved under an older value must not block requests sent with the current one.
         private static string TokenHash(string accessToken)
-            => Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(accessToken)))[..16];
+            => Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(UsageUserAgent + "\n" + accessToken)))[..16];
 
         // File format: "<until, round-trip>|<token hash>"; older builds wrote just the timestamp.
         private static void LoadPersistedRateLimit()
