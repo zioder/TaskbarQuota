@@ -166,17 +166,28 @@ public class AntigravityProviderTests
         try
         {
             Assert.True(AntigravityProvider.TryParseQuotaSummary(ProWithArgonSummary, out var usage));
+            usage.ModelSpecific = new RateWindow(15);
+            usage.Monthly = new RateWindow(25);
             // Simulate a legacy per-model window alongside the summary extra window; the widget only renders summary extras.
             usage.ExtraRateWindows.Add(new NamedRateWindow("model-0", "Gemini 4 Hydrogen (High)", new RateWindow(10)));
             var result = UsageResult.Success(ProviderId.Antigravity, new AntigravityProvider(), new ProviderFetchResult(usage, "local"));
 
-            var defaultLabels = WidgetSummary.BuildRowLabelsForTesting(result, usage);
-            Assert.Equal(new[] { "Weekly", "5h", "Weekly", "5h", "Argon Weekly" }, defaultLabels);
+            var defaultRows = WidgetSummary.BuildRowDetailsForTesting(result, usage);
+            Assert.Equal(new[] { "Session", "Weekly", "Session", "Weekly", "Argon Weekly" }, defaultRows.Select(row => row.Label));
+            Assert.Equal(
+                new (string, double, string?)[]
+                {
+                    ("Session", WidgetSettingsService.DisplayPercent(15), ProviderGlyphs.Gemini),
+                    ("Weekly", WidgetSettingsService.DisplayPercent(usage.Primary.UsedPercent), ProviderGlyphs.Gemini),
+                    ("Session", WidgetSettingsService.DisplayPercent(25), ProviderGlyphs.GeminiBarred),
+                    ("Weekly", WidgetSettingsService.DisplayPercent(usage.Secondary!.UsedPercent), ProviderGlyphs.GeminiBarred),
+                },
+                defaultRows.Take(4));
             Assert.Equal(5, WidgetSummary.CountRenderedRows(result));
 
             WidgetSettingsService.SetRowVisibleForTesting(ProviderId.Antigravity, WidgetSettingsService.RowExtra, false);
             var hiddenExtraLabels = WidgetSummary.BuildRowLabelsForTesting(result, usage);
-            Assert.Equal(new[] { "Weekly", "5h", "Weekly", "5h" }, hiddenExtraLabels);
+            Assert.Equal(new[] { "Session", "Weekly", "Session", "Weekly" }, hiddenExtraLabels);
             Assert.Equal(4, WidgetSummary.CountRenderedRows(result));
         }
         finally

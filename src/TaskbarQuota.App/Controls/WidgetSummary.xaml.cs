@@ -656,6 +656,10 @@ namespace TaskbarQuota.Controls
                 .Select(row => row.Label).ToList();
         }
 
+        internal static IReadOnlyList<(string Label, double Percent, string? Glyph)> BuildRowDetailsForTesting(
+            UsageResult result, UsageSnapshot usage)
+            => BuildRows(result, usage).Select(row => (row.Label, row.Percent, row.GlyphData)).ToList();
+
         private static string? FormatResetGrantCountdown(DateTimeOffset? resetAt)
         {
             if (resetAt is not DateTimeOffset date) return null;
@@ -733,21 +737,21 @@ namespace TaskbarQuota.Controls
         {
             var rows = new List<WidgetUsageRow>();
             // Icon already conveys the model family (Gemini vs Non-Gemini), so the widget row only needs the window.
+            if (usage.ModelSpecific != null && WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowModelSpecific))
+            {
+                rows.Add(WindowRow("Session", usage.ModelSpecific, ProviderGlyphs.Gemini));
+            }
             if (WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowPrimary))
             {
                 rows.Add(WindowRow("Weekly", usage.Primary, ProviderGlyphs.Gemini));
             }
-            if (usage.ModelSpecific != null && WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowModelSpecific))
+            if (usage.Monthly != null && WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowMonthly))
             {
-                rows.Add(WindowRow("5h", usage.ModelSpecific, ProviderGlyphs.Gemini));
+                rows.Add(WindowRow("Session", usage.Monthly, ProviderGlyphs.GeminiBarred));
             }
             if (usage.Secondary != null && WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowSecondary))
             {
                 rows.Add(WindowRow("Weekly", usage.Secondary, ProviderGlyphs.GeminiBarred));
-            }
-            if (usage.Monthly != null && WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowMonthly))
-            {
-                rows.Add(WindowRow("5h", usage.Monthly, ProviderGlyphs.GeminiBarred));
             }
             if (WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowExtra))
             {
