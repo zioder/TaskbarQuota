@@ -138,6 +138,7 @@ namespace TaskbarQuota.Usage.Providers
                 planName = $"GLM Coding {ToTitleCase(level.GetString()!)}";
 
             var tokenLimits = new List<LimitEntry>();
+            var creditLimits = new List<LimitEntry>();
             LimitEntry? timeLimit = null;
             if (data.TryGetProperty("limits", out var limitsArr) && limitsArr.ValueKind == JsonValueKind.Array)
             {
@@ -146,38 +147,45 @@ namespace TaskbarQuota.Usage.Providers
                     var entry = ParseLimitEntry(limit);
                     if (entry is null) continue;
                     if (entry.Value.Type == "TOKENS_LIMIT") tokenLimits.Add(entry.Value);
+                    else if (entry.Value.Type == "CREDIT_LIMIT") creditLimits.Add(entry.Value);
                     else if (entry.Value.Type == "TIME_LIMIT") timeLimit = entry;
                 }
             }
-            bool isCreditPlan = IsCurrentCreditPlan(subscription, tokenLimits);
+            bool isCreditPlan = IsCurrentCreditPlan(subscription, creditLimits.Count > 0, tokenLimits);
+            var modelLimits = creditLimits.Count == 0
+                ? tokenLimits
+                : creditLimits.Concat(tokenLimits.Where(token => token.WindowMinutes is not null
+                    && !creditLimits.Any(credit => credit.WindowMinutes == token.WindowMinutes))).ToList();
             var pricing = ResolvePricing(isCreditPlan, subscription?.ProductName, DateTimeOffset.UtcNow);
             LimitEntry? primaryLimit;
-            LimitEntry? sessionTokenLimit = null;
-            if (tokenLimits.Count >= 2)
+            LimitEntry? sessionModelLimit = null;
+            if (modelLimits.Count >= 2)
             {
-                var sorted = tokenLimits.OrderBy(e => e.WindowMinutes ?? int.MaxValue).ToList();
-                sessionTokenLimit = sorted[0];
+                var sorted = modelLimits.OrderBy(e => e.WindowMinutes ?? int.MaxValue).ToList();
+                sessionModelLimit = sorted[0];
                 primaryLimit = sorted[^1];
             }
-            else { primaryLimit = tokenLimits.Count > 0 ? tokenLimits[0] : (LimitEntry?)null; }
+            else { primaryLimit = modelLimits.Count > 0 ? modelLimits[0] : (LimitEntry?)null; }
             // z.ai Coding Plan exposes a 5-hour prompt pool and a 7-day quota.
-            // Put the shorter token window in the session-style primary row and the
+            // Put the shorter model window in the session-style primary row and the
             // longer token window in the weekly secondary row. TIME_LIMIT is the
             // separate monthly MCP/tool-call pool.
-            var mainLimit = sessionTokenLimit ?? primaryLimit ?? timeLimit;
+            bool weeklyOnly = isCreditPlan && modelLimits.Count == 1 && primaryLimit is { WindowMinutes: 10080 };
+            var mainLimit = weeklyOnly ? null : sessionModelLimit ?? primaryLimit ?? timeLimit;
             var primary = mainLimit.HasValue
                 ? MakeRateWindow(mainLimit.Value)
                 : new RateWindow(0, windowMinutes: null, resetAt: null, resetDescription: null);
-            var usage = new UsageSnapshot(primary);
+            var usage = new UsageSnapshot(primary) { HasPrimaryWindow = !weeklyOnly };
             usage.Pricing = pricing;
-            if (sessionTokenLimit.HasValue && primaryLimit.HasValue)
-                usage.Secondary = MakeRateWindow(primaryLimit.Value);
+            if (primaryLimit is { } weeklyLimit && (weeklyOnly || sessionModelLimit.HasValue))
+                usage.Secondary = MakeRateWindow(weeklyLimit);
             if (timeLimit.HasValue)
                 usage.ExtraRateWindows.Add(new NamedRateWindow("zai-mcp", "MCP", MakeRateWindow(timeLimit.Value, label: "MCP")));
             // Credit plans reuse the Copilot credits meter: the 5-hour pool is the dynamic rolling cap
             // (remaining in Cost.Amount, cap in Cost.Limit) and its reset becomes the card countdown.
             // The 7-day window stays as a percentage bar beside it.
-            if (isCreditPlan && sessionTokenLimit is { } sessionLimit)
+            var creditSession = sessionModelLimit ?? (primaryLimit is { Type: "CREDIT_LIMIT", Unit: 3, Number: 5 } ? primaryLimit : null);
+            if (isCreditPlan && creditSession is { Usage: > 0, Remaining: not null } sessionLimit)
             {
                 usage.HasPrimaryWindow = false;
                 var credits = new CostSnapshot(sessionLimit.Remaining ?? 0, "credits", "Credits");
@@ -233,7 +241,7 @@ namespace TaskbarQuota.Usage.Providers
             return current;
         }
 
-        private static bool IsCurrentCreditPlan(SubscriptionEntry? subscription, IReadOnlyList<LimitEntry> tokenLimits)
+        private static bool IsCurrentCreditPlan(SubscriptionEntry? subscription, bool hasCreditLimits, IReadOnlyList<LimitEntry> tokenLimits)
         {
             if (subscription is { } value)
             {
@@ -244,6 +252,9 @@ namespace TaskbarQuota.Usage.Providers
                 if (value.ProductId is { } productId && CurrentCreditProductIds.Contains(productId))
                     return true;
             }
+
+            if (hasCreditLimits)
+                return true;
 
             // New individual and team plans publish fixed credit allowances. This catches newly issued
             // product IDs without mistaking a legacy Lite/Pro/Max name for a current credit product.
@@ -312,7 +323,7 @@ namespace TaskbarQuota.Usage.Providers
         {
             if (!el.TryGetProperty("type", out var typeEl) || typeEl.ValueKind != JsonValueKind.String) return null;
             var type = typeEl.GetString()!;
-            if (type != "TOKENS_LIMIT" && type != "TIME_LIMIT") return null;
+            if (type is not ("TOKENS_LIMIT" or "CREDIT_LIMIT" or "TIME_LIMIT")) return null;
             int unit = el.TryGetProperty("unit", out var unitEl) ? unitEl.GetInt32() : 0;
             int number = el.TryGetProperty("number", out var numEl) ? numEl.GetInt32() : 0;
             int? usageVal = el.TryGetProperty("usage", out var usageEl) && usageEl.ValueKind == JsonValueKind.Number ? usageEl.GetInt32() : null;

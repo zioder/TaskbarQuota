@@ -218,7 +218,7 @@ namespace TaskbarQuota.Controls
             foreach (var row in _renderedRows)
             {
                 row.Track.Background = track;
-                var rowFg = row.Source.ForegroundBrush ?? Foreground;
+                var rowFg = Foreground;
                 row.Value.Foreground = rowFg;
                 if (row.Label is TextBlock labelBlock)
                     labelBlock.Foreground = rowFg;
@@ -352,7 +352,7 @@ namespace TaskbarQuota.Controls
                 ApplyAntigravityDisplay(result, usage, providerChanged);
                 return;
             }
-            if (result.Id is ProviderId.Copilot or ProviderId.Grok or ProviderId.Zai && usage.Cost is { Label: "Credits" } credits)
+            if (result.Id is ProviderId.Copilot or ProviderId.Grok && usage.Cost is { Label: "Credits" } credits)
             {
                 ApplyCreditsDisplay(result, usage, credits, providerChanged);
                 return;
@@ -372,6 +372,8 @@ namespace TaskbarQuota.Controls
             var tooltipLines = _rows.Select(FormatTooltipLine);
             var plan = FormatPlanLabel(result.Id, widgetName, usage.LoginMethod);
             var costTooltip = WidgetCostTooltipLine(result.Id, usage.Cost);
+            if (result.Id == ProviderId.Zai && usage.Pricing is { } pricing)
+                costTooltip += $"\n{pricing.Display}";
             var historyTooltip = WidgetUsageHistoryTooltipLine(usage.UsageHistory);
             var resetCreditsTooltip = WidgetResetCreditsTooltipLine(usage.ResetCredits);
             var staleTooltip = StaleTooltipLine(result);
@@ -617,8 +619,6 @@ namespace TaskbarQuota.Controls
                         HasBar: false));
                 }
 
-                if (result.Id == ProviderId.Zai && usage.Pricing is { } pricing)
-                    rows.Insert(0, new WidgetUsageRow(pricing.Period, 0, pricing.MultiplierText, HasBar: false, ForegroundBrush: PricingBrush(pricing)));
                 if (WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowExtra))
                 {
                     rows.AddRange(usage.ExtraRateWindows.Select(w => WindowRow(w.Title, w.Window)));
@@ -785,7 +785,9 @@ namespace TaskbarQuota.Controls
             // Skip the primary bar when the provider reported no session window (Codex org/Business):
             // otherwise the widget shows a bogus "Session 0%". Honor the window's Label override so
             // Claude Enterprise reads "Spend limit" instead of "Session".
-            if (usage.HasPrimaryWindow && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowPrimary))
+            bool hasSession = usage.HasPrimaryWindow
+                || (result.Id == ProviderId.Zai && usage.Cost is { Label: "Credits" });
+            if (hasSession && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowPrimary))
             {
                 var primaryLabel = usage.Primary.Label ?? result.Provider?.SessionLabel ?? "Usage";
                 if (!usage.Primary.IsIncluded)
@@ -916,10 +918,6 @@ namespace TaskbarQuota.Controls
 
             var widgetName = WidgetDisplayName(result.DisplayName);
             var rows = new List<WidgetUsageRow>();
-            if (result.Id == ProviderId.Zai && usage.Pricing is { } pricing)
-            {
-                rows.Add(new WidgetUsageRow(pricing.Period, 0, pricing.MultiplierText, HasBar: false, ForegroundBrush: PricingBrush(pricing)));
-            }
             if (WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowCredits))
             {
                 rows.Add(new WidgetUsageRow(
@@ -1573,7 +1571,7 @@ namespace TaskbarQuota.Controls
                 0.86,
                 compactTextOnlyValue ? TextAlignment.Left : TextAlignment.Center,
                 textSize);
-            value.Foreground = usageRow.ForegroundBrush ?? Foreground;
+            value.Foreground = Foreground;
             var reset = CreateResetText(usageRow, textSize);
 
             FrameworkElement label;
@@ -1748,7 +1746,7 @@ namespace TaskbarQuota.Controls
             baseLabel.TextTrimming = TextTrimming.None;
             // Explicit brush: inheritance is unreliable once Application theme resources disagree
             // with the floating window's light/dark chrome.
-            baseLabel.Foreground = row.ForegroundBrush ?? Foreground;
+            baseLabel.Foreground = Foreground;
             return baseLabel;
         }
 
@@ -1958,16 +1956,6 @@ namespace TaskbarQuota.Controls
             };
         }
 
-        private static Brush? PricingBrush(UsagePricingSnapshot pricing)
-        {
-            if (pricing.Period != "PEAK")
-                return null;
-
-            return Application.Current?.Resources is { } res && res.TryGetValue("SystemFillColorCautionBrush", out var caution) && caution is Brush b
-                ? b
-                : new SolidColorBrush(Color.FromArgb(255, 255, 150, 20));
-        }
-
         private static int? TryParseResetMinutes(string resetDescription)
         {
             if (resetDescription == "now")
@@ -2025,7 +2013,6 @@ namespace TaskbarQuota.Controls
             string? ResetDescription = null,
             bool HasBar = true,
             string? GlyphData = null,
-            Brush? ForegroundBrush = null,
             PaceSeverity? Pace = null,
             string? PaceTip = null,
             double? PaceTickPercent = null,
