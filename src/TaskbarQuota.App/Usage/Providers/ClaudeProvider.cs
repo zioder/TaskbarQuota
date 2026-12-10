@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -849,32 +850,46 @@ namespace TaskbarQuota.Usage.Providers
             }
 
             using var orgsDoc = await GetWebJson($"{WebApiBaseUrl}/organizations", headers, "Claude web organizations", ct).ConfigureAwait(false);
-            if (orgsDoc.RootElement.ValueKind == JsonValueKind.Array)
-            {
-                foreach (var org in orgsDoc.RootElement.EnumerateArray())
-                {
-                    if (Str(org, "uuid", "id") is { } id)
-                        return id;
-                }
-            }
+            if (orgsDoc.RootElement.ValueKind == JsonValueKind.Array
+                && PickOrganizationId(orgsDoc.RootElement.EnumerateArray()) is { } id)
+                return id;
 
             throw new ProviderException(ProviderErrorKind.Parse, "Claude web API did not return an organization id.");
         }
 
-        private static string? FindOrganizationId(JsonElement account)
+        internal static string? FindOrganizationId(JsonElement account)
         {
             if (!account.TryGetProperty("memberships", out var memberships) || memberships.ValueKind != JsonValueKind.Array)
                 return null;
 
-            foreach (var membership in memberships.EnumerateArray())
+            return PickOrganizationId(memberships.EnumerateArray()
+                .Select(membership => membership.ValueKind == JsonValueKind.Object
+                    && membership.TryGetProperty("organization", out var org)
+                    && org.ValueKind == JsonValueKind.Object
+                    && Str(org, "uuid", "id") is not null
+                        ? org
+                        : membership));
+        }
+
+        /// <summary>
+        /// The chat organization, else the first one. An account with Console API access also belongs to an
+        /// "api" organization, listed first, whose claude.ai /usage answers 403 (read as expired cookies).
+        /// </summary>
+        internal static string? PickOrganizationId(IEnumerable<JsonElement> organizations)
+        {
+            string? first = null;
+            foreach (var org in organizations)
             {
-                if (membership.TryGetProperty("organization", out var org) && Str(org, "uuid", "id") is { } orgId)
-                    return orgId;
-                if (Str(membership, "uuid", "id") is { } membershipId)
-                    return membershipId;
+                if (org.ValueKind != JsonValueKind.Object || Str(org, "uuid", "id") is not { } id)
+                    continue;
+                first ??= id;
+                if (org.TryGetProperty("capabilities", out var capabilities)
+                    && capabilities.ValueKind == JsonValueKind.Array
+                    && capabilities.EnumerateArray().Any(c => c.ValueKind == JsonValueKind.String && c.GetString() == "chat"))
+                    return id;
             }
 
-            return null;
+            return first;
         }
 
         private static async Task<JsonDocument> GetWebJson(string url, Dictionary<string, string> headers, string label, CancellationToken ct)
