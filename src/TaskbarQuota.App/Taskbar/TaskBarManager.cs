@@ -392,8 +392,7 @@ namespace TaskbarQuota.Taskbar
                 return false;
 
             var coordinator = UsageCoordinator.Instance;
-            var providers = ProviderDisplayOrderService.Sort(coordinator.WidgetDisplayProviders
-                .Take(UsageCoordinator.MaxDisplayedWidgetTiles));
+            var providers = ProviderDisplayOrderService.Sort(coordinator.WidgetDisplayProviders);
             SyncFloatingActivity(allowEmptyActivityGrace);
             _floatingWindow.SetDisplayProviders(providers, coordinator.ActiveProvider);
 
@@ -423,8 +422,7 @@ namespace TaskbarQuota.Taskbar
                 return;
 
             var coordinator = UsageCoordinator.Instance;
-            var providers = ProviderDisplayOrderService.Sort(coordinator.WidgetDisplayProviders
-                .Take(UsageCoordinator.MaxDisplayedWidgetTiles));
+            var providers = ProviderDisplayOrderService.Sort(coordinator.WidgetDisplayProviders);
 
             bool needsFetch = false;
             foreach (var provider in providers)
@@ -790,8 +788,7 @@ namespace TaskbarQuota.Taskbar
                     WidgetSettingsService.IsProviderPinned);
             }
 
-            // Select pins and route/cap first, then arrange the resulting tiles. A preferred position
-            // for an unpinned active provider must not evict a pin when the display is full.
+            // Route pins and the active provider before arranging the resulting tiles.
             return ProviderDisplayOrderService.Sort(TaskbarContentRouter.ProvidersForDisplay(
                 providers,
                 mode,
@@ -804,7 +801,7 @@ namespace TaskbarQuota.Taskbar
                     : ResolveDisplayKey(WidgetSettingsService.GetAdaptiveProviderDisplay(provider)),
                 WidgetSettingsService.IsProviderPinned,
                 provider => ResolveDisplayKey(WidgetSettingsService.GetPinnedProviderDisplay(provider)),
-                UsageCoordinator.MaxDisplayedWidgetTiles));
+                providers.Count));
         }
 
         private static ProviderId? ActiveProviderForWidget(

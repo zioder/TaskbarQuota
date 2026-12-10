@@ -40,8 +40,8 @@ public static class PinBudgetService
     internal const int BudgetHysteresisEvaluationCount = 3;
 
     /// <summary>
-    /// Free width the pin budget uses for the current surface. Floating mode is constrained only by the
-    /// tile cap; its host scrolls horizontally when content is wider than the monitor work area.
+    /// Free width the pin budget uses for the current surface. The floating host scrolls horizontally
+    /// when content is wider than the monitor work area.
     /// </summary>
     public static int AvailableLogicalWidth
         => WidgetSettingsService.CurrentSurface == WidgetSurfaceMode.Floating
@@ -94,8 +94,7 @@ public static class PinBudgetService
 
     /// <summary>
     /// Whether tiles of these row counts fit. Returns true when nothing has been measured yet — for the
-    /// second or two before a widget reports a span, the tile cap is the only bound, and refusing every pin
-    /// in that window would look broken.
+    /// second or two before a widget reports a span, pinning is allowed until its width is known.
     /// </summary>
     internal static bool FitsTaskbar(IReadOnlyList<int> rowCounts, int availableWidth)
         => FitsWidth(rowCounts.Select(EstimateTileWidth).ToList(), availableWidth, EstimatedFitMarginLogicalPx);
@@ -112,12 +111,6 @@ public static class PinBudgetService
     {
         return FitsBudget(providers, displays, maxCount, out _);
     }
-
-    /// <summary>Whether these providers fit all displays using the current effective tile cap.</summary>
-    private static bool FitsTaskbar(
-        IReadOnlyList<ProviderId> providers,
-        IReadOnlyList<PinBudgetDisplay> displays)
-        => FitsTaskbar(providers, displays, UsageCoordinator.MaxDisplayedWidgetTiles);
 
     /// <summary>
     /// Whether these providers' tiles fit, using each one's measured width where known. A display with no
@@ -149,8 +142,7 @@ public static class PinBudgetService
     }
 
     /// <summary>
-    /// Whether <paramref name="provider"/> can be pinned right now. The reason states the cap and the
-    /// per-display width calculations that led to a refusal, so a multi-monitor layout is diagnosable.
+    /// Whether <paramref name="provider"/> can be pinned right now. A refusal includes the per-display widths.
     /// </summary>
     public static bool CanPin(ProviderId provider, out string reason)
         => CanPin(provider, WidgetSettingsService.GetPinnedProviderDisplay(provider), out reason);
@@ -175,50 +167,22 @@ public static class PinBudgetService
 
         var pinned = PinnedProviders();
         string name = ProviderName(provider);
-        bool floating = WidgetSettingsService.CurrentSurface == WidgetSurfaceMode.Floating;
-        string surfaceNoun = floating ? "floating widget" : "taskbar";
         var candidate = pinned.Contains(provider)
             ? pinned
             : pinned.Append(provider).ToList();
         var displays = BuildDisplayBudgets(candidate, provider, prospectivePinnedDisplay);
         var calculations = CalculateDisplays(candidate, displays);
-        int maxTiles = UsageCoordinator.MaxDisplayedWidgetTiles;
-        string calculationText = DescribeCalculations(calculations, candidate.Count, maxTiles);
-
-        if (!FitsTaskbar(candidate, displays, maxTiles))
+        if (!FitsTaskbar(candidate, displays, candidate.Count))
         {
-            var blockingCaps = calculations
-                .Where(calculation => calculation.Providers.Length > maxTiles)
-                .ToList();
             var blockingWidths = calculations
                 .Where(calculation => calculation.AvailableWidth > TaskbarSpace.UnknownWidth
-                    && calculation.RequiredWidth > calculation.AvailableWidth)
-                .ToList();
-            bool globalCapFallback = displays.Count == 0 && candidate.Count > maxTiles;
+                    && calculation.RequiredWidth > calculation.AvailableWidth);
+            string calculationText = DescribeCalculations(calculations);
 
             LogPinRefusal(provider, calculations, calculationText);
-            if (floating || globalCapFallback)
-            {
-                reason = $"The {surfaceNoun} can show at most {maxTiles} quota providers at once, and you already "
-                    + $"have {string.Join(", ", pinned.Select(ProviderName))} pinned ({calculationText}). "
-                    + $"Unpin one of those to make room for {name}.";
-                return false;
-            }
-
-            var blocking = blockingCaps
-                .Select(calculation =>
-                    $"{DisplayLabel(calculation.DisplayKey)} ({calculation.Providers.Length}/{maxTiles} routed tiles)")
-                .Concat(blockingWidths.Select(calculation =>
-                    $"{DisplayLabel(calculation.DisplayKey)} ({calculation.RequiredWidth}px needed vs {calculation.AvailableWidth}px available)"))
-                .ToList();
-            string blockedDisplays = blocking.Count == 0
-                ? string.Empty
-                : $" Blocked by {string.Join(" and ", blocking)}.";
-
-            reason = $"There isn't room on the taskbar for {name} ({Describe(provider)}) next to "
-                  + $"{string.Join(" and ", pinned.Select(p => $"{ProviderName(p)} ({Describe(p)})"))}. "
-                  + $"{calculationText}.{blockedDisplays} Turn off some rows for {name} or for a pinned provider, unpin one, or set the Windows "
-                  + "taskbar to left alignment — that frees up a lot more room.";
+            string blockedDisplays = string.Join(" and ", blockingWidths.Select(FormatCalculation));
+            reason = $"The pinned providers need more taskbar space to show {name} ({Describe(provider)}). "
+                  + $"{blockedDisplays}. Turn off some widget rows or unpin a provider.";
             return false;
         }
 
@@ -274,7 +238,7 @@ public static class PinBudgetService
             .OrderByDescending(p => recency.TryGetValue(p, out int index) ? index : int.MaxValue)
             .ToList();
         var entries = order.Select(provider => (Provider: provider, Width: TileWidth(provider))).ToList();
-        var dropped = SelectDropsForDisplays(entries, displays, UsageCoordinator.MaxDisplayedWidgetTiles);
+        var dropped = SelectDropsForDisplays(entries, displays, entries.Count);
         bool overBudget = dropped.Count > 0;
 
         budgetHysteresis = AdvanceBudgetHysteresis(budgetHysteresis, signature, overBudget);
@@ -289,9 +253,8 @@ public static class PinBudgetService
             string blockingDisplays = string.Join(
                 ", ",
                 calculations
-                    .Where(calculation => calculation.Providers.Length > UsageCoordinator.MaxDisplayedWidgetTiles
-                        || (calculation.AvailableWidth > TaskbarSpace.UnknownWidth
-                            && calculation.RequiredWidth > calculation.AvailableWidth))
+                    .Where(calculation => calculation.AvailableWidth > TaskbarSpace.UnknownWidth
+                        && calculation.RequiredWidth > calculation.AvailableWidth)
                     .Select(FormatCalculationForLog));
             Diagnostics.Log.Warning(
                 $"[pin] auto-unpinned after {BudgetHysteresisEvaluationCount} consecutive over-budget evaluations: "
@@ -548,8 +511,7 @@ public static class PinBudgetService
         var builder = new StringBuilder(256);
         builder.Append((int)WidgetSettingsService.CurrentSurface).Append('|')
             .Append((int)WidgetSettingsService.CurrentTaskbarPlacement).Append('|')
-            .Append(WidgetSettingsService.SelectedTaskbarDisplayKey).Append('|')
-            .Append(UsageCoordinator.MaxDisplayedWidgetTiles);
+            .Append(WidgetSettingsService.SelectedTaskbarDisplayKey);
 
         foreach (var provider in providers.OrderBy(provider => provider))
         {
@@ -581,27 +543,24 @@ public static class PinBudgetService
         return builder.ToString();
     }
 
-    private static string DescribeCalculations(
-        IReadOnlyList<DisplayBudgetCalculation> calculations,
-        int pinCount,
-        int maxTiles)
+    private static string DescribeCalculations(IReadOnlyList<DisplayBudgetCalculation> calculations)
     {
         if (calculations.Count == 0)
-            return $"slots {pinCount}/{maxTiles}; taskbar width unknown";
+            return "taskbar width unknown";
 
-        return string.Join("; ", calculations.Select(calculation => FormatCalculation(calculation, maxTiles)));
+        return string.Join("; ", calculations.Select(FormatCalculation));
     }
 
-    private static string FormatCalculation(DisplayBudgetCalculation calculation, int maxTiles)
+    private static string FormatCalculation(DisplayBudgetCalculation calculation)
     {
         string width = calculation.AvailableWidth <= TaskbarSpace.UnknownWidth
             ? "width unknown"
             : $"{calculation.RequiredWidth}px needed vs {calculation.AvailableWidth}px available";
-        return $"{DisplayLabel(calculation.DisplayKey)}: {calculation.Providers.Length}/{maxTiles} routed pinned tile(s), {width}";
+        return $"{DisplayLabel(calculation.DisplayKey)}: {calculation.Providers.Length} routed pinned tile(s), {width}";
     }
 
     private static string FormatCalculationForLog(DisplayBudgetCalculation calculation)
-        => $"{DisplayLabel(calculation.DisplayKey)} pins={calculation.Providers.Length}/{UsageCoordinator.MaxDisplayedWidgetTiles} "
+        => $"{DisplayLabel(calculation.DisplayKey)} pins={calculation.Providers.Length} "
             + $"needed={calculation.RequiredWidth} available={calculation.AvailableWidth}";
 
     private static string DisplayLabel(string displayKey)

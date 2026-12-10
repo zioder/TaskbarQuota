@@ -107,27 +107,26 @@ namespace TaskbarQuota.Taskbar
         private AppWindow? activityAppWindow;
         // Fixed pool of tile slots, created once and reused. Slot i renders tileProviders[i]; reassigning a
         // slot to another provider re-renders it through WidgetSummary's normal provider-switch path. A
-        // fixed pool means the panel's children never change, so no tile is ever unloaded and re-loaded
+        // growing pool means existing children stay attached, so no tile is ever unloaded and re-loaded
         // (which would drop its WidgetSettingsService subscription) when the display order shifts.
-        private readonly WidgetSummary[] tiles = new WidgetSummary[UsageCoordinator.MaxWidgetTiles];
+        private WidgetSummary[] tiles = [];
         private AgentActivitySummary? activitySummary;
         private AgentActivitySnapshot activitySnapshot = new(Array.Empty<AgentActivityItem>());
         private AgentActivitySnapshot? pendingEmptyActivitySnapshot;
         private readonly Microsoft.UI.Xaml.DispatcherTimer activityEmptySnapshotTimer;
         // separators[i] is the "|" divider between slot i and slot i+1.
-        private readonly Microsoft.UI.Xaml.Controls.TextBlock[] separators =
-            new Microsoft.UI.Xaml.Controls.TextBlock[UsageCoordinator.MaxWidgetTiles - 1];
-        private readonly ProviderId?[] tileProviders = new ProviderId?[UsageCoordinator.MaxWidgetTiles];
+        private Microsoft.UI.Xaml.Controls.TextBlock[] separators = [];
+        private ProviderId?[] tileProviders = [];
         // Slot has a provider AND fits inside the measured taskbar gap. A pinned tile is never suppressed;
         // the active tile is the courtesy tile that gives way when the pins fill the gap.
-        private readonly bool[] tileFits = new bool[UsageCoordinator.MaxWidgetTiles];
+        private bool[] tileFits = [];
         // Has a provider, but is being held back this pass because the row would otherwise overflow. Only
         // ever the active tool's tile when that provider is not pinned.
-        private readonly bool[] tileSuppressed = new bool[UsageCoordinator.MaxWidgetTiles];
+        private bool[] tileSuppressed = [];
         // Scratch buffers for one layout pass, held as fields because that pass runs on every usage publish
         // and on the 5s health tick. layoutSlots[0..count) are the occupied slot indices in render order.
-        private readonly int[] layoutSlots = new int[UsageCoordinator.MaxWidgetTiles];
-        private readonly int[] layoutWidths = new int[UsageCoordinator.MaxWidgetTiles];
+        private int[] layoutSlots = [];
+        private int[] layoutWidths = [];
         private ProviderId? activeTileProvider;
         private IReadOnlyList<AgentActivityItem>? appliedCompactActivity;
         private bool activitySnapshotRenderPending;
@@ -787,7 +786,24 @@ namespace TaskbarQuota.Taskbar
                 VerticalAlignment = Microsoft.UI.Xaml.VerticalAlignment.Stretch,
             };
 
-            for (int i = 0; i < tiles.Length; i++)
+            return panel;
+        }
+
+        private void EnsureTileCapacity(Microsoft.UI.Xaml.Controls.StackPanel panel, int count)
+        {
+            int previousCount = tiles.Length;
+            if (count <= previousCount)
+                return;
+
+            Array.Resize(ref tiles, count);
+            Array.Resize(ref separators, count - 1);
+            Array.Resize(ref tileProviders, count);
+            Array.Resize(ref tileFits, count);
+            Array.Resize(ref tileSuppressed, count);
+            Array.Resize(ref layoutSlots, count);
+            Array.Resize(ref layoutWidths, count);
+
+            for (int i = previousCount; i < count; i++)
             {
                 if (i > 0)
                 {
@@ -796,10 +812,11 @@ namespace TaskbarQuota.Taskbar
                 }
 
                 tiles[i] = CreateTile();
+                tiles[i].IsHitTestVisible = !isDragging;
+                tiles[i].SetAgentActivity(activitySnapshot);
                 panel.Children.Add(tiles[i]);
             }
 
-            return panel;
         }
 
         private WidgetSummary CreateTile()
@@ -914,14 +931,14 @@ namespace TaskbarQuota.Taskbar
         /// <summary>
         /// Binds the tile slots to <paramref name="providers"/> in order (leftmost first) and re-lays out.
         /// The coordinator supplies an ordering-only candidate list; the manager applies the effective cap
-        /// after routing each display. The slot-pool <c>Take</c> remains a final safety boundary here.
+        /// after routing each display.
         /// </summary>
         public void SetDisplayProviders(IReadOnlyList<ProviderId> providers, ProviderId? activeProvider)
         {
             // A stale reconciliation callback must never bind the same provider into two slots. The
             // coordinator normally guarantees uniqueness, but normalizing at the widget boundary keeps
             // an out-of-order foreground update from briefly rendering duplicate quota tiles.
-            providers = providers.Distinct().Take(UsageCoordinator.MaxWidgetTiles).ToArray();
+            providers = providers.Distinct().ToArray();
 
             // Before Initialize() there are no tiles to bind. Hold the set instead of dropping it — the
             // manager re-sends only on a change, so a dropped first set never came back and the widget
@@ -940,6 +957,7 @@ namespace TaskbarQuota.Taskbar
 
             activeTileProvider = activeProvider;
             activitySummary?.Apply(activitySnapshot, activeTileProvider);
+            EnsureTileCapacity(summaryPanel, providers.Count);
 
             bool changed = false;
             for (int i = 0; i < tiles.Length; i++)
@@ -1027,7 +1045,7 @@ namespace TaskbarQuota.Taskbar
 
                 Array.Clear(tileSuppressed);
 
-                // Slot and width buffers are fields, not locals: at most three tiles, and this pass runs on
+                // Slot and width buffers are fields because this pass runs on
                 // every usage publish and every 5s health tick across every taskbar.
                 int count = 0;
                 for (int i = 0; i < tiles.Length; i++)
@@ -1207,7 +1225,7 @@ namespace TaskbarQuota.Taskbar
             var recent = UsageCoordinator.Instance.RecentProviders;
 
             // Drop the least recently used non-pinned tile, one at a time, until the row fits. Selection is
-            // a linear scan rather than an ordered projection: at most three tiles, and this runs on every
+            // a linear scan rather than an ordered projection because this runs on every
             // usage publish, so the LINQ pipeline it replaces was allocating a dictionary, a lambda closure
             // and two lists per pass to sort three items.
             while (count > 1)
