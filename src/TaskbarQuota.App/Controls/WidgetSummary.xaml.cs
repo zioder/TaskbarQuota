@@ -1820,10 +1820,10 @@ namespace TaskbarQuota.Controls
         private static string Abbrev(string name)
             => string.IsNullOrEmpty(name) ? "?" : name.Substring(0, 1).ToUpperInvariant();
 
-        /// <summary>Names the age of a snapshot restored from the previous session; empty when live.</summary>
+        /// <summary>Names the age of restored or failure-fallback values, and why they aren't live; empty when live.</summary>
         private static string StaleTooltipLine(UsageResult result)
             => result.IsStale && result.Fetch is { } fetch
-                ? $"\nLast updated {fetch.FetchedAt.ToLocalTime():t} — refreshing…"
+                ? $"\nLast updated {(result.LastConfirmedAt ?? fetch.FetchedAt).ToLocalTime():t} — {result.StaleReason ?? "refreshing…"}"
                 : string.Empty;
 
         private static string BuildRenderSignature(UsageResult result)
@@ -1835,6 +1835,8 @@ namespace TaskbarQuota.Controls
                 result.Error ?? string.Empty,
                 result.IsPending ? "pending" : "settled",
                 result.IsStale ? "stale" : "live",
+                result.StaleReason ?? string.Empty,
+                result.IsStale ? result.LastConfirmedAt?.ToString("O", CultureInfo.InvariantCulture) ?? string.Empty : string.Empty,
                 result.Source.Kind.ToString(),
                 result.Source.DisplayName,
             };

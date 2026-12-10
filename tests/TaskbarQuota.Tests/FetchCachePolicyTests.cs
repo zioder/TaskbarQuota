@@ -40,6 +40,66 @@ public class FetchCachePolicyTests
     }
 
     [Fact]
+    public async Task FetchAsync_FailureFallbackIsStaleWithReasonAndLastConfirmation()
+    {
+        var service = new UsageService();
+        var provider = new FlakyProvider();
+        service.Register(provider);
+
+        var first = await service.FetchAsync(ProviderId.Claude, force: true);
+        provider.NextException = new ProviderException(ProviderErrorKind.RateLimited, "Claude API rate limited. Retrying at 13:52.");
+
+        var fallback = await service.FetchAsync(ProviderId.Claude, force: true);
+        var cachedFallback = await service.FetchAsync(ProviderId.Claude);
+        var recovered = await service.FetchAsync(ProviderId.Claude, force: true);
+
+        Assert.False(first.IsStale);
+        Assert.Equal(first.ObservedAt, first.LastConfirmedAt);
+        Assert.True(fallback.IsStale);
+        Assert.Equal("Claude API rate limited. Retrying at 13:52.", fallback.StaleReason);
+        Assert.Equal(first.LastConfirmedAt, fallback.LastConfirmedAt);
+        Assert.True(cachedFallback.IsStale);
+        Assert.Equal(fallback.StaleReason, cachedFallback.StaleReason);
+        Assert.False(recovered.IsStale);
+        Assert.Null(recovered.StaleReason);
+        Assert.Equal(recovered.ObservedAt, recovered.LastConfirmedAt);
+    }
+
+    [Fact]
+    public async Task FetchAsync_TransientFailureRightAfterSuccess_IsNotDimmed()
+    {
+        var service = new UsageService();
+        var provider = new FlakyProvider();
+        service.Register(provider);
+
+        await service.FetchAsync(ProviderId.Claude, force: true);
+        provider.NextException = new ProviderException(ProviderErrorKind.Other, "Claude API returned 502");
+
+        var fallback = await service.FetchAsync(ProviderId.Claude, force: true);
+
+        Assert.Equal(UsageObservationOrigin.FailureFallback, fallback.ObservationOrigin);
+        Assert.False(fallback.IsStale);
+        Assert.Null(fallback.StaleReason);
+    }
+
+    [Fact]
+    public void FailureFallback_OlderThanGrace_IsDimmedWithReason()
+    {
+        var confirmedAt = DateTimeOffset.Now;
+        var live = UsageResult.Success(ProviderId.Claude, new FlakyProvider(),
+                new ProviderFetchResult(new UsageSnapshot(new RateWindow(42)), "live", confirmedAt))
+            .AsLiveObservation(1, confirmedAt);
+
+        var early = live.AsFailureFallback(2, confirmedAt + UsageResult.FailureFallbackStaleAfter - TimeSpan.FromSeconds(1), "502");
+        var late = live.AsFailureFallback(3, confirmedAt + UsageResult.FailureFallbackStaleAfter, "502");
+
+        Assert.False(early.IsStale);
+        Assert.True(late.IsStale);
+        Assert.Equal("502", late.StaleReason);
+        Assert.Equal(confirmedAt, late.LastConfirmedAt);
+    }
+
+    [Fact]
     public async Task FetchAsync_TransientFailureAfterSuccess_DoesNotPublishZeroUsage()
     {
         var service = new UsageService();
