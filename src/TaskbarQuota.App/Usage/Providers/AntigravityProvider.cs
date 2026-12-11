@@ -711,20 +711,122 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         // The Go token record omits its native OAuth client registration. Resolve the
-        // verified registration from the installed app, keeping its secret out of source.
-        // Fingerprints identify the registration, not a version-specific executable.
-        private static readonly Lazy<(string Id, string Secret)?> InstalledOAuthClient = new(ReadInstalledOAuthClient);
+        // verified registration from the installed IDE or agy CLI binary, keeping its
+        // secret out of source. Fingerprints identify the registration, not a version.
+        private static readonly InstalledOAuthClientCache InstalledOAuthClient =
+            new(ct => ReadInstalledOAuthClient(GetInstalledOAuthClientCandidatePaths(), ct));
 
-        private static (string Id, string Secret)? ReadInstalledOAuthClient()
+        internal sealed class InstalledOAuthClientCache
         {
-            var roots = new[]
+            private static readonly TimeSpan DefaultMissBackoff = TimeSpan.FromSeconds(60);
+            private readonly object _gate = new();
+            private readonly Func<CancellationToken, (string Id, string Secret)?> _loader;
+            private readonly TimeSpan _missBackoff;
+            private (string Id, string Secret)? _cached;
+            private DateTimeOffset _nextRetryAt = DateTimeOffset.MinValue;
+
+            internal InstalledOAuthClientCache(
+                Func<CancellationToken, (string Id, string Secret)?> loader,
+                TimeSpan? missBackoff = null)
             {
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "antigravity"),
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Antigravity"),
-            };
-            foreach (var root in roots)
+                _loader = loader;
+                _missBackoff = missBackoff ?? DefaultMissBackoff;
+            }
+
+            internal (string Id, string Secret)? Get(CancellationToken ct = default, DateTimeOffset? now = null)
             {
-                var path = Path.Combine(root, "resources", "bin", "language_server.exe");
+                var current = now ?? DateTimeOffset.UtcNow;
+                lock (_gate)
+                {
+                    if (_cached != null)
+                        return _cached;
+                    if (current < _nextRetryAt)
+                        return null;
+
+                    var loaded = _loader(ct);
+                    if (loaded != null)
+                        _cached = loaded;
+                    else if (!ct.IsCancellationRequested)
+                        _nextRetryAt = current + _missBackoff;
+                    return loaded;
+                }
+            }
+        }
+
+        internal static IEnumerable<string> GetInstalledOAuthClientCandidatePaths(
+            string? localAppData = null,
+            string? programFiles = null,
+            string? pathEnv = null)
+        {
+            localAppData ??= Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            programFiles ??= Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+            pathEnv ??= Environment.GetEnvironmentVariable("PATH");
+
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            IEnumerable<string> RawCandidates()
+            {
+                if (TryNormalizeLocalDirectory(localAppData) is { } localRoot)
+                {
+                    yield return Path.Combine(localRoot, "Programs", "antigravity", "resources", "bin", "language_server.exe");
+                    yield return Path.Combine(localRoot, "agy", "bin", "agy.exe");
+                }
+                if (TryNormalizeLocalDirectory(programFiles) is { } programFilesRoot)
+                {
+                    yield return Path.Combine(programFilesRoot, "Antigravity", "resources", "bin", "language_server.exe");
+                }
+                if (!string.IsNullOrWhiteSpace(pathEnv))
+                {
+                    foreach (var rawDir in pathEnv.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        if (TryNormalizeLocalDirectory(rawDir) is not { } dir) continue;
+                        foreach (var exe in new[] { "agy.exe", "antigravity-cli.exe", "antigravity_cli.exe" })
+                            yield return Path.Combine(dir, exe);
+                    }
+                }
+            }
+
+            foreach (var candidate in RawCandidates())
+            {
+                if (seen.Add(candidate))
+                    yield return candidate;
+            }
+        }
+
+        // Skip relative, UNC, and network-drive entries so synchronous File.Exists
+        // probes cannot stall on unreachable shares or rescan equivalent spellings.
+        private static string? TryNormalizeLocalDirectory(string? rawDir)
+        {
+            if (string.IsNullOrWhiteSpace(rawDir)) return null;
+            var dir = rawDir.Trim().Trim('"').Trim();
+            if (string.IsNullOrWhiteSpace(dir)) return null;
+            if (dir.StartsWith(@"\\", StringComparison.Ordinal) || dir.StartsWith("//", StringComparison.Ordinal))
+                return null;
+            if (!Path.IsPathFullyQualified(dir))
+                return null;
+
+            try
+            {
+                var full = Path.GetFullPath(dir);
+                var normalized = Path.TrimEndingDirectorySeparator(full);
+                var root = Path.GetPathRoot(full);
+                if (!string.IsNullOrEmpty(root) && new DriveInfo(root).DriveType == DriveType.Network)
+                    return null;
+                return normalized;
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+            {
+                return null;
+            }
+        }
+
+        internal static (string Id, string Secret)? ReadInstalledOAuthClient(
+            IEnumerable<string> candidatePaths,
+            CancellationToken ct = default)
+        {
+            foreach (var path in candidatePaths)
+            {
+                if (ct.IsCancellationRequested) return null;
                 try
                 {
                     if (!File.Exists(path)) continue;
@@ -733,7 +835,7 @@ namespace TaskbarQuota.Usage.Providers
                     string tail = "";
                     string? id = null, secret = null;
                     int count;
-                    while ((count = stream.Read(buffer, 0, buffer.Length)) > 0)
+                    while (!ct.IsCancellationRequested && (count = stream.Read(buffer, 0, buffer.Length)) > 0)
                     {
                         var content = tail + Encoding.ASCII.GetString(buffer, 0, count);
                         string? MatchFingerprint(string pattern, string fingerprint)
@@ -774,7 +876,7 @@ namespace TaskbarQuota.Usage.Providers
             if (string.IsNullOrWhiteSpace(creds.RefreshToken)) return null;
             var keyringCredential = creds;
             if (string.IsNullOrWhiteSpace(creds.ClientId) || string.IsNullOrWhiteSpace(creds.ClientSecret))
-                creds = WithInstalledOAuthClient(creds, InstalledOAuthClient.Value);
+                creds = WithInstalledOAuthClient(creds, InstalledOAuthClient.Get(ct));
             if (string.IsNullOrWhiteSpace(creds.ClientId)) return null;
 
             var fields = new Dictionary<string, string>

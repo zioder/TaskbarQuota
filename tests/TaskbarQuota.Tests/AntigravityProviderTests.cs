@@ -288,4 +288,84 @@ public class AntigravityProviderTests
     {
         Assert.False(AntigravityProvider.IsAntigravityCliProcess(name, commandLine));
     }
+
+    [Fact]
+    public void GetInstalledOAuthClientCandidatePaths_NormalizesDeduplicatesAndSkipsUncOrRelativePathEntries()
+    {
+        var localAppData = @"C:\Users\alice\AppData\Local";
+        var programFiles = @"C:\Program Files";
+        var pathEnv = $"\"{localAppData}\\agy\\bin\";C:/tools/bin/;C:\\tools\\bin\\.;\\\\server\\share\\bin;relative\\bin;.; ";
+
+        var paths = AntigravityProvider.GetInstalledOAuthClientCandidatePaths(localAppData, programFiles, pathEnv).ToList();
+
+        Assert.Equal(
+            new[]
+            {
+                @"C:\Users\alice\AppData\Local\Programs\antigravity\resources\bin\language_server.exe",
+                @"C:\Users\alice\AppData\Local\agy\bin\agy.exe",
+                @"C:\Program Files\Antigravity\resources\bin\language_server.exe",
+                @"C:\Users\alice\AppData\Local\agy\bin\antigravity-cli.exe",
+                @"C:\Users\alice\AppData\Local\agy\bin\antigravity_cli.exe",
+                @"C:\tools\bin\agy.exe",
+                @"C:\tools\bin\antigravity-cli.exe",
+                @"C:\tools\bin\antigravity_cli.exe",
+            },
+            paths);
+    }
+
+    [Fact]
+    public void GetInstalledOAuthClientCandidatePaths_EmptyPath_ReturnsOnlyKnownInstallLocations()
+    {
+        var paths = AntigravityProvider.GetInstalledOAuthClientCandidatePaths(
+            @"C:\Users\alice\AppData\Local", @"C:\Program Files", "").ToList();
+
+        Assert.Equal(
+            new[]
+            {
+                @"C:\Users\alice\AppData\Local\Programs\antigravity\resources\bin\language_server.exe",
+                @"C:\Users\alice\AppData\Local\agy\bin\agy.exe",
+                @"C:\Program Files\Antigravity\resources\bin\language_server.exe",
+            },
+            paths);
+    }
+
+    [Fact]
+    public void ReadInstalledOAuthClient_MissingDirectoryAndUnmatchedFiles_ReturnsNullWithoutThrowing()
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), "tq-antigravity-test-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempDir);
+        try
+        {
+            var garbageFile = Path.Combine(tempDir, "agy.exe");
+            var fakeClient = "123456789012-" + new string('a', 32) + ".apps.googleusercontent.com";
+            var fakeSecret = "GOCSPX" + "-" + new string('b', 28);
+            File.WriteAllText(garbageFile, $"{fakeClient} {fakeSecret}");
+            var missingFile = Path.Combine(tempDir, "missing.exe");
+
+            Assert.Null(AntigravityProvider.ReadInstalledOAuthClient(new[] { missingFile, tempDir, garbageFile }));
+        }
+        finally
+        {
+            Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void InstalledOAuthClientCache_RetriesAfterMissBackoffAndCachesSuccess()
+    {
+        int calls = 0;
+        var cache = new AntigravityProvider.InstalledOAuthClientCache(
+            _ => ++calls >= 2 ? ("id-1", "secret-1") : null,
+            TimeSpan.FromSeconds(60));
+        var t0 = new DateTimeOffset(2026, 12, 11, 12, 0, 0, TimeSpan.Zero);
+
+        Assert.Null(cache.Get(now: t0));
+        Assert.Null(cache.Get(now: t0.AddSeconds(30)));
+        Assert.Equal(1, calls);
+
+        var found = cache.Get(now: t0.AddSeconds(61));
+        Assert.Equal(("id-1", "secret-1"), found);
+        Assert.Equal(("id-1", "secret-1"), cache.Get(now: t0.AddHours(1)));
+        Assert.Equal(2, calls);
+    }
 }
