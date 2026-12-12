@@ -308,6 +308,14 @@
             </StackPanel>
         </Border>
 
+            <TextBlock x:Name="ShareBrandFooter"
+                       Text="TaskbarQuota"
+                       Visibility="Collapsed"
+                       HorizontalAlignment="Right"
+                       Margin="0,4,4,0"
+                       Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+
             <muxc:TeachingTip x:Name="ShareTip"
                               PreferredPlacement="Bottom"
                               IsLightDismissEnabled="True" />

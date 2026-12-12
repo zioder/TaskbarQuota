@@ -7,12 +7,15 @@ using Windows.System;
 
 namespace TaskbarQuota.Controls;
 
-/// <summary>Flyout nudge asking for a GitHub star; yields to the update bar when one is showing.</summary>
+/// <summary>Nudge asking for a GitHub star; optionally yields to the update bar when one is showing.</summary>
 public sealed partial class StarPromptBar : UserControl
 {
   private readonly UpdateAvailabilityService _updates = UpdateAvailabilityService.Instance;
   private bool _thanking;
   private static bool _remoteChecked;
+
+  /// <summary>When true, hides while an update banner is visible (used in the compact flyout).</summary>
+  public bool YieldToUpdateBanner { get; set; } = true;
 
   public StarPromptBar()
   {
@@ -38,12 +41,14 @@ public sealed partial class StarPromptBar : UserControl
   private void OnStateChanged() =>
       _ = DispatcherQueue.TryEnqueue(ApplyVisibility);
 
+  private bool ShouldYieldToUpdateBanner() => YieldToUpdateBanner && _updates.IsBannerVisible;
+
   private async void ApplyVisibility()
   {
     if (_thanking)
       return;
 
-    if (_updates.IsBannerVisible || !GitHubStarService.ShouldPrompt())
+    if (ShouldYieldToUpdateBanner() || !GitHubStarService.ShouldPrompt())
     {
       Visibility = Visibility.Collapsed;
       return;
@@ -59,7 +64,7 @@ public sealed partial class StarPromptBar : UserControl
         Visibility = Visibility.Collapsed;
         return;
       }
-      if (_updates.IsBannerVisible || !GitHubStarService.ShouldPrompt())
+      if (ShouldYieldToUpdateBanner() || !GitHubStarService.ShouldPrompt())
         return;
     }
 
@@ -74,14 +79,17 @@ public sealed partial class StarPromptBar : UserControl
     // Set before the call: a successful star raises Changed, which must not hide the bar mid-thanks.
     _thanking = true;
     DismissButton.IsEnabled = false;
+    SnoozeButton.IsEnabled = false;
     StarButtonText.Text = "Starring…";
 
     var result = await GitHubStarService.StarAsync();
     if (result == GitHubStarResult.Starred)
     {
       StatusText.Text = "Thanks for the star!";
+      SubtitleText.Visibility = Visibility.Collapsed;
       StarButtonText.Text = "Starred";
       DismissButton.Visibility = Visibility.Collapsed;
+      SnoozeButton.Visibility = Visibility.Collapsed;
       FillStarStoryboard.Begin();
       await Task.Delay(TimeSpan.FromSeconds(2.5));
 
@@ -91,11 +99,18 @@ public sealed partial class StarPromptBar : UserControl
       return;
     }
 
-    // No signed-in gh CLI: open the repo so the user can star it there, and stop asking.
+    // No signed-in gh CLI: open the repo so the user can star it there, and snooze rather than
+    // permanently dismissing in case they closed the tab before starring.
     _thanking = false;
+    DismissButton.IsEnabled = true;
+    SnoozeButton.IsEnabled = true;
+    StarButtonText.Text = "Star on GitHub";
     _ = Launcher.LaunchUriAsync(GitHubStarService.RepoUri);
-    GitHubStarService.DismissPrompt();
+    GitHubStarService.SnoozePrompt();
   }
+
+  private void SnoozeButton_Click(object sender, RoutedEventArgs e) =>
+      GitHubStarService.SnoozePrompt();
 
   private void DismissButton_Click(object sender, RoutedEventArgs e) =>
       GitHubStarService.DismissPrompt();

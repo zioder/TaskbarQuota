@@ -659,6 +659,14 @@
                                Style="{StaticResource CaptionTextBlockStyle}"
                                VerticalAlignment="Center"/>
                 </Grid>
+
+                <TextBlock x:Name="ShareBrandFooter"
+                           Text="TaskbarQuota"
+                           Visibility="Collapsed"
+                           HorizontalAlignment="Right"
+                           Margin="0,4,4,0"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
             </StackPanel>
         </ScrollViewer>
 

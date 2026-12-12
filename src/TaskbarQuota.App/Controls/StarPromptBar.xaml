@@ -61,65 +61,84 @@
             CornerRadius="8"
             Padding="12,10"
             HorizontalAlignment="Stretch">
-        <Grid ColumnSpacing="8">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
+        <Grid RowSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-            <TextBlock x:Name="StatusText"
-                       Grid.Column="0"
-                       Text="Enjoying TaskbarQuota?"
-                       Style="{StaticResource BodyStrongTextBlockStyle}"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       TextWrapping="Wrap"
-                       VerticalAlignment="Center"/>
+            <Grid Grid.Row="0" ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
 
-            <Button x:Name="StarButton"
-                    Grid.Column="1"
-                    MinWidth="96"
-                    VerticalAlignment="Center"
-                    Click="StarButton_Click"
-                    AutomationProperties.AutomationId="FlyoutStarOnGitHubButton"
-                    AutomationProperties.Name="Star TaskbarQuota on GitHub"
-                    Style="{StaticResource AccentButtonStyle}">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <Grid Width="16" Height="16" VerticalAlignment="Center">
-                        <FontIcon x:Name="StarOutline"
-                                  Glyph="&#xE734;"
-                                  FontSize="16"/>
-                        <FontIcon x:Name="StarFill"
-                                  Glyph="&#xE735;"
-                                  FontSize="16"
-                                  Foreground="#FFC83D"
-                                  Opacity="0"
-                                  RenderTransformOrigin="0.5,0.5">
-                            <FontIcon.RenderTransform>
-                                <ScaleTransform x:Name="StarFillScale" ScaleX="1" ScaleY="1"/>
-                            </FontIcon.RenderTransform>
-                        </FontIcon>
-                    </Grid>
-                    <TextBlock x:Name="StarButtonText"
-                               Text="Star it"
-                               VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                    <TextBlock x:Name="StatusText"
+                               Text="Free &amp; open source"
+                               Style="{StaticResource BodyStrongTextBlockStyle}"
+                               TextWrapping="Wrap"/>
+                    <TextBlock x:Name="SubtitleText"
+                               Text="A GitHub star helps other developers find TaskbarQuota."
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               TextWrapping="Wrap"/>
                 </StackPanel>
-            </Button>
 
-            <Button x:Name="DismissButton"
-                    Grid.Column="2"
-                    Width="32"
-                    Height="32"
-                    Padding="0"
-                    VerticalAlignment="Center"
-                    Click="DismissButton_Click"
-                    AutomationProperties.AutomationId="FlyoutDismissStarPromptButton"
-                    AutomationProperties.Name="Dismiss star prompt"
-                    ToolTipService.ToolTip="Don't ask again"
-                    Background="Transparent"
-                    BorderThickness="0">
-                <FontIcon Glyph="&#xE711;" FontSize="12"/>
-            </Button>
+                <Button x:Name="DismissButton"
+                        Grid.Column="1"
+                        Width="32"
+                        Height="32"
+                        Padding="0"
+                        VerticalAlignment="Top"
+                        Click="DismissButton_Click"
+                        AutomationProperties.AutomationId="FlyoutDismissStarPromptButton"
+                        AutomationProperties.Name="Don't ask again"
+                        ToolTipService.ToolTip="Don't ask again"
+                        Background="Transparent"
+                        BorderThickness="0">
+                    <FontIcon Glyph="&#xE711;" FontSize="12"/>
+                </Button>
+            </Grid>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="StarButton"
+                        MinWidth="128"
+                        VerticalAlignment="Center"
+                        Click="StarButton_Click"
+                        AutomationProperties.AutomationId="FlyoutStarOnGitHubButton"
+                        AutomationProperties.Name="Star TaskbarQuota on GitHub"
+                        Style="{StaticResource AccentButtonStyle}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Grid Width="16" Height="16" VerticalAlignment="Center">
+                            <FontIcon x:Name="StarOutline"
+                                      Glyph="&#xE734;"
+                                      FontSize="16"/>
+                            <FontIcon x:Name="StarFill"
+                                      Glyph="&#xE735;"
+                                      FontSize="16"
+                                      Foreground="#FFC83D"
+                                      Opacity="0"
+                                      RenderTransformOrigin="0.5,0.5">
+                                <FontIcon.RenderTransform>
+                                    <ScaleTransform x:Name="StarFillScale" ScaleX="1" ScaleY="1"/>
+                                </FontIcon.RenderTransform>
+                            </FontIcon>
+                        </Grid>
+                        <TextBlock x:Name="StarButtonText"
+                                   Text="Star on GitHub"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="SnoozeButton"
+                        VerticalAlignment="Center"
+                        Click="SnoozeButton_Click"
+                        AutomationProperties.AutomationId="FlyoutSnoozeStarPromptButton"
+                        AutomationProperties.Name="Remind me later"
+                        ToolTipService.ToolTip="Remind me in two weeks"
+                        Content="Later"/>
+            </StackPanel>
         </Grid>
     </Border>
 </UserControl>

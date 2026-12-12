@@ -173,7 +173,10 @@ jobs:
             '2. Run the installer and launch TaskbarQuota from the Start menu.',
             '3. Sign in to your AI tools as usual — TaskbarQuota reads local credentials and browser cookies where needed.',
             '',
-            'SmartScreen may warn on unsigned builds — **More info** → **Run anyway**.'
+            'SmartScreen may warn on unsigned builds — **More info** → **Run anyway**.',
+            '',
+            '---',
+            'Enjoying TaskbarQuota? Consider [starring the repository on GitHub](https://github.com/zioder/TaskbarQuota) to help others find it.'
           )
 
           $releaseBody = $body -join "`n"
@@ -194,5 +197,16 @@ jobs:
           name: TaskbarQuota ${{ steps.version.outputs.semver }}
           files: |
             artifacts/TaskbarQuotaSetup-*.exe
-          generate_release_notes: false
+          generate_release_notes: true
           body_path: artifacts/RELEASE_BODY.md
+
+  winget:
+    needs: release
+    if: startsWith(github.ref, 'refs/tags/') && vars.WINGET_PACKAGE_ID != ''
+    runs-on: windows-latest
+    steps:
+      - name: Publish to winget-pkgs
+        uses: vedantmgoyal9/winget-releaser@v2
+        with:
+          identifier: ${{ vars.WINGET_PACKAGE_ID }}
+          token: ${{ secrets.WINGET_TOKEN }}
