@@ -86,6 +86,7 @@ namespace TaskbarQuota.Usage
                     events.AddRange(ParseFileCached(providerId, file, now));
                 }
                 catch (IOException) { }
+                catch (InvalidDataException) { }
                 catch (UnauthorizedAccessException) { }
                 catch (JsonException) { }
                 catch (SqliteException) { }

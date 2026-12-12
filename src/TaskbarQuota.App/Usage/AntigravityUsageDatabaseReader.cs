@@ -22,7 +22,7 @@ namespace TaskbarQuota.Usage
     /// </summary>
     internal static class AntigravityUsageDatabaseReader
     {
-        private const int MaxRowsPerTable = 10_000;
+        internal const int MaxRowsPerTable = 100_000;
         private const int MaxBlobBytes = 16 * 1024 * 1024;
         private const string UnknownModel = "antigravity-unknown";
 
@@ -56,6 +56,9 @@ namespace TaskbarQuota.Usage
         }
 
         public static IReadOnlyList<AntigravityRecordedUsage> Read(string path)
+            => Read(path, MaxRowsPerTable);
+
+        internal static IReadOnlyList<AntigravityRecordedUsage> Read(string path, int maxRowsPerTable)
         {
             var sessionId = Path.GetFileNameWithoutExtension(path);
             var candidates = new List<AntigravityRecordedUsage>();
@@ -67,10 +70,10 @@ namespace TaskbarQuota.Usage
                 ?? new DateTimeOffset(File.GetLastWriteTimeUtc(path), TimeSpan.Zero);
 
             var steps = TableExists(connection, "steps")
-                ? ReadRows(connection, "steps", "metadata", ParseStepRow)
+                ? ReadRows(connection, "steps", "metadata", ParseStepRow, maxRowsPerTable)
                 : new List<(ParsedRow Row, string Key)>();
             var generations = TableExists(connection, "gen_metadata")
-                ? ReadGenerationRows(connection)
+                ? ReadGenerationRows(connection, maxRowsPerTable)
                 : new List<(ParsedRow Row, string Key)>();
 
             // Steps usually carry only a numeric model id while generation rows also name the
@@ -114,18 +117,18 @@ namespace TaskbarQuota.Usage
             return anonymous;
         }
 
-        private static List<(ParsedRow Row, string Key)> ReadGenerationRows(SqliteConnection connection)
+        private static List<(ParsedRow Row, string Key)> ReadGenerationRows(SqliteConnection connection, int maxRows)
         {
             var rows = new List<(ParsedRow Row, string Key)>();
             using var command = connection.CreateCommand();
             command.CommandText = "SELECT idx, data FROM gen_metadata ORDER BY idx ASC LIMIT $limit";
-            command.Parameters.AddWithValue("$limit", MaxRowsPerTable + 1);
+            command.Parameters.AddWithValue("$limit", maxRows);
             using var reader = command.ExecuteReader();
             var count = 0;
             while (reader.Read())
             {
-                if (++count > MaxRowsPerTable)
-                    throw new InvalidDataException("Antigravity generation row limit exceeded.");
+                if (++count > maxRows)
+                    break;
                 if (reader.IsDBNull(1))
                     continue;
                 var blob = (byte[])reader.GetValue(1);
@@ -140,18 +143,19 @@ namespace TaskbarQuota.Usage
             SqliteConnection connection,
             string table,
             string column,
-            Func<byte[], ParsedRow?> parser)
+            Func<byte[], ParsedRow?> parser,
+            int maxRows)
         {
             var rows = new List<(ParsedRow Row, string Key)>();
             using var command = connection.CreateCommand();
             command.CommandText = $"SELECT idx, {column} FROM {table} WHERE {column} IS NOT NULL ORDER BY idx ASC LIMIT $limit";
-            command.Parameters.AddWithValue("$limit", MaxRowsPerTable + 1);
+            command.Parameters.AddWithValue("$limit", maxRows);
             using var reader = command.ExecuteReader();
             var count = 0;
             while (reader.Read())
             {
-                if (++count > MaxRowsPerTable)
-                    throw new InvalidDataException($"Antigravity {table} row limit exceeded.");
+                if (++count > maxRows)
+                    break;
                 var blob = (byte[])reader.GetValue(1);
                 if (blob.Length == 0 || blob.Length > MaxBlobBytes)
                     continue;
