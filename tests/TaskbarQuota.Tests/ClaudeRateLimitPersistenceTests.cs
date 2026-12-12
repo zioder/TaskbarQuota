@@ -85,6 +85,18 @@ public class ClaudeRateLimitPersistenceTests : IDisposable
     }
 
     [Fact]
+    public void Cooldown_saved_under_another_user_agent_does_not_block()
+    {
+        // Pre-User-Agent-key builds hashed the token alone.
+        var tokenOnlyHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes("token-a")))[..16];
+        File.WriteAllText(Path.Combine(_directory, "claude-oauth-rate-limit.txt"),
+            DateTimeOffset.Now.AddMinutes(30).ToString("O", System.Globalization.CultureInfo.InvariantCulture) + "|" + tokenOnlyHash);
+
+        Assert.False(ClaudeProvider.IsOAuthRateLimited("token-a"));
+    }
+
+    [Fact]
     public void Retry_after_is_honoured_and_never_shortened()
     {
         var now = DateTimeOffset.Now;

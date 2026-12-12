@@ -167,8 +167,10 @@ namespace TaskbarQuota.Usage
 
                 if (ShouldReuseLastSuccessfulResult(pe.Kind) && TryGetLastSuccessfulLiveResult(id, out var lastSuccess))
                 {
-                    var fallback = lastSuccess.AsFailureFallback(observationSequence, DateTimeOffset.Now);
+                    var fallback = lastSuccess.AsFailureFallback(
+                        observationSequence, DateTimeOffset.Now, pe.Message, pe.Kind == ProviderErrorKind.RateLimited);
                     Store(id, fallback, FetchCachePolicy.TtlForFailure(pe.Kind));
+                    UpdateLastSuccessfulLiveFallback(id, fallback);
                     return fallback;
                 }
 
@@ -320,6 +322,18 @@ namespace TaskbarQuota.Usage
                     SnapshotWriteGate.Release();
                 }
             });
+
+        private void UpdateLastSuccessfulLiveFallback(ProviderId id, UsageResult fallback)
+        {
+            if (id == ProviderId.Antigravity)
+                return;
+
+            lock (_lock)
+            {
+                if (_lastSuccessfulLiveResults.ContainsKey(id))
+                    _lastSuccessfulLiveResults[id] = fallback;
+            }
+        }
 
         public bool TryGetLastSuccessfulLiveResult(ProviderId id, out UsageResult result)
         {
@@ -615,6 +629,14 @@ namespace TaskbarQuota.Usage
         /// no live fetch has confirmed yet. The widget renders these dimmed with an "as of" tooltip.
         /// </summary>
         public bool IsStale { get; private init; }
+        /// <summary>Why the last fetch failed when <see cref="IsStale"/> values are a failure fallback; null otherwise.</summary>
+        public string? StaleReason { get; private init; }
+        private string? PendingStaleReason { get; init; }
+        /// <summary>
+        /// When a live fetch last confirmed these values. Differs from FetchedAt (last change) and from a
+        /// failure fallback's ObservedAt (the failed attempt).
+        /// </summary>
+        public DateTimeOffset? LastConfirmedAt { get; private init; }
         internal UsageObservationOrigin ObservationOrigin { get; private init; }
         internal long ObservationSequence { get; private init; }
         internal DateTimeOffset? ObservedAt { get; private init; }
@@ -649,6 +671,9 @@ namespace TaskbarQuota.Usage
                 LocalHistory = LocalHistory,
                 IsPending = IsPending,
                 IsStale = IsStale,
+                StaleReason = StaleReason,
+                PendingStaleReason = PendingStaleReason,
+                LastConfirmedAt = LastConfirmedAt,
                 ObservationOrigin = ObservationOrigin,
                 ObservationSequence = ObservationSequence,
                 ObservedAt = ObservedAt,
@@ -670,8 +695,21 @@ namespace TaskbarQuota.Usage
         internal UsageResult AsLiveObservation(long sequence, DateTimeOffset observedAt)
             => WithObservation(UsageObservationOrigin.Live, sequence, observedAt, isStale: false);
 
-        internal UsageResult AsMemoryCache()
-            => WithObservation(
+        internal UsageResult AsMemoryCache(DateTimeOffset? now = null)
+        {
+            bool isStale = IsStale;
+            string? staleReason = StaleReason;
+            if (!isStale && ObservationOrigin == UsageObservationOrigin.FailureFallback)
+            {
+                var confirmedAt = LastConfirmedAt ?? Fetch?.FetchedAt;
+                if (confirmedAt.HasValue && (now ?? DateTimeOffset.Now) - confirmedAt.Value >= FailureFallbackStaleAfter)
+                {
+                    isStale = true;
+                    staleReason = PendingStaleReason;
+                }
+            }
+
+            return WithObservation(
                 ObservationOrigin switch
                 {
                     UsageObservationOrigin.FailureFallback => UsageObservationOrigin.FailureFallback,
@@ -680,10 +718,23 @@ namespace TaskbarQuota.Usage
                 },
                 ObservationSequence,
                 ObservedAt,
-                IsStale);
+                isStale,
+                staleReason);
+        }
 
-        internal UsageResult AsFailureFallback(long sequence, DateTimeOffset observedAt)
-            => WithObservation(UsageObservationOrigin.FailureFallback, sequence, observedAt, isStale: false);
+        /// <summary>
+        /// Last good values kept after a failed fetch. Marked stale, so the widget dims them instead of passing
+        /// hours-old numbers off as live, once a rate limit makes the outage long or the values outlive
+        /// <see cref="FailureFallbackStaleAfter"/>; a single transient failure leaves them undimmed.
+        /// </summary>
+        internal UsageResult AsFailureFallback(long sequence, DateTimeOffset observedAt, string? reason = null, bool rateLimited = false)
+        {
+            var confirmedAt = LastConfirmedAt ?? Fetch?.FetchedAt ?? observedAt;
+            bool isStale = IsStale || rateLimited || observedAt - confirmedAt >= FailureFallbackStaleAfter;
+            return WithObservation(UsageObservationOrigin.FailureFallback, sequence, observedAt, isStale, reason);
+        }
+
+        internal static readonly TimeSpan FailureFallbackStaleAfter = TimeSpan.FromMinutes(3);
 
         private UsageResult WithStale(bool isStale)
             => WithObservation(ObservationOrigin, ObservationSequence, ObservedAt, isStale);
@@ -692,7 +743,8 @@ namespace TaskbarQuota.Usage
             UsageObservationOrigin origin,
             long sequence,
             DateTimeOffset? observedAt,
-            bool isStale)
+            bool isStale,
+            string? staleReason = null)
             => new()
             {
                 Id = Id,
@@ -703,6 +755,9 @@ namespace TaskbarQuota.Usage
                 LocalHistory = LocalHistory,
                 IsPending = IsPending,
                 IsStale = isStale,
+                StaleReason = isStale ? staleReason ?? StaleReason ?? PendingStaleReason : null,
+                PendingStaleReason = origin == UsageObservationOrigin.FailureFallback ? staleReason ?? PendingStaleReason : null,
+                LastConfirmedAt = origin == UsageObservationOrigin.Live ? observedAt : LastConfirmedAt,
                 ObservationOrigin = origin,
                 ObservationSequence = sequence,
                 ObservedAt = observedAt,

@@ -66,6 +66,21 @@ public class UsagePublicationCacheTests
         Assert.False(cache.ShouldPublish(updated, force: false));
     }
 
+    [Fact]
+    public void ChangedStaleReasonTriggersRepublish()
+    {
+        var observedAt = DateTimeOffset.Now;
+        var live = UsageResult.Success(ProviderId.Codex, new StubProvider(),
+            new ProviderFetchResult(new UsageSnapshot(new RateWindow(34)), "test"));
+        var first = live.AsFailureFallback(2, observedAt, "Rate limited. Retrying at 13:52.", rateLimited: true);
+        var second = live.AsFailureFallback(2, observedAt, "Rate limited. Retrying at 14:22.", rateLimited: true);
+        var cache = new UsagePublicationCache();
+        cache.RecordPublished(first);
+
+        Assert.False(cache.ShouldPublish(first, force: false));
+        Assert.True(cache.ShouldPublish(second, force: false));
+    }
+
     private sealed class StubProvider : IUsageProvider
     {
         public ProviderId Id => ProviderId.Codex;
