@@ -294,7 +294,10 @@ namespace TaskbarQuota.ViewModels
             PricingText = string.Empty;
             PricingBrush = Ui.Res("TextFillColorSecondaryBrush");
             PricingVisibility = Visibility.Collapsed;
-            CreditWidgetToggle = new WidgetRowToggleViewModel(r.Id, new WidgetRowOption(WidgetSettingsService.RowCredits, "Credits"));
+            var creditWidgetRow = r.Id == ProviderId.Zai
+                ? new WidgetRowOption(WidgetSettingsService.RowPrimary, "Session")
+                : new WidgetRowOption(WidgetSettingsService.RowCredits, "Credits");
+            CreditWidgetToggle = new WidgetRowToggleViewModel(r.Id, creditWidgetRow);
             AdditionalUsageWidgetToggle = new WidgetRowToggleViewModel(r.Id, new WidgetRowOption(WidgetSettingsService.RowAdditionalUsage, "Additional usage"));
             ResetCreditsWidgetToggle = new WidgetRowToggleViewModel(r.Id, new WidgetRowOption(WidgetSettingsService.RowResetCredits, "Reset credits"));
             if (r.Ok && r.Fetch is { } f)
@@ -333,7 +336,7 @@ namespace TaskbarQuota.ViewModels
                 }
                 else
                 {
-                    bool creditsOnly = r.Id is ProviderId.Copilot or ProviderId.Grok or ProviderId.Zai && u.Cost is { Label: "Credits" };
+                    bool creditsOnly = r.Id is ProviderId.Copilot or ProviderId.Grok && u.Cost is { Label: "Credits" };
                     if (!creditsOnly)
                     {
                         if (u.HasPrimaryWindow)

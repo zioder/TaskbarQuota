@@ -540,6 +540,10 @@ public static class WidgetSettingsService
         if (RowVisibility.TryGetValue(key, out bool visible))
             return visible;
 
+        if (provider == ProviderId.Zai && rowId == RowPrimary
+            && RowVisibility.TryGetValue(RowVisibilityKey(provider, RowCredits), out bool legacyCredits))
+            return legacyCredits;
+
         if (provider == ProviderId.Cursor
             && rowId == RowCursorGrokBot
             && RowVisibility.TryGetValue(RowVisibilityKey(provider, RowExtra), out bool legacyExtra))
@@ -843,7 +847,6 @@ public static class WidgetSettingsService
             [
                 new(RowPrimary, "Session"),
                 new(RowSecondary, "Weekly"),
-                new(RowCredits, "Credits"),
                 new(RowExtra, "MCP"),
             ],
             ProviderId.Claude =>
@@ -1384,8 +1387,7 @@ public static class WidgetSettingsService
         => $"{provider}:{rowId}";
 
     private static bool DefaultRowVisible(ProviderId provider, string rowId)
-        => provider == ProviderId.Zai && rowId is RowExtra or RowCredits
-            || provider == ProviderId.Cursor && rowId == RowCursorGrokBot
+        => provider == ProviderId.Cursor && rowId == RowCursorGrokBot
             || provider != ProviderId.Codex
               || rowId == RowPrimary
               || rowId == RowSecondary

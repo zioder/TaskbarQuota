@@ -253,7 +253,95 @@ public class ZaiProviderTests
     }
 
     [Fact]
-    public void BuildResult_LegacySubscriptionKeepsPercentageDisplay()
+    public void BuildResult_ShowsCurrentCreditWindowsWithoutSubscriptionMetadata()
+    {
+        const string json = """
+        {
+          "success": true,
+          "data": {
+            "level": "lite",
+            "limits": [
+              { "type": "TOKENS_LIMIT", "unit": 3, "number": 5, "usage": 1000, "remaining": 1000 },
+              { "type": "CREDIT_LIMIT", "unit": 6, "number": 1, "usage": 10000, "currentValue": 240, "remaining": 9760, "percentage": 2 },
+              { "type": "CREDIT_LIMIT", "unit": 3, "number": 5, "usage": 2000, "currentValue": 240, "remaining": 1760, "percentage": 12 }
+            ]
+          }
+        }
+        """;
+        using var doc = JsonDocument.Parse(json);
+        var usage = ZaiProvider.BuildResult(doc.RootElement).Usage;
+
+        Assert.Equal("GLM Coding Lite", usage.LoginMethod);
+        Assert.Equal(300, usage.Primary.WindowMinutes);
+        Assert.Equal(12d, usage.Primary.UsedPercent, 1);
+        Assert.False(usage.HasPrimaryWindow);
+        Assert.Equal(1760d, usage.Cost!.Amount);
+        Assert.Equal(2000d, usage.Cost.Limit);
+        Assert.Equal(10080, usage.Secondary!.WindowMinutes);
+        Assert.Equal(2.4d, usage.Secondary.UsedPercent, 1);
+
+        var result = UsageResult.Success(ProviderId.Zai, new ZaiProvider(), new ProviderFetchResult(usage, "api"));
+        Assert.Equal(new[] { "Session", "Weekly" }, WidgetSummary.BuildRowLabelsForTesting(result, usage));
+        Assert.Equal(2, WidgetSummary.CountRenderedRows(result));
+    }
+
+    [Fact]
+    public void BuildResult_ShowsWeeklyOnlyCreditQuotaInWeeklyRow()
+    {
+        const string json = """
+        { "success": true, "data": { "limits": [
+          { "type": "CREDIT_LIMIT", "unit": 6, "number": 1, "usage": 10000, "remaining": 7500 }
+        ] } }
+        """;
+        using var doc = JsonDocument.Parse(json);
+        var usage = ZaiProvider.BuildResult(doc.RootElement).Usage;
+
+        Assert.False(usage.HasPrimaryWindow);
+        Assert.Null(usage.Cost);
+        Assert.Equal(25d, usage.Secondary!.UsedPercent);
+        var result = UsageResult.Success(ProviderId.Zai, new ZaiProvider(), new ProviderFetchResult(usage, "api"));
+        Assert.Equal(new[] { "Weekly" }, WidgetSummary.BuildRowLabelsForTesting(result, usage));
+    }
+
+    [Fact]
+    public void BuildResult_KeepsWeeklyTokenQuotaAlongsideSessionCredits()
+    {
+        const string json = """
+        { "success": true, "data": { "limits": [
+          { "type": "CREDIT_LIMIT", "unit": 3, "number": 5, "usage": 2000, "remaining": 1500 },
+          { "type": "TOKENS_LIMIT", "unit": 6, "number": 1, "usage": 10000, "remaining": 9000 }
+        ] } }
+        """;
+        using var doc = JsonDocument.Parse(json);
+        var usage = ZaiProvider.BuildResult(doc.RootElement).Usage;
+
+        Assert.Equal(1500d, usage.Cost!.Amount);
+        Assert.Equal(10080, usage.Secondary!.WindowMinutes);
+        Assert.Equal(10d, usage.Secondary.UsedPercent);
+    }
+
+    [Fact]
+    public void WidgetSessionPrefersAnExplicitSettingOverTheLegacyCreditsSetting()
+    {
+        WidgetSettingsService.ResetRowVisibilityForTesting();
+        try
+        {
+            WidgetSettingsService.SetRowVisibleForTesting(ProviderId.Zai, WidgetSettingsService.RowCredits, false);
+            Assert.False(WidgetSettingsService.IsRowVisible(ProviderId.Zai, WidgetSettingsService.RowPrimary));
+
+            WidgetSettingsService.SetRowVisibleForTesting(ProviderId.Zai, WidgetSettingsService.RowPrimary, true);
+            Assert.True(WidgetSettingsService.IsRowVisible(ProviderId.Zai, WidgetSettingsService.RowPrimary));
+        }
+        finally
+        {
+            WidgetSettingsService.ResetRowVisibilityForTesting();
+        }
+    }
+
+    [Theory]
+    [InlineData("TOKENS_LIMIT")]
+    [InlineData("CREDIT_LIMIT")]
+    public void BuildResult_LegacySubscriptionKeepsPercentageDisplay(string limitType)
     {
         const string quotaJson = """
         {
@@ -289,12 +377,13 @@ public class ZaiProviderTests
         }
         """;
 
-        using var quota = JsonDocument.Parse(quotaJson);
+        using var quota = JsonDocument.Parse(quotaJson.Replace("TOKENS_LIMIT", limitType, StringComparison.Ordinal));
         using var subscription = JsonDocument.Parse(subscriptionJson);
         var result = ZaiProvider.BuildResult(quota.RootElement, subscription.RootElement);
 
         Assert.Equal("Legacy Plan V2", result.Usage.LoginMethod);
         Assert.Null(result.Usage.Cost);
+        Assert.True(result.Usage.HasPrimaryWindow);
     }
 
     [Fact]
