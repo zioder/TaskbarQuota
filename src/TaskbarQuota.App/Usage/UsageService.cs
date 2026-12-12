@@ -170,6 +170,7 @@ namespace TaskbarQuota.Usage
                     var fallback = lastSuccess.AsFailureFallback(
                         observationSequence, DateTimeOffset.Now, pe.Message, pe.Kind == ProviderErrorKind.RateLimited);
                     Store(id, fallback, FetchCachePolicy.TtlForFailure(pe.Kind));
+                    UpdateLastSuccessfulLiveFallback(id, fallback);
                     return fallback;
                 }
 
@@ -321,6 +322,18 @@ namespace TaskbarQuota.Usage
                     SnapshotWriteGate.Release();
                 }
             });
+
+        private void UpdateLastSuccessfulLiveFallback(ProviderId id, UsageResult fallback)
+        {
+            if (id == ProviderId.Antigravity)
+                return;
+
+            lock (_lock)
+            {
+                if (_lastSuccessfulLiveResults.ContainsKey(id))
+                    _lastSuccessfulLiveResults[id] = fallback;
+            }
+        }
 
         public bool TryGetLastSuccessfulLiveResult(ProviderId id, out UsageResult result)
         {
@@ -618,6 +631,7 @@ namespace TaskbarQuota.Usage
         public bool IsStale { get; private init; }
         /// <summary>Why the last fetch failed when <see cref="IsStale"/> values are a failure fallback; null otherwise.</summary>
         public string? StaleReason { get; private init; }
+        private string? PendingStaleReason { get; init; }
         /// <summary>
         /// When a live fetch last confirmed these values. Differs from FetchedAt (last change) and from a
         /// failure fallback's ObservedAt (the failed attempt).
@@ -658,6 +672,7 @@ namespace TaskbarQuota.Usage
                 IsPending = IsPending,
                 IsStale = IsStale,
                 StaleReason = StaleReason,
+                PendingStaleReason = PendingStaleReason,
                 LastConfirmedAt = LastConfirmedAt,
                 ObservationOrigin = ObservationOrigin,
                 ObservationSequence = ObservationSequence,
@@ -680,8 +695,21 @@ namespace TaskbarQuota.Usage
         internal UsageResult AsLiveObservation(long sequence, DateTimeOffset observedAt)
             => WithObservation(UsageObservationOrigin.Live, sequence, observedAt, isStale: false);
 
-        internal UsageResult AsMemoryCache()
-            => WithObservation(
+        internal UsageResult AsMemoryCache(DateTimeOffset? now = null)
+        {
+            bool isStale = IsStale;
+            string? staleReason = StaleReason;
+            if (!isStale && ObservationOrigin == UsageObservationOrigin.FailureFallback)
+            {
+                var confirmedAt = LastConfirmedAt ?? Fetch?.FetchedAt;
+                if (confirmedAt.HasValue && (now ?? DateTimeOffset.Now) - confirmedAt.Value >= FailureFallbackStaleAfter)
+                {
+                    isStale = true;
+                    staleReason = PendingStaleReason;
+                }
+            }
+
+            return WithObservation(
                 ObservationOrigin switch
                 {
                     UsageObservationOrigin.FailureFallback => UsageObservationOrigin.FailureFallback,
@@ -690,7 +718,9 @@ namespace TaskbarQuota.Usage
                 },
                 ObservationSequence,
                 ObservedAt,
-                IsStale);
+                isStale,
+                staleReason);
+        }
 
         /// <summary>
         /// Last good values kept after a failed fetch. Marked stale, so the widget dims them instead of passing
@@ -725,7 +755,8 @@ namespace TaskbarQuota.Usage
                 LocalHistory = LocalHistory,
                 IsPending = IsPending,
                 IsStale = isStale,
-                StaleReason = isStale ? staleReason ?? StaleReason : null,
+                StaleReason = isStale ? staleReason ?? StaleReason ?? PendingStaleReason : null,
+                PendingStaleReason = origin == UsageObservationOrigin.FailureFallback ? staleReason ?? PendingStaleReason : null,
                 LastConfirmedAt = origin == UsageObservationOrigin.Live ? observedAt : LastConfirmedAt,
                 ObservationOrigin = origin,
                 ObservationSequence = sequence,

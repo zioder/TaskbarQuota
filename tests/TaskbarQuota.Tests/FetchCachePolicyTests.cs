@@ -97,6 +97,32 @@ public class FetchCachePolicyTests
         Assert.True(late.IsStale);
         Assert.Equal("502", late.StaleReason);
         Assert.Equal(confirmedAt, late.LastConfirmedAt);
+
+        var promotedFromCache = early.AsMemoryCache(confirmedAt + UsageResult.FailureFallbackStaleAfter);
+        Assert.True(promotedFromCache.IsStale);
+        Assert.Equal("502", promotedFromCache.StaleReason);
+        Assert.Equal(confirmedAt, promotedFromCache.LastConfirmedAt);
+    }
+
+    [Fact]
+    public async Task TryGetLastSuccessfulLiveResult_PreservesFallbackStalenessUntilLiveRecovery()
+    {
+        var service = new UsageService();
+        var provider = new FlakyProvider();
+        service.Register(provider);
+
+        await service.FetchAsync(ProviderId.Claude, force: true);
+        provider.NextException = new ProviderException(ProviderErrorKind.RateLimited, "429 limited");
+        await service.FetchAsync(ProviderId.Claude, force: true);
+
+        Assert.True(service.TryGetLastSuccessfulLiveResult(ProviderId.Claude, out var retained));
+        Assert.True(retained.IsStale);
+        Assert.Equal("429 limited", retained.StaleReason);
+
+        await service.FetchAsync(ProviderId.Claude, force: true);
+        Assert.True(service.TryGetLastSuccessfulLiveResult(ProviderId.Claude, out var recovered));
+        Assert.False(recovered.IsStale);
+        Assert.Null(recovered.StaleReason);
     }
 
     [Fact]
