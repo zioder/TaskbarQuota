@@ -79,7 +79,7 @@ public class AntigravityProviderTests
         Assert.Equal("Gemini 5h: 50% (resets 2h)", WidgetSummary.BuildAntigravityQuotaTooltip(usage, false));
 
         usage.HasPrimaryWindow = true;
-        Assert.Equal(new[] { "Gemini Weekly: 25%", "Gemini 5h: 50% (resets 2h)" },
+        Assert.Equal(new[] { "Gemini 5h: 50% (resets 2h)", "Gemini Weekly: 25%" },
             WidgetSummary.BuildAntigravityQuotaTooltip(usage, false).Split('\n'));
     }
 

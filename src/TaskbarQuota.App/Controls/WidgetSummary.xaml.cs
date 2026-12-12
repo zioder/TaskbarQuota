@@ -1977,7 +1977,7 @@ namespace TaskbarQuota.Controls
                 ? $"\nLast updated {(result.LastConfirmedAt ?? fetch.FetchedAt).ToLocalTime():t} — {result.StaleReason ?? "refreshing…"}"
                 : string.Empty;
 
-        private static string BuildRenderSignature(UsageResult result)
+        internal static string BuildRenderSignature(UsageResult result)
         {
             var parts = new List<string>
             {
@@ -2044,6 +2044,7 @@ namespace TaskbarQuota.Controls
             }
 
             parts.Add(window.UsedPercent.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture));
+            parts.Add(window.WindowMinutes?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty);
             parts.Add(window.IsIncluded ? "included" : "not-included");
             parts.Add(window.ResetDescription ?? string.Empty);
         }

@@ -139,4 +139,22 @@ public class CompactTaskbarLayoutTests : IDisposable
         WidgetSettingsService.SetDensityForTesting(WidgetDensityMode.UltraCompact);
         Assert.Equal(WidgetDensityMode.UltraCompact, WidgetSettingsService.CurrentDensity);
     }
+
+    [Fact]
+    public void BuildRenderSignature_ChangesWhenWindowDurationChanges()
+    {
+        var provider = new KimiProvider();
+        var weekly = UsageResult.Success(
+            ProviderId.Kimi,
+            provider,
+            new ProviderFetchResult(new UsageSnapshot(new RateWindow(40, 10080, null, "2h")), "live"));
+        var fiveHour = UsageResult.Success(
+            ProviderId.Kimi,
+            provider,
+            new ProviderFetchResult(new UsageSnapshot(new RateWindow(40, 300, null, "2h")), "live"));
+
+        Assert.NotEqual(
+            WidgetSummary.BuildRenderSignature(weekly),
+            WidgetSummary.BuildRenderSignature(fiveHour));
+    }
 }
