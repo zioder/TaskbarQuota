@@ -35,9 +35,9 @@ public sealed partial class QuotaWidgetContent : UserControl
     /// </summary>
     private static readonly TimeSpan EmptyActivityGrace = TimeSpan.FromMilliseconds(900);
 
-    private readonly WidgetSummary[] _tiles = new WidgetSummary[UsageCoordinator.MaxWidgetTiles];
-    private readonly TextBlock[] _separators = new TextBlock[UsageCoordinator.MaxWidgetTiles - 1];
-    private readonly ProviderId?[] _tileProviders = new ProviderId?[UsageCoordinator.MaxWidgetTiles];
+    private WidgetSummary[] _tiles = [];
+    private TextBlock[] _separators = [];
+    private ProviderId?[] _tileProviders = [];
     private ProviderId? _activeProvider;
     private AgentActivitySnapshot _activitySnapshot = new(Array.Empty<AgentActivityItem>());
     private IReadOnlyList<AgentActivityItem>? _appliedCompactActivity;
@@ -45,7 +45,6 @@ public sealed partial class QuotaWidgetContent : UserControl
     private readonly DispatcherTimer _activityEmptySnapshotTimer;
     private int _desiredLogicalWidth = DefaultHostLogicalWidth;
     private int _desiredLogicalHeight = HostLogicalHeight;
-    private bool _built;
 
     public event Action<ProviderId>? Clicked;
     public event Action<AgentActivityItem?>? ActivityClicked;
@@ -79,7 +78,6 @@ public sealed partial class QuotaWidgetContent : UserControl
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        BuildTiles();
         // Subscribe once per load; Unloaded tears these down.
         ActivitySummary.Clicked -= OnActivityClicked;
         ActivitySummary.Clicked += OnActivityClicked;
@@ -94,9 +92,6 @@ public sealed partial class QuotaWidgetContent : UserControl
     /// <summary>Forces every assigned tile (and activity, when shown) back onto the screen.</summary>
     public void EnsureVisibleContent()
     {
-        if (!_built)
-            BuildTiles();
-
         for (int i = 0; i < _tiles.Length; i++)
         {
             if (_tileProviders[i] is null || _tiles[i] is null)
@@ -125,13 +120,16 @@ public sealed partial class QuotaWidgetContent : UserControl
             RecomputeLayout();
         });
 
-    private void BuildTiles()
+    private void EnsureTileCapacity(int count)
     {
-        if (_built)
+        int previousCount = _tiles.Length;
+        if (count <= previousCount)
             return;
 
-        QuotaPanel.Children.Clear();
-        for (int i = 0; i < _tiles.Length; i++)
+        Array.Resize(ref _tiles, count);
+        Array.Resize(ref _separators, count - 1);
+        Array.Resize(ref _tileProviders, count);
+        for (int i = previousCount; i < count; i++)
         {
             if (i > 0)
             {
@@ -141,11 +139,10 @@ public sealed partial class QuotaWidgetContent : UserControl
             }
 
             var tile = CreateTile();
+            tile.SetAgentActivity(_activitySnapshot);
             _tiles[i] = tile;
             QuotaPanel.Children.Add(tile);
         }
-
-        _built = true;
     }
 
     private WidgetSummary CreateTile()
@@ -214,11 +211,10 @@ public sealed partial class QuotaWidgetContent : UserControl
 
     public void SetDisplayProviders(IReadOnlyList<ProviderId> providers, ProviderId? activeProvider)
     {
-        providers = providers.Distinct().Take(UsageCoordinator.MaxWidgetTiles).ToArray();
+        providers = providers.Distinct().ToArray();
         _activeProvider = activeProvider;
 
-        if (!_built)
-            BuildTiles();
+        EnsureTileCapacity(providers.Count);
 
         for (int i = 0; i < _tiles.Length; i++)
         {
@@ -254,9 +250,6 @@ public sealed partial class QuotaWidgetContent : UserControl
 
     public void SetActivitySnapshot(AgentActivitySnapshot snapshot, bool allowEmptyGrace = true)
     {
-        if (!_built)
-            BuildTiles();
-
         // Match TaskBarWidget: discovery can publish an empty intermediate scan. Keep the previous
         // non-empty activity visible for a short grace period so the strip does not blink out.
         if (allowEmptyGrace && snapshot.Primary is null && _activitySnapshot.Primary is not null)
@@ -349,12 +342,9 @@ public sealed partial class QuotaWidgetContent : UserControl
 
     private void RecomputeLayout()
     {
-        if (!_built)
-            return;
-
         bool showActivity = HasVisibleActivity;
 
-        var tileWidths = new List<int>(UsageCoordinator.MaxWidgetTiles);
+        var tileWidths = new List<int>(_tiles.Length);
         for (int i = 0; i < _tiles.Length; i++)
         {
             bool shown = _tileProviders[i] is not null;

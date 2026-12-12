@@ -206,10 +206,9 @@ public class PinBudgetServiceTests
             WidgetSettingsService.ResetProviderPinsForTesting();
 
             ProviderId candidate = ProviderId.Codex;
-            int maxTiles = UsageCoordinator.MaxDisplayedWidgetTiles;
             var existingPins = providers
                 .Where(provider => provider != candidate)
-                .Take(maxTiles)
+                .Take(4)
                 .ToArray();
             foreach (var provider in existingPins)
                 WidgetSettingsService.SetProviderPinnedForTesting(provider, true);
@@ -224,11 +223,14 @@ public class PinBudgetServiceTests
                 pinnedDisplays);
             TaskbarSpace.ResetAvailableWidth();
             TaskbarSpace.ReportAvailableWidth("DISPLAY1", TaskbarSpace.UnknownWidth, isPrimary: true);
-            TaskbarSpace.ReportAvailableWidth("DISPLAY2", TaskbarSpace.UnknownWidth);
+            TaskbarSpace.ReportAvailableWidth("DISPLAY2", 2000);
 
             Assert.True(PinBudgetService.CanPin(candidate, out _));
+            Assert.True(PinBudgetService.CanPin(candidate, "DISPLAY2", out _));
+
+            TaskbarSpace.ReportAvailableWidth("DISPLAY2", 500);
             Assert.False(PinBudgetService.CanPin(candidate, "DISPLAY2", out string reason));
-            Assert.Contains($"{maxTiles + 1}/{maxTiles} routed tiles", reason);
+            Assert.Contains("more taskbar space", reason);
 
             WidgetSettingsService.SetProviderPinnedForTesting(candidate, true);
             pinnedDisplays[candidate.ToString()] = "DISPLAY1";
