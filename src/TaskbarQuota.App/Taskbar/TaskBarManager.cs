@@ -550,6 +550,7 @@ namespace TaskbarQuota.Taskbar
             {
                 Checked = clickThrough,
             };
+            var star = new PopupMenuItem("Star on GitHub", (_, _) => _ = StarFromTrayAsync());
             var quit = new PopupMenuItem("Quit", (_, _) => _dispatcher?.TryEnqueue(App.Quit));
 
             System.Drawing.Icon? icon = null;
@@ -566,7 +567,7 @@ namespace TaskbarQuota.Taskbar
             _trayIconSource = icon;
             _trayIcon = new TrayIconWithContextMenu
             {
-                ContextMenu = new PopupMenu { Items = { open, activity, new PopupMenuSeparator(), move, reset, _clickThroughMenuItem, new PopupMenuSeparator(), quit } },
+                ContextMenu = new PopupMenu { Items = { open, activity, new PopupMenuSeparator(), move, reset, _clickThroughMenuItem, new PopupMenuSeparator(), star, quit } },
                 ToolTip = "TaskbarQuota",
                 Icon = icon?.Handle ?? System.Drawing.SystemIcons.Application.Handle,
             };
@@ -578,6 +579,26 @@ namespace TaskbarQuota.Taskbar
             // The library's derived Create starts its own thread without reporting startup failures.
             // Our queue pumps the tray menu on this thread and observes registration failures here.
             ((TrayIcon)_trayIcon).Create();
+        }
+
+        private static async Task StarFromTrayAsync()
+        {
+            try
+            {
+                if (GitHubStarService.IsMarkedStarred())
+                {
+                    _ = Windows.System.Launcher.LaunchUriAsync(GitHubStarService.RepoUri);
+                    return;
+                }
+
+                var result = await GitHubStarService.StarAsync().ConfigureAwait(false);
+                if (result != GitHubStarResult.Starred)
+                    _ = Windows.System.Launcher.LaunchUriAsync(GitHubStarService.RepoUri);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "Tray star action failed");
+            }
         }
 
         private static void StopTrayIcon()

@@ -17,6 +17,9 @@
                 x:Name="SpendControl"
                 ViewModel="{x:Bind ViewModel.TotalSpend, Mode=OneWay}"
                 RefreshCommand="{x:Bind ViewModel.RefreshCommand}" />
+            <controls:StarPromptBar
+                x:Name="CostStarPrompt"
+                YieldToUpdateBanner="False" />
         </StackPanel>
     </ScrollViewer>
 </Page>

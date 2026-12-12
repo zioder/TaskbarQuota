@@ -427,15 +427,20 @@ namespace TaskbarQuota.Views
             bool copied = false;
             try
             {
+                ShareBrandFooter.Visibility = Visibility.Visible;
                 DashboardContent.UpdateLayout();
                 copied = await ShareCardHelper.CopyElementToClipboardAsync(DashboardContent);
             }
             finally
             {
+                ShareBrandFooter.Visibility = Visibility.Collapsed;
                 foreach (var element in hidden)
                     element.Visibility = Visibility.Visible;
                 DashboardContent.UpdateLayout();
             }
+
+            if (copied)
+                GitHubStarService.RecordShareCardCopied();
 
             ShareCardHelper.ShowTransientTip(
                 ProviderShareTip,

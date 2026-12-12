@@ -182,11 +182,13 @@ namespace TaskbarQuota.Controls
             bool copied = false;
             try
             {
+                ShareBrandFooter.Visibility = Visibility.Visible;
                 RootCard.UpdateLayout();
                 copied = await ShareCardHelper.CopyElementToClipboardAsync(RootCard);
             }
             finally
             {
+                ShareBrandFooter.Visibility = Visibility.Collapsed;
                 foreach (var element in restored)
                     element.Visibility = Visibility.Visible;
                 if (buttonsVisible)
@@ -196,6 +198,9 @@ namespace TaskbarQuota.Controls
                 }
                 RootCard.UpdateLayout();
             }
+
+            if (copied)
+                GitHubStarService.RecordShareCardCopied();
 
             ShareCardHelper.ShowTransientTip(
                 ShareTip,
