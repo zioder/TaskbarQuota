@@ -1883,6 +1883,7 @@ namespace TaskbarQuota.Controls
             FontFamily = new FontFamily("Segoe UI Variable Text"),
             FontSize = fontSize,
             FontWeight = Microsoft.UI.Text.FontWeights.Normal,
+            TextLineBounds = TextLineBounds.Tight,
             Opacity = opacity,
             TextAlignment = alignment,
             TextTrimming = TextTrimming.CharacterEllipsis,
