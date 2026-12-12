@@ -57,7 +57,7 @@ internal sealed class UsagePublicationCache
             result.ObservationSequence,
             result.ObservedAt,
             result.Fetch?.FetchedAt,
-            HistorySignature(result.Fetch?.Usage.UsageHistory),
+            HistorySignature(result.History),
             ResetCreditsSignature(result.Fetch?.Usage.ResetCredits),
             result.Source.Kind,
             result.Source.Name);

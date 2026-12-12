@@ -93,7 +93,7 @@ Notifications use the coordinator's existing provider refreshes. They work with 
 | Codex | Session and weekly windows, credits | Codex OAuth session |
 | GitHub Copilot | Chat and completion quotas | Environment, saved token, or GitHub CLI |
 | Claude | Session, weekly, and model windows | Claude OAuth session |
-| Antigravity | Local quota status | Running language server |
+| Antigravity | Quota from `agy usage --json` | [Antigravity CLI](#antigravity-quota-setup) |
 | Cursor | Plan usage and limits | Local app data or browser session |
 | OpenCode Zen | Spend and balance | Browser session or manual cookie |
 | OpenCode Go | Rolling, weekly, and monthly windows | Browser session or local data |
@@ -122,6 +122,10 @@ Disable **Monitoring** in the activity flyout to stop local process and session 
 Modern Chromium browsers protect cookies with App-Bound Encryption, so TaskbarQuota may not be able to read an OpenCode session from recent versions of Chrome, Edge, or Brave. Firefox-based browsers are supported, or you can paste a copied OpenCode request into the provider's **Fix** dialog. TaskbarQuota accepts either a full cURL command or its `Cookie` header.
 
 Cookie headers are session credentials. Do not paste them into issues or public chat.
+
+## Antigravity quota setup
+
+Install Antigravity CLI **1.5.22 or later** and sign in with `agy`. Use the same Google account as your desktop app or IDE. TaskbarQuota runs `agy usage --json` to refresh quota automatically. Local conversation history is available independently. Replenishment alerts require an account identifier, which the direct CLI output currently lacks.
 
 ## Build from source
 

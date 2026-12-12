@@ -19,6 +19,7 @@ namespace TaskbarQuota.Usage
         private readonly Dictionary<ProviderId, CacheEntry> _cache = new();
         private readonly Dictionary<ProviderId, UsageResult> _lastSuccessfulLiveResults = new();
         private readonly object _lock = new();
+        private readonly SemaphoreSlim _antigravityFetchGate = new(1, 1);
         private readonly string? _snapshotDirectory;
         private readonly Action<UsageResult>? _fetchObserver;
         private long _nextObservationSequence;
@@ -61,7 +62,8 @@ namespace TaskbarQuota.Usage
             // instead of a placeholder while the first fetch runs (issue #21).
             if (_snapshotDirectory is { } directory)
                 foreach (var (id, result) in UsageSnapshotStore.Load(directory, Get))
-                    _lastSuccessfulLiveResults[id] = result;
+                    if (id != ProviderId.Antigravity)
+                        _lastSuccessfulLiveResults[id] = result;
         }
 
         public void Register(IUsageProvider provider) => _providers[provider.Id] = provider;
@@ -92,7 +94,22 @@ namespace TaskbarQuota.Usage
 
         // Callers include UI-thread timers, and the cache-hit path can parse session history for seconds.
         public Task<UsageResult> FetchAsync(ProviderId id, bool force = false, CancellationToken ct = default)
-            => Task.Run(() => FetchCoreAsync(id, force, ct), CancellationToken.None);
+            => Task.Run(() => id == ProviderId.Antigravity
+                ? FetchAntigravityAsync(force, ct)
+                : FetchCoreAsync(id, force, ct), CancellationToken.None);
+
+        private async Task<UsageResult> FetchAntigravityAsync(bool force, CancellationToken ct)
+        {
+            await _antigravityFetchGate.WaitAsync(ct).ConfigureAwait(false);
+            try
+            {
+                return await FetchCoreAsync(ProviderId.Antigravity, force, ct).ConfigureAwait(false);
+            }
+            finally
+            {
+                _antigravityFetchGate.Release();
+            }
+        }
 
         private async Task<UsageResult> FetchCoreAsync(ProviderId id, bool force, CancellationToken ct)
         {
@@ -145,6 +162,9 @@ namespace TaskbarQuota.Usage
             }
             catch (ProviderException pe)
             {
+                if (id == ProviderId.Antigravity)
+                    return StoreAntigravityFailure(provider, pe.Kind, pe.Message);
+
                 if (ShouldReuseLastSuccessfulResult(pe.Kind) && TryGetLastSuccessfulLiveResult(id, out var lastSuccess))
                 {
                     var fallback = lastSuccess.AsFailureFallback(observationSequence, DateTimeOffset.Now);
@@ -169,6 +189,9 @@ namespace TaskbarQuota.Usage
             }
             catch (Exception ex)
             {
+                if (id == ProviderId.Antigravity)
+                    return StoreAntigravityFailure(provider, null, "Could not read Antigravity quota.");
+
                 if (TryCreateLocalHistoryResult(id, provider, out var localResult))
                 {
                     Store(id, localResult, FetchCachePolicy.TtlForFailure(null));
@@ -179,6 +202,15 @@ namespace TaskbarQuota.Usage
                 Store(id, result, FetchCachePolicy.TtlForFailure(null));
                 return result;
             }
+        }
+
+        private UsageResult StoreAntigravityFailure(
+            IUsageProvider provider, ProviderErrorKind? kind, string message)
+        {
+            var history = UsageHistoryService.TryLoad(provider.Id, out var localHistory) ? localHistory : null;
+            var result = UsageResult.QuotaUnavailable(provider, message, kind, history);
+            Store(provider.Id, result, FetchCachePolicy.TtlForFailure(kind));
+            return result;
         }
 
         private async Task<ProviderFetchResult> FetchProviderAsync(IUsageProvider provider, CancellationToken ct)
@@ -229,6 +261,9 @@ namespace TaskbarQuota.Usage
 
         private void StoreLastSuccessfulLiveResult(ProviderId id, UsageResult result)
         {
+            if (id == ProviderId.Antigravity)
+                return;
+
             Dictionary<ProviderId, UsageResult> toPersist;
             lock (_lock)
             {
@@ -303,7 +338,9 @@ namespace TaskbarQuota.Usage
 
         private bool TryGetValidEntry(ProviderId id, out CacheEntry entry)
         {
-            if (_cache.TryGetValue(id, out entry!) && entry.IsValid)
+            if (_cache.TryGetValue(id, out entry!) && entry.IsValid &&
+                (id != ProviderId.Antigravity || entry.Result.Fetch is not { } fetch ||
+                    !AntigravityProvider.HasExpiredQuota(fetch.Usage, DateTimeOffset.UtcNow)))
                 return true;
 
             entry = default;
@@ -550,6 +587,8 @@ namespace TaskbarQuota.Usage
         public ProviderFetchResult? Fetch { get; private init; }
         public string? Error { get; private init; }
         public ProviderErrorKind? ErrorKind { get; private init; }
+        private UsageHistory? LocalHistory { get; init; }
+        internal UsageHistory? History => Fetch?.Usage.UsageHistory ?? LocalHistory;
         public ProviderSource Source { get; private init; } = ProviderSource.Unknown;
         /// <summary>
         /// True for a placeholder created before any fetch has completed. Distinguishes "no data yet"
@@ -574,6 +613,14 @@ namespace TaskbarQuota.Usage
         public static UsageResult Failure(ProviderId id, string error, IUsageProvider? provider = null, ProviderErrorKind? kind = null)
             => new() { Id = id, Provider = provider, Error = error, ErrorKind = kind };
 
+        internal static UsageResult QuotaUnavailable(IUsageProvider provider, string error, ProviderErrorKind? kind,
+            UsageHistory? history)
+            => new()
+            {
+                Id = provider.Id, Provider = provider, Error = error, ErrorKind = kind,
+                LocalHistory = history,
+            };
+
         public static UsageResult Pending(ProviderId id, IUsageProvider provider, string message)
             => new() { Id = id, Provider = provider, Error = message, IsPending = true };
 
@@ -585,6 +632,7 @@ namespace TaskbarQuota.Usage
                 Fetch = Fetch,
                 Error = Error,
                 ErrorKind = ErrorKind,
+                LocalHistory = LocalHistory,
                 IsPending = IsPending,
                 IsStale = IsStale,
                 ObservationOrigin = ObservationOrigin,
@@ -638,6 +686,7 @@ namespace TaskbarQuota.Usage
                 Fetch = CurrentFetch(Fetch),
                 Error = Error,
                 ErrorKind = ErrorKind,
+                LocalHistory = LocalHistory,
                 IsPending = IsPending,
                 IsStale = isStale,
                 ObservationOrigin = origin,

@@ -88,7 +88,8 @@ public sealed class QuotaAlertService
         var now = _clock();
         lock (_lock)
         {
-            if (settings.ReplenishmentEnabled)
+            // The Antigravity CLI does not identify the account in quota output.
+            if (settings.ReplenishmentEnabled && result.Id != ProviderId.Antigravity)
             {
                 var currentSession = _replenishmentTracker.Observe(result, now);
                 var crossSession = settings.CrossSessionReplenishmentEnabled
