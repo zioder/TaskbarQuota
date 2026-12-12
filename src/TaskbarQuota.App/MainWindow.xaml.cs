@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Windows.Graphics;
 using TaskbarQuota.Interop;
+using TaskbarQuota.Taskbar;
 using TaskbarQuota.Usage;
 using TaskbarQuota.ViewModels;
 using TaskbarQuota.Views;
@@ -142,6 +143,11 @@ namespace TaskbarQuota
                 return;
 
             args.Cancel = true;
+            if (TaskBarManager.TrayIconUnavailable)
+            {
+                App.Quit();
+                return;
+            }
             sender.IsShownInSwitchers = false;
             sender.Hide();
         }

@@ -25,8 +25,10 @@ namespace TaskbarQuota.Taskbar
     internal static class TaskBarManager
     {
         private static TrayIconWithContextMenu? _trayIcon;
+        private static DispatcherQueueController? _trayQueueController;
         private static PopupMenuItem? _clickThroughMenuItem;
         private static System.Drawing.Icon? _trayIconSource;
+        internal static bool TrayIconUnavailable { get; private set; }
         private static readonly Dictionary<IntPtr, TaskBarWidget> Widgets = new();
         // Reused snapshot of Widgets.Values, so iterating it while a callback may mutate the dictionary
         // doesn't allocate. Nested passes use a second list so a re-entrant SnapshotWidgets (e.g. the 5 s
@@ -256,7 +258,6 @@ namespace TaskbarQuota.Taskbar
             _showMainWindow = showMainWindow;
             StartUiWatchdog();
 
-            CreateTrayIcon();
             ApplySurfaceFromSettings();
 
             if (!_initialized)
@@ -305,6 +306,7 @@ namespace TaskbarQuota.Taskbar
             StartWidgetHealthTimer();
             ConfigureActivityTimer();
             OnActiveToolPresenceChanged(UsageCoordinator.Instance.IsActiveToolPresent);
+            StartTrayIcon();
         }
 
         private static void ApplySurfaceFromSettings(bool allowEmptyActivityGrace = true)
@@ -498,7 +500,44 @@ namespace TaskbarQuota.Taskbar
             AgentActivityService.Instance.Clear();
         }
 
-        private static void CreateTrayIcon()
+        private static void StartTrayIcon()
+        {
+            if (_trayQueueController is not null || TrayIconUnavailable)
+                return;
+
+            try
+            {
+                _trayQueueController = DispatcherQueueController.CreateOnDedicatedThread();
+                bool clickThrough = WidgetSettingsService.FloatingClickThrough;
+                if (!_trayQueueController.DispatcherQueue.TryEnqueue(() =>
+                {
+                    try
+                    {
+                        CreateTrayIcon(clickThrough);
+                    }
+                    catch (Exception ex)
+                    {
+                        _dispatcher?.TryEnqueue(() => OnTrayStartupFailed(ex));
+                    }
+                }))
+                    throw new InvalidOperationException("Could not queue tray icon creation");
+            }
+            catch (Exception ex)
+            {
+                OnTrayStartupFailed(ex);
+            }
+        }
+
+        private static void OnTrayStartupFailed(Exception exception)
+        {
+            Log.Warning(exception, "Tray icon creation failed; continuing without a tray icon");
+            TrayIconUnavailable = true;
+            StopTrayIcon();
+            if (!App.IsQuitting)
+                _showMainWindow?.Invoke();
+        }
+
+        private static void CreateTrayIcon(bool clickThrough)
         {
             var open = new PopupMenuItem("Open TaskbarQuota", (_, _) => _dispatcher?.TryEnqueue(() => _showMainWindow?.Invoke()));
             var activity = new PopupMenuItem("Open agent activity", (_, _) => _dispatcher?.TryEnqueue(
@@ -511,7 +550,7 @@ namespace TaskbarQuota.Taskbar
                 (_, _) => _dispatcher?.TryEnqueue(
                     () => WidgetSettingsService.ApplyFloatingClickThrough(!WidgetSettingsService.FloatingClickThrough)))
             {
-                Checked = WidgetSettingsService.FloatingClickThrough,
+                Checked = clickThrough,
             };
             var quit = new PopupMenuItem("Quit", (_, _) => _dispatcher?.TryEnqueue(App.Quit));
 
@@ -526,22 +565,59 @@ namespace TaskbarQuota.Taskbar
             }
             catch { }
 
+            _trayIconSource = icon;
             _trayIcon = new TrayIconWithContextMenu
             {
                 ContextMenu = new PopupMenu { Items = { open, activity, new PopupMenuSeparator(), move, reset, _clickThroughMenuItem, new PopupMenuSeparator(), quit } },
                 ToolTip = "TaskbarQuota",
+                Icon = icon?.Handle ?? System.Drawing.SystemIcons.Application.Handle,
             };
-            _trayIcon.Create();
-            if (icon != null)
-            {
-                _trayIconSource = icon;
-                _trayIcon.Icon = icon.Handle;
-            }
             _trayIcon.MessageWindow.MouseEventReceived += (_, e) =>
             {
                 if (e.MouseEvent is MouseEvent.IconLeftMouseUp or MouseEvent.IconLeftDoubleClick)
                     _dispatcher?.TryEnqueue(() => _showMainWindow?.Invoke());
             };
+            // The library's derived Create starts its own thread without reporting startup failures.
+            // Our queue pumps the tray menu on this thread and observes registration failures here.
+            ((TrayIcon)_trayIcon).Create();
+        }
+
+        private static void StopTrayIcon()
+        {
+            var controller = _trayQueueController;
+            _trayQueueController = null;
+            if (controller is null)
+                return;
+
+            try
+            {
+                controller.DispatcherQueue.TryEnqueue(DisposeTrayIcon);
+                _ = controller.ShutdownQueueAsync();
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "Could not stop the tray message loop");
+            }
+        }
+
+        private static void DisposeTrayIcon()
+        {
+            try
+            {
+                _trayIcon?.TryRemove();
+                _trayIcon?.Dispose();
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "Could not dispose the tray icon");
+            }
+            finally
+            {
+                _trayIcon = null;
+                _trayIconSource?.Dispose();
+                _trayIconSource = null;
+                _clickThroughMenuItem = null;
+            }
         }
 
         private static void StartMoveActiveSurface()
@@ -1431,8 +1507,12 @@ namespace TaskbarQuota.Taskbar
         {
             _dispatcher?.TryEnqueue(() =>
             {
-                if (_clickThroughMenuItem is not null)
-                    _clickThroughMenuItem.Checked = WidgetSettingsService.FloatingClickThrough;
+                bool clickThrough = WidgetSettingsService.FloatingClickThrough;
+                _trayQueueController?.DispatcherQueue.TryEnqueue(() =>
+                {
+                    if (_clickThroughMenuItem is not null)
+                        _clickThroughMenuItem.Checked = clickThrough;
+                });
                 ConfigureActivityTimer();
                 // A policy change must clear activity held by a pending empty-scan grace period.
                 if (WidgetSettingsService.CurrentSurface != _activeSurface)
@@ -1493,7 +1573,7 @@ namespace TaskbarQuota.Taskbar
                 topologyWatcher.Dispose();
                 _sessionTopologyWatcher = null;
             }
-            if (_trayIcon != null) { _trayIcon.TryRemove(); _trayIcon.Dispose(); _trayIcon = null; }
+            StopTrayIcon();
             try { _flyout?.Close(); } catch { }
             _flyout = null;
             DisposeFloatingWindow();
