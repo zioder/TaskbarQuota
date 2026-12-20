@@ -301,4 +301,114 @@ public class TaskbarEdgeTests
         Assert.False(Controls.WidgetSummary.ShouldUseVerticalBarMeters(fourBars, WidgetDisplayMode.BarsOnly));
         Assert.False(Controls.WidgetSummary.ShouldUseVerticalBarMeters(textOnly, WidgetDisplayMode.BarsOnly));
     }
+
+    [Fact]
+    public void TryDetect_InvalidMonitorRect_ReportsUnknownEdge()
+    {
+        Assert.False(TaskbarEdgeDetection.TryDetect(R(1864, 0, 1920, 1080), default, out _));
+        Assert.False(TaskbarEdgeDetection.TryDetect(R(0, 1040, 1920, 1080), default, out _));
+        Assert.True(TaskbarEdgeDetection.TryDetect(R(1864, 0, 1920, 1080), Monitor, out var edge));
+        Assert.Equal(TaskbarEdge.Right, edge);
+    }
+
+    [Fact]
+    public void GetPositionPath_VerticalBar_UsesIsolatedVerticalFileSet()
+    {
+        string tempDir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"tq-edge-test-{System.Guid.NewGuid():N}");
+        System.IO.Directory.CreateDirectory(tempDir);
+        try
+        {
+            var horizontal = new TaskbarWindowTarget(
+                Handle: (nint)1, IsPrimary: true, DisplayKey: "DISPLAY1", Edge: TaskbarEdge.Bottom);
+            var vertical = new TaskbarWindowTarget(
+                Handle: (nint)1, IsPrimary: true, DisplayKey: "DISPLAY1", Edge: TaskbarEdge.Left);
+
+            string hPath = horizontal.GetPositionPath(tempDir);
+            string vPath = vertical.GetPositionPath(tempDir);
+
+            Assert.NotEqual(hPath, vPath);
+            Assert.EndsWith(".vertical", vPath);
+            Assert.DoesNotContain(".vertical", hPath);
+        }
+        finally
+        {
+            System.IO.Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void IsAutoHideTaskbarOffscreen_DetectsPartiallyOffscreenPeekingBarsOnAllEdges()
+    {
+        var bounds = new Windows.Graphics.RectInt32(0, 0, 1920, 1080);
+
+        // Visible docked bars stay inside bounds.
+        Assert.False(TaskbarStructureWatcher.IsAutoHideTaskbarOffscreen(R(0, 1032, 1920, 1080), bounds));
+        Assert.False(TaskbarStructureWatcher.IsAutoHideTaskbarOffscreen(R(0, 0, 1920, 48), bounds));
+        Assert.False(TaskbarStructureWatcher.IsAutoHideTaskbarOffscreen(R(0, 0, 56, 1080), bounds));
+        Assert.False(TaskbarStructureWatcher.IsAutoHideTaskbarOffscreen(R(1864, 0, 1920, 1080), bounds));
+
+        // Auto-hidden bars typically leave a 2px activation strip inside the display while sliding past the edge.
+        Assert.True(TaskbarStructureWatcher.IsAutoHideTaskbarOffscreen(R(0, 1078, 1920, 1126), bounds));
+        Assert.True(TaskbarStructureWatcher.IsAutoHideTaskbarOffscreen(R(0, -46, 1920, 2), bounds));
+        Assert.True(TaskbarStructureWatcher.IsAutoHideTaskbarOffscreen(R(-54, 0, 2, 1080), bounds));
+        Assert.True(TaskbarStructureWatcher.IsAutoHideTaskbarOffscreen(R(1918, 0, 1974, 1080), bounds));
+    }
+
+    [Fact]
+    public void TaskbarSpace_MixedOrientationDisplays_KeepHorizontalAndVerticalTileSpansSeparate()
+    {
+        try
+        {
+            TaskbarSpace.ResetAvailableWidth();
+            TaskbarSpace.ReportAvailableWidth("DISP_H", 600, isPrimary: true, isVertical: false);
+            TaskbarSpace.ReportAvailableWidth("DISP_V", 400, isPrimary: false, isVertical: true);
+
+            TaskbarSpace.RecordTileWidth("DISP_H", Usage.ProviderId.Claude, 405, isVertical: false);
+            TaskbarSpace.RecordTileWidth("DISP_V", Usage.ProviderId.Claude, 110, isVertical: true);
+
+            Assert.True(TaskbarSpace.TryGetTileWidth("DISP_H", Usage.ProviderId.Claude, isVertical: false, out int hSpan));
+            Assert.True(TaskbarSpace.TryGetTileWidth("DISP_V", Usage.ProviderId.Claude, isVertical: true, out int vSpan));
+            Assert.Equal(405, hSpan);
+            Assert.Equal(110, vSpan);
+
+            // Vertical estimate for an unrendered provider stays vertical-scaled, not horizontal 405px.
+            Assert.True(Services.PinBudgetService.EstimateTileWidth(3, isVertical: true) < 200);
+            Assert.True(Services.PinBudgetService.EstimateTileWidth(3, isVertical: false) >= 400);
+
+            // SelectDropsForDisplays respects per-display TileWidths so a horizontal 405px width does not evict
+            // a provider that fits comfortably (110px) on a 260px vertical display.
+            var displays = new[]
+            {
+                new Services.PinBudgetDisplay(
+                    "DISP_H",
+                    AvailableWidth: 900,
+                    Providers: new[] { Usage.ProviderId.Claude, Usage.ProviderId.Codex },
+                    IsVertical: false,
+                    TileWidths: new Dictionary<Usage.ProviderId, int>
+                    {
+                        [Usage.ProviderId.Claude] = 405,
+                        [Usage.ProviderId.Codex] = 405,
+                    }),
+                new Services.PinBudgetDisplay(
+                    "DISP_V",
+                    AvailableWidth: 260,
+                    Providers: new[] { Usage.ProviderId.Claude, Usage.ProviderId.Codex },
+                    IsVertical: true,
+                    TileWidths: new Dictionary<Usage.ProviderId, int>
+                    {
+                        [Usage.ProviderId.Claude] = 110,
+                        [Usage.ProviderId.Codex] = 110,
+                    }),
+            };
+            var dropped = Services.PinBudgetService.SelectDropsForDisplays(
+                new[] { (Usage.ProviderId.Claude, 405), (Usage.ProviderId.Codex, 405) },
+                displays,
+                maxCount: 2);
+            Assert.Empty(dropped);
+        }
+        finally
+        {
+            TaskbarSpace.ResetAvailableWidth();
+        }
+    }
 }

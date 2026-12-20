@@ -1987,12 +1987,24 @@ namespace TaskbarQuota.Controls
 
                 string labelText = VerticalLabelText(usageRow.Label, density, usageRow.WindowMinutes);
                 FrameworkElement? labelElement = null;
-                if (!string.IsNullOrEmpty(labelText))
+                if (usageRow.GlyphData is not null && !string.IsNullOrEmpty(labelText))
                 {
-                    var lt = CreateVerticalText(labelText, 0.72, TextAlignment.Center, 8.5);
-                    lt.Margin = new Thickness(0, 0, 0, 2.5);
-                    labelElement = lt;
-                    columnStack.Children.Add(lt);
+                    // Preserve model-group glyph identity (e.g. Antigravity Claude/Gemini Pro/Flash)
+                    // alongside its duration label so distinct groups do not collapse to identical "5h" headers.
+                    var header = new StackPanel
+                    {
+                        Orientation = Orientation.Horizontal,
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        Spacing = 2,
+                        Margin = new Thickness(0, 0, 0, 2.5),
+                    };
+                    var icon = CreateNormalizedGlyph(usageRow.GlyphData, 8.5, Foreground, new Thickness(0));
+                    var lt = CreateVerticalText(labelText, 0.72, TextAlignment.Center, 8);
+                    header.Children.Add(icon);
+                    header.Children.Add(lt);
+                    labelElement = header;
+                    columnStack.Children.Add(header);
                 }
                 else if (usageRow.GlyphData is not null)
                 {
@@ -2000,6 +2012,13 @@ namespace TaskbarQuota.Controls
                     icon.HorizontalAlignment = HorizontalAlignment.Center;
                     labelElement = icon;
                     columnStack.Children.Add(icon);
+                }
+                else if (!string.IsNullOrEmpty(labelText))
+                {
+                    var lt = CreateVerticalText(labelText, 0.72, TextAlignment.Center, 8.5);
+                    lt.Margin = new Thickness(0, 0, 0, 2.5);
+                    labelElement = lt;
+                    columnStack.Children.Add(lt);
                 }
 
                 var track = new Border

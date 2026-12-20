@@ -336,7 +336,7 @@ namespace TaskbarQuota.Taskbar
 
             // Register the identity before the first layout pass. A widget whose geometry is temporarily
             // unavailable is still a relevant display, but its zero width must remain permissive.
-            TaskbarSpace.ReportAvailableWidth(displayKey, TaskbarSpace.UnknownWidth, isPrimaryTaskbar);
+            TaskbarSpace.ReportAvailableWidth(displayKey, TaskbarSpace.UnknownWidth, isPrimaryTaskbar, IsVerticalBar);
 
             uint detectedDpi = User32.GetDpiForWindow(hwndShell);
             taskbarDpi = detectedDpi == 0 ? 96u : detectedDpi;
@@ -541,7 +541,7 @@ namespace TaskbarQuota.Taskbar
             => target.Handle == hwndShell
                 && target.IsPrimary == isPrimaryTaskbar
                 && string.Equals(target.DisplayKey, displayKey, StringComparison.Ordinal)
-                && target.Edge == taskbarEdge;
+                && (!target.EdgeKnown || target.Edge == taskbarEdge);
 
         /// <summary>
         /// Display identity can be temporarily unavailable while Explorer rebuilds its monitor topology.
@@ -553,7 +553,8 @@ namespace TaskbarQuota.Taskbar
                 return true;
             // Moving the taskbar to another edge (e.g. Bottom -> Left) immediately changes its
             // window rectangle geometry, so rebuild right away instead of stranding the old axis.
-            if (target.Edge != taskbarEdge)
+            // Ignore transient scans where monitor geometry was unavailable and the edge is unknown.
+            if (target.EdgeKnown && target.Edge != taskbarEdge)
                 return true;
             if (string.Equals(target.DisplayKey, displayKey, StringComparison.OrdinalIgnoreCase))
             {
@@ -639,7 +640,7 @@ namespace TaskbarQuota.Taskbar
             lastTaskButtonClientRects = new();
             measuredGaps = null;
             availableLogicalWidth = DefaultAvailableLogicalWidth;
-            TaskbarSpace.ReportAvailableWidth(displayKey, TaskbarSpace.UnknownWidth, isPrimaryTaskbar);
+            TaskbarSpace.ReportAvailableWidth(displayKey, TaskbarSpace.UnknownWidth, isPrimaryTaskbar, IsVerticalBar);
             Log.Information(
                 $"Taskbar widget DPI updated in place: taskbar=0x{hwndShell.ToInt64():X}, {previousDpi}->{newDpi}, source={source}");
             RecomputeLayout(forceReposition: true);
@@ -1207,7 +1208,7 @@ namespace TaskbarQuota.Taskbar
                     int width = tiles[i].MeasureDesiredWidth();
                     layoutWidths[n] = width;
                     if (tileProviders[i] is { } measuredProvider)
-                        TaskbarSpace.RecordTileWidth(measuredProvider, width);
+                        TaskbarSpace.RecordTileWidth(displayKey, measuredProvider, width, IsVerticalBar);
                     total += width + TileHorizontalMarginLogicalPx + (n > 0 ? TileSeparatorLogicalPx : 0);
                 }
 
@@ -1530,7 +1531,7 @@ namespace TaskbarQuota.Taskbar
                 : (int)Math.Floor(widest / dpiScale);
             // Published with the widget's display identity so another monitor cannot overwrite this
             // taskbar's measurement. Zero is retained as an unknown marker during transient shell rebuilds.
-            TaskbarSpace.ReportAvailableWidth(displayKey, availableLogicalWidth, isPrimaryTaskbar);
+            TaskbarSpace.ReportAvailableWidth(displayKey, availableLogicalWidth, isPrimaryTaskbar, IsVerticalBar);
             RecomputeLayout();
         }
 

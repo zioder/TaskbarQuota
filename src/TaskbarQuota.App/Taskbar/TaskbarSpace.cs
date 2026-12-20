@@ -42,6 +42,8 @@ internal static class TaskbarSpace
     public static void ResetAvailableWidth()
     {
         AvailableByDisplay.Clear();
+        VerticalByDisplay.Clear();
+        MeasuredByDisplay.Clear();
         Volatile.Write(ref primaryDisplayKey, null);
         Volatile.Write(ref compatibilityWidth, UnknownWidth);
     }
@@ -50,7 +52,11 @@ internal static class TaskbarSpace
     /// Publishes the free logical width for one display. A zero width is retained as an identity marker but
     /// remains unknown to fit decisions, which keeps a transient geometry failure permissive.
     /// </summary>
-    public static void ReportAvailableWidth(string? displayKey, int logicalWidth, bool isPrimary = false)
+    public static void ReportAvailableWidth(
+        string? displayKey,
+        int logicalWidth,
+        bool isPrimary = false,
+        bool isVertical = false)
     {
         string key = displayKey?.Trim() ?? string.Empty;
         int width = Math.Max(UnknownWidth, logicalWidth);
@@ -61,11 +67,24 @@ internal static class TaskbarSpace
             return;
         }
 
+        if (VerticalByDisplay.TryGetValue(key, out bool wasVertical) && wasVertical != isVertical)
+            ClearMeasuredForDisplay(key);
+        VerticalByDisplay[key] = isVertical;
+
         AvailableByDisplay[key] = width;
         if (isPrimary)
             Volatile.Write(ref primaryDisplayKey, key);
         if (width > UnknownWidth)
             PublishCompatibilityWidth(width);
+    }
+
+    /// <summary>Whether the taskbar on <paramref name="displayKey"/> is currently vertical (left/right edge).</summary>
+    public static bool IsDisplayVertical(string? displayKey)
+    {
+        string key = displayKey?.Trim() ?? string.Empty;
+        return key.Length > 0
+            && VerticalByDisplay.TryGetValue(key, out bool vertical)
+            && vertical;
     }
 
     /// <summary>Gets a measured width for one display; false means that display is currently unknown.</summary>
@@ -91,6 +110,8 @@ internal static class TaskbarSpace
             return;
 
         AvailableByDisplay.TryRemove(key, out _);
+        VerticalByDisplay.TryRemove(key, out _);
+        ClearMeasuredForDisplay(key);
         if (string.Equals(Volatile.Read(ref primaryDisplayKey), key, StringComparison.OrdinalIgnoreCase))
             Volatile.Write(ref primaryDisplayKey, null);
 
@@ -98,15 +119,27 @@ internal static class TaskbarSpace
         Volatile.Write(ref compatibilityWidth, widest);
     }
 
-    // Real rendered width per provider. The budget used to model this — an icon plus a column group per
-    // two rows — which is close but not close enough: a Credits row or a long label puts a tile tens of
-    // pixels over the model, and at that error a set that genuinely fits gets refused. The widget measures
-    // every tile it lays out anyway, so the exact numbers are recorded here and used in preference.
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Usage.ProviderId, int> Measured = new();
+    // Real rendered span per provider. Keyed by display + orientation + provider so a vertical
+    // taskbar's tall/compact tile height can never overwrite a horizontal taskbar's width (or vice
+    // versa) in mixed-orientation setups. The unkeyed dictionary remains a horizontal fallback for
+    // legacy single-display callers and unit tests.
+    private static readonly ConcurrentDictionary<Usage.ProviderId, int> Measured = new();
+    private static readonly ConcurrentDictionary<(string DisplayKey, bool IsVertical, Usage.ProviderId Provider), int> MeasuredByDisplay = new();
     private static readonly ConcurrentDictionary<string, int> AvailableByDisplay =
+        new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<string, bool> VerticalByDisplay =
         new(StringComparer.OrdinalIgnoreCase);
     private static int compatibilityWidth = UnknownWidth;
     private static string? primaryDisplayKey;
+
+    private static void ClearMeasuredForDisplay(string normalizedKey)
+    {
+        foreach (var entry in MeasuredByDisplay.Keys)
+        {
+            if (string.Equals(entry.DisplayKey, normalizedKey, StringComparison.OrdinalIgnoreCase))
+                MeasuredByDisplay.TryRemove(entry, out _);
+        }
+    }
 
     private static void PublishCompatibilityWidth(int width)
     {
@@ -127,6 +160,52 @@ internal static class TaskbarSpace
             Measured[provider] = logicalWidth;
     }
 
+    public static void RecordTileWidth(
+        string? displayKey,
+        Usage.ProviderId provider,
+        int logicalWidth,
+        bool isVertical = false)
+    {
+        if (logicalWidth <= 0)
+            return;
+
+        string key = displayKey?.Trim() ?? string.Empty;
+        if (key.Length > 0)
+            MeasuredByDisplay[(key.ToUpperInvariant(), isVertical, provider)] = logicalWidth;
+        if (!isVertical)
+            Measured[provider] = logicalWidth;
+    }
+
     public static bool TryGetTileWidth(Usage.ProviderId provider, out int logicalWidth)
         => Measured.TryGetValue(provider, out logicalWidth);
+
+    public static bool TryGetTileWidth(
+        string? displayKey,
+        Usage.ProviderId provider,
+        bool isVertical,
+        out int logicalWidth)
+    {
+        string key = displayKey?.Trim() ?? string.Empty;
+        if (key.Length > 0
+            && MeasuredByDisplay.TryGetValue((key.ToUpperInvariant(), isVertical, provider), out logicalWidth))
+        {
+            return true;
+        }
+
+        // Fall back to another display of the same orientation before estimating.
+        foreach (var pair in MeasuredByDisplay)
+        {
+            if (pair.Key.IsVertical == isVertical && pair.Key.Provider == provider)
+            {
+                logicalWidth = pair.Value;
+                return true;
+            }
+        }
+
+        if (!isVertical && Measured.TryGetValue(provider, out logicalWidth))
+            return true;
+
+        logicalWidth = 0;
+        return false;
+    }
 }

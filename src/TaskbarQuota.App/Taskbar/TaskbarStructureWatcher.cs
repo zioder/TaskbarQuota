@@ -325,8 +325,8 @@ namespace TaskbarQuota.Taskbar
         internal static bool IsAutoHideTaskbarOffscreen(int taskbarBottom, int displayTop, int displayHeight)
             => taskbarBottom > displayTop + displayHeight;
 
-        /// <summary>Edge-aware auto-hide test: a hidden left/right bar sits fully outside its display's
-        /// left/right bounds; a hidden top/bottom bar sits fully above/below.</summary>
+        /// <summary>Edge-aware auto-hide test: an auto-hidden bar slides partly or completely past its
+        /// display's edge (typically leaving a 2px activation strip inside the display).</summary>
         internal static bool IsAutoHideTaskbarOffscreen(RECT taskbar, Windows.Graphics.RectInt32 bounds)
         {
             int width = taskbar.right - taskbar.left;
@@ -338,13 +338,13 @@ namespace TaskbarQuota.Taskbar
             int displayBottom = bounds.Y + bounds.Height;
             if (width < height)
             {
-                return taskbar.right <= bounds.X
-                    || taskbar.left >= displayRight
-                    || taskbar.bottom <= bounds.Y
-                    || taskbar.top >= displayBottom;
+                return taskbar.left < bounds.X
+                    || taskbar.right > displayRight
+                    || taskbar.top < bounds.Y
+                    || taskbar.bottom > displayBottom;
             }
 
-            return taskbar.bottom <= bounds.Y || taskbar.top >= displayBottom;
+            return taskbar.top < bounds.Y || taskbar.bottom > displayBottom;
         }
 
         private static void ReleaseCom(object? obj)
