@@ -448,7 +448,7 @@ namespace TaskbarQuota.Usage.Providers
 
             if (hasPlan)
             {
-                var metrics = ReadPlanMetrics(plan);
+                var metrics = ReadPlanMetrics(plan, preferSpendRatio: true);
                 percent = metrics.Percent;
 
                 if (GetNum(plan, "autoPercentUsed") is double auto)
@@ -658,7 +658,9 @@ namespace TaskbarQuota.Usage.Providers
             return cost;
         }
 
-        private static (double UsedCents, double LimitCents, double Percent) ReadPlanMetrics(JsonElement plan)
+        private static (double UsedCents, double LimitCents, double Percent) ReadPlanMetrics(
+            JsonElement plan,
+            bool preferSpendRatio = false)
         {
             double? rawUsed = GetNum(plan, "used") ?? GetNum(plan, "totalSpend") ?? GetNum(plan, "spend");
             double? breakdownTotal = null;
@@ -669,8 +671,7 @@ namespace TaskbarQuota.Usage.Providers
                 {
                     double included = GetNum(bd, "included") ?? 0;
                     double bonus = GetNum(bd, "bonus") ?? 0;
-                    if (included + bonus > 0)
-                        breakdownTotal = included + bonus;
+                    breakdownTotal = included + bonus > 0 ? included + bonus : null;
                 }
             }
 
@@ -682,13 +683,22 @@ namespace TaskbarQuota.Usage.Providers
 
             double? rawRemaining = GetNum(plan, "remaining");
             double used = rawUsed ?? (limit > 0 && rawRemaining is double rem ? Math.Max(0, limit - rem) : 0);
+            bool hasKnownSpend = rawUsed.HasValue || (limit > 0 && rawRemaining.HasValue);
             double? explicitPercent = GetNum(plan, "totalPercentUsed");
 
-            double percent = explicitPercent is double ep && (ep > 0 || !rawUsed.HasValue || limit <= 0)
-                ? ep
-                : limit > 0
-                    ? used / limit * 100.0
-                    : 0;
+            double percent;
+            if (preferSpendRatio && hasKnownSpend && limit > 0)
+            {
+                percent = used / limit * 100.0;
+            }
+            else if (explicitPercent is double ep && (ep > 0 || used <= 0 || limit <= 0))
+            {
+                percent = ep;
+            }
+            else
+            {
+                percent = limit > 0 ? used / limit * 100.0 : 0;
+            }
 
             return (used, limit, percent);
         }

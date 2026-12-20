@@ -210,4 +210,47 @@ public sealed class CursorUnifiedAccountTests
         var ex = Assert.Throws<ProviderException>(() => CursorProvider.BuildFromAppUsage(doc.RootElement));
         Assert.Equal(ProviderErrorKind.Parse, ex.Kind);
     }
+
+    [Fact]
+    public void Build_LegacyPlanWithSpendAndConflictingExplicitPercent_PrefersSpendRatio()
+    {
+        using var summary = JsonDocument.Parse(
+            """
+            {
+              "billingCycleEnd": "2026-12-31T00:00:00Z",
+              "individualUsage": {
+                "plan": {
+                  "used": 500,
+                  "breakdown": { "total": 2000 },
+                  "totalPercentUsed": 50
+                }
+              }
+            }
+            """);
+
+        var result = CursorProvider.Build(summary.RootElement, null);
+        Assert.Equal(25, result.Usage.Primary.UsedPercent, 3);
+    }
+
+    [Fact]
+    public void BuildFromAppUsage_RemainingDerivedUsageWithZeroExplicitPercentAndZeroBreakdownTotal_UsesDerivedRatio()
+    {
+        using var doc = JsonDocument.Parse(
+            """
+            {
+              "billingCycleEnd": "1767139200000",
+              "individualUsage": {
+                "planUsage": {
+                  "totalPercentUsed": 0,
+                  "remaining": 1500,
+                  "limit": 2000,
+                  "breakdown": { "total": 0 }
+                }
+              }
+            }
+            """);
+
+        var result = CursorProvider.BuildFromAppUsage(doc.RootElement);
+        Assert.Equal(25, result.Usage.Primary.UsedPercent, 3);
+    }
 }
