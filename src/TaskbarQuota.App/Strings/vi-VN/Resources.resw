@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Chi phí</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Nhà cung cấp</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Kết nối</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Không rõ</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Không khả dụng</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Đang tải…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Đang làm mới…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>ngay bây giờ</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>vừa xong</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Đã sao chép ảnh vào bảng tạm</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Không thể sao chép ảnh</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Phiên bản {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Mở TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Mở hoạt động tác nhân</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Di chuyển tiện ích mức dùng</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Đặt lại vị trí tiện ích</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Nhấp xuyên qua tiện ích nổi (giữ Ctrl để tương tác)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Gắn sao trên GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Thoát</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Không thể ghim nhà cung cấp này</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Giao diện</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Chọn ngôn ngữ hiển thị cho TaskbarQuota. Mặc định dùng ngôn ngữ Windows của bạn.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Mặc định hệ thống ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Chủ đề</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Chọn giao diện của TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Theo cài đặt hệ thống</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Sáng</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tối</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Bố cục tiện ích</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Chọn bố cục hiển thị gọn (thanh, phần trăm hoặc cả hai).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Chỉ thanh</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Chỉ phần trăm</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Thanh và phần trăm</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Mật độ tiện ích</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Chọn độ gọn của mỗi ô trên thanh tác vụ (Bình thường, Gọn hoặc Siêu gọn).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Bình thường</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Gọn</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Siêu gọn</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Hiển thị phần trăm</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Chọn hiển thị hạn mức đã dùng hay còn lại.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Đã dùng</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Còn lại</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Màu thanh mức dùng</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Tô màu thanh theo mức hạn mức hiện tại hoặc dự báo tới lúc đặt lại. Chi tiết dự báo vẫn hiển thị trong chú giải.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Mức hạn mức</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Dự báo mức dùng</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Ẩn tiện ích khi không tập trung vào ứng dụng AI</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Làm mờ ô nhà cung cấp đang hoạt động khi chuyển sang trình duyệt hoặc ứng dụng khác và hiện lại khi quay về. Nhà cung cấp đã ghim luôn hiển thị.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Biểu tượng nhà cung cấp có màu</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Tô màu từng biểu tượng để dễ phân biệt các logo giống nhau. Hoạt động tác nhân hiện dưới dạng chấm trạng thái. Tắt để dùng màu chủ đề.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Màu biểu tượng nhà cung cấp</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Chọn màu biểu tượng tiện ích cho từng nhà cung cấp.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Đặt lại mặc định</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Đặt lại màu biểu tượng {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Màu biểu tượng {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Vị trí hiển thị mức dùng</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Thanh tác vụ đặt tiện ích cạnh khay hệ thống. Cửa sổ nổi dùng Acrylic luôn ở trên cùng. Cuộn chuột chỉnh độ mờ; nhấp chuột phải để quay lại thanh tác vụ.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Trên thanh tác vụ</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Cửa sổ nổi luôn ở trên cùng</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Màn hình thanh tác vụ</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Hiển thị cùng mức dùng trên mọi thanh tác vụ, chọn một màn hình hoặc giữ một nhà cung cấp đang hoạt động trên mỗi màn hình. Với nhiều màn hình, chế độ Thích ứng cho phép ghim theo màn hình.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Tất cả màn hình</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Thích ứng (theo dõi từng tác nhân)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Độ mạnh Acrylic cửa sổ nổi</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Độ đục của lớp Acrylic gốc (giá trị nhỏ hiển thị nền mờ phía sau nhiều hơn).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Độ đục cửa sổ nổi</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Làm mờ toàn bộ cửa sổ nổi (chữ, biểu tượng và thanh) để nhìn thấy ứng dụng bên dưới. Cũng chỉnh được bằng Ctrl + cuộn chuột.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Nhấp xuyên qua cửa sổ nổi</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Cho phép nhấp chuột xuyên qua cửa sổ nổi tới ứng dụng bên dưới. Giữ Ctrl để nhấp, kéo hoặc cuộn. Cũng có trong menu khay hệ thống.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Thứ tự hiển thị thanh tác vụ</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Kéo các nhà cung cấp để đặt thứ tự từ trái sang phải. Chỉ các nhà cung cấp bật cho tiện ích mới hiện ở đây. Thay đổi áp dụng ngay.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Bật công tắc Tiện ích của một nhà cung cấp bên dưới để thêm vào đây.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Di chuyển lên</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Đưa nhà cung cấp đã chọn lên trước</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Di chuyển xuống</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Đưa nhà cung cấp đã chọn ra sau</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Nhà cung cấp</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Ẩn nhà cung cấp không khả dụng</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Tự động ẩn nhà cung cấp chưa cài đặt hoặc chưa đăng nhập. Bạn luôn có thể thêm lại bất cứ lúc nào.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Chọn nhà cung cấp hiển thị trên bảng điều khiển và tiện ích mức dùng.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Bảng điều khiển</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Tiện ích</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Ghim</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Đã cấu hình</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Đang chờ ứng dụng</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Chưa thiết lập</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Chưa ghim</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Đã ghim</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Đã ghim — theo ứng dụng</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Đã ghim — mọi màn hình</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Đã ghim — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Đã ghim — màn hình trước đó (không khả dụng)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Hành vi</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Mở khi khởi động</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Khởi động TaskbarQuota cùng Windows và chỉ hiển thị tiện ích mức dùng.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows đã tắt ứng dụng khởi động này. Hãy bật lại TaskbarQuota trong Cài đặt Windows &gt; Ứng dụng &gt; Khởi động.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Một bản cài TaskbarQuota cũ hơn cũng đang khởi động cùng Windows. Hãy tắt hoặc gỡ cài đặt để tránh hai tiện ích.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Thông báo</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Cảnh báo hạn mức</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Hiển thị thông báo Windows khi mức dùng vượt ngưỡng bạn đặt.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Nạp lại hạn mức</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Thông báo khi hạn mức khả dụng tăng đáng kể hoặc chu kỳ mới bắt đầu.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Thay đổi từ phiên trước</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Thông báo sau khi khởi động nếu hạn mức tăng từ lần đọc trực tiếp gần nhất. Yêu cầu bật thông báo nạp lại.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Nhà cung cấp tắt tiếng</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Không hiển thị thông báo ngưỡng hoặc nạp lại cho các nhà cung cấp đã chọn.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Tắt thông báo cho {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Ngưỡng cảnh báo</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Thông báo khi một chu kỳ đạt tỷ lệ đã dùng này.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Ngưỡng nghiêm trọng</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Thông báo lại khi đạt tỷ lệ đã dùng cao hơn này.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Thời gian chờ thông báo</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Số phút tối thiểu trước khi TaskbarQuota lặp lại cùng cảnh báo.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Thông tin xác thực</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Mọi nhà cung cấp tự động phát hiện thông tin xác thực. Nếu thất bại, dùng nút "Sửa" trên thẻ bảng điều khiển.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Giới thiệu</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Tiện ích WinUI gốc để theo dõi mức dùng công cụ lập trình AI.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Bạn thích TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Một ngôi sao trên GitHub giúp nhiều người khác biết đến dự án.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Gắn sao trên GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Đang gắn sao…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Cảm ơn bạn đã gắn sao!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Bạn đã gắn sao cho TaskbarQuota trên GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Xem trên GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Dùng AI như bình thường</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Mở Claude hoặc ứng dụng lập trình của bạn như bình thường. TaskbarQuota tự theo dõi ứng dụng, thẻ trình duyệt hoặc cửa sổ lệnh đang hoạt động.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Đóng phần giới thiệu</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Mở cài đặt</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Bảng mức dùng</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Mở bảng mức dùng</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Làm mới mức dùng</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Hiện trong tiện ích mức dùng</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Hiện {0} trong tiện ích mức dùng</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Ghim {0} vào tiện ích mức dùng</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Giữ nhà cung cấp này trong tiện ích ngay cả khi công cụ khác đang hoạt động</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Ghim tại đây</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Đã ghim trên {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Ghim {0} trên {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Chia sẻ tóm tắt nhà cung cấp</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Sao chép tóm tắt này thành hình ảnh</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Tìm hiểu thêm</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Sửa</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Sửa thông tin xác thực</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Bảng giá hạn mức</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Tín dụng</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Tín dụng đặt lại</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Mức dùng bổ sung</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Chi tiêu</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Cập nhật lúc {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Tiện ích</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Đã bỏ qua</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Đã ghim</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Ghim</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Không bao gồm</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>đặt lại sau {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>đang đặt lại</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Đặt lại: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Phiên</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Hàng tuần</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Hàng tháng</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Mô hình</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Mức dùng</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Số dư</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Mức dùng API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Hoàn thành</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} tín dụng</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} tín dụng</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>còn {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Đặt lại {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 khả dụng</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} khả dụng</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (dữ liệu gần nhất)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} khác</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>qua {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Phát hiện qua {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>trình duyệt</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>ứng dụng máy tính</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>thiết bị đầu cuối</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>ứng dụng chủ</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Đăng nhập bằng Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Kết nối Claude hoặc đăng nhập bằng Claude Code/Desktop. Trình duyệt sẽ mở để bạn chấp thuận quyền truy cập.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Kết nối tài khoản để đọc mức dùng. Trình duyệt sẽ mở để bạn chấp thuận quyền truy cập.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Đang chờ trình duyệt…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Dán mã…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Đang kết nối…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Hoàn tất đăng nhập Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Sau khi chấp thuận trong Claude, hãy dán mã xác thực hiển thị trên trình duyệt.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Dán mã Claude hoặc URL gọi lại</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Lưu &amp; Làm mới</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>Khóa API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Dán khóa API của bạn…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Tiêu đề Cookie</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Giá trị cookie hoặc toàn bộ lệnh cURL đã sao chép</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Để trống để giữ tự động phát hiện.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Tiêu đề Cookie là thông tin phiên. Hãy giữ bí mật.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — đã ghim trong tiện ích mức dùng</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Đang chờ hạn mức Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Đang chờ ứng dụng Devin mở.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Đang chờ Claude mở.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Đang chờ Grok Build mở.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Đang chờ ứng dụng mở.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Cài đặt Grok CLI và chạy grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Cài đặt Devin CLI hoặc ứng dụng rồi đăng nhập.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Cài đặt Codex CLI và chạy codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Mở Claude trên trình duyệt, hoặc cài Claude CLI/Desktop rồi đăng nhập.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Cài GitHub CLI hoặc thêm mã thông báo trong Cài đặt.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cài đặt Grok Build và đăng nhập.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Đăng nhập trên opencode.ai hoặc dán cookie qua nút Sửa.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Đăng nhập OpenCode Go hoặc đặt biến OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cài Cline CLI (npm i -g cline) và đăng nhập.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Thiết lập nhà cung cấp này để xem mức dùng tại đây.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Chia sẻ tóm tắt chi phí</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Chia sẻ tóm tắt chi phí dạng hình ảnh</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Tóm tắt</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Tóm tắt và chi phí hàng ngày</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Kỳ báo cáo mức dùng</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 ngày</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 ngày</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 ngày</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 ngày</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Tóm tắt theo nhà cung cấp</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Chỉ số tóm tắt</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Token</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>token</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Chi phí token gốc</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Token đã xử lý</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Ước tính API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Ước tính theo giá API; phí gói đăng ký có thể khác</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Đầu vào, đọc bộ đệm và đầu ra trong {0} phiên.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Chi phí hàng ngày</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Token xử lý hàng ngày</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Mức dùng hàng ngày theo nhà cung cấp</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Đầu vào từ bộ đệm</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Đầu vào không bộ đệm</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Đầu ra</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Tiết kiệm bộ đệm</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} mỗi ngày hoạt động</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} tổng đầu vào</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} lần ghi bộ đệm</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>gồm {0} suy luận</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x chi phí token gốc</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>so với giá đầu vào đầy đủ</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Chi tiết</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Chi tiết mức dùng</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Ngày</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Tỷ trọng</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Chưa định giá</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>không có chi phí</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Đang đọc lịch sử mức dùng…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Không tìm thấy lịch sử mức dùng cục bộ</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Không tìm thấy lịch sử nhà cung cấp cục bộ</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Không có hoạt động nào trong giai đoạn này.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Hôm nay · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} đến {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Lịch sử mức dùng</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Xu hướng mức dùng</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Không có dữ liệu hàng ngày</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Không có dữ liệu</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Hôm nay</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Hôm qua</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>30 ngày qua</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: không có dữ liệu cục bộ</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>Xu hướng 30 ngày. Không có dữ liệu token hàng ngày.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>Xu hướng 30 ngày. Đỉnh {0} vào {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} token</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Hoạt động tác nhân</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Giám sát</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Theo dõi hoạt động tác nhân cục bộ</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Tiện ích hoạt động</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Hiển thị hoạt động tác nhân trong tiện ích mức dùng</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Không có hoạt động tác nhân gần đây</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Giám sát hoạt động tác nhân đang tắt</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Danh sách hoạt động tác nhân</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Nổi</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Thanh tác vụ</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Hiển thị mức dùng trong cửa sổ nổi luôn ở trên cùng thay cho thanh tác vụ</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Hiển thị mức dùng dạng cửa sổ nổi</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>đã ghim — theo màn hình ứng dụng</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>đã ghim trên {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Đang làm việc</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Đang chờ</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Nhàn rỗi</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Hoàn thành</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Thất bại</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Tác nhân trước</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Tác nhân tiếp theo</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Nhà cung cấp hoạt động</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Mở hoạt động tác nhân</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Đã xong tác vụ</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Tác vụ cần chú ý</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} tác nhân phụ</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} qua {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Miễn phí &amp; mã nguồn mở</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Một ngôi sao trên GitHub giúp các lập trình viên khác biết tới TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Không hỏi lại</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Gắn sao cho TaskbarQuota trên GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Nhắc tôi sau</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Nhắc lại sau hai tuần</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Để sau</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Đã gắn sao</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Có bản cập nhật mới!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Có bản cập nhật mới! v{0} đã sẵn sàng.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Có bản cập nhật mới trên Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Có bản cập nhật mới (v{0}) — xem bản phát hành trên GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Tải bản cập nhật</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Đang tải bản cập nhật…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Đang tải v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Cài đặt bản cập nhật</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Có bản cập nhật mới! Cài ngay.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Có bản cập nhật mới! Cài đặt v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Tải xuống thất bại — chạm để thử lại (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Mở Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Xem phát hành</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Kiểm tra cập nhật</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Đang kiểm tra cập nhật…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Kiểm tra cập nhật trên GitHub khi bạn sẵn sàng.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Bạn đang dùng bản mới nhất v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Không thể kiểm tra cập nhật. Vui lòng thử lại.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>Đã tải {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Đã đạt giới hạn</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Đúng nhịp độ</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% dự phòng</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% dự phòng</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% dự phòng</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Với tốc độ này, hết {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Với tốc độ này, hết trước khi đặt lại</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Giới hạn {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>còn ~{0}% khi đặt lại</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · tiết kiệm hơn {0}% so với nhịp đều</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · nhanh hơn {0}% so với nhịp đều</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>dùng ~{0}% khi đặt lại ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Với tốc độ hiện tại sẽ hết vào {0}, {1} (~{2}% dùng đến lúc đặt lại). Đây chỉ là dự báo.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Với tốc độ hiện tại sẽ hết trước khi đặt lại (~{0}% dùng đến lúc đặt lại). Đây chỉ là dự báo.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>sớm</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>sau {0}n {1}g</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>sau {0}g {1}p</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>sau {0}p</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>hôm nay lúc {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>ngày mai lúc {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} lúc {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Màn hình {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (chính)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>tất cả màn hình</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>màn hình này</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>thanh tác vụ hiện tại</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Các nhà cung cấp đã ghim cần thêm chỗ trên thanh tác vụ để hiện {0} ({1}). {2}. Hãy tắt bớt hàng hoặc bỏ ghim một nhà cung cấp.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 hàng</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} hàng</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>không rõ chiều rộng</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>cần {0}px / có sẵn {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} ô đã ghim, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Cần đăng nhập — mở ứng dụng để kết nối.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>bắt buộc</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>cần thiết</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookie</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Cập nhật cuối {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Hôm nay: ước tính ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Hôm nay: {0} · không có chi phí</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>tín dụng cũ nhất hết hạn ngay</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>tín dụng cũ nhất hết hạn sau {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Tín dụng đặt lại: {0} khả dụng</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Không thể làm mới tín dụng đặt lại. Xác nhận cuối lúc {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Đặt lại {0}: cấp {1}, hết hạn {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} tín dụng đặt lại nữa</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Hạn mức {1} của {0} đạt {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Đã vượt ngưỡng {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Đặt lại sau {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>CẢNH BÁO</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>NGHIÊM TRỌNG</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Hạn mức {1} của {0} đã {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>làm mới</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>nạp lại</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>tăng thêm</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Hạn mức khả dụng hiện là 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Hạn mức khả dụng tăng từ {0}% lên {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Các hạn mức {0} đã được nạp lại</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% khả dụng.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Và thêm {0} chu kỳ khác.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Tín dụng đặt lại {0} sắp hết hạn</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Tín dụng đặt lại cũ nhất hết hạn sau {0} ({1}). Hãy dùng trước khi hết hạn.</value></data>
+</root>

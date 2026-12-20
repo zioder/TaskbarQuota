@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>ವೆಚ್ಚ</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>ಪೂರೈಕೆದಾರರು</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>ಸೆಟ್ಟಿಂಗ್‌ಗಳು</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>ರಿಫ್ರೆಶ್</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>ರದ್ದುಮಾಡು</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>ಸಂಪರ್ಕಿಸು</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>ತಿಳಿದಿಲ್ಲ</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>ಲಭ್ಯವಿಲ್ಲ</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>ಲೋಡ್ ಆಗುತ್ತಿದೆ…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>ರಿಫ್ರೆಶ್ ಆಗುತ್ತಿದೆ…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>ಈಗ</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>ಈಗಷ್ಟೇ</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>ಚಿತ್ರವನ್ನು ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>ಚಿತ್ರವನ್ನು ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>ಆವೃತ್ತಿ {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota ತೆರೆಯಿರಿ</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>ಏಜೆಂಟ್ ಚಟುವಟಿಕೆ ತೆರೆಯಿರಿ</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>ಬಳಕೆ ವಿಜೆಟ್ ಸರಿಸಿ</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>ವಿಜೆಟ್ ಸ್ಥಾನಗಳನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>ತೇಲುವ ವಿಜೆಟ್ ಕ್ಲಿಕ್-ಥ್ರೂ (ಬಳಸಲು Ctrl ಹಿಡಿಯಿರಿ)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>GitHub ನಲ್ಲಿ ಸ್ಟಾರ್ ನೀಡಿ</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>ನಿರ್ಗಮಿಸಿ</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>ಸೆಟ್ಟಿಂಗ್‌ಗಳು</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>ಈ ಪೂರೈಕೆದಾರರನ್ನು ಪಿನ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>ನೋಟ</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>ಭಾಷೆ</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>TaskbarQuota ಪ್ರದರ್ಶನ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಡೀಫಾಲ್ಟ್ ಆಗಿ Windows ಭಾಷೆಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>ಸಿಸ್ಟಂ ಡೀಫಾಲ್ಟ್ ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>ಥೀಮ್</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>TaskbarQuota ಹೇಗೆ ಕಾಣಿಸಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>ಸಿಸ್ಟಂ ಸೆಟ್ಟಿಂಗ್ ಬಳಸಿ</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>ಬೆಳಕು</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>ಗಾಢ</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>ವಿಜೆಟ್ ವಿನ್ಯಾಸ</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>ಸಂಕ್ಷಿಪ್ತ ವಿನ್ಯಾಸವನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಬಾರ್‌ಗಳು, ಶೇಕಡಾವಾರು ಅಥವಾ ಎರಡೂ).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>ಬಾರ್‌ಗಳು ಮಾತ್ರ</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>ಶೇಕಡಾವಾರು ಮಾತ್ರ</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>ಬಾರ್‌ಗಳು ಮತ್ತು ಶೇಕಡಾವಾರು</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>ವಿಜೆಟ್ ಸಾಂದ್ರತೆ</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>ಟಾಸ್ಕ್‌ಬಾರ್‌ನಲ್ಲಿ ಪ್ರತಿ ಟೈಲ್ ಎಷ್ಟು ಸಂಕ್ಷಿಪ್ತವಾಗಿರಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ (ಸಾಮಾನ್ಯ, ಸಂಕ್ಷಿಪ್ತ ಅಥವಾ ಅತಿ-ಸಂಕ್ಷಿಪ್ತ).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>ಸಾಮಾನ್ಯ</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>ಸಂಕ್ಷಿಪ್ತ</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>ಅತಿ-ಸಂಕ್ಷಿಪ್ತ</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>ಶೇಕಡಾವಾರು ಪ್ರದರ್ಶನ</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>ಶೇಕಡಾವಾರು ಬಳಸಿದ ಕೋಟಾ ಅಥವಾ ಉಳಿದ ಕೋಟಾ ತೋರಿಸಬೇಕೆ ಎಂದು ಆಯ್ಕೆಮಾಡಿ.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>ಬಳಸಿದ್ದು</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>ಉಳಿದಿದ್ದು</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>ಬಾರ್ ಬಣ್ಣಗಳು</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>ಪ್ರಸ್ತುತ ಕೋಟಾ ಅಥವಾ ರೀಸೆಟ್ ಮುನ್ಸೂಚನೆಯ ಆಧಾರದ ಮೇಲೆ ಬಾರ್‌ಗಳಿಗೆ ಬಣ್ಣ ನೀಡಿ. ವಿವರಗಳು ಟೂಲ್‌ಟಿಪ್‌ನಲ್ಲಿರುತ್ತವೆ.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>ಕೋಟಾ ಮಟ್ಟ</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>ಬಳಕೆ ಮುನ್ಸೂಚನೆ</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>AI ಆ್ಯಪ್ ಸಕ್ರಿಯವಾಗಿಲ್ಲದಿದ್ದಾಗ ವಿಜೆಟ್ ಮರೆಮಾಡಿ</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>ಬ್ರೌಸರ್ ಅಥವಾ ಬೇರೆ ಆ್ಯಪ್‌ಗೆ ಬದಲಾಯಿಸಿದಾಗ ಸಕ್ರಿಯ ಟೈಲ್ ಮರೆಮಾಡುತ್ತದೆ ಮತ್ತು ಮರಳಿದಾಗ ತೋರಿಸುತ್ತದೆ. ಪಿನ್ ಮಾಡಿದವು ಯಾವಾಗಲೂ ಕಾಣಿಸುತ್ತವೆ.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>ಬಣ್ಣದ ಪೂರೈಕೆದಾರ ಐಕಾನ್‌ಗಳು</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>ಒಂದೇ ರೀತಿಯ ಲೋಗೋಗಳನ್ನು ಗುರುತಿಸಲು ಪ್ರತಿ ಐಕಾನ್‌ಗೆ ಬಣ್ಣ ನೀಡುತ್ತದೆ. ಏಜೆಂಟ್ ಚಟುವಟಿಕೆ ಚುಕ್ಕೆಯಾಗಿ ಕಾಣುತ್ತದೆ. ಥೀಮ್ ಬಣ್ಣಕ್ಕಾಗಿ ಆಫ್ ಮಾಡಿ.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>ಪೂರೈಕೆದಾರ ಐಕಾನ್ ಬಣ್ಣಗಳು</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>ಪ್ರತಿ ಪೂರೈಕೆದಾರರಿಗೆ ವಿಜೆಟ್ ಐಕಾನ್ ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>ಡೀಫಾಲ್ಟ್ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>{0} ಐಕಾನ್ ಬಣ್ಣ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} ಐಕಾನ್ ಬಣ್ಣ</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>ಬಳಕೆಯನ್ನು ಎಲ್ಲಿ ತೋರಿಸಬೇಕು</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>ಟಾಸ್ಕ್‌ಬಾರ್ ವಿಜೆಟ್ ಅನ್ನು ಟ್ರೇ ಪಕ್ಕದಲ್ಲಿ ಇರಿಸುತ್ತದೆ. ತೇಲುವ ಮೋಡ್ ಯಾವಾಗಲೂ ಮೇಲಿರುವ Acrylic ವಿಂಡೋ ಬಳಸುತ್ತದೆ. ಚಕ್ರವು ತೀವ್ರತೆಯನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ; ಬಲ-ಕ್ಲಿಕ್ ಟಾಸ್ಕ್‌ಬಾರ್‌ಗೆ ಹಿಂತಿರುಗಿಸುತ್ತದೆ.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>ಟಾಸ್ಕ್‌ಬಾರ್‌ನಲ್ಲಿ</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>ಯಾವಾಗಲೂ ಮೇಲಿರುವ ತೇಲುವ ವಿಂಡೋ</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>ಟಾಸ್ಕ್‌ಬಾರ್ ಪರದೆಗಳು</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>ಎಲ್ಲಾ ಟಾಸ್ಕ್‌ಬಾರ್‌ಗಳಲ್ಲಿ ಒಂದೇ ಬಳಕೆಯನ್ನು ತೋರಿಸಿ, ಒಂದು ಪರದೆ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಪ್ರತಿ ಪರದೆಗೆ ಒಬ್ಬ ಸಕ್ರಿಯ ಪೂರೈಕೆದಾರ. 2+ ಪರದೆಗಳಲ್ಲಿ ಅಡಾಪ್ಟಿವ್ ಮೋಡ್ ಪರದೆ ಪಿನ್ನಿಂಗ್ ನೀಡುತ್ತದೆ.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>ಎಲ್ಲಾ ಪರದೆಗಳು</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>ಅಡಾಪ್ಟಿವ್ (ಪ್ರತಿ ಏಜೆಂಟ್ ಅನುಸರಿಸಿ)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>ತೇಲುವ Acrylic ತೀವ್ರತೆ</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic ಬಣ್ಣದ ಅಪಾರದರ್ಶಕತೆ (ಕಡಿಮೆ ಮೌಲ್ಯಗಳು ಹೆಚ್ಚು ಮಸುಕಾದ ಹಿನ್ನೆಲೆ ತೋರಿಸುತ್ತವೆ).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>ತೇಲುವ ವಿಂಡೋ ಅಪಾರದರ್ಶಕತೆ</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>ಕೆಳಗಿನ ಆ್ಯಪ್ ನೋಡಲು ಸಂಪೂರ್ಣ ತೇಲುವ ವಿಂಡೋವನ್ನು ಮಸುಕಾಗಿಸುತ್ತದೆ. Ctrl + ಸ್ಕ್ರಾಲ್ ಸಹ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>ತೇಲುವ ವಿಂಡೋ ಕ್ಲಿಕ್-ಥ್ರೂ</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>ಕ್ಲಿಕ್‌ಗಳನ್ನು ಕೆಳಗಿನ ಆ್ಯಪ್‌ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ಕ್ಲಿಕ್, ಡ್ರ್ಯಾಗ್ ಅಥವಾ ಸ್ಕ್ರಾಲ್ ಮಾಡಲು Ctrl ಹಿಡಿಯಿರಿ. ಟ್ರೇ ಮೆನುವಿನಲ್ಲೂ ಲಭ್ಯ.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>ಟಾಸ್ಕ್‌ಬಾರ್ ಪ್ರದರ್ಶನ ಕ್ರಮ</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>ಎಡದಿಂದ ಬಲಕ್ಕೆ ಕ್ರಮ ಹೊಂದಿಸಲು ಪೂರೈಕೆದಾರರನ್ನು ಎಳೆಯಿರಿ. ವಿಜೆಟ್‌ಗೆ ಸಕ್ರಿಯಗೊಳಿಸಿದವು ಮಾತ್ರ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ. ತಕ್ಷಣ ಅನ್ವಯವಾಗುತ್ತದೆ.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>ಇಲ್ಲಿ ಸೇರಿಸಲು ಕೆಳಗಿನ ಪೂರೈಕೆದಾರರ ವಿಜೆಟ್ ಸ್ವಿಚ್ ಆನ್ ಮಾಡಿ.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>ಮೇಲೆ ಸರಿಸಿ</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>ಆಯ್ಕೆಮಾಡಿದ ಪೂರೈಕೆದಾರರನ್ನು ಮುಂದೆ ಸರಿಸಿ</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>ಕೆಳಗೆ ಸರಿಸಿ</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>ಆಯ್ಕೆಮಾಡಿದ ಪೂರೈಕೆದಾರರನ್ನು ಹಿಂದೆ ಸರಿಸಿ</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>ಪೂರೈಕೆದಾರರು</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>ಲಭ್ಯವಿಲ್ಲದ ಪೂರೈಕೆದಾರರನ್ನು ಮರೆಮಾಡಿ</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡದ ಅಥವಾ ಸೈನ್ ಇನ್ ಆಗದ ಪೂರೈಕೆದಾರರನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರೆಮಾಡುತ್ತದೆ. ಯಾವಾಗ ಬೇಕಾದರೂ ಮರಳಿ ಸೇರಿಸಬಹುದು.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಮತ್ತು ವಿಜೆಟ್‌ನಲ್ಲಿ ಯಾವ ಪೂರೈಕೆದಾರರು ಕಾಣಿಸಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>ವಿಜೆಟ್</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>ಪಿನ್</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿದೆ</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>ಆ್ಯಪ್‌ಗಾಗಿ ಕಾಯುತ್ತಿದೆ</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>ಸೆಟ್ ಅಪ್ ಮಾಡಿಲ್ಲ</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>ಪಿನ್ ಮಾಡಿಲ್ಲ</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>ಪಿನ್ ಮಾಡಲಾಗಿದೆ</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>ಪಿನ್ — ಆ್ಯಪ್ ಅನುಸರಿಸಿ</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>ಪಿನ್ — ಎಲ್ಲಾ ಪರದೆಗಳು</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>ಪಿನ್ — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>ಪಿನ್ — ಹಿಂದಿನ ಪರದೆ (ಲಭ್ಯವಿಲ್ಲ)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>ನಡವಳಿಕೆ</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>ಸ್ಟಾರ್ಟ್‌ಅಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Windows ಜೊತೆಗೆ TaskbarQuota ಪ್ರಾರಂಭಿಸಿ ಬಳಕೆ ವಿಜೆಟ್ ಮಾತ್ರ ತೋರಿಸಿ.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows ಈ ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಆ್ಯಪ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದೆ. Windows ಸೆಟ್ಟಿಂಗ್‌ಗಳು &gt; ಆ್ಯಪ್‌ಗಳು &gt; ಸ್ಟಾರ್ಟ್‌ಅಪ್‌ನಲ್ಲಿ ಮತ್ತೆ ಸಕ್ರಿಯಗೊಳಿಸಿ.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>TaskbarQuota ದ ಹಳೆಯ ಆವೃತ್ತಿಯೂ Windows ಜೊತೆಗೆ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ. ಎರಡು ವಿಜೆಟ್‌ಗಳನ್ನು ತಪ್ಪಿಸಲು ಅದನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ ಅಥವಾ ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>ಅಧಿಸೂಚನೆಗಳು</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>ಕೋಟಾ ಎಚ್ಚರಿಕೆಗಳು</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>ಬಳಕೆ ನಿಮ್ಮ ಮಿತಿಗಳನ್ನು ಮೀರಿದಾಗ Windows ಅಧಿಸೂಚನೆ ತೋರಿಸಿ.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>ಕೋಟಾ ಮರುಪೂರಣ</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>ಲಭ್ಯವಿರುವ ಕೋಟಾ ಗಮನಾರ್ಹವಾಗಿ ಹೆಚ್ಚಾದಾಗ ಅಥವಾ ಅವಧಿ ನವೀಕರಣಗೊಂಡಾಗ ತಿಳಿಸಿ.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>ಕಳೆದ ಸೆಷನ್ ನಂತರದ ಬದಲಾವಣೆಗಳು</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>ಕೊನೆಯ ಓದುವಿಕೆಯ ನಂತರ ಕೋಟಾ ಹೆಚ್ಚಿದ್ದರೆ ಪ್ರಾರಂಭದಲ್ಲಿ ತಿಳಿಸಿ. ಮರುಪೂರಣ ಅಧಿಸೂಚನೆಗಳು ಅಗತ್ಯ.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>ಮ್ಯೂಟ್ ಮಾಡಿದ ಪೂರೈಕೆದಾರರು</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>ಆಯ್ಕೆಮಾಡಿದ ಪೂರೈಕೆದಾರರಿಗೆ ಮಿತಿ ಅಥವಾ ಮರುಪೂರಣ ಅಧಿಸೂಚನೆಗಳನ್ನು ತೋರಿಸಬೇಡಿ.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>{0} ಅಧಿಸೂಚನೆಗಳನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿ</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>ಎಚ್ಚರಿಕೆ ಮಿತಿ</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>ಬಳಕೆ ಅವಧಿ ಈ ಶೇಕಡಾವಾರು ತಲುಪಿದಾಗ ತಿಳಿಸಿ.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>ಗಂಭೀರ ಮಿತಿ</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>ಈ ಹೆಚ್ಚಿನ ಶೇಕಡಾವಾರು ತಲುಪಿದಾಗ ಮತ್ತೆ ತಿಳಿಸಿ.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>ಅಧಿಸೂಚನೆ ವಿರಾಮ</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>ಅದೇ ಎಚ್ಚರಿಕೆಯನ್ನು ಪುನರಾವರ್ತಿಸುವ ಮೊದಲು ಕನಿಷ್ಠ ನಿಮಿಷಗಳು.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>ರುಜುವಾತುಗಳು</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>ಎಲ್ಲಾ ಪೂರೈಕೆದಾರರು ರುಜುವಾತುಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪತ್ತೆ ಮಾಡುತ್ತವೆ. ವಿಫಲವಾದರೆ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಕಾರ್ಡ್‌ನಲ್ಲಿರುವ "ಸರಿಪಡಿಸಿ" ಬಟನ್ ಬಳಸಿ.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>ಬಗ್ಗೆ</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>AI ಕೋಡಿಂಗ್ ಉಪಕರಣಗಳ ಬಳಕೆಯನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡುವ ಸ್ಥಳೀಯ WinUI ವಿಜೆಟ್.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>TaskbarQuota ಇಷ್ಟವಾಯಿತೇ?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHub ನಲ್ಲಿ ಸ್ಟಾರ್ ನೀಡುವುದರಿಂದ ಇತರರು ಇದನ್ನು ಹುಡುಕಲು ಸಹಾಯವಾಗುತ್ತದೆ.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>GitHub ನಲ್ಲಿ ಸ್ಟಾರ್ ನೀಡಿ</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>ಸ್ಟಾರ್ ನೀಡಲಾಗುತ್ತಿದೆ…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>ಸ್ಟಾರ್ ನೀಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>ನೀವು GitHub ನಲ್ಲಿ TaskbarQuota ಗೆ ಸ್ಟಾರ್ ನೀಡಿದ್ದೀರಿ.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>GitHub ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>ಯಾವಾಗಲಿನಂತೆ AI ಬಳಸಿ</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Claude ಅಥವಾ ನಿಮ್ಮ ಕೋಡಿಂಗ್ ಆ್ಯಪ್‌ಗಳನ್ನು ಎಂದಿನಂತೆ ತೆರೆಯಿರಿ. TaskbarQuota ಸಕ್ರಿಯ ಆ್ಯಪ್, ಬ್ರೌಸರ್ ಟ್ಯಾಬ್ ಅಥವಾ ಟರ್ಮಿನಲ್ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅನುಸರಿಸುತ್ತದೆ.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>ಪರಿಚಯ ಮುಚ್ಚಿ</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>ಬಳಕೆ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>ಬಳಕೆ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಿರಿ</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>ಬಳಕೆ ರಿಫ್ರೆಶ್ ಮಾಡಿ</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>ವಿಜೆಟ್‌ನಲ್ಲಿ ತೋರಿಸಿ</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0} ಅನ್ನು ವಿಜೆಟ್‌ನಲ್ಲಿ ತೋರಿಸಿ</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0} ಅನ್ನು ವಿಜೆಟ್‌ನಲ್ಲಿ ಪಿನ್ ಮಾಡಿ</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>ಬೇರೆ ಉಪಕರಣ ಸಕ್ರಿಯವಾಗಿದ್ದರೂ ಈ ಪೂರೈಕೆದಾರರನ್ನು ವಿಜೆಟ್‌ನಲ್ಲಿ ಇರಿಸಿ</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>ಇಲ್ಲಿ ಪಿನ್ ಮಾಡಿ</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>{0} ನಲ್ಲಿ ಪಿನ್ ಮಾಡಲಾಗಿದೆ</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0} ಅನ್ನು {1} ನಲ್ಲಿ ಪಿನ್ ಮಾಡಿ</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>ಪೂರೈಕೆದಾರರ ಸಾರಾಂಶ ಹಂಚಿಕೊಳ್ಳಿ</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>ಈ ಸಾರಾಂಶವನ್ನು ಚಿತ್ರವಾಗಿ ನಕಲಿಸಿ</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>ಸರಿಪಡಿಸಿ</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>ರುಜುವಾತುಗಳನ್ನು ಸರಿಪಡಿಸಿ</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>ಕೋಟಾ ದರಗಳು</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>ಕ್ರೆಡಿಟ್‌ಗಳು</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>ರೀಸೆಟ್ ಕ್ರೆಡಿಟ್‌ಗಳು</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>ಹೆಚ್ಚುವರಿ ಬಳಕೆ</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>ವೆಚ್ಚ</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>{0} ಕ್ಕೆ ನವೀಕರಿಸಲಾಗಿದೆ</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>ವಿಜೆಟ್</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>ನಿರ್ಲಕ್ಷಿಸಲಾಗಿದೆ</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>ಪಿನ್ ಮಾಡಲಾಗಿದೆ</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>ಪಿನ್</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>ಸೇರಿಸಲಾಗಿಲ್ಲ</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>{0} ರಲ್ಲಿ ರೀಸೆಟ್ ಆಗುತ್ತದೆ</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>ಈಗ ರೀಸೆಟ್ ಆಗುತ್ತಿದೆ</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>ರೀಸೆಟ್: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>ಸೆಷನ್</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>ವಾರದ</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>ತಿಂಗಳ</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>ಮಾದರಿ</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>ಬಳಕೆ</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>ಶೇಷ</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API ಬಳಕೆ</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>ಪೂರ್ಣಗೊಳಿಸುವಿಕೆಗಳು</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} ಕ್ರೆಡಿಟ್‌ಗಳು</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} ಕ್ರೆಡಿಟ್‌ಗಳು</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} ಉಳಿದಿದೆ</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>ರೀಸೆಟ್ {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 ಲಭ್ಯವಿದೆ</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} ಲಭ್ಯವಿವೆ</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (ಕೊನೆಯದಾಗಿ ತಿಳಿದಿದ್ದು)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} ಇನ್ನಷ್ಟು</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0} ಮೂಲಕ</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>{0} ಮೂಲಕ ಪತ್ತೆಯಾಗಿದೆ</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>ಬ್ರೌಸರ್</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>ಡೆಸ್ಕ್‌ಟಾಪ್ ಆ್ಯಪ್</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>ಟರ್ಮಿನಲ್</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>ಹೋಸ್ಟ್ ಆ್ಯಪ್</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Claude ನೊಂದಿಗೆ ಲಾಗಿನ್ ಆಗಿ</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Claude ಸಂಪರ್ಕಿಸಿ ಅಥವಾ Claude Code/Desktop ಮೂಲಕ ಸೈನ್ ಇನ್ ಆಗಿ. ಅನುಮತಿಗಾಗಿ ಬ್ರೌಸರ್ ತೆರೆಯುತ್ತದೆ.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>ಬಳಕೆ ಓದಲು ಖಾತೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ. ಅನುಮತಿಗಾಗಿ ಬ್ರೌಸರ್ ತೆರೆಯುತ್ತದೆ.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>ಬ್ರೌಸರ್‌ಗಾಗಿ ಕಾಯುತ್ತಿದೆ…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>ಕೋಡ್ ಅಂಟಿಸಿ…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude ಲಾಗಿನ್ ಪೂರ್ಣಗೊಳಿಸಿ</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Claude ನಲ್ಲಿ ಪ್ರವೇಶ ಅನುಮೋದಿಸಿದ ನಂತರ, ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೋರಿಸುವ ದೃಢೀಕರಣ ಕೋಡ್ ಅನ್ನು ಅಂಟಿಸಿ.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Claude ಕೋಡ್ ಅಥವಾ ಕಾಲ್‌ಬ್ಯಾಕ್ URL ಅಂಟಿಸಿ</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>ಉಳಿಸಿ ಮತ್ತು ರಿಫ್ರೆಶ್ ಮಾಡಿ</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API ಕೀ</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>ನಿಮ್ಮ API ಕೀ ಅಂಟಿಸಿ…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>ಕುಕೀ ಹೆಡರ್</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>ಕುಕೀ ಮೌಲ್ಯ ಅಥವಾ ನಕಲಿಸಿದ ಸಂಪೂರ್ಣ cURL ಆಜ್ಞೆ</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>ಸ್ವಯಂ ಪತ್ತೆಗಾಗಿ ಖಾಲಿ ಬಿಡಿ.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>ಕುಕೀ ಹೆಡರ್‌ಗಳು ಸೆಷನ್ ರುಜುವಾತುಗಳಾಗಿವೆ. ಅವುಗಳನ್ನು ಗೌಪ್ಯವಾಗಿಡಿ.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — ಬಳಕೆ ವಿಜೆಟ್‌ನಲ್ಲಿ ಪಿನ್ ಮಾಡಲಾಗಿದೆ</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI ಕೋಟಾಗಾಗಿ ಕಾಯುತ್ತಿದೆ.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ಆ್ಯಪ್ ತೆರೆಯಲು ಕಾಯುತ್ತಿದೆ.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude ತೆರೆಯಲು ಕಾಯುತ್ತಿದೆ.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build ತೆರೆಯಲು ಕಾಯುತ್ತಿದೆ.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>ಆ್ಯಪ್ ತೆರೆಯಲು ಕಾಯುತ್ತಿದೆ.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ grok login ರನ್ ಮಾಡಿ.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI ಅಥವಾ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಸೈನ್ ಇನ್ ಆಗಿ.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ codex login ರನ್ ಮಾಡಿ.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ಬ್ರೌಸರ್‌ನಲ್ಲಿ Claude ತೆರೆಯಿರಿ ಅಥವಾ Claude CLI/Desktop ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಸೈನ್ ಇನ್ ಆಗಿ.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಟೋಕನ್ ಸೇರಿಸಿ.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಸೈನ್ ಇನ್ ಆಗಿ.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಆಗಿ ಅಥವಾ ಸರಿಪಡಿಸಿ ಮೂಲಕ ಕುಕೀಗಳನ್ನು ಅಂಟಿಸಿ.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಆಗಿ ಅಥವಾ OPENCODE_API_KEY ಸೆಟ್ ಮಾಡಿ.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಸೈನ್ ಇನ್ ಆಗಿ.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>ಇಲ್ಲಿ ಬಳಕೆ ನೋಡಲು ಈ ಪೂರೈಕೆದಾರರನ್ನು ಸೆಟ್ ಅಪ್ ಮಾಡಿ.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>ವೆಚ್ಚದ ಸಾರಾಂಶ ಹಂಚಿಕೊಳ್ಳಿ</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>ವೆಚ್ಚದ ಸಾರಾಂಶವನ್ನು ಚಿತ್ರವಾಗಿ ಹಂಚಿಕೊಳ್ಳಿ</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>ಸಾರಾಂಶ</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>ಸಾರಾಂಶ ಮತ್ತು ದೈನಂದಿನ ವೆಚ್ಚ</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>ಎಲ್ಲವೂ</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>ವರದಿ ಅವಧಿ</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 ದಿನ</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 ದಿನಗಳು</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 ದಿನಗಳು</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 ದಿನಗಳು</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>ಪೂರೈಕೆದಾರರ ಸಾರಾಂಶ</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>ಸಾರಾಂಶ ಅಳತೆ</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>ಟೋಕನ್‌ಗಳು</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>ಟೋಕನ್‌ಗಳು</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>ಮೂಲ ಟೋಕನ್ ವೆಚ್ಚ</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>ಸಂಸ್ಕರಿಸಿದ ಟೋಕನ್‌ಗಳು</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API ಅಂದಾಜು</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API ದರಗಳಿಗೆ ಸಮಾನ; ಚಂದಾದಾರಿಕೆ ಬಿಲ್ ಬದಲಾಗಬಹುದು</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>{0} ಸೆಷನ್‌ಗಳಲ್ಲಿ ಇನ್‌ಪುಟ್, ಕ್ಯಾಶ್ ಓದುವಿಕೆ ಮತ್ತು ಔಟ್‌ಪುಟ್.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>ದೈನಂದಿನ ವೆಚ್ಚ</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>ದೈನಂದಿನ ಸಂಸ್ಕರಿಸಿದ ಟೋಕನ್‌ಗಳು</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>ಪೂರೈಕೆದಾರರ ಪ್ರಕಾರ ದೈನಂದಿನ ಬಳಕೆ</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>ಕ್ಯಾಶ್ ಇನ್‌ಪುಟ್</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>ಕ್ಯಾಶ್ ಇಲ್ಲದ ಇನ್‌ಪುಟ್</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>ಔಟ್‌ಪುಟ್</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>ಕ್ಯಾಶ್ ಉಳಿತಾಯ</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>ಸಕ್ರಿಯ ದಿನಕ್ಕೆ {0}</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>ಒಟ್ಟು ಇನ್‌ಪುಟ್‌ನ {0}</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} ಕ್ಯಾಶ್ ಬರಹಗಳು</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>{0} ತರ್ಕ ಸೇರಿದಂತೆ</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x ಮೂಲ ಟೋಕನ್ ವೆಚ್ಚ</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>ಪೂರ್ಣ ದರಗಳಿಗೆ ಹೋಲಿಸಿದರೆ</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>ವಿಭಜನೆ</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>ಬಳಕೆ ವಿಭಜನೆ</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>ದಿನ</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>ಪಾಲು</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>ಬೆಲೆ ಇಲ್ಲ</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>ವೆಚ್ಚ ಲಭ್ಯವಿಲ್ಲ</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>ಬಳಕೆ ಇತಿಹಾಸ ಓದಲಾಗುತ್ತಿದೆ…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>ಸ್ಥಳೀಯ ಬಳಕೆ ಇತಿಹಾಸ ಕಂಡುಬಂದಿಲ್ಲ</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>ಸ್ಥಳೀಯ ಪೂರೈಕೆದಾರರ ಇತಿಹಾಸ ಕಂಡುಬಂದಿಲ್ಲ</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>ಈ ಅವಧಿಯಲ್ಲಿ ಯಾವುದೇ ದಾಖಲಾದ ಚಟುವಟಿಕೆ ಇಲ್ಲ.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>ಇಂದು · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} ರಿಂದ {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>ಬಳಕೆ ಇತಿಹಾಸ</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>ಬಳಕೆ ಪ್ರವೃತ್ತಿ</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>ದೈನಂದಿನ ಡೇಟಾ ಇಲ್ಲ</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>ಡೇಟಾ ಇಲ್ಲ</value></data>
+  <data name="History_Today" xml:space="preserve"><value>ಇಂದು</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>ನಿನ್ನೆ</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>ಕಳೆದ 30 ದಿನಗಳು</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: ಸ್ಥಳೀಯ ಡೇಟಾ ಇಲ್ಲ</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 ದಿನಗಳ ಪ್ರವೃತ್ತಿ. ದೈನಂದಿನ ಟೋಕನ್ ಡೇಟಾ ಇಲ್ಲ.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 ದಿನಗಳ ಪ್ರವೃತ್ತಿ. ಗರಿಷ್ಠ {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} ಟೋಕನ್‌ಗಳು</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>ಏಜೆಂಟ್ ಚಟುವಟಿಕೆ</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>ಮೇಲ್ವಿಚಾರಣೆ</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>ಸ್ಥಳೀಯ ಏಜೆಂಟ್ ಚಟುವಟಿಕೆಯನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಿ</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>ಚಟುವಟಿಕೆ ವಿಜೆಟ್</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>ಬಳಕೆ ವಿಜೆಟ್‌ನಲ್ಲಿ ಏಜೆಂಟ್ ಚಟುವಟಿಕೆ ತೋರಿಸಿ</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>ಇತ್ತೀಚಿನ ಏಜೆಂಟ್ ಚಟುವಟಿಕೆ ಇಲ್ಲ</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>ಏಜೆಂಟ್ ಮೇಲ್ವಿಚಾರಣೆ ಆಫ್ ಆಗಿದೆ</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>ಏಜೆಂಟ್ ಚಟುವಟಿಕೆ ಪಟ್ಟಿ</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>ತೇಲುವ</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>ಟಾಸ್ಕ್‌ಬಾರ್</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>ಟಾಸ್ಕ್‌ಬಾರ್ ಬದಲಿಗೆ ಯಾವಾಗಲೂ ಮೇಲಿರುವ ತೇಲುವ ವಿಂಡೋದಲ್ಲಿ ತೋರಿಸಿ</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>ಬಳಕೆಯನ್ನು ತೇಲುವ ವಿಂಡೋ ಆಗಿ ತೋರಿಸಿ</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>ಪಿನ್ — ಆ್ಯಪ್ ಪರದೆ ಅನುಸರಿಸುತ್ತದೆ</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>{0} ನಲ್ಲಿ ಪಿನ್ ಮಾಡಲಾಗಿದೆ</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>ಕಾಯುತ್ತಿದೆ</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>ನಿಷ್ಕ್ರಿಯ</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>ಪೂರ್ಣಗೊಂಡಿದೆ</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>ವಿಫಲವಾಗಿದೆ</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>ಹಿಂದಿನ ಏಜೆಂಟ್</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>ಮುಂದಿನ ಏಜೆಂಟ್</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>ಚಟುವಟಿಕೆ ಪೂರೈಕೆದಾರ</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>ಏಜೆಂಟ್ ಚಟುವಟಿಕೆ ತೆರೆಯಿರಿ</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>ಕಾರ್ಯ ಪೂರ್ಣಗೊಂಡಿದೆ</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>ಕಾರ್ಯಕ್ಕೆ ಗಮನ ಅಗತ್ಯವಿದೆ</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} ಉಪ-ಏಜೆಂಟ್‌ಗಳು</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{1} ಮೂಲಕ {0}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>ಉಚಿತ ಮತ್ತು ಓಪನ್ ಸೋರ್ಸ್</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>GitHub ನಲ್ಲಿ ಸ್ಟಾರ್ ನೀಡುವುದರಿಂದ ಇತರ ಡೆವಲಪರ್‌ಗಳು TaskbarQuota ಹುಡುಕಲು ಸಹಾಯವಾಗುತ್ತದೆ.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>ಮತ್ತೆ ಕೇಳಬೇಡಿ</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>GitHub ನಲ್ಲಿ TaskbarQuota ಗೆ ಸ್ಟಾರ್ ನೀಡಿ</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>ನಂತರ ನೆನಪಿಸಿ</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>ಎರಡು ವಾರಗಳಲ್ಲಿ ನೆನಪಿಸಿ</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>ನಂತರ</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>ಸ್ಟಾರ್ ನೀಡಲಾಗಿದೆ</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>ಹೊಸ ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>ಹೊಸ ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ! v{0} ಸಿದ್ಧವಾಗಿದೆ.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Microsoft Store ನಲ್ಲಿ ಹೊಸ ಅಪ್‌ಡೇಟ್ (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>ಹೊಸ ಅಪ್‌ಡೇಟ್ (v{0}) — GitHub ಬಿಡುಗಡೆ ನೋಡಿ.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>ಅಪ್‌ಡೇಟ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>ಅಪ್‌ಡೇಟ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>ಅಪ್‌ಡೇಟ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>ಹೊಸ ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ! ಈಗ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>ಹೊಸ ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ! v{0} ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ — ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store ತೆರೆಯಿರಿ</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>ಬಿಡುಗಡೆ ವೀಕ್ಷಿಸಿ</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>ಸಿದ್ಧವಾದಾಗ GitHub ನಲ್ಲಿ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>ನಿಮ್ಮಲ್ಲಿ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿ v{0} ಇದೆ.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>ಮಿತಿ ತಲುಪಿದೆ</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>ಸರಿಯಾದ ವೇಗದಲ್ಲಿ</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% ಹೆಚ್ಚುವರಿ</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% ಹೆಚ್ಚುವರಿ</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% ಹೆಚ್ಚುವರಿ</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>ಈ ವೇಗದಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ: {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>ಈ ವೇಗದಲ್ಲಿ ರೀಸೆಟ್‌ಗಿಂತ ಮುಂಚೆಯೇ ಮುಗಿಯುತ್ತದೆ</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>ಮಿತಿ {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>ರೀಸೆಟ್ ವೇಳೆ ~{0}% ಉಳಿಯುತ್ತದೆ</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · ಸಮ ವೇಗಕ್ಕಿಂತ {0}% ಕಡಿಮೆ</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · ಸಮ ವೇಗಕ್ಕಿಂತ {0}% ಹೆಚ್ಚು</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>ರೀಸೆಟ್ ವೇಳೆ ~{0}% ಬಳಕೆ ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>ಪ್ರಸ್ತುತ ವೇಗದಲ್ಲಿ {0}, {1} ಮುಗಿಯುತ್ತದೆ (ರೀಸೆಟ್‌ವರೆಗೆ ~{2}%). ಕೇವಲ ಮುನ್ಸೂಚನೆ.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>ಪ್ರಸ್ತುತ ವೇಗದಲ್ಲಿ ರೀಸೆಟ್ ಮುಂಚೆಯೇ ಮುಗಿಯುತ್ತದೆ (ರೀಸೆಟ್‌ವರೆಗೆ ~{0}%). ಕೇವಲ ಮುನ್ಸೂಚನೆ.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>ಶೀಘ್ರದಲ್ಲೇ</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}ದಿ {1}ಗಂ ನಲ್ಲಿ</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}ಗಂ {1}ನಿ ನಲ್ಲಿ</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}ನಿ ನಲ್ಲಿ</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>ಇಂದು {0} ಕ್ಕೆ</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>ನಾಳೆ {0} ಕ್ಕೆ</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1} ಕ್ಕೆ</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>ಪರದೆ {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (ಪ್ರಾಥಮಿಕ)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>ಎಲ್ಲಾ ಪರದೆಗಳು</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>ಈ ಪರದೆ</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>ಪ್ರಸ್ತುತ ಟಾಸ್ಕ್‌ಬಾರ್</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>ಪಿನ್ ಮಾಡಿದ ಪೂರೈಕೆದಾರರಿಗೆ {0} ({1}) ತೋರಿಸಲು ಟಾಸ್ಕ್‌ಬಾರ್‌ನಲ್ಲಿ ಹೆಚ್ಚಿನ ಸ್ಥಳ ಬೇಕು. {2}. ಕೆಲವು ಸಾಲುಗಳನ್ನು ಆಫ್ ಮಾಡಿ ಅಥವಾ ಪೂರೈಕೆದಾರರನ್ನು ಅನ್‌ಪಿನ್ ಮಾಡಿ.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 ಸಾಲು</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} ಸಾಲುಗಳು</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>ಅಗಲ ತಿಳಿದಿಲ್ಲ</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px ಬೇಕು, ಲಭ್ಯ {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} ಪಿನ್ ಮಾಡಿದ ಟೈಲ್‌ಗಳು, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>ಲಾಗಿನ್ ಅಗತ್ಯವಿದೆ — ಸಂಪರ್ಕಿಸಲು ಆ್ಯಪ್ ತೆರೆಯಿರಿ.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>ಲಾಗಿನ್</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>ಅಗತ್ಯ</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>ಬೇಕಾಗಿದೆ</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>ಕುಕೀಗಳು</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>ಕೊನೆಯ ಅಪ್‌ಡೇಟ್ {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>ಇಂದು: ~${0}{1} ಅಂದಾ. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>ಇಂದು: {0} · ವೆಚ್ಚ ಲಭ್ಯವಿಲ್ಲ</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>ಹಳೆಯದು ಈಗ ಮುಗಿಯುತ್ತದೆ</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>ಹಳೆಯದು {0} ರಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>ರೀಸೆಟ್ ಕ್ರೆಡಿಟ್‌ಗಳು: {0} ಲಭ್ಯವಿವೆ</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>ರೀಸೆಟ್ ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಕೊನೆಯ ದೃಢೀಕರಣ {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>ರೀಸೆಟ್ {0}: ನೀಡಿದ್ದು {1}, ಮುಕ್ತಾಯ {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} ಇನ್ನಷ್ಟು ರೀಸೆಟ್ ಕ್ರೆಡಿಟ್‌ಗಳು</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} ಕೋಟಾ {2}% ತಲುಪಿದೆ</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} ಮಿತಿ ಮೀರಿದೆ ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} ರಲ್ಲಿ ರೀಸೆಟ್ ಆಗುತ್ತದೆ.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ಎಚ್ಚರಿಕೆ</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>ಗಂಭೀರ</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} ಕೋಟಾ {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>ನವೀಕರಣಗೊಂಡಿದೆ</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>ಮರುಪೂರಣವಾಗಿದೆ</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>ಹೆಚ್ಚಾಗಿದೆ</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>ಲಭ್ಯವಿರುವ ಕೋಟಾ ಈಗ 100% ಆಗಿದೆ.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>ಲಭ್ಯವಿರುವ ಕೋಟಾ {0}% ನಿಂದ {1}% ಗೆ ಹೆಚ್ಚಾಗಿದೆ.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} ಕೋಟಾಗಳು ಮರುಪೂರಣವಾಗಿವೆ</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% ಲಭ್ಯವಿದೆ.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>ಮತ್ತು ಇನ್ನೂ {0} ಅವಧಿಗಳು.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} ರೀಸೆಟ್ ಕ್ರೆಡಿಟ್ ಶೀಘ್ರದಲ್ಲೇ ಮುಕ್ತಾಯವಾಗುತ್ತದೆ</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>ಹಳೆಯ ಕ್ರೆಡಿಟ್ {0} ರಲ್ಲಿ ಮುಕ್ತಾಯವಾಗುತ್ತದೆ ({1}). ಅವಧಿ ಮುಗಿಯುವ ಮೊದಲು ಬಳಸಿ.</value></data>
+</root>

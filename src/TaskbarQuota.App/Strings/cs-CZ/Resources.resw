@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Náklady</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Poskytovatelé</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Připojit</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Neznámý</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Nedostupné</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Načítání…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Obnovování…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>nyní</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>právě teď</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Obrázek zkopírován do schránky</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Obrázek se nepodařilo zkopírovat</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Verze {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Otevřít TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Otevřít aktivitu agentů</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Přesunout widget využití</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Obnovit pozice widgetů</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Proklikávání plovoucího widgetu (podržte Ctrl pro ovládání)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Dát hvězdičku na GitHubu</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Ukončit</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Tohoto poskytovatele nelze připnout</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Vzhled</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Jazyk</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Vyberte jazyk zobrazení pro TaskbarQuota. Ve výchozím nastavení používá jazyk systému Windows.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Výchozí podle systému ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Motiv</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Vyberte vzhled aplikace TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Použít nastavení systému</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Světlý</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tmavý</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Rozvržení widgetu</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Vyberte kompaktní rozvržení využití (pruhy, procenta nebo obojí).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Pouze pruhy</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Pouze procenta</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Pruhy a procenta</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Hustota widgetu</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Vyberte, jak kompaktní má být každá dlaždice na hlavním panelu (Normální, Kompaktní nebo Ultrakompaktní).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normální</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompaktní</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultrakompaktní</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Zobrazení procent</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Vyberte, zda procenta zobrazují vyčerpanou nebo zbývající kvótu.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Vyčerpáno</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Zbývá</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Barvy pruhů využití</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Obarví pruhy podle aktuální úrovně kvóty nebo předpovědi využití do resetu. Detaily předpovědi zůstávají v popiscích.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Úroveň kvóty</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Předpověď využití</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Skrýt widget, když není aktivní žádná AI aplikace</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Skryje dlaždici aktivního poskytovatele při přepnutí do prohlížeče či jiné aplikace a při návratu ji vrátí. Připnutí poskytovatelé zůstávají viditelní.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Barevné ikony poskytovatelů</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Obarví ikony ve widgetu pro snadné rozlišení podobných log. Aktivita agenta se zobrazí jako stavová tečka. Vypnutím použijete barvu motivu.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Barvy ikon poskytovatelů</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Vyberte barvu ikony widgetu pro každého poskytovatele.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Obnovit výchozí</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Obnovit barvu ikony pro {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Barva ikony {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Kde zobrazovat využití</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Hlavní panel umístí widget vedle oznamovací oblasti. Plovoucí režim používá okno Acrylic vždy nahoře. Kolečko myši upravuje intenzitu; pravé kliknutí vrátí zpět na panel.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Na hlavním panelu</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Plovoucí okno vždy nahoře</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Obrazovky hlavního panelu</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Zobrazit stejné využití na všech panelech, vybrat jednu obrazovku nebo sledovat aktivního poskytovatele na obrazovku. Na více obrazovkách umožňuje adaptivní režim připnutí ke konkrétní obrazovce.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Všechny obrazovky</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptivní (sledovat každého agenta)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Intenzita plovoucího efektu Acrylic</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Krytí efektu Acrylic (nižší hodnoty odhalí více rozmazaného pozadí).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Krytí plovoucího okna</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Ztlumí celé plovoucí okno včetně textu, ikon a pruhů, aby byla vidět aplikace pod ním. Lze nastavit i pomocí Ctrl + kolečko.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Proklikávání plovoucího okna</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Propustí kliknutí skrz plovoucí okno do aplikace pod ním. Podržte Ctrl pro kliknutí, přetažení nebo posouvání. Dostupné i v nabídce ikony.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Pořadí na hlavním panelu</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Přetažením nastavíte pořadí poskytovatelů zleva doprava. Zobrazí se jen poskytovatelé zapnutí pro widget. Změny platí okamžitě.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Zapněte níže přepínač Widget u některého poskytovatele, abyste jej přidali sem.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Posunout nahoru</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Posunout vybraného poskytovatele dříve</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Posunout dolů</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Posunout vybraného poskytovatele později</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Poskytovatelé</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Skrýt nedostupné poskytovatele</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Automaticky skryje nenainstalované nebo odhlášené poskytovatele. Kdykoli je můžete znovu přidat.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Vyberte, kteří poskytovatelé se zobrazí na přehledu a ve widgetu.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Přehled</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Připnout</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Nastaveno</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Čeká na aplikaci</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Nenastaveno</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Nepřipnuto</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Připnuto</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Připnuto — sledovat aplikaci</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Připnuto — všechny obrazovky</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Připnuto — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Připnuto — dříve zvolená obrazovka (nedostupná)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Chování</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Spustit při startu</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Spustí TaskbarQuota se systémem Windows a zobrazí pouze widget využití.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows tuto aplikaci při spuštění zakázal. Znovu povolte TaskbarQuota v Nastavení Windows &gt; Aplikace &gt; Po spuštění.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Se systémem Windows se spouští také starší instalace TaskbarQuota. Zakažte ji nebo odinstalujte, abyste neměli dva widgety.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Oznámení</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Upozornění na kvótu</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Zobrazí oznámení Windows, když využití překročí nastavené limity.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Obnovení kvóty</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Upozorní při výrazném nárůstu dostupné kvóty nebo obnovení období.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Změny od poslední relace</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Upozorní po spuštění, pokud se kvóta od posledního živého měření zvýšila. Vyžaduje oznámení o obnovení kvóty.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Ztlumení poskytovatelé</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Nezobrazovat oznámení o limitech ani obnovení pro vybrané poskytovatele.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Ztlumit oznámení pro {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Varovná hranice</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Upozornit, když období dosáhne tohoto vyčerpaného procenta.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritická hranice</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Upozornit znovu po dosažení tohoto vyššího vyčerpaného procenta.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Prodleva mezi oznámeními</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Minimální počet minut před opakováním stejného upozornění.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Přihlašovací údaje</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Všichni poskytovatelé rozpoznají údaje automaticky. Pokud to selže, použijte tlačítko „Opravit“ na kartě poskytovatele.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>O aplikaci</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Nativní WinUI widget pro sledování využití AI vývojářských nástrojů.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Líbí se vám TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Hvězdička na GitHubu pomůže dalším lidem ji objevit.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Dát hvězdičku na GitHubu</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Přidávám hvězdičku…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Děkujeme za hvězdičku!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Dali jste aplikaci TaskbarQuota hvězdičku na GitHubu.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Zobrazit na GitHubu</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Používejte AI jako obvykle</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Otevřete Claude nebo své vývojářské aplikace jako obvykle. TaskbarQuota automaticky sleduje aktivní aplikaci, kartu prohlížeče nebo terminál.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Zavřít úvod</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Otevřít nastavení</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Přehled využití</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Otevřít přehled využití</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Obnovit využití</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Zobrazit ve widgetu využití</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Zobrazit {0} ve widgetu využití</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Připnout {0} ve widgetu využití</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Ponechat tohoto poskytovatele ve widgetu i při práci s jiným nástrojem</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Připnout sem</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Připnuto na {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Připnout {0} na {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Sdílet souhrn poskytovatele</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Zkopírovat tento souhrn jako obrázek</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Další informace</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Opravit</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Opravit přihlašovací údaje</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Ceník kvót</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Kredity</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Resetovací kredity</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Dodatečné využití</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Útrata</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Aktualizováno v {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Ignorováno</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Připnuto</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Připnout</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Není zahrnuto</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>reset za {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>reset nyní</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Reset: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Relace</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Týdenní</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Měsíční</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Využití</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Zůstatek</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Využití API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Doplňování</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kreditů</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kreditů</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>zbývá {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Reset {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 k dispozici</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} k dispozici</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (poslední známý)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} dalších</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>přes {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Rozpoznáno přes {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>prohlížeč</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>desktopovou aplikaci</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminál</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>hostitelskou aplikaci</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Přihlásit se přes Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Připojte Claude nebo se přihlaste pomocí Claude Code/Desktop. Otevře se prohlížeč pro schválení přístupu.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Připojte svůj účet pro načtení využití. Otevře se prohlížeč pro schválení přístupu.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Čekání na prohlížeč…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Vložit kód…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Připojování…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Dokončit přihlášení k Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Po schválení přístupu v Claude vložte autorizační kód zobrazený v prohlížeči.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Vložte kód Claude nebo zpětnou adresu URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Uložit a obnovit</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API klíč</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Vložte svůj API klíč…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Hlavička Cookie</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Hodnota cookie nebo celý zkopírovaný příkaz cURL</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Ponechte prázdné pro automatické rozpoznání.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Hlavičky Cookie jsou údaje relace. Uchovávejte je v soukromí.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — připnuto ve widgetu využití</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Čekání na kvótu Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Čekání na spuštění aplikace Devin.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Čekání na spuštění Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Čekání na spuštění Grok Buildu.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Čekání na spuštění aplikace.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Nainstalujte Grok CLI a spusťte grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Nainstalujte Devin CLI nebo aplikaci a přihlaste se.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Nainstalujte Codex CLI a spusťte codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Otevřete Claude v prohlížeči nebo nainstalujte Claude CLI/Desktop a přihlaste se.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Nainstalujte GitHub CLI nebo přidejte token v Nastavení.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Nainstalujte Grok Build a přihlaste se.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Přihlaste se na opencode.ai nebo vložte cookies přes Opravit.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Přihlaste se do OpenCode Go nebo nastavte OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Nainstalujte Cline CLI (npm i -g cline) a přihlaste se.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Nastavte tohoto poskytovatele, abyste zde viděli využití.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Sdílet přehled nákladů</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Sdílet přehled nákladů jako obrázek</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Souhrn</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Souhrn a denní náklady</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Vše</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Období přehledu</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 den</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 dní</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 dní</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 dní</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Souhrn poskytovatelů</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Metrika souhrnu</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokeny</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokenů</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Hrubá cena tokenů</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Zpracované tokeny</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Odhad API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Odhad dle cen API; účtování předplatného se může lišit</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Vstup, čtení z mezipaměti a výstup napříč {0} relacemi.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Denní náklady</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Denně zpracované tokeny</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Denní využití podle poskytovatele</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Vstup z mezipaměti</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Vstup bez mezipaměti</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Výstup</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Úspora mezipaměti</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} na aktivní den</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} ze sledovaného vstupu</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} zápisů do mezipaměti</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>včetně {0} uvažování</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x hrubé ceny tokenů</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>oproti plným sazbám vstupu</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Rozpis</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Rozpis využití</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Den</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Podíl</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Bez ceny</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>cena nedostupná</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Načítání historie využití…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Místní historie využití nebyla nalezena</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Místní historie poskytovatele nebyla nalezena</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>V tomto období nebyla zaznamenána žádná aktivita.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Dnes · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} až {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Historie využití</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Trend využití</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Žádná denní data</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Žádná data</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Dnes</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Včera</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Posledních 30 dní</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: žádná místní data</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30denní trend. Žádná denní data o tokenech.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30denní trend. Maximum {0} dne {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokenů</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Aktivita agentů</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Sledování</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Sledovat místní aktivitu agentů</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Widget aktivity</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Zobrazovat aktivitu agentů ve widgetu využití</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Žádná nedávná aktivita agentů</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Sledování aktivity agentů je vypnuto</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Seznam aktivity agentů</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Plovoucí</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Hlavní panel</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Zobrazit využití v plovoucím okně vždy nahoře místo hlavního panelu</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Zobrazit využití jako plovoucí okno</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>připnuto — sleduje obrazovku aplikace</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>připnuto na {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Pracuje</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Čeká</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Nečinný</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Dokončeno</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Selhalo</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Předchozí agent</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Další agent</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Poskytovatel aktivity</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Otevřít aktivitu agentů</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Úloha dokončena</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Úloha vyžaduje pozornost</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>podagentů: {0}</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} přes {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Zdarma &amp; open source</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Hvězdička na GitHubu pomáhá dalším vývojářům najít TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Už se neptat</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Dát TaskbarQuota hvězdičku na GitHubu</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Připomenout později</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Připomenout za dva týdny</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Později</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>S hvězdičkou</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Je dostupná nová aktualizace!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Je dostupná nová aktualizace! v{0} je připravena.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>V Microsoft Store je dostupná aktualizace (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Je dostupná aktualizace (v{0}) — viz vydání na GitHubu.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Stáhnout aktualizaci</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Stahování aktualizace…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Stahování v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Nainstalovat aktualizaci</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Je dostupná nová aktualizace! Nainstalovat nyní.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Je dostupná nová aktualizace! Nainstalovat v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Stahování selhalo — klepněte pro opakování (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Otevřít Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Zobrazit vydání</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Zkontrolovat aktualizace</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Kontrola aktualizací…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Kdykoli zkontrolujte aktualizace na GitHubu.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Používáte nejnovější verzi v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Nepodařilo se zkontrolovat aktualizace. Zkuste to znovu.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>Staženo {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limit dosažen</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>V normě</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0 % rezervy</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1 % rezervy</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0} % rezervy</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Tímto tempem dojde {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Tímto tempem dojde před resetem</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limit {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0} % zůstane při resetu</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · o {0} % pod ideálním tempem</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · o {0} % nad ideálním tempem</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0} % vyčerpáno při resetu ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Při současném tempu dojde {0}, {1} (~{2} % do resetu). Jedná se o odhad, nikoli jistotu.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Při současném tempu dojde před resetem (~{0} % do resetu). Jedná se o odhad, nikoli jistotu.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>brzy</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>za {0}d {1}h</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>za {0}h {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>za {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>dnes v {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>zítra v {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} v {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Obrazovka {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (hlavní)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>všechny obrazovky</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>tato obrazovka</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>aktuální hlavní panel</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Připnutí poskytovatelé potřebují více místa na hlavním panelu pro zobrazení {0} ({1}). {2}. Vypněte některé řádky nebo odepněte poskytovatele.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 řádek</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} řádků</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>šířka neznámá</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>potřeba {0}px z {1}px volných</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} připnutých dlaždic, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Vyžadováno přihlášení — otevřete aplikaci a připojte se.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Přihlásit</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>vyžadováno</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>potřeba</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Naposledy aktualizováno {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Dnes: odhad ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Dnes: {0} · cena nedostupná</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>nejstarší vyprší nyní</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>nejstarší vyprší za {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Resetovací kredity: k dispozici {0}</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Resetovací kredity se nepodařilo obnovit. Naposledy potvrzeno v {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: uděleno {1}, vyprší {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} dalších resetovacích kreditů</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kvóta {1} pro {0} je na {2} %</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Překročena hranice {0} ({1} %).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Reset za {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>VAROVÁNÍ</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITICKÉ</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Kvóta {1} pro {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>obnovena</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>doplněna</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>zvýšena</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Dostupná kvóta je nyní 100 %.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Dostupná kvóta se zvýšila z {0} % na {1} %.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Kvóty {0} doplněny</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1} % → {2} % dostupné.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>A dalších {0} období.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Resetovací kredit {0} brzy vyprší</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Nejstarší resetovací kredit vyprší za {0} ({1}). Použijte jej před vypršením.</value></data>
+</root>

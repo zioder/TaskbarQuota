@@ -59,6 +59,8 @@
     <Content Include="Resources\Pricing\*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <PRIResource Remove="Strings\**\*.resw" />
+    <EmbeddedResource Include="Strings\**\Resources.resw" />
   </ItemGroup>
 
   <ItemGroup>

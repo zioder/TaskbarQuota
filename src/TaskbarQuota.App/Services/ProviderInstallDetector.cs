@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 using TaskbarQuota.Usage.Providers;
 
@@ -105,26 +106,26 @@ internal static class ProviderInstallDetector
 
     public static string WaitingMessage(ProviderId id) => id switch
     {
-        ProviderId.Antigravity => "Waiting for Antigravity CLI quota.",
-        ProviderId.Devin => "Waiting for the Devin app to be open.",
-        ProviderId.Claude => "Waiting for Claude to be open.",
-        ProviderId.Cursor => "Waiting for Grok Build to be open.",
-        _ => "Waiting for the app to be open.",
+        ProviderId.Antigravity => Loc.Get("Setup_WaitingAntigravity"),
+        ProviderId.Devin => Loc.Get("Setup_WaitingDevin"),
+        ProviderId.Claude => Loc.Get("Setup_WaitingClaude"),
+        ProviderId.Cursor => Loc.Get("Setup_WaitingCursor"),
+        _ => Loc.Get("Setup_WaitingGeneric"),
     };
 
     public static string NotInstalledMessage(ProviderId id) => id switch
     {
         ProviderId.Antigravity => AntigravityProvider.InstallMessage,
-        ProviderId.Grok => "Install the Grok CLI and run grok login.",
-        ProviderId.Devin => "Install the Devin CLI or app, then sign in.",
-        ProviderId.Codex => "Install the Codex CLI and run codex login.",
-        ProviderId.Claude => "Open Claude in your browser, or install the Claude CLI/app and sign in.",
-        ProviderId.Copilot => "Install the GitHub CLI or add a token in Settings.",
-        ProviderId.Cursor => "Install Grok Build and sign in.",
-        ProviderId.OpenCode => "Sign in at opencode.ai or paste cookies via Fix.",
-        ProviderId.OpenCodeGo => "Sign in to OpenCode Go or set OPENCODE_API_KEY.",
-        ProviderId.Cline or ProviderId.ClinePass => "Install the Cline CLI (npm i -g cline) and sign in.",
-        _ => "Set up this provider to see usage here.",
+        ProviderId.Grok => Loc.Get("Setup_NotInstalledGrok"),
+        ProviderId.Devin => Loc.Get("Setup_NotInstalledDevin"),
+        ProviderId.Codex => Loc.Get("Setup_NotInstalledCodex"),
+        ProviderId.Claude => Loc.Get("Setup_NotInstalledClaude"),
+        ProviderId.Copilot => Loc.Get("Setup_NotInstalledCopilot"),
+        ProviderId.Cursor => Loc.Get("Setup_NotInstalledCursor"),
+        ProviderId.OpenCode => Loc.Get("Setup_NotInstalledOpenCode"),
+        ProviderId.OpenCodeGo => Loc.Get("Setup_NotInstalledOpenCodeGo"),
+        ProviderId.Cline or ProviderId.ClinePass => Loc.Get("Setup_NotInstalledCline"),
+        _ => Loc.Get("Setup_NotInstalledGeneric"),
     };
 
     internal static string ClineProvidersPath()

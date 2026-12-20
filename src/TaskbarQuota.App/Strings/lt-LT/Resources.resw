@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Išlaidos</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Tiekėjai</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Nustatymai</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Atnaujinti</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Atšaukti</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Prisijungti</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Nežinoma</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Nepasiekiama</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Įkeliama…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Atnaujinama…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>dabar</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>ką tik</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Vaizdas nukopijuotas į iškarpinę</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Nepavyko nukopijuoti vaizdo</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versija {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Atidaryti TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Atidaryti agentų veiklą</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Perkelti naudojimo valdiklį</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Atstatyti valdiklių pozicijas</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Spustelėjimas per slankųjį valdiklį (laikykite Ctrl)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Skirti žvaigždutę GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Išeiti</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Nustatymai</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Nepavyksta prisegti šio tiekėjo</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Išvaizda</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Kalba</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Pasirinkite TaskbarQuota kalbą. Pagal numatytuosius nustatymus naudojama Windows kalba.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Sistemos numatytoji ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Pasirinkite TaskbarQuota išvaizdą.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Naudoti sistemos nustatymą</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Šviesi</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tamsi</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Valdiklio išdėstymas</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Pasirinkite kompaktišką išdėstymą (juostos, procentai arba abu).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Tik juostos</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Tik procentai</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Juostos ir procentai</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Valdiklio tankis</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Pasirinkite užduočių juostos plytelių kompaktiškumą (Įprastas, Kompaktiškas arba Itin kompaktiškas).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Įprastas</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompaktiškas</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Itin kompaktiškas</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Procentų rodymas</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Pasirinkite, ar procentai rodo sunaudotą, ar likusią kvotą.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Sunaudota</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Liko</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Naudojimo juostų spalvos</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Spalvinkite juostas pagal dabartinį kvotos lygį arba prognozę iki atstatymo. Išsami informacija lieka paaiškinime.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kvotos lygis</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Naudojimo prognozė</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Slėpti valdiklį, kai jokia DI programa neaktyvi</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Paslepia aktyvią plytelę perjungus į naršyklę ar kitą programą ir parodo sugrįžus. Prisegti tiekėjai visada matomi.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Spalvotos tiekėjų piktogramos</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Nuspalvina kiekvieną piktogramą panašiems logotipams atskirti. Agentų veikla rodoma kaip būsenos taškas. Išjunkite temos spalvai.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Tiekėjų piktogramų spalvos</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Pasirinkite valdiklio piktogramos spalvą kiekvienam tiekėjui.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Atkurti numatytąją</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Atstatyti {0} piktogramos spalvą</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} piktogramos spalva</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Kur rodyti naudojimą</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Užduočių juosta padeda valdiklį šalia dėklo. Slankusis režimas naudoja Acrylic langą viršuje. Ratukas keičia stiprumą; dešinys spustelėjimas grąžina į juostą.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Užduočių juostoje</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Slankusis langas visada viršuje</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Užduočių juostos ekranai</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Rodykite tą patį naudojimą visose juostose, pasirinkite vieną ekraną arba po vieną aktyvų tiekėją ekranui. Esant 2+ ekranams, Prisitaikantis režimas leidžia prisegti prie ekrano.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Visi ekranai</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Prisitaikantis (sekti kiekvieną agentą)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Slankiojo Acrylic stiprumas</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic atspalvio neskaidrumas (mažesnės reikšmės rodo daugiau sulieto fono).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Slankiojo lango neskaidrumas</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Pritemdo visą slankųjį langą (tekstą, piktogramas ir juostas), kad matytumėte programą po juo. Veikia ir Ctrl + ratukas.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Spustelėjimas per slankųjį langą</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Praleidžia paspaudimus į programą apačioje. Laikykite Ctrl, kad paspaustumėte, vilktumėte ar slinktumėte. Taip pat dėklo meniu.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Užduočių juostos tvarka</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Vilkite tiekėjus, kad nustatytumėte tvarką iš kairės į dešinę. Čia rodomi tik valdikliui įjungti tiekėjai. Galioja iš karto.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Įjunkite tiekėjo Valdiklio jungiklį žemiau, kad jį pridėtumėte čia.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Kelti aukštyn</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Perkelti pasirinktą tiekėją anksčiau</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Leisti žemyn</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Perkelti pasirinktą tiekėją vėliau</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Tiekėjai</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Slėpti nepasiekiamus tiekėjus</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Automatiškai paslepia neįdiegtus ar neprisijungusius tiekėjus. Bet kada galėsite juos sugrąžinti.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Pasirinkite, kurie tiekėjai rodomi skydelyje ir naudojimo valdiklyje.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Skydelis</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Valdiklis</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Prisegti</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Sukonfigūruota</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Laukiama programos</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Nesukonfigūruota</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Neprisegta</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Prisegta</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Prisegta — sekti programą</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Prisegta — visi ekranai</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Prisegta — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Prisegta — ankstesnis ekranas (nepasiekiamas)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Elgsena</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Paleisti įjungus sistemą</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Paleisti TaskbarQuota kartu su Windows ir rodyti tik naudojimo valdiklį.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows išjungė šią paleisties programą. Vėl įjunkite TaskbarQuota skiltyje Windows parametrai &gt; Programos &gt; Paleistis.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Senesnė TaskbarQuota versija taip pat pasileidžia su Windows. Išjunkite arba pašalinkite ją, kad nebūtų dviejų valdiklių.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Pranešimai</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kvotos įspėjimai</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Rodyti Windows pranešimus, kai naudojimas viršija jūsų slenksčius.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Kvotos papildymas</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Pranešti, kai laisva kvota smarkiai padidėja arba atsinaujina laikotarpis.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Pokyčiai nuo paskutinės sesijos</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Pranešti paleidus, jei kvota padidėjo nuo paskutinio nuskaitymo. Reikia papildymo pranešimų.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Nutildyti tiekėjai</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Nerodyti slenksčio ar papildymo pranešimų pasirinktiems tiekėjams.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Nutildyti pranešimus tiekėjui {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Įspėjimo slenkstis</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Pranešti, kai naudojimo laikotarpis pasiekia šį sunaudotą procentą.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritinis slenkstis</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Pranešti dar kartą pasiekus šį didesnį procentą.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Pranešimų pertrauka</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Minimalus minučių skaičius prieš kartojant tą patį įspėjimą.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Prisijungimo duomenys</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Visi tiekėjai automatiškai aptinka duomenis. Nepavykus naudokite mygtuką „Taisyti“ skydelio kortelėje.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Apie</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Savitas WinUI valdiklis DI programavimo įrankių naudojimui sekti.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Patinka TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Žvaigždutė GitHub padeda kitiems atrasti projektą.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Skirti žvaigždutę GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Skiriama žvaigždutė…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Ačiū už žvaigždutę!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Skirta žvaigždutė projektui TaskbarQuota svetainėje GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Peržiūrėti GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Naudokite DI kaip įprasta</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Atidarykite Claude arba savo programavimo programas kaip įprastai. TaskbarQuota automatiškai seka aktyvią programą, naršyklės skirtuką ar terminalą.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Uždaryti įvadą</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Atidaryti nustatymus</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Naudojimo skydelis</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Atidaryti naudojimo skydelį</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Atnaujinti naudojimą</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Rodyti naudojimo valdiklyje</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Rodyti {0} naudojimo valdiklyje</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Prisegti {0} naudojimo valdiklyje</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Laikyti šį tiekėją valdiklyje net kai aktyvus kitas įrankis</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Prisegti čia</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Prisegta prie {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Prisegti {0} prie {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Bendrinti tiekėjo suvestinę</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Kopijuoti šią suvestinę kaip vaizdą</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Sužinoti daugiau</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Taisyti</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Taisyti prisijungimo duomenis</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kvotų kainodara</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Kreditai</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Atstatymo kreditai</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Papildomas naudojimas</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Išlaidos</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Atnaujinta {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Valdiklis</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Ignoruojama</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Prisegta</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Prisegti</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Neįtraukta</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>atsistatys po {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>atsistato dabar</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Atstatymas: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sesija</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Savaitės</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Mėnesio</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Modelis</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Naudojimas</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Likutis</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API naudojimas</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Užbaigimai</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kreditų</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kreditų</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>liko {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Atstatymas {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 galimas</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} galimi</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (paskutinis žinomas)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} daugiau</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>per {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Aptikta per {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>naršyklė</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>darbalaukio programa</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminalas</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>pagrindinė programa</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Prisijungti per Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Prijunkite Claude arba prisijunkite per Claude Code/Desktop. Atsidarys naršyklė prieigai patvirtinti.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Prijunkite paskyrą naudojimui nuskaityti. Atsidarys naršyklė prieigai patvirtinti.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Laukiama naršyklės…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Įklijuoti kodą…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Jungiamasi…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Užbaikite Claude prisijungimą</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Patvirtinę prieigą Claude, įklijuokite naršyklėje rodomą autorizavimo kodą.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Įklijuokite Claude kodą arba atgalinį URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Išsaugoti ir atnaujinti</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API raktas</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Įklijuokite savo API raktą…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Slapuko antraštė</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Slapuko reikšmė arba visa nukopijuota cURL komanda</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Palikite tuščią automatiniam aptikimui.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Slapukų antraštės yra sesijos duomenys. Saugokite jas privačiai.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — prisegta naudojimo valdiklyje</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Laukiama Antigravity CLI kvotos.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Laukiama, kol atsidarys Devin programa.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Laukiama, kol atsidarys Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Laukiama, kol atsidarys Grok Build.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Laukiama, kol atsidarys programa.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Įdiekite Grok CLI ir paleiskite grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Įdiekite Devin CLI arba programą ir prisijunkite.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Įdiekite Codex CLI ir paleiskite codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Atidarykite Claude naršyklėje arba įdiekite Claude CLI/Desktop ir prisijunkite.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Įdiekite GitHub CLI arba pridėkite žetoną Nustatymuose.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Įdiekite Grok Build ir prisijunkite.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Prisijunkite opencode.ai arba įklijuokite slapukus per Taisyti.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Prisijunkite prie OpenCode Go arba nustatykite OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Įdiekite Cline CLI (npm i -g cline) ir prisijunkite.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Sukonfigūruokite šį tiekėją, kad čia matytumėte naudojimą.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Bendrinti išlaidų suvestinę</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Bendrinti išlaidų suvestinę kaip vaizdą</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Suvestinė</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Suvestinė ir dienos išlaidos</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Viskas</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Ataskaitos laikotarpis</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 diena</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 dienos</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 dienų</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 dienų</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Tiekėjų suvestinė</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Suvestinės rodiklis</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Žetonai</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>žetonų</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Bazinė žetonų kaina</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Apdoroti žetonai</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API įvertis</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Įvertis pagal API įkainius; prenumeratos kaina gali skirtis</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Įvestis, podėlio skaitymai ir išvestis per {0} sesijas.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Dienos išlaidos</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Per dieną apdoroti žetonai</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Dienos naudojimas pagal tiekėją</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Podėlio įvestis</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Įvestis be podėlio</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Išvestis</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Podėlio sutaupymas</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} per aktyvią dieną</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} visos įvesties</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} įrašymų į podėlį</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>įskaitant {0} samprotavimo</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}× bazinės žetonų kainos</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>palyginti su pilnais įkainiais</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Suskirstymas</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Naudojimo suskirstymas</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Diena</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Dalis</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Be kainos</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>išlaidos nepasiekiamos</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Skaitoma naudojimo istorija…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Vietinės naudojimo istorijos nerasta</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Vietinės tiekėjo istorijos nerasta</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Šiuo laikotarpiu įrašytos veiklos nėra.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Šiandien · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Naudojimo istorija</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Naudojimo tendencija</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Nėra dienos duomenų</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Nėra duomenų</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Šiandien</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Vakar</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Paskutinės 30 dienų</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: nėra vietinių duomenų</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 dienų tendencija. Nėra dienos žetonų duomenų.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 dienų tendencija. Pikas {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} žetonų</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Agentų veikla</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Stebėjimas</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Stebėti vietinę agentų veiklą</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Veiklos valdiklis</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Rodyti agentų veiklą naudojimo valdiklyje</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Nėra naujos agentų veiklos</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Agentų stebėjimas išjungtas</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Agentų veiklos sąrašas</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Slankusis</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Užduočių juosta</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Rodyti naudojimą slankiajame lange viršuje vietoj užduočių juostos</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Rodyti naudojimą kaip slankųjį langą</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>prisegta — seka programos ekraną</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>prisegta ekrane {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Dirba</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Laukia</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Neaktyvus</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Baigta</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Nepavyko</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Ankstesnis agentas</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Kitas agentas</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Veiklos tiekėjas</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Atidaryti agentų veiklą</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Užduotis baigta</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Užduočiai reikia dėmesio</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} poagenčiai</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} per {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Nemokama ir atvirojo kodo</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Žvaigždutė GitHub padeda kitiems kūrėjams atrasti TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Daugiau neklausti</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Skirti žvaigždutę TaskbarQuota svetainėje GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Priminti vėliau</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Priminti po dviejų savaičių</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Vėliau</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Su žvaigždute</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Galimas naujas naujinys!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Galimas naujas naujinys! v{0} paruošta.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Naujas naujinys Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Naujas naujinys (v{0}) — peržiūrėkite GitHub leidimą.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Atsisiųsti naujinį</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Atsisiunčiamas naujinys…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Atsisiunčiama v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Įdiegti naujinį</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Galimas naujas naujinys! Įdiegti dabar.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Galimas naujas naujinys! Įdiegti v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Atsisiuntimas nepavyko — spustelėkite bandyti dar kartą (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Atidaryti Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Peržiūrėti leidimą</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Tikrinti naujinius</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Tikrinami naujiniai…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Patikrinkite GitHub naujinius, kai būsite pasiruošę.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Naudojate naujausią versiją v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Nepavyko patikrinti naujinių. Bandykite dar kartą.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>Atsisiųsta {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limitas pasiektas</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Pagal grafiką</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% atsargos</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% atsargos</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% atsargos</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Šiuo tempu baigsis {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Šiuo tempu baigsis prieš atstatymą</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limitas {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% liks atstatymo metu</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% mažiau už tolygų tempą</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% daugiau už tolygų tempą</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% sunaudota iki atstatymo ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Dabartiniu tempu baigsis {0}, {1} (~{2}% iki atstatymo). Tai tik prognozė.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Dabartiniu tempu baigsis prieš atstatymą (~{0}% iki atstatymo). Tai tik prognozė.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>netrukus</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>po {0}d {1}val</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>po {0}val {1}min</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>po {0}min</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>šiandien {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>rytoj {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Ekranas {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (pagrindinis)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>visi ekranai</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>šis ekranas</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>dabartinė užduočių juosta</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Prisegtiems tiekėjams reikia daugiau vietos užduočių juostoje, kad būtų rodomas {0} ({1}). {2}. Išjunkite dalį eilučių arba atsekite tiekėją.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 eilutė</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} eilutės</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>plotis nežinomas</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>reikia {0}px iš {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} prisegtos plytelės, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Būtina prisijungti — atidarykite programą ryšiui užmegzti.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Prisijungimas</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>privaloma</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>reikalinga</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Slapukai</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Paskutinį kartą atnaujinta {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Šiandien: ~${0}{1} įv. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Šiandien: {0} · išlaidos nepasiekiamos</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>seniausias baigiasi dabar</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>seniausias baigsis po {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Atstatymo kreditai: {0} galimi</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nepavyko atnaujinti atstatymo kreditų. Paskutinį kartą patvirtinta {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Atstatymas {0}: suteikta {1}, baigiasi {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} daugiau atstatymo kreditų</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvota pasiekė {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Viršytas slenkstis {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Atsistatys po {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ĮSPĖJIMAS</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITINIS</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} kvota {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>atnaujinta</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>papildyta</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>padidėjo</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Laisva kvota dabar yra 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Laisva kvota padidėjo nuo {0}% iki {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} kvotos papildytos</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% laisva.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Ir dar {0} laikotarpiai.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} atstatymo kreditas greitai baigsis</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Seniausias atstatymo kreditas baigsis po {0} ({1}). Panaudokite jį iki galiojimo pabaigos.</value></data>
+</root>

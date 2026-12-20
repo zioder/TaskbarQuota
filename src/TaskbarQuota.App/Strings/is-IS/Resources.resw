@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Kostnaður</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Þjónustuaðilar</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Stillingar</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Endurhlaða</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Hætta við</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Tengja</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Óþekkt</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Ekki tiltækt</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Hleður…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Endurhleður…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>núna</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>rétt áðan</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Mynd afrituð á klippiborð</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Ekki tókst að afrita mynd</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Útgáfa {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Opna TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Opna virkni umboðsmanna</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Færa notkunarsmáforrit</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Endurstilla staðsetningu smáforrita</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Smella gegnum fljótandi glugga (haltu Ctrl til að nota)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Gefa stjörnu á GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Hætta</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Stillingar</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Ekki hægt að festa þennan þjónustuaðila</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Útlit</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Tungumál</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Veldu skjátungumál fyrir TaskbarQuota. Fylgir Windows sjálfgefið.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Kerfissjálfgefið ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Þema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Veldu hvernig TaskbarQuota lítur út.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Nota kerfisstillingu</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Ljóst</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Dökkt</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Útlit smáforrits</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Veldu þétt útlit (stikur, prósentur eða bæði).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Aðeins stikur</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Aðeins prósentur</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Stikur og prósentur</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Þéttleiki smáforrits</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Veldu þéttleika hvers reits á verkefnastikunni (Venjulegur, Þéttur eða Mjög þéttur).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Venjulegur</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Þéttur</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Mjög þéttur</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Prósentsýn</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Veldu hvort prósentur sýna notaðan eða eftirstandandi kvóta.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Notað</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Eftir</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Litir notkunarstika</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Lita stikur eftir núverandi kvóta eða spá við endurstillingu. Nánari upplýsingar eru í skýringartexta.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kvótastig</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Notkunarspá</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Fela smáforrit þegar ekkert gervigreindarforrit er virkt</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Felur virkan reit þegar skipt er í vafra eða annað forrit og birtir hann aftur þegar þú snýrð til baka. Festir aðilar eru alltaf sýnilegir.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Lituð tákn þjónustuaðila</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Litar hvert tákn til að greina lík merki í sundur. Virkni birtist sem stöðupunktur. Slökktu til að nota þemalit.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Táknlitir þjónustuaðila</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Veldu táknlit í smáforritinu fyrir hvern þjónustuaðila.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Endurstilla sjálfgefið</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Endurstilla táknlit fyrir {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Táknlitur fyrir {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Hvar á að sýna notkun</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Verkefnastika setur smáforritið við tilkynningasvæðið. Fljótandi notar Acrylic-glugga alltaf efst. Skrunhjól breytir styrk; hægrismellur fer aftur á stiku.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Á verkefnastiku</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Fljótandi gluggi alltaf efst</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Skjáir verkefnastiku</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Sýndu sömu notkun á öllum stikum, veldu einn skjá eða einn virkan aðila á skjá. Með 2+ skjám leyfir Aðlagandi stilling að festa á skjá.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Allir skjáir</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Aðlagandi (fylgja hverjum umboðsmanni)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Styrkur fljótandi Acrylic</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Ógegnsæi Acrylic-blæs (lægri gildi sýna meiri óskýran bakgrunn).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Ógegnsæi fljótandi glugga</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Deyfir allan fljótandi gluggann (texta, tákn og stikur) svo forritið undir sjáist. Ctrl + skrun virkar einnig.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Smella gegnum fljótandi glugga</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Leyfir smellum að fara í forritið undir. Haltu Ctrl til að smella, draga eða skruna. Einnig í bakkavalmynd.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Röð á verkefnastiku</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Dragðu þjónustuaðila til að raða frá vinstri til hægri. Aðeins aðilar sem eru virkir í smáforritinu birtast hér. Gildir strax.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Kveiktu á Smáforrit fyrir aðila hér að neðan til að bæta honum við.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Færa upp</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Færa valinn aðila framar</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Færa niður</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Færa valinn aðila aftar</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Þjónustuaðilar</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Fela ótiltæka þjónustuaðila</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Felur sjálfkrafa aðila sem eru ekki uppsettir eða innskráðir. Þú getur bætt þeim við aftur hvenær sem er.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Veldu hvaða þjónustuaðilar birtast á stjórnborði og í smáforriti.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Stjórnborð</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Smáforrit</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Festa</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Stillt</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Bíður eftir forriti</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Ekki sett upp</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Ekki fest</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Fest</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Fest — fylgir forriti</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Fest — allir skjáir</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Fest — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Fest — fyrri skjár (ekki tiltækur)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Hegðun</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Opna við ræsingu</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Ræsa TaskbarQuota með Windows og sýna aðeins notkunarsmáforritið.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows gerði þetta ræsiforrit óvirkt. Virkjaðu TaskbarQuota aftur í Windows stillingar &gt; Forrit &gt; Ræsing.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Eldri uppsetning TaskbarQuota ræsist einnig með Windows. Slökktu á henni eða fjarlægðu hana til að forðast tvö smáforrit.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Tilkynningar</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kvótaviðvaranir</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Sýna Windows-tilkynningu þegar notkun fer yfir mörkin þín.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Endurnýjun kvóta</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Láta vita þegar tiltækur kvóti eykst verulega eða tímabil endurnýjast.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Breytingar frá síðustu lotu</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Láta vita við ræsingu ef kvóti hækkaði frá síðasta lestri. Krefst endurnýjunartilkynninga.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Þaggaðir þjónustuaðilar</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Ekki sýna marka- eða endurnýjunartilkynningar fyrir valda aðila.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Þagga tilkynningar fyrir {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Viðvörunarmörk</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Láta vita þegar tímabil nær þessu hlutfalli.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Alvarleg mörk</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Láta vita aftur þegar þetta hærra hlutfall næst.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Biðtími tilkynninga</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Lágmarksfjöldi mínútna áður en TaskbarQuota endurtekur sömu viðvörun.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Auðkenni</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Allir þjónustuaðilar greina auðkenni sjálfkrafa. Ef það mistekst, notaðu „Laga“ á spjaldinu.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Um forritið</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Innbyggt WinUI smáforrit til að fylgjast með notkun gervigreindarforritunartóla.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Líkar þér TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Stjarna á GitHub hjálpar öðrum að finna verkefnið.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Gefa stjörnu á GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Gefur stjörnu…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Takk fyrir stjörnuna!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Þú gafst TaskbarQuota stjörnu á GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Skoða á GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Notaðu gervigreind eins og venjulega</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Opnaðu Claude eða forritunarforritin þín eins og vanalega. TaskbarQuota fylgist sjálfkrafa með virka forritinu, vafraflipanum eða skipanalínunni.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Loka kynningu</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Opna stillingar</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Notkunarstjórnborð</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Opna notkunarstjórnborð</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Endurhlaða notkun</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Sýna í smáforriti</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Sýna {0} í smáforriti</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Festa {0} í smáforriti</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Halda þessum aðila í smáforritinu jafnvel þegar annað tól er virkt</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Festa hér</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Fest á {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Festa {0} á {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Deila yfirliti þjónustuaðila</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Afrita þetta yfirlit sem mynd</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Frekari upplýsingar</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Laga</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Laga auðkenni</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kvótaverðskrá</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Inneign</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Endurstillingarinneign</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Viðbótarnotkun</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Eyðsla</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Uppfært kl. {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Smáforrit</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Hunsað</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Fest</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Festa</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Ekki innifalið</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>endurstillist eftir {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>endurstillist núna</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Endurstilling: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Lota</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Vikulegt</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Mánaðarlegt</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Líkan</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Notkun</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Staða</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API notkun</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Útfyllingar</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} einingar</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} einingar</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} eftir</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Endurstilling {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 tiltæk</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} tiltækar</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (síðast þekkt)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} fleiri</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>gegnum {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Greint gegnum {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>vafra</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>skjáborðsforrit</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>skipanalínu</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>hýsilforrit</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Skrá inn með Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Tengdu Claude eða skráðu þig inn með Claude Code/Desktop. Vafri opnast til að samþykkja aðgang.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Tengdu reikninginn til að lesa notkun. Vafri opnast til að samþykkja aðgang.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Bíður eftir vafra…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Líma kóða…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Tengist…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Ljúktu innskráningu í Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Eftir að aðgangur hefur verið samþykktur í Claude skaltu líma heimildarkóðann úr vafranum.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Límdu Claude kóða eða afturköllunar-URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Vista og endurhlaða</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API lykill</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Límdu API lykilinn þinn…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Vafrakökuhaus</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Vafrakökugildi eða öll afrituð cURL skipun</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Skildu eftir autt fyrir sjálfvirka greiningu.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Vafrakökuhausar eru lotuauðkenni. Geymdu þá leynda.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — fest í smáforritinu</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Bíður eftir kvóta frá Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Bíður eftir að Devin opnist.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Bíður eftir að Claude opnist.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Bíður eftir að Grok Build opnist.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Bíður eftir að forrit opnist.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Settu upp Grok CLI og keyrðu grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Settu upp Devin CLI eða forritið og skráðu þig inn.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Settu upp Codex CLI og keyrðu codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Opnaðu Claude í vafra eða settu upp Claude CLI/Desktop og skráðu þig inn.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Settu upp GitHub CLI eða bættu við lykli í Stillingum.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Settu upp Grok Build og skráðu þig inn.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Skráðu þig inn á opencode.ai eða límdu vafrakökur með Laga.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Skráðu þig inn í OpenCode Go eða stilltu OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Settu upp Cline CLI (npm i -g cline) og skráðu þig inn.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Settu þennan aðila upp til að sjá notkun hér.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Deila kostnaðaryfirliti</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Deila kostnaðaryfirliti sem mynd</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Yfirlit</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Yfirlit og daglegur kostnaður</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Allt</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Skýrslutímabil</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 dagur</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 dagar</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 dagar</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 dagar</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Yfirlit þjónustuaðila</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Mælikvarði yfirlits</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tókar</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tókar</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Hrátt tókaverð</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Unnir tókar</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API mat</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Mat miðað við API gjaldskrá; áskrift getur verið önnur</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Inntak, skyndiminnislestrar og úttak í {0} lotum.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Daglegur kostnaður</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Daglega unnir tókar</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Dagleg notkun eftir aðila</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Skyndiminnisinntak</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Ógeymt inntak</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Úttak</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Skyndiminnissparnaður</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} á virkan dag</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} af heildarinntaki</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} skyndiminnisskrif</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>þ.m.t. {0} rökhugsun</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}× hrátt tókaverð</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>miðað við fullt inntaksverð</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Sundurliðun</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Sundurliðun notkunar</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Dagur</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Hlutur</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Án verðs</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>kostnaður ekki tiltækur</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Les notkunarsögu…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Engin staðbundin notkunarsaga fannst</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Engin staðbundin saga fannst fyrir aðila</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Engin skráð virkni á þessu tímabili.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Í dag · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} til {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Notkunarsaga</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Notkunarþróun</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Engin dagleg gögn</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Engin gögn</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Í dag</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Í gær</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Síðustu 30 dagar</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: engin staðbundin gögn</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 daga þróun. Engin dagleg tókagögn.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 daga þróun. Hámark {0} þann {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tókar</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Virkni umboðsmanna</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Vöktun</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Vakta staðbundna virkni umboðsmanna</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Virknismáforrit</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Sýna virkni umboðsmanna í notkunarsmáforritinu</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Engin nýleg virkni umboðsmanna</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Slökkt er á vöktun umboðsmanna</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Virkni umboðsmanna</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Fljótandi</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Verkefnastika</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Sýna notkun í fljótandi glugga alltaf efst í stað verkefnastikunnar</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Sýna notkun sem fljótandi glugga</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>fest — fylgir skjá forrits</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>fest á {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Í vinnslu</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Bíður</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Aðgerðalaus</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Lokið</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Mistókst</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Fyrri umboðsmaður</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Næsti umboðsmaður</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Virkniaðili</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Opna virkni umboðsmanna</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Verkefni lokið</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Verkefni þarfnast athygli</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} undirumboðsmenn</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} í gegnum {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Ókeypis og opinn hugbúnaður</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Stjarna á GitHub hjálpar öðrum forriturum að finna TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Ekki spyrja aftur</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Gefa TaskbarQuota stjörnu á GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Minna mig á síðar</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Minna á eftir tvær vikur</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Síðar</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Með stjörnu</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Ný uppfærsla tiltæk!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Ný uppfærsla tiltæk! v{0} er tilbúin.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Ný uppfærsla í Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Ný uppfærsla (v{0}) — sjá útgáfu á GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Sækja uppfærslu</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Sækir uppfærslu…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Sækir v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Setja upp uppfærslu</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Ný uppfærsla tiltæk! Setja upp núna.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Ný uppfærsla tiltæk! Setja upp v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Niðurhal mistókst — smelltu til að reyna aftur (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Opna Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Skoða útgáfu</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Leita að uppfærslum</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Leitar að uppfærslum…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Athugaðu uppfærslur á GitHub þegar þú ert tilbúin(n).</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Þú ert með nýjustu útgáfu v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Ekki tókst að leita að uppfærslum. Reyndu aftur.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} sótt</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Hámarki náð</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Á áætlun</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% svigrúm</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% svigrúm</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% svigrúm</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Á þessum hraða klárast {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Á þessum hraða klárast fyrir endurstillingu</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Hámark {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% eftir við endurstillingu</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% undir jöfnum hraða</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% yfir jöfnum hraða</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% notað við endurstillingu ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Á núverandi hraða klárast {0}, {1} (~{2}% við endurstillingu). Aðeins spá.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Á núverandi hraða klárast fyrir endurstillingu (~{0}% við endurstillingu). Aðeins spá.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>bráðum</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>eftir {0}d {1}klst</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>eftir {0}klst {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>eftir {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>í dag kl. {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>á morgun kl. {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} kl. {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Skjár {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (aðalskjár)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>allir skjáir</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>þessi skjár</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>núverandi verkefnastika</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Festir þjónustuaðilar þurfa meira pláss á verkefnastikunni til að sýna {0} ({1}). {2}. Slökktu á röðum eða losaðu aðila.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 röð</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} raðir</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>óþekkt breidd</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>þarf {0}px af {1}px lausum</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} festir reitir, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Innskráning nauðsynleg — opnaðu forritið til að tengjast.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Innskráning</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>nauðsynleg</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>þörf</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Vafrakökur</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Síðast uppfært {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Í dag: ~${0}{1} áætl. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Í dag: {0} · kostnaður ekki tiltækur</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>elsta rennur út núna</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>elsta rennur út eftir {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Endurstillingarinneign: {0} tiltækar</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Ekki tókst að endurhlaða endurstillingarinneign. Síðast staðfest {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Endurstilling {0}: veitt {1}, rennur út {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} fleiri endurstillingarinneignir</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{1} kvóti {0} er í {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} mörk yfirstigin ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Endurstillist eftir {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>VIÐVÖRUN</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>ALVARLEGT</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{1} kvóti {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>endurnýjaður</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>fylltur</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>hækkaði</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Tiltækur kvóti er nú 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Tiltækur kvóti hækkaði úr {0}% í {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Kvótar {0} fylltir</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% tiltækt.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Og {0} tímabil til viðbótar.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Endurstillingarinneign {0} rennur brátt út</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Elsta endurstillingarinneignin rennur út eftir {0} ({1}). Notaðu hana áður en hún rennur út.</value></data>
+</root>

@@ -5,6 +5,7 @@ using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 
 namespace TaskbarQuota.ViewModels
@@ -33,7 +34,7 @@ namespace TaskbarQuota.ViewModels
         public Brush PercentForeground { get; }
         public bool IsWidgetVisible { get; internal set; }
         public bool IsWidgetToggleEnabled { get; internal set; }
-        public string WidgetToggleName => $"Show {Label} in usage widget";
+        public string WidgetToggleName => Loc.Format("Dashboard_ShowItemInWidget", Label);
 
         /// <summary>Even-pace tick position on the bar, in the same (used/remaining) terms as <see cref="Percent"/>.</summary>
         public GridLength TickBeforeWidth { get; }
@@ -53,9 +54,9 @@ namespace TaskbarQuota.ViewModels
             WidgetRowId = widgetRowId;
             Label = label;
             Percent = included ? displayPercent : 0;
-            PercentText = included ? WidgetSettingsService.FormatDisplayPercent(w.UsedPercent) : "Not included";
+            PercentText = included ? WidgetSettingsService.FormatDisplayPercent(w.UsedPercent) : Loc.Get("Card_NotIncluded");
             BarVisibility = included ? Visibility.Visible : Visibility.Collapsed;
-            ResetText = included && w.ResetDescription is { } r ? $"resets in {r}" : string.Empty;
+            ResetText = included && w.ResetDescription is { } r ? Loc.Format("Card_ResetsIn", r) : string.Empty;
             ResetVisibility = included && w.ResetDescription is not null ? Visibility.Visible : Visibility.Collapsed;
             var now = DateTimeOffset.UtcNow;
             var pace = included
@@ -99,7 +100,7 @@ namespace TaskbarQuota.ViewModels
         public double MutedOpacity { get; }
         public bool IsWidgetVisible { get; internal set; }
         public bool IsWidgetToggleEnabled { get; internal set; }
-        public string WidgetToggleName => $"Show {Label} in usage widget";
+        public string WidgetToggleName => Loc.Format("Dashboard_ShowItemInWidget", Label);
 
         public TextMetricViewModel(ProviderId providerId, string widgetRowId, string label, string value, bool muted = false)
         {
@@ -126,7 +127,7 @@ namespace TaskbarQuota.ViewModels
         public string Label { get; }
         public bool IsWidgetVisible { get; internal set; }
         public bool IsWidgetToggleEnabled { get; internal set; }
-        public string WidgetToggleName => $"Show {Label} in usage widget";
+        public string WidgetToggleName => Loc.Format("Dashboard_ShowItemInWidget", Label);
 
         public WidgetRowToggleViewModel(ProviderId providerId, WidgetRowOption option)
         {
@@ -151,12 +152,12 @@ namespace TaskbarQuota.ViewModels
 
         public ResetCreditViewModel(int index, ResetCreditGrant credit)
         {
-            TokenTitle = $"Reset {index}";
+            TokenTitle = Loc.Format("Card_ResetIndex", index);
             ExpiresText = FormatNullableLocalDateTime(credit.ExpiresAt);
         }
 
         private static string FormatNullableLocalDateTime(DateTimeOffset? timestamp)
-            => timestamp is { } value ? FormatLocalDateTime(value) : "Unknown";
+            => timestamp is { } value ? FormatLocalDateTime(value) : Loc.Get("Common_Unknown");
 
         private static string FormatLocalDateTime(DateTimeOffset timestamp)
         {
@@ -206,11 +207,11 @@ namespace TaskbarQuota.ViewModels
         public Visibility SourceVisibility { get; }
         public bool IsProviderWidgetVisible { get; internal set; }
         public string ProviderWidgetToggleName { get; }
-        public string ProviderWidgetToggleText => IsProviderWidgetVisible ? "Widget" : "Ignored";
+        public string ProviderWidgetToggleText => IsProviderWidgetVisible ? Loc.Get("Card_Widget") : Loc.Get("Card_Ignored");
         public Visibility ProviderWidgetToggleVisibility => IsSetupRequired ? Visibility.Collapsed : Visibility.Visible;
         public bool IsProviderPinned { get; internal set; }
         public string ProviderPinToggleName { get; }
-        public string ProviderPinToggleText => IsProviderPinned ? "Pinned" : "Pin";
+        public string ProviderPinToggleText => IsProviderPinned ? Loc.Get("Card_Pinned") : Loc.Get("Card_Pin");
         /// <summary>Pinning only makes sense for a provider the widget is allowed to draw at all.</summary>
         public bool IsProviderPinToggleEnabled => IsProviderWidgetVisible;
         public Visibility ProviderPinToggleVisibility => ProviderWidgetToggleVisibility;
@@ -270,9 +271,9 @@ namespace TaskbarQuota.ViewModels
             ActiveVisibility = isActive ? Visibility.Visible : Visibility.Collapsed;
             ProviderId = r.Id;
             IsProviderWidgetVisible = WidgetSettingsService.IsProviderVisible(r.Id);
-            ProviderWidgetToggleName = $"Show {DisplayName} in usage widget";
+            ProviderWidgetToggleName = Loc.Format("Dashboard_ShowItemInWidget", DisplayName);
             IsProviderPinned = WidgetSettingsService.IsProviderPinned(r.Id);
-            ProviderPinToggleName = $"Pin {DisplayName} in the usage widget";
+            ProviderPinToggleName = Loc.Format("Dashboard_PinProviderInWidget", DisplayName);
 
             var bars = new List<BarViewModel>();
             var textMetrics = new List<TextMetricViewModel>();
@@ -295,11 +296,11 @@ namespace TaskbarQuota.ViewModels
             PricingBrush = Ui.Res("TextFillColorSecondaryBrush");
             PricingVisibility = Visibility.Collapsed;
             var creditWidgetRow = r.Id == ProviderId.Zai
-                ? new WidgetRowOption(WidgetSettingsService.RowPrimary, "Session")
-                : new WidgetRowOption(WidgetSettingsService.RowCredits, "Credits");
+                ? new WidgetRowOption(WidgetSettingsService.RowPrimary, Loc.Get("Card_Session"))
+                : new WidgetRowOption(WidgetSettingsService.RowCredits, Loc.Get("Dashboard_Credits"));
             CreditWidgetToggle = new WidgetRowToggleViewModel(r.Id, creditWidgetRow);
-            AdditionalUsageWidgetToggle = new WidgetRowToggleViewModel(r.Id, new WidgetRowOption(WidgetSettingsService.RowAdditionalUsage, "Additional usage"));
-            ResetCreditsWidgetToggle = new WidgetRowToggleViewModel(r.Id, new WidgetRowOption(WidgetSettingsService.RowResetCredits, "Reset credits"));
+            AdditionalUsageWidgetToggle = new WidgetRowToggleViewModel(r.Id, new WidgetRowOption(WidgetSettingsService.RowAdditionalUsage, Loc.Get("Dashboard_AdditionalUsage")));
+            ResetCreditsWidgetToggle = new WidgetRowToggleViewModel(r.Id, new WidgetRowOption(WidgetSettingsService.RowResetCredits, Loc.Get("Dashboard_ResetCredits")));
             if (r.Ok && r.Fetch is { } f)
             {
                 var u = f.Usage;
@@ -318,8 +319,8 @@ namespace TaskbarQuota.ViewModels
                     var balanceVal = balanceText != null
                         ? "$" + balanceText.Split(' ')[0]
                         : "—";
-                    textMetrics.Add(new TextMetricViewModel(r.Id, WidgetSettingsService.RowUsage, "Usage", usageVal));
-                    textMetrics.Add(new TextMetricViewModel(r.Id, WidgetSettingsService.RowBalance, "Balance", balanceVal));
+                    textMetrics.Add(new TextMetricViewModel(r.Id, WidgetSettingsService.RowUsage, Loc.Get("Card_Usage"), usageVal));
+                    textMetrics.Add(new TextMetricViewModel(r.Id, WidgetSettingsService.RowBalance, Loc.Get("Card_Balance"), balanceVal));
                     CostText = string.Empty;
                 }
                 else if (r.Id == ProviderId.Antigravity)
@@ -341,16 +342,16 @@ namespace TaskbarQuota.ViewModels
                     {
                         if (u.HasPrimaryWindow)
                         {
-                            var primaryLabel = u.Primary.Label ?? r.Provider?.SessionLabel ?? "Session";
+                            var primaryLabel = u.Primary.Label ?? r.Provider?.SessionLabel ?? Loc.Get("Card_Session");
                             bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowPrimary, primaryLabel, u.Primary));
                         }
                         if (u.Secondary != null)
                         {
-                            var secondaryLabel = u.Secondary.Label ?? r.Provider?.WeeklyLabel ?? "Weekly";
+                            var secondaryLabel = u.Secondary.Label ?? r.Provider?.WeeklyLabel ?? Loc.Get("Card_Weekly");
                             bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowSecondary, secondaryLabel, u.Secondary));
                         }
                         if (u.ModelSpecific != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowModelSpecific, u.ModelSpecific.Label ?? ModelSpecificLabel(r.Id), u.ModelSpecific));
-                        if (u.Monthly != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowMonthly, "Monthly", u.Monthly));
+                        if (u.Monthly != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowMonthly, Loc.Get("Card_Monthly"), u.Monthly));
                         foreach (var extra in u.ExtraRateWindows) bars.Add(new BarViewModel(r.Id, extra));
                     }
 
@@ -367,7 +368,7 @@ namespace TaskbarQuota.ViewModels
                         {
                             var used = System.Math.Max(0, limit - remaining);
                             CreditPercent = System.Math.Clamp(used / limit * 100, 0, 100);
-                            CreditLeftText = $"{FormatCount(used)}/{FormatCount(limit)} Credits";
+                            CreditLeftText = Loc.Format("Card_CreditsUsedOfLimit", FormatCount(used), FormatCount(limit));
                             CreditLimitText = FormatCreditReset(credits.ResetsAt, u.Primary.ResetDescription);
                         }
                         else
@@ -375,7 +376,7 @@ namespace TaskbarQuota.ViewModels
                             // No cap reported (e.g. Codex Business/Enterprise): show the raw balance
                             // on its own instead of a fabricated "N / N".
                             CreditPercent = 0;
-                            CreditLeftText = $"{FormatCount(remaining)} Credits";
+                            CreditLeftText = Loc.Format("Card_CreditsCount", FormatCount(remaining));
                             CreditLimitText = FormatCreditReset(credits.ResetsAt, u.Primary.ResetDescription);
                         }
                         CreditBrush = Ui.ConsumedUsageBrush(CreditPercent);
@@ -399,7 +400,7 @@ namespace TaskbarQuota.ViewModels
                     if (u.ResetCredits is { } resetCredits)
                     {
                         ResetCreditsCountText = FormatAvailableResetCredits(resetCredits.AvailableCount)
-                            + (resetCredits.IsCached ? " (last known)" : string.Empty);
+                            + (resetCredits.IsCached ? " " + Loc.Get("Card_LastKnown") : string.Empty);
                         ResetCreditsGrantedText = FormatResetCreditTimes(resetCredits.Credits, static c => c.GrantedAt);
                         ResetCreditsExpiresText = FormatResetCreditTimes(resetCredits.Credits, static c => c.ExpiresAt);
                         for (int i = 0; i < resetCredits.Credits.Count; i++)
@@ -411,7 +412,7 @@ namespace TaskbarQuota.ViewModels
 
                 Plan = PlanDisplayNames.ForTitle(r.Id, r.DisplayName, u.LoginMethod);
                 Email = u.Email ?? string.Empty;
-                SourceText = r.Source.IsKnown ? r.Source.SourceText : $"via {f.SourceLabel}";
+                SourceText = r.Source.IsKnown ? r.Source.SourceText : Loc.Format("Card_ViaSource", f.SourceLabel);
                 Error = string.Empty;
             }
             else
@@ -419,7 +420,7 @@ namespace TaskbarQuota.ViewModels
                 Plan = string.Empty; Email = string.Empty; CostText = string.Empty;
                 CreditLeftText = string.Empty; CreditLimitText = string.Empty;
                 SourceText = r.Source.IsKnown ? r.Source.SourceText : string.Empty;
-                Error = r.Error ?? "Unavailable";
+                Error = r.Error ?? Loc.Get("Common_Unavailable");
             }
             Bars = bars;
             BarsVisibility = bars.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -468,11 +469,11 @@ namespace TaskbarQuota.ViewModels
             IsOAuthLoginRequired = !ok && r.ErrorKind == ProviderErrorKind.AuthRequired
                 && r.Id is ProviderId.Claude;
             OAuthLoginVisibility = IsOAuthLoginRequired ? Visibility.Visible : Visibility.Collapsed;
-            OAuthLoginText = "Login with Claude";
+            OAuthLoginText = Loc.Get("Card_LoginWithClaude");
             OAuthLoginDescription = r.Id switch
             {
-                ProviderId.Claude => "Connect Claude or sign in with Claude Code/Desktop. A browser window opens for you to approve access.",
-                _ => "Connect your account to read usage. A browser window opens for you to approve access.",
+                ProviderId.Claude => Loc.Get("Card_OAuthClaudeDesc"),
+                _ => Loc.Get("Card_OAuthGenericDesc"),
             };
             ErrorVisibility = ok || IsSetupRequired || IsOAuthLoginRequired ? Visibility.Collapsed : Visibility.Visible;
             ContentVisibility = ok ? Visibility.Visible : Visibility.Collapsed;
@@ -484,7 +485,7 @@ namespace TaskbarQuota.ViewModels
 
             UsageDashboardUrl = ResolveLinkUrl(r, u => u.UsageDashboardUrl, DefaultUsageDashboardUrl);
             SetupHint = IsSetupRequired ? ProviderSetupInfo.Hint(r.Id) : string.Empty;
-            SetupTitle = "Not set up";
+            SetupTitle = Loc.Get("Settings_Provider_StatusNotSetUp");
             SetupUrl = IsSetupRequired ? ProviderSetupInfo.SetupUrl(r.Id) : null;
             SetupUrlVisibility = string.IsNullOrEmpty(SetupUrl) ? Visibility.Collapsed : Visibility.Visible;
             IsCompactSetupCard = IsSetupRequired;
@@ -543,10 +544,10 @@ namespace TaskbarQuota.ViewModels
             if (resetsAt is DateTimeOffset reset)
             {
                 var local = reset.ToLocalTime();
-                return $"Resets {local:MMM d 'at' h:mm tt}";
+                return Loc.Format("Card_ResetsAt", $"{local:MMM d}", $"{local:h:mm tt}");
             }
 
-            return resetCountdown is { Length: > 0 } countdown ? $"resets in {countdown}" : string.Empty;
+            return resetCountdown is { Length: > 0 } countdown ? Loc.Format("Card_ResetsIn", countdown) : string.Empty;
         }
 
         private static string FormatUncappedCreditDetail(DateTimeOffset? resetsAt, string? resetCountdown)
@@ -556,7 +557,7 @@ namespace TaskbarQuota.ViewModels
         }
 
         private static string FormatAvailableResetCredits(int count)
-            => count == 1 ? "1 available" : $"{count.ToString("N0", CultureInfo.CurrentCulture)} available";
+            => count == 1 ? Loc.Get("Card_AvailableOne") : Loc.Format("Card_AvailableMany", count.ToString("N0", CultureInfo.CurrentCulture));
 
         private static string FormatResetCreditTimes(IReadOnlyList<ResetCreditGrant> credits, Func<ResetCreditGrant, DateTimeOffset?> selector)
         {
@@ -575,7 +576,7 @@ namespace TaskbarQuota.ViewModels
             if (values.Count == 0)
                 return "—";
             if (datedCount > values.Count)
-                values.Add($"+{datedCount - values.Count} more");
+                values.Add(Loc.Format("Card_MoreCount", datedCount - values.Count));
             return string.Join("; ", values);
         }
 
@@ -587,9 +588,9 @@ namespace TaskbarQuota.ViewModels
 
         private static string ModelSpecificLabel(ProviderId id) => id switch
         {
-            ProviderId.Cursor => "API Usage",
-            ProviderId.Copilot => "Completions",
-            _ => "Model",
+            ProviderId.Cursor => Loc.Get("Card_ApiUsage"),
+            ProviderId.Copilot => Loc.Get("Card_Completions"),
+            _ => Loc.Get("Card_Model"),
         };
 
         internal static bool ShouldShowModelBreakdown(ProviderId providerId, int modelCount)

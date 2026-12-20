@@ -12,6 +12,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.Windows.AppLifecycle;
 using TaskbarQuota.Diagnostics;
 using TaskbarQuota.Interop;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 using TaskbarQuota.AgentActivity;
 using TaskbarQuota.Services;
@@ -26,7 +27,13 @@ namespace TaskbarQuota.Taskbar
     {
         private static TrayIconWithContextMenu? _trayIcon;
         private static DispatcherQueueController? _trayQueueController;
+        private static PopupMenuItem? _openMenuItem;
+        private static PopupMenuItem? _activityMenuItem;
+        private static PopupMenuItem? _moveMenuItem;
+        private static PopupMenuItem? _resetMenuItem;
         private static PopupMenuItem? _clickThroughMenuItem;
+        private static PopupMenuItem? _starMenuItem;
+        private static PopupMenuItem? _quitMenuItem;
         private static System.Drawing.Icon? _trayIconSource;
         internal static bool TrayIconUnavailable { get; private set; }
         private static readonly Dictionary<IntPtr, TaskBarWidget> Widgets = new();
@@ -277,6 +284,7 @@ namespace TaskbarQuota.Taskbar
                     || _floatingWindow?.IsDragging == true;
                 WidgetSettingsService.Changed += OnWidgetSettingsChanged;
                 ProviderDisplayOrderService.Changed += OnWidgetSettingsChanged;
+                LocalizationService.LanguageChanged += OnLanguageChanged;
                 App.Quitting += OnQuitting;
                 // Installed from the UI thread on purpose: WINEVENT_OUTOFCONTEXT callbacks arrive through
                 // that thread's message pump, which this one has and background threads do not.
@@ -537,21 +545,21 @@ namespace TaskbarQuota.Taskbar
 
         private static void CreateTrayIcon(bool clickThrough)
         {
-            var open = new PopupMenuItem("Open TaskbarQuota", (_, _) => _dispatcher?.TryEnqueue(() => _showMainWindow?.Invoke()));
-            var activity = new PopupMenuItem("Open agent activity", (_, _) => _dispatcher?.TryEnqueue(
+            _openMenuItem = new PopupMenuItem(Loc.Get("Tray_OpenApp"), (_, _) => _dispatcher?.TryEnqueue(() => _showMainWindow?.Invoke()));
+            _activityMenuItem = new PopupMenuItem(Loc.Get("Tray_OpenActivity"), (_, _) => _dispatcher?.TryEnqueue(
                 () => ToggleActivityFlyout(anchorHandle: null, selectedActivityId: null)));
-            var move = new PopupMenuItem("Move usage widget", (_, _) => _dispatcher?.TryEnqueue(StartMoveActiveSurface));
-            var reset = new PopupMenuItem("Reset widget positions", (_, _) => _dispatcher?.TryEnqueue(ResetActiveSurfacePositions));
+            _moveMenuItem = new PopupMenuItem(Loc.Get("Tray_MoveWidget"), (_, _) => _dispatcher?.TryEnqueue(StartMoveActiveSurface));
+            _resetMenuItem = new PopupMenuItem(Loc.Get("Tray_ResetPositions"), (_, _) => _dispatcher?.TryEnqueue(ResetActiveSurfacePositions));
             // Always reachable escape hatch: a click-through floating window cannot be right-clicked.
             _clickThroughMenuItem = new PopupMenuItem(
-                "Floating widget click-through (hold Ctrl to interact)",
+                Loc.Get("Tray_FloatingClickThrough"),
                 (_, _) => _dispatcher?.TryEnqueue(
                     () => WidgetSettingsService.ApplyFloatingClickThrough(!WidgetSettingsService.FloatingClickThrough)))
             {
                 Checked = clickThrough,
             };
-            var star = new PopupMenuItem("Star on GitHub", (_, _) => _ = StarFromTrayAsync());
-            var quit = new PopupMenuItem("Quit", (_, _) => _dispatcher?.TryEnqueue(App.Quit));
+            _starMenuItem = new PopupMenuItem(Loc.Get("Tray_StarGitHub"), (_, _) => _ = StarFromTrayAsync());
+            _quitMenuItem = new PopupMenuItem(Loc.Get("Tray_Quit"), (_, _) => _dispatcher?.TryEnqueue(App.Quit));
 
             System.Drawing.Icon? icon = null;
             try
@@ -567,7 +575,7 @@ namespace TaskbarQuota.Taskbar
             _trayIconSource = icon;
             _trayIcon = new TrayIconWithContextMenu
             {
-                ContextMenu = new PopupMenu { Items = { open, activity, new PopupMenuSeparator(), move, reset, _clickThroughMenuItem, new PopupMenuSeparator(), star, quit } },
+                ContextMenu = new PopupMenu { Items = { _openMenuItem, _activityMenuItem, new PopupMenuSeparator(), _moveMenuItem, _resetMenuItem, _clickThroughMenuItem, new PopupMenuSeparator(), _starMenuItem, _quitMenuItem } },
                 ToolTip = "TaskbarQuota",
                 Icon = icon?.Handle ?? System.Drawing.SystemIcons.Application.Handle,
             };
@@ -635,8 +643,35 @@ namespace TaskbarQuota.Taskbar
                 _trayIcon = null;
                 _trayIconSource?.Dispose();
                 _trayIconSource = null;
+                _openMenuItem = null;
+                _activityMenuItem = null;
+                _moveMenuItem = null;
+                _resetMenuItem = null;
                 _clickThroughMenuItem = null;
+                _starMenuItem = null;
+                _quitMenuItem = null;
             }
+        }
+
+        private static void OnLanguageChanged(object? sender, EventArgs e)
+        {
+            _trayQueueController?.DispatcherQueue.TryEnqueue(() =>
+            {
+                if (_openMenuItem is not null) _openMenuItem.Text = Loc.Get("Tray_OpenApp");
+                if (_activityMenuItem is not null) _activityMenuItem.Text = Loc.Get("Tray_OpenActivity");
+                if (_moveMenuItem is not null) _moveMenuItem.Text = Loc.Get("Tray_MoveWidget");
+                if (_resetMenuItem is not null) _resetMenuItem.Text = Loc.Get("Tray_ResetPositions");
+                if (_clickThroughMenuItem is not null) _clickThroughMenuItem.Text = Loc.Get("Tray_FloatingClickThrough");
+                if (_starMenuItem is not null) _starMenuItem.Text = Loc.Get("Tray_StarGitHub");
+                if (_quitMenuItem is not null) _quitMenuItem.Text = Loc.Get("Tray_Quit");
+            });
+            _dispatcher?.TryEnqueue(() =>
+            {
+                if (IsFloatingSurface)
+                    SyncFloatingState(allowEmptyActivityGrace: false);
+                else
+                    SyncWidgetState(allowEmptyActivityGrace: false);
+            });
         }
 
         private static void StartMoveActiveSurface()
@@ -1569,6 +1604,7 @@ namespace TaskbarQuota.Taskbar
             UsageCoordinator.Instance.IsOwnUiEngaged = null;
             WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
             ProviderDisplayOrderService.Changed -= OnWidgetSettingsChanged;
+            LocalizationService.LanguageChanged -= OnLanguageChanged;
             _initialized = false;
             Interlocked.Exchange(ref _uiWatchdogStopping, 1);
             _uiWatchdogTimer?.Dispose();

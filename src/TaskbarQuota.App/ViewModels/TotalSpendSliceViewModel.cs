@@ -2,6 +2,7 @@ using System;
 using Microsoft.UI;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 
 namespace TaskbarQuota.ViewModels
@@ -41,7 +42,7 @@ namespace TaskbarQuota.ViewModels
             Tokens = tokens;
             CostUsd = costUsd;
             SharePercent = sharePercent;
-            SummaryValueText = selectedMetric == "tokens" ? $"{tokens:N0} tokens" : CostText;
+            SummaryValueText = selectedMetric == "tokens" ? Loc.Format("History_TokensFormatted", $"{tokens:N0}") : CostText;
         }
 
         internal static Color ProviderColor(ProviderId id) => id switch

@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Chanin</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Quqkuna</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Allichaykuna</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Musuqyachiy</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Saqiy</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>T'inkiy</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Mana riqsisqa</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Mana kanchu</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Chaqnashan…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Musuqyachishan…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>kunan</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>kunallan</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Siq'iqa k'askachinapi qillqasqañam</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Siq'itaqa mana qillqayta atikunchu</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Birsiyun {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota kichay</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Ruraqkunap llamk'ayninta kichay</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Llamk'ay widget kuyuchiy</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Widget maypi kasqanta kutichiy</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Wamp'uq widget chimpanta ñit'iy (Ctrl ñit'ispa)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>GitHub-pi quyllurta quy</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Lluqsiy</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Allichaykuna</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Kay quqtaqa mana takayta atikunchu</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Rikch'ay</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Simi</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>TaskbarQuota qhawachina simita akllay. Qallariypiqa Windows simita qatin.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Llikap qallariynin ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Tima</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>TaskbarQuota imayna rikukunanta akllay.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Llikap allichayninta apaykachay</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>K'anchaq</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tutayaq</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Widget churay</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Uchuy churayta akllay (barrakuna, pachakmanta utaq iskaynin).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Barrakunalla</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Pachakmantalla</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Barrakunawan pachakmanta</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Widget t'iqiyay</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Llamk'ana barrapi sapa t'aqa hayk'a uchuy kananta akllay (Sapaq, Uchuy utaq Ancha uchuy).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Sapaq</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Uchuy</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ancha uchuy</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Pachakmanta rikuchiy</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Pachakmanta apaykachasqa utaq puchuq kuotata rikuchinanta akllay.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Apaykachasqa</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Puchuq</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Barra llimp'ikuna</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Kunan kuotaman utaq musuqyachiy yuyayman hina barrakunata llimp'iy. Chuyanchaykunaqa yanapaypi qhipakun.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kuota patan</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Llamk'ay yuyay</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>AI ruwana mana kichasqa kaptin widget pakay</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Wamp'uqman utaq huk ruwanaman riptiyki llamk'aq t'aqata pakan, kutimuptiyki rikuchin. Takasqakunaqa sapa kuti rikukun.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Llimp'isqa quqpa siq'inkuna</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Rikch'akuq siq'ikunata sapaqchanapaq llimp'in. Llamk'ayqa ch'iku hina rikukun. Timap llimp'inpaq wañuchiy.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Siq'i llimp'ikuna</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Sapa quqpaq widget siq'ip llimp'inta akllay.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Qallariyman kutichiy</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>{0} siq'ip llimp'inta kutichiy</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} siq'i llimp'i</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Maypi llamk'ayta rikuchiy</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Llamk'ana barraqa widgetta willaykuna qayllapi churan. Wamp'uqqa sapa kuti hawapi Acrylic t'uquta apaykachan. Rueda kallpata tikran; paña ñit'iyqa barraman kutichin.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Llamk'ana barrapi</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Sapa kuti hawapi wamp'uq t'uqu</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Llamk'ana barrap qhawanankuna</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Llapa barrapi kikinta rikuchiy, huk qhawanata akllay utaq sapa qhawanapi huk llamk'aq quqta. 2+ qhawanapi Tupaq ñanqa qhawanapi takayta qun.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Llapa qhawanakuna</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Tupaq (sapa ruraqta qatiy)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Wamp'uq Acrylic kallpa</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic llimp'ip tutayaynin (aswan uchuy chanikunaqa aswan q'usñi qhipata rikuchin).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Wamp'uq t'uqup tutayaynin</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Urapi kaq ruwanata qhawanapaq llapa wamp'uq t'uquta q'usñichin. Ctrl + kuyuchiy ima llamk'an.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Wamp'uq t'uqu chimpanta ñit'iy</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Ñit'iykunata urapi kaq ruwanaman kachan. Ñit'inapaq, aysanapaq utaq kuyuchinapaq Ctrl ñit'ispa hap'iy. Bandeja menupi kachkallantaq.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Llamk'ana barrap qatiynin</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Lluq'imanta pañaman qatiyta churanapaq quqkunata aysay. Widgetpaq kichasqakunalla kaypi rikukun. Kunallan llamk'an.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Kayman yapanapaq urapi quqpa Widget t'inkinta kichay.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Wichayman kuyuchiy</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Akllasqa quqta ñawpaqman kuyuchiy</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Urayman kuyuchiy</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Akllasqa quqta qhipaman kuyuchiy</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Quqkuna</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Mana kaq quqkunata pakay</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Mana churasqa utaq mana yaykusqa quqkunata kikillanmanta pakan. Hayk'aqpas kutichiyta atinki.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Tableropi widgetpipas mayqin quqkuna rikukunanta akllay.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Tablero</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Takay</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Allichasqa</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Ruwanata suyashan</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Mana allichasqa</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Mana takasqa</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Takasqa</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Takasqa — ruwanata qatiy</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Takasqa — llapa qhawanakuna</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Takasqa — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Takasqa — ñawpaq qhawana (mana kanchu)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Kawsaynin</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Qallariypi kichay</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Windows-wan TaskbarQuota qallariy, llamk'ay widgetllata rikuchispa.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows kay qallariy ruwanata wañuchirqa. Windows Allichaykuna &gt; Ruwanakuna &gt; Qallariy ukhupi kichariy.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>TaskbarQuota-pa ñawpaq churayninpas Windows-wan qallarishanmi. Iskay widget mana kananpaq wañuchiy utaq qichuy.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Willaykuna</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kuota qapariykuna</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Llamk'ay saywaykikunata llalliptin Windows willayta rikuchiy.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Kuota hunt'achiy</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Kaq kuota ancha miraptin utaq pacha musuqyaptin willay.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Qhipa tiyakuymanta tikraykuna</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Qhipa ñawinchaymanta kuota mirarqa chayqa qallariypi willay. Hunt'achiy willaykunata mañan.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Ch'inllasqa quqkuna</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Akllasqa quqkunapaq ama saywa utaq hunt'achiy willaykunata rikuchiychu.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>{0} willayninkunata ch'inllay</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Qapariy saywa</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Llamk'ay pacha kay pachakmantaman chayaptin willay.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Sinchi saywa</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Kay aswan hatun pachakmantaman chayaptin wakmanta willay.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Willay samay</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Kikin qapariyta wakmanta rikuchinapaq aswan pisi minutukuna.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Yaykuna qillqakuna</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Llapa quqkunaqa kikillanmanta yaykuna qillqakunata tarin. Mana llamk'aptinqa, tablero tarjetapi "Allichay" ñit'inata apaykachay.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Kaymanta</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>AI qillqana llamk'anakunata qhawanapaq WinUI widget.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>TaskbarQuota gustasunkichu?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHub-pi huk quyllurqa hukkunata tarinankupaq yanapan.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>GitHub-pi quyllurta quy</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Quyllurta qushan…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Quyllurmanta añay!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>GitHub-pi TaskbarQuota-man quyllurta qorqankim.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>GitHub-pi qhaway</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Sapa kuti hina AI-ta apaykachay</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Claude utaq qillqana ruwanaykikunata sapa kuti hina kichay. TaskbarQuotaqa llamk'aq ruwanata, rapita utaq terminalta kikillanmanta qatin.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Qallariyta wichq'ay</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Allichaykunata kichay</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Llamk'ay tablero</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Llamk'ay tablerota kichay</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Llamk'ayta musuqyachiy</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Widgetpi rikuchiy</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0}-ta widgetpi rikuchiy</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0}-ta widgetpi takay</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Huk llamk'ana kichasqa kaptinpas kay quqta widgetpi waqaychay</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Kaypi takay</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>{0}-pi takasqa</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0}-ta {1}-pi takay</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Quqpa pisiyachisqanta rakinakuy</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Kay pisiyachisqata siq'i hina qillqay</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Aswanta yachay</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Allichay</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Yaykuna qillqakunata allichay</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kuota chaninkuna</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Kreditukuna</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Musuqyachiy kreditukuna</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Yapasqa llamk'ay</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Qullqi tukuy</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>{0}-pi musuqyachisqa</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Saqisqa</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Takasqa</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Takay</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Mana churasqachu</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>{0}-pi musuqyachikun</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>kunan musuqyachikushan</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Musuqyachiy: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Tiyakuy</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Sapa simana</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Sapa killa</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Mudilu</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Llamk'ay</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Puchuq</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API llamk'ay</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Hunt'achiykuna</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kreditu</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kreditu</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} puchun</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Musuqyachiy {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 kanmi</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} kanmi</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (qhipa yachasqa)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} aswan</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0}-ninta</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>{0}-ninta tarisqa</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>wamp'uq</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>hamp'ara ruwana</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>hatun ruwana</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Claude-wan yaykuy</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Claude t'inkiy utaq Claude Code/Desktop-wan yaykuy. Wamp'uqmi kicharikunqa ari ninaykipaq.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Llamk'ayta ñawinchanaykipaq yupaynikita t'inkiy. Wamp'uqmi kicharikunqa ari ninaykipaq.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Wamp'uqta suyashan…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Kudiguta k'askachiy…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>T'inkishan…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude yaykuyta tukuy</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Claude ukhupi ari nisqayki qhipaman, wamp'uqpi rikukuq kudiguta k'askachiy.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Claude kudiguta utaq kutichina URL-ta k'askachiy</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Waqaychay, musuqyachiy</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API llawi</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>API llawiykita k'askachiy…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie uma</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie chani utaq hunt'a qillqasqa cURL kamachiy</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Kikillanmanta tarinanpaq ch'usaqta saqiy.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie umakunaqa tiyakuy yaykunakunam. Pakasqallata waqaychay.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — widgetpi takasqa</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI kuotata suyashan.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ruwana kicharikunanta suyashan.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude kicharikunanta suyashan.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build kicharikunanta suyashan.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Ruwana kicharikunanta suyashan.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI churay, grok login purichiy.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI utaq ruwanata churay, yaykuy.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI churay, codex login purichiy.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Wamp'uqpi Claude kichay utaq Claude CLI/Desktop churaspa yaykuy.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI churay utaq Allichaykunapi token yapay.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build churay, yaykuy.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai-man yaykuy utaq Allichay-wan cookieta k'askachiy.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go-man yaykuy utaq OPENCODE_API_KEY churay.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) churay, yaykuy.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Kaypi llamk'ayta qhawanaykipaq kay quqta allichay.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Chanin pisiyachisqata rakinakuy</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Chanin pisiyachisqata siq'i hina rakinakuy</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Pisiyachisqa</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Pisiyachisqa, sapa p'unchaw chaninpas</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Tukuy ima</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Willay pacha</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 p'unchaw</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 p'unchaw</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 p'unchaw</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 p'unchaw</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Quqkunap pisiyachisqan</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Pisiyachisqa tupuy</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokenkuna</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>token</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Qallariy token chanin</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Llamk'asqa tokenkuna</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API yupay</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API chaninman rikch'aq; suscripción qullqiqa hukniray kanman</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>{0} tiyakuypi yaykuna, caché ñawinchaykuna, lluqsiy ima.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Sapa p'unchaw chanin</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Sapa p'unchaw llamk'asqa tokenkuna</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Quqman hina sapa p'unchaw llamk'ay</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Caché yaykuna</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Mana caché yaykuna</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Lluqsiy</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Caché waqaychay</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>sapa llamk'aq p'unchawpi {0}</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>llapa yaykunamanta {0}</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} caché qillqaykuna</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>{0} yuyaykuywan</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x qallariy token chanin</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>hunt'a chaninkunawan tupachisqa</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>T'aqasqa</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Llamk'ay t'aqasqa</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>P'unchaw</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>T'aqa</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Mana chanin</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>chanin mana kanchu</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Llamk'ay ñawpaqta ñawinchashan…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Mana kaypi llamk'ay ñawpaq tarisqachu</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Mana kaypi quqpa ñawpaqnin tarisqachu</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Kay pachapiqa mana qillqasqa llamk'ay kanchu.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Kunan · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} - {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Llamk'ay ñawpaq</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Llamk'ay puriy</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Mana sapa p'unchaw willakuy kanchu</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Mana willakuy kanchu</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Kunan</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Qayna</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Qhipa 30 p'unchaw</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: mana kaypi willakuy kanchu</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 p'unchaw puriy. Mana sapa p'unchaw token willakuy kanchu.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 p'unchaw puriy. Aswan hatun {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} token</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Ruraqkunap llamk'aynin</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Qhaway</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Kaypi ruraqkunap llamk'ayninta qhaway</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Llamk'ay widget</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Widgetpi ruraqkunap llamk'ayninta rikuchiy</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Mana kunanlla ruraqpa llamk'aynin kanchu</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Ruraq qhawayqa wañuchisqam</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Ruraqkunap llamk'aynin lista</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Wamp'uq</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Llamk'ana barra</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Llamk'ana barra rantinpi sapa kuti hawapi wamp'uq t'uqupi rikuchiy</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Llamk'ayta wamp'uq t'uqu hina rikuchiy</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>takasqa — ruwanap qhawananta qatin</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>{0}-pi takasqa</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Llamk'ashan</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Suyashan</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Samashan</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Tukusqa</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Pantay</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Ñawpaq ruraq</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Qatiq ruraq</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Llamk'ay quq</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Ruraqkunap llamk'ayninta kichay</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Llamk'ay tukusqa</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Llamk'ayqa qhawayta munan</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} uchuy ruraq</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} ({1}-ninta)</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Qullqinnaq, kichasqa pukyuyuq</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>GitHub-pi huk quyllurqa huk ruraqkunata TaskbarQuota tarinankupaq yanapan.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Ama wakmanta tapuychu</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>GitHub-pi TaskbarQuota-man quyllurta quy</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Qhipaman yuyarichiy</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Iskay simanamanta yuyarichiy</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Qhipaman</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Quylluryuq</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Musuqyachiy kanmi!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Musuqyachiy kanmi! v{0} listuñam.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Microsoft Store-pi musuqyachiy kanmi (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Musuqyachiy (v{0}) — GitHub-pi qhaway.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Musuqyachiyta uraykachiy</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Musuqyachiyta uraykachishan…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} uraykachishan…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Musuqyachiyta churay</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Musuqyachiy kanmi! Kunan churay.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Musuqyachiy kanmi! v{0} churay.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Uraykachiy pantay — wakmanta ñit'iy (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store kichay</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Lluqsiyta qhaway</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Musuqyachiykunata maskhay</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Musuqyachiykunata maskhashan…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Listu kaspa GitHub-pi musuqyachiykunata maskhay.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Qhipa birsiyun v{0}-wanmi kashanki.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Musuqyachiykunataqa mana maskhayta atikunchu. Wakmanta ruray.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} uraykachisqa</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Saywaman chayasqa</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Allin puriypi</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% puchuq</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% puchuq</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% puchuq</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Kay puriypi tukukunqa: {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Kay puriypi musuqyachiy ñawpaqta tukukunqa</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Saywa {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>Musuqyachiypi ~{0}% puchunqa</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · kikin puriymanta {0}% aswan pisi</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · kikin puriymanta {0}% aswan achka</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>Musuqyachiypi ~{0}% apaykachasqa ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Kunan puriypi {0}, {1} tukukunqa (~{2}% musuqyachiykama). Yuyaylla.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Kunan puriypi musuqyachiy ñawpaqta tukukunqa (~{0}% musuqyachiykama). Yuyaylla.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>utqaylla</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}p {1}h-pi</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}h {1}m-pi</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}m-pi</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>kunan {0}-pi</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>paqarin {0}-pi</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1}-pi</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Qhawana {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (hatun)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>llapa qhawanakuna</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>kay qhawana</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>kunan llamk'ana barra</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Takasqa quqkunaqa {0} ({1}) rikuchinapaq aswan k'itita barrapi munanku. {2}. Wakin siq'ikunata wañuchiy utaq huk quqta kachariy.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 siq'i</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} siq'ikuna</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>kinraynin mana yachasqa</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px munasqa, {1}px kaq</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} takasqa t'aqa, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Yaykuy munasqa — t'inkinapaq ruwanata kichay.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Yaykuy</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>munasqa</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>mañasqa</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookiekuna</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Qhipa musuqyachiy {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Kunan: ~${0}{1} yup. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Kunan: {0} · chanin mana kanchu</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>aswan ñawpaq kunan tukukun</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>aswan ñawpaq {0}-pi tukukunqa</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Musuqyachiy kreditukuna: {0} kanmi</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Musuqyachiy kreditukunataqa mana musuqyachiyta atikunchu. Qhipa chiqaqchay {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Musuqyachiy {0}: qusqa {1}, tukukun {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} aswan musuqyachiy kreditukuna</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kuota {2}%-man chayan</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} saywa llallisqa ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0}-pi musuqyachikun.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>QAPARIY</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>SINCHI</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} kuota {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>musuqyachisqa</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>hunt'achisqa</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>mirasqa</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Kaq kuotaqa kunan 100%-mi.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Kaq kuotaqa {0}%-manta {1}%-man mirarqa.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} kuotakuna hunt'achisqa</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% kanmi.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>{0} aswan pachakunapiwan.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} musuqyachiy kreditu utqaylla tukukunqa</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Aswan ñawpaq kreditu {0}-pi tukukunqa ({1}). Manaraq tukukuchkaptin apaykachay.</value></data>
+</root>

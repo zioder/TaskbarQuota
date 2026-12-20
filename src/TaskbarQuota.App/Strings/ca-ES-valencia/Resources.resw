@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Cost</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Proveïdors</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Configuració</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Actualitza</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel·la</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Connecta</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Desconegut</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>No disponible</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Carregant…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Actualitzant…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>ara</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>ara mateix</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Imatge copiada al porta-retalls</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>No s'ha pogut copiar la imatge</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versió {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Obri TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Obri l'activitat dels agents</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Mou el giny d'ús</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Restablix les posicions dels ginys</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Clic transparent al giny flotant (mantín Ctrl per a interactuar)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Dona una estrela en GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Ix</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Configuració</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>No es pot fixar este proveïdor</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Aparença</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Idioma</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Tria l'idioma de TaskbarQuota. Per defecte seguix l'idioma de Windows.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Predeterminat del sistema ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Tria l'aspecte de TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Utilitza la configuració del sistema</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Clar</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Fosc</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Disposició del giny</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Tria la disposició compacta (barres, percentatges o els dos).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Només barres</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Només percentatges</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Barres i percentatges</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Densitat del giny</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Tria com de compacte és cada bloc en la barra de tasques (Normal, Compacte o Ultracompacte).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Compacta</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultracompacta</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Visualització del percentatge</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Tria si els percentatges mostren la quota consumida o restant.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Consumida</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Restant</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Colors de les barres d'ús</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Pinta les barres segons el nivell actual o la previsió al reinici. Els detalls es mantenen en els consells emergents.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Nivell de quota</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Previsió d'ús</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Amaga el giny quan cap aplicació d'IA té el focus</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Amaga el proveïdor actiu quan canvies al navegador o una altra aplicació i el retorna en tornar. Els fixats sempre es mostren.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Icones de proveïdors en color</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Coloreja cada icona per a distingir logotips semblants. L'activitat dels agents apareix com un punt d'estat. Desactiva-ho per al color del tema.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Colors de les icones</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Tria el color de la icona del giny per a cada proveïdor.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Restablix el valor predeterminat</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Restablix el color d'icona de {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Color d'icona de {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>On mostrar l'ús</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Barra de tasques col·loca el giny prop de la safata. Flotant usa una finestra Acrylic sempre damunt. La roda ajusta la intensitat; clic dret torna a la barra.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>En la barra de tasques</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Finestra flotant sempre damunt</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Pantalles de la barra de tasques</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Mostra el mateix ús en totes les barres, tria una pantalla o un proveïdor actiu per pantalla. Amb diverses pantalles, el mode Adaptatiu permet fixar en una pantalla.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Totes les pantalles</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptatiu (seguix cada agent)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Intensitat d'Acrylic flotant</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Opacitat de l'efecte Acrylic (valors més baixos mostren més fons desenfocat).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Opacitat de la finestra flotant</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Atenua tota la finestra flotant (text, icones i barres) per a vore l'aplicació de baix. També s'ajusta amb Ctrl + roda.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Clic transparent en la finestra flotant</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Deixa passar els clics a l'aplicació de baix. Mantín Ctrl per a fer clic, arrossegar o desplaçar-te. També disponible al menú de safata.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Orde en la barra de tasques</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Arrossega els proveïdors per a establir l'orde d'esquerra a dreta. Només apareixen els activats per al giny. Els canvis s'apliquen a l'instant.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Activa el commutador Giny d'un proveïdor baix per a afegir-lo ací.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Puja</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Mou el proveïdor seleccionat abans</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Baixa</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Mou el proveïdor seleccionat després</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Proveïdors</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Amaga els proveïdors no disponibles</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Amaga automàticament els proveïdors no instal·lats o sense sessió. Sempre els pots tornar a afegir.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Tria quins proveïdors apareixen al tauler i al giny d'ús.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Tauler</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Giny</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Fixa</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Configurat</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Esperant l'aplicació</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>No configurat</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>No fixat</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Fixat</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Fixat — seguix l'aplicació</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Fixat — totes les pantalles</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Fixat — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Fixat — pantalla anterior (no disponible)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Comportament</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Obri a l'inici</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Inicia TaskbarQuota amb Windows i mostra només el giny d'ús.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows ha desactivat esta aplicació d'inici. Torna a activar TaskbarQuota en Configuració de Windows &gt; Aplicacions &gt; Inici.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Una instal·lació anterior de TaskbarQuota també s'inicia amb Windows. Desactiva-la o desinstal·la-la per a evitar dos ginys.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Notificacions</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Alertes de quota</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Mostra notificacions de Windows quan l'ús supera els llindars configurats.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Reposició de quota</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Notifica quan la quota disponible augmenta notablement o es renova un període.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Canvis des de l'última sessió</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Notifica a l'inici si la quota ha augmentat des de l'última lectura. Requerix les notificacions de reposició.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Proveïdors silenciats</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>No mostres notificacions de llindar o reposició per als proveïdors seleccionats.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Silencia les notificacions de {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Llindar d'advertiment</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Notifica quan un període arriba a este percentatge consumit.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Llindar crític</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Torna a notificar en arribar a este percentatge més alt.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Interval entre notificacions</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Minuts mínims abans que TaskbarQuota repetisca la mateixa alerta.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Credencials</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Tots els proveïdors detecten credencials automàticament. Si falla, usa el botó «Corregix» en la targeta del tauler.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Quant a</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Giny natiu WinUI per a seguir l'ús d'eines de programació amb IA.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>T'agrada TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Una estrela en GitHub ajuda altres persones a trobar-lo.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Dona una estrela en GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Afegint l'estrela…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Gràcies per l'estrela!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Has donat una estrela a TaskbarQuota en GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Mostra en GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Utilitza la IA com sempre</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Obri Claude o les teues aplicacions de codi com de costum. TaskbarQuota seguix automàticament l'aplicació, pestanya o terminal actiu.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Tanca la benvinguda</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Obri la configuració</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Tauler d'ús</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Obri el tauler d'ús</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Actualitza l'ús</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Mostra al giny d'ús</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Mostra {0} al giny d'ús</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Fixa {0} al giny d'ús</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Mantín este proveïdor al giny encara que una altra eina estiga activa</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Fixa ací</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Fixat en {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Fixa {0} en {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Compartix el resum del proveïdor</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Copia este resum com a imatge</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Més informació</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Corregix</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Corregix les credencials</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Tarifes de quota</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Crèdits</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Crèdits de reinici</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Ús addicional</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Despesa</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Actualitzat a les {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Giny</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Ignorat</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Fixat</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Fixa</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>No inclòs</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>es reinicia en {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>es reinicia ara</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Reinici: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sessió</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Setmanal</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Mensual</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Ús</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Ús d'API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Completacions</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} crèdits</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} crèdits</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} restants</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Reinici {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 disponible</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} disponibles</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (últim conegut)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} més</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>via {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Detectat via {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>navegador</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>aplicació d'escriptori</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>aplicació amfitriona</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Inicia sessió amb Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Connecta Claude o inicia sessió amb Claude Code/Desktop. S'obrirà el navegador per a aprovar l'accés.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Connecta el teu compte per a llegir l'ús. S'obrirà el navegador per a aprovar l'accés.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Esperant el navegador…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Apega el codi…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Connectant…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Completa l'inici de sessió de Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Després d'aprovar l'accés en Claude, apega el codi d'autorització mostrat al navegador.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Apega el codi de Claude o l'URL de retorn</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Guarda i actualitza</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>Clau d'API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Apega la clau d'API…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Capçalera de galeta</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Valor de galeta o ordre cURL completa copiada</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Deixa-ho en blanc per a la detecció automàtica.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Les capçaleres de galeta són credencials de sessió. Mantín-les privades.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — fixat al giny d'ús</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Esperant la quota d'Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Esperant que s'òbriga l'aplicació Devin.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Esperant que s'òbriga Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Esperant que s'òbriga Grok Build.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Esperant que s'òbriga l'aplicació.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instal·la Grok CLI i executa grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instal·la Devin CLI o l'aplicació i inicia sessió.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instal·la Codex CLI i executa codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Obri Claude al navegador o instal·la Claude CLI/Desktop i inicia sessió.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instal·la GitHub CLI o afig un testimoni en Configuració.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instal·la Grok Build i inicia sessió.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Inicia sessió en opencode.ai o apega galetes amb Corregix.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Inicia sessió en OpenCode Go o definix OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instal·la Cline CLI (npm i -g cline) i inicia sessió.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Configura este proveïdor per a vore l'ús ací.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Compartix el resum de costos</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Compartix el resum de costos com a imatge</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Resum</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Resum i cost diari</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Tot</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Període de l'informe</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 dia</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 dies</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 dies</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 dies</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Resum per proveïdor</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Mètrica del resum</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokens</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokens</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Cost brut de tokens</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Tokens processats</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Estimació API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Estimació equivalent a tarifes API; la subscripció pot variar</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Entrada, lectures de memòria cau i eixida en {0} sessions.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Cost diari</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Tokens processats per dia</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Ús diari per proveïdor</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Entrada en cau</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Entrada sense cau</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Eixida</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Estalvi de memòria cau</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} per dia actiu</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} de l'entrada observada</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} escriptures en cau</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>inclou {0} de raonament</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x el cost brut de tokens</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>enfront de tarifes completes d'entrada</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Desglossament</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Desglossament d'ús</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Dia</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Quota</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Sense preu</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>cost no disponible</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Llegint l'historial d'ús…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>No s'ha trobat cap historial local</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>No s'ha trobat cap historial local del proveïdor</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Cap activitat registrada en este període.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Hui · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} a {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Historial d'ús</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Tendència d'ús</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Sense dades diàries</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Sense dades</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Hui</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Ahir</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Últims 30 dies</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: sense dades locals</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>Tendència de 30 dies. Sense dades diàries de tokens.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>Tendència de 30 dies. Pic de {0} el {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokens</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Activitat dels agents</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Monitoratge</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Monitora l'activitat local dels agents</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Giny d'activitat</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Mostra l'activitat dels agents al giny d'ús</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Cap activitat recent dels agents</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>El monitoratge d'agents està desactivat</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Llista d'activitat dels agents</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Flotant</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Barra de tasques</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Mostra l'ús en una finestra flotant sempre damunt en lloc de la barra de tasques</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Mostra l'ús com a finestra flotant</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>fixat — seguix la pantalla de l'aplicació</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>fixat en {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Treballant</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Esperant</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Inactiu</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Completat</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Ha fallat</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Agent anterior</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Agent següent</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Proveïdor d'activitat</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Obri l'activitat dels agents</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Tasca completada</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>La tasca requerix atenció</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} subagents</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} mitjançant {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Gratuït i de codi obert</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Una estrela en GitHub ajuda altres desenvolupadors a trobar TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>No ho tornes a preguntar</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Dona una estrela a TaskbarQuota en GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Recorda-m'ho més tard</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Recorda-m'ho d'ací a dos setmanes</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Més tard</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Amb estrela</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Nova actualització disponible!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Nova actualització disponible! La v{0} està preparada.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Nova actualització disponible en Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Nova actualització disponible (v{0}) — consulta la versió en GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Baixa l'actualització</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Baixant l'actualització…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Baixant v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Instal·la l'actualització</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Nova actualització disponible! Instal·la-la ara.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Nova actualització disponible! Instal·la v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Ha fallat la baixada — toca per a tornar-ho a provar (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Obri la Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Mostra la versió</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Busca actualitzacions</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Buscant actualitzacions…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Busca actualitzacions en GitHub quan vullgues.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Tens l'última versió v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>No s'han pogut buscar actualitzacions. Torna-ho a provar.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} baixats</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Límit assolit</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Bon ritme</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% de marge</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% de marge</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% de marge</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>A este ritme s'esgota {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>A este ritme s'esgota abans del reinici</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Límit {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% restant al reinici</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% per baix del ritme ideal</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% per damunt del ritme ideal</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% usat al reinici ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Al ritme actual s'esgotarà {0}, {1} (~{2}% al reinici). És una previsió.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Al ritme actual s'esgotarà abans del reinici (~{0}% al reinici). És una previsió.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>prompte</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>en {0}d {1}h</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>en {0}h {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>en {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>hui a les {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>demà a les {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} a les {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Pantalla {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (principal)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>totes les pantalles</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>esta pantalla</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>barra de tasques actual</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Els proveïdors fixats necessiten més espai en la barra de tasques per a mostrar {0} ({1}). {2}. Desactiva files o desfixa un proveïdor.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 fila</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} files</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>amplada desconeguda</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>calen {0}px vs {1}px disponibles</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} bloc(s) fixat(s), {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Cal iniciar sessió — obri l'aplicació per a connectar.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Inici de sessió</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>necessari</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>necessari</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Galetes</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Última actualització {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Hui: ~${0}{1} est. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Hui: {0} · cost no disponible</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>el més antic caduca ara</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>el més antic caduca en {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Crèdits de reinici: {0} disponibles</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>No s'han pogut actualitzar els crèdits de reinici. Última confirmació: {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reinici {0}: concedit {1}, caduca {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} crèdits de reinici més</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>La quota {1} de {0} està al {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Llindar {0} superat ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Es reinicia en {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ADVERTIMENT</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>CRÍTIC</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Quota {1} de {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>renovada</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>recarregada</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>augmentada</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>La quota disponible ara és del 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>La quota disponible ha pujat del {0}% al {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Quotes de {0} recarregades</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% disponible.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>I {0} períodes més.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Un crèdit de reinici de {0} caduca prompte</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>El crèdit de reinici més antic caduca en {0} ({1}). Utilitza'l abans que caduque.</value></data>
+</root>

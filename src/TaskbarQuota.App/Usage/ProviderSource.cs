@@ -1,3 +1,5 @@
+using TaskbarQuota.Localization;
+
 namespace TaskbarQuota.Usage
 {
     public enum ProviderSourceKind
@@ -21,15 +23,15 @@ namespace TaskbarQuota.Usage
         public string DisplayName => string.IsNullOrWhiteSpace(Name)
             ? Kind switch
             {
-                ProviderSourceKind.Browser => "browser",
-                ProviderSourceKind.DesktopApp => "desktop app",
-                ProviderSourceKind.Cli => "terminal",
-                ProviderSourceKind.HostApp => "host app",
+                ProviderSourceKind.Browser => Loc.Get("Card_SourceBrowser"),
+                ProviderSourceKind.DesktopApp => Loc.Get("Card_SourceDesktopApp"),
+                ProviderSourceKind.Cli => Loc.Get("Card_SourceTerminal"),
+                ProviderSourceKind.HostApp => Loc.Get("Card_SourceHostApp"),
                 _ => string.Empty,
             }
             : Name!;
 
-        public string SourceText => IsKnown ? $"Detected via {DisplayName}" : string.Empty;
-        public string ShortViaText => IsKnown ? $"via {DisplayName}" : string.Empty;
+        public string SourceText => IsKnown ? Loc.Format("Card_DetectedVia", DisplayName) : string.Empty;
+        public string ShortViaText => IsKnown ? Loc.Format("Card_ViaSource", DisplayName) : string.Empty;
     }
 }

@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>ხარჯი</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>პროვაიდერები</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>პარამეტრები</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>განახლება</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>გაუქმება</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>დაკავშირება</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>უცნობი</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>მიუწვდომელია</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>იტვირთება…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>განახლება…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>ახლა</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>ახლახან</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>სურათი დაკოპირდა ბუფერში</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>სურათის კოპირება ვერ მოხერხდა</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>ვერსია {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota-ს გახსნა</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>აგენტების აქტივობის გახსნა</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>ვიჯეტის გადატანა</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>ვიჯეტების პოზიციების ჩამოყრა</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>მცურავ ვიჯეტზე დაჭერის გატარება (დააჭირეთ Ctrl-ს)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>ვარსკვლავი GitHub-ზე</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>გასვლა</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>პარამეტრები</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>ამ პროვაიდერის მიმაგრება შეუძლებელია</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>გარეგნობა</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>ენა</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>აირჩიეთ TaskbarQuota-ს ინტერფეისის ენა. ნაგულისხმევად მიჰყვება Windows-ის ენას.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>სისტემის ნაგულისხმევი ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>თემა</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>აირჩიეთ TaskbarQuota-ს იერსახე.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>სისტემის პარამეტრის გამოყენება</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>ნათელი</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>მუქი</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>ვიჯეტის განლაგება</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>აირჩიეთ კომპაქტური განლაგება (ზოლები, პროცენტები ან ორივე).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>მხოლოდ ზოლები</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>მხოლოდ პროცენტები</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>ზოლები და პროცენტები</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>ვიჯეტის სიმჭიდროვე</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>აირჩიეთ ამოცანათა პანელის ფილების სიმჭიდროვე (ჩვეულებრივი, კომპაქტური ან ულტრაკომპაქტური).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>ჩვეულებრივი</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>კომპაქტური</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>ულტრაკომპაქტური</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>პროცენტების ჩვენება</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>აირჩიეთ, აჩვენოს დახარჯული თუ დარჩენილი კვოტა.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>დახარჯული</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>დარჩენილი</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>ზოლების ფერები</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>გააფერადეთ ზოლები მიმდინარე კვოტით ან განულებამდე პროგნოზით. დეტალები რჩება მინიშნებაში.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>კვოტის დონე</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>გამოყენების პროგნოზი</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>დამალე ვიჯეტი, როცა AI აპი არაა ფოკუსში</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>მალავს აქტიურ ფილას ბრაუზერზე ან სხვა აპზე გადართვისას და აბრუნებს დაბრუნებისას. მიმაგრებული პროვაიდერები ყოველთვის ჩანს.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>ფერადი პროვაიდერის ხატულები</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>აფერადებს ხატულებს მსგავსი ლოგოების გასარჩევად. აგენტის აქტივობა ჩანს სტატუსის წერტილად. გამორთეთ თემის ფერისთვის.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>ხატულების ფერები</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>აირჩიეთ ვიჯეტის ხატულის ფერი თითოეული პროვაიდერისთვის.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>ნაგულისხმევის აღდგენა</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>{0}-ის ხატულის ფერის აღდგენა</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0}-ის ხატულის ფერი</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>სად გამოჩნდეს გამოყენება</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>ამოცანათა პანელი ვიჯეტს სისტემის არეალთან ათავსებს. მცურავი იყენებს Acrylic ფანჯარას ყოველთვის ზემოთ. ბორბალი ცვლის სიმძლავრეს; მარჯვენა წკაპი აბრუნებს პანელზე.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>ამოცანათა პანელზე</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>მცურავი ფანჯარა ყოველთვის ზემოთ</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>ამოცანათა პანელის ეკრანები</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>აჩვენეთ იგივე გამოყენება ყველა პანელზე, აირჩიეთ ერთი ეკრანი ან თითო აქტიური პროვაიდერი ეკრანზე. 2+ ეკრანზე ადაპტური რეჟიმი იძლევა ეკრანზე მიმაგრებას.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>ყველა ეკრანი</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>ადაპტური (მიჰყევი თითოეულ აგენტს)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>მცურავი Acrylic-ის სიძლიერე</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic ელფერის გაუმჭვირვალობა (დაბალი მნიშვნელობა მეტ ბუნდოვან ფონს აჩენს).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>მცურავი ფანჯრის გაუმჭვირვალობა</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>ამცირებს მთელი მცურავი ფანჯრის ხილვადობას ქვედა აპის დასანახად. Ctrl + გორგოლაჭიც მუშაობს.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>მცურავ ფანჯარაზე დაჭერის გატარება</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>ატარებს დაწკაპუნებებს ქვედა აპში. დააჭირეთ Ctrl-ს დაწკაპუნების, გადათრევის ან გადახვევისთვის. ასევე ხელმისაწვდომია ტრეის მენიუში.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>პანელის თანმიმდევრობა</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>გადაათრიეთ პროვაიდერები მარცხნიდან მარჯვნივ რიგის დასაყენებლად. აქ მხოლოდ ვიჯეტისთვის ჩართული პროვაიდერებია. მოქმედებს მაშინვე.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>ჩართეთ პროვაიდერის ვიჯეტის გადამრთველი ქვემოთ აქ დასამატებლად.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>ზემოთ აწევა</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>არჩეული პროვაიდერის წინ გადმოწევა</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>ქვემოთ ჩამოწევა</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>არჩეული პროვაიდერის უკან გადაწევა</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>პროვაიდერები</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>მიუწვდომელი პროვაიდერების დამალვა</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>ავტომატურად მალავს დაუყენებელ ან არაავტორიზებულ პროვაიდერებს. ნებისმიერ დროს შეგიძლიათ დააბრუნოთ.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>აირჩიეთ, რომელი პროვაიდერები გამოჩნდება დაფაზე და ვიჯეტში.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>დაფა</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>ვიჯეტი</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>მიმაგრება</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>მორგებულია</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>აპის მოლოდინში</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>არაა დაყენებული</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>არ არის მიმაგრებული</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>მიმაგრებული</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>მიმაგრებული — მიჰყვება აპს</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>მიმაგრებული — ყველა ეკრანი</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>მიმაგრებული — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>მიმაგრებული — წინა ეკრანი (მიუწვდომელია)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>ქცევა</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>გახსნა ჩართვისას</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>TaskbarQuota-ს გაშვება Windows-თან ერთად მხოლოდ ვიჯეტის ჩვენებით.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows-მა გამორთო ავტოგაშვება. ხელახლა ჩართეთ TaskbarQuota Windows პარამეტრები &gt; აპები &gt; გაშვება.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>TaskbarQuota-ს ძველი ვერსიაც ირთვება Windows-თან ერთად. გამორთეთ ან წაშალეთ ორი ვიჯეტის თავიდან ასაცილებლად.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>შეტყობინებები</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>კვოტის გაფრთხილებები</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>აჩვენეთ Windows-ის შეტყობინება ზღვრების გადაკვეთისას.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>კვოტის შევსება</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>შემატყობინეთ, როცა ხელმისაწვდომი კვოტა მნიშვნელოვნად გაიზრდება ან განახლდება.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>ცვლილებები ბოლო სესიის შემდეგ</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>შემატყობინეთ გაშვებისას, თუ კვოტა გაიზარდა ბოლო შემოწმების შემდეგ. საჭიროებს შევსების შეტყობინებებს.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>დადუმებული პროვაიდერები</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>არ აჩვენო ზღვრის ან შევსების შეტყობინებები არჩეული პროვაიდერებისთვის.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>{0}-ის შეტყობინებების დადუმება</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>გაფრთხილების ზღვარი</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>შემატყობინეთ, როცა პერიოდი მიაღწევს ამ დახარჯულ პროცენტს.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>კრიტიკული ზღვარი</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>ხელახლა შემატყობინეთ ამ უფრო მაღალი პროცენტის მიღწევისას.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>შეტყობინებების პაუზა</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>მინიმალური წუთები იმავე გაფრთხილების გამეორებამდე.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>მონაცემები</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>ყველა პროვაიდერი ავტომატურად პოულობს მონაცემებს. ხარვეზის შემთხვევაში გამოიყენეთ ღილაკი „გასწორება“ დაფაზე.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>შესახებ</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>ბუნებრივი WinUI ვიჯეტი AI კოდირების ხელსაწყოების გამოყენებისთვის.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>მოგწონთ TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHub-ზე ვარსკვლავი სხვებს მის პოვნაში ეხმარება.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>ვარსკვლავი GitHub-ზე</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>ვარსკვლავის დამატება…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>მადლობა ვარსკვლავისთვის!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>თქვენ TaskbarQuota-ს ვარსკვლავი მიეცით GitHub-ზე.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>ნახვა GitHub-ზე</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>გამოიყენეთ AI ჩვეულებრივად</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>გახსენით Claude ან თქვენი კოდირების აპები ჩვეულებრივად. TaskbarQuota ავტომატურად მიჰყვება აქტიურ აპს, ჩანართს ან ტერმინალს.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>შესავლის დახურვა</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>პარამეტრების გახსნა</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>გამოყენების დაფა</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>გამოყენების დაფის გახსნა</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>გამოყენების განახლება</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>ვიჯეტში ჩვენება</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0}-ის ჩვენება ვიჯეტში</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0}-ის მიმაგრება ვიჯეტში</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>დატოვეთ ეს პროვაიდერი ვიჯეტში მაშინაც კი, როცა სხვა ხელსაწყოა აქტიური</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>აქ მიმაგრება</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>მიმაგრებულია: {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0}-ის მიმაგრება {1}-ზე</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>პროვაიდერის შეჯამების გაზიარება</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>ამ შეჯამების სურათად კოპირება</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>გაიგეთ მეტი</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>გასწორება</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>მონაცემების გასწორება</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>კვოტის ფასები</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>კრედიტები</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>განულების კრედიტები</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>დამატებითი გამოყენება</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>ხარჯი</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>განახლდა {0}-ზე</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>ვიჯეტი</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>იგნორირებული</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>მიმაგრებული</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>მიმაგრება</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>არ შედის</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>განულდება {0}-ში</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>განულდება ახლა</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>განულება: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>სესია</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>ყოველკვირეული</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>ყოველთვიური</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>მოდელი</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>გამოყენება</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>ბალანსი</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API გამოყენება</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>შევსებები</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} კრედიტი</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} კრედიტი</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>დარჩა {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>განულება {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 ხელმისაწვდომი</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} ხელმისაწვდომი</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (ბოლო ცნობილი)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} მეტი</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0}-ით</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>ნაპოვნია {0}-ით</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>ბრაუზერი</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>დესკტოპ აპი</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>ტერმინალი</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>მთავარი აპი</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>შესვლა Claude-ით</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>დააკავშირეთ Claude ან შედით Claude Code/Desktop-ით. წვდომის დასადასტურებლად გაიხსნება ბრაუზერი.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>დააკავშირეთ ანგარიში გამოყენების წასაკითხად. წვდომის დასადასტურებლად გაიხსნება ბრაუზერი.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>ბრაუზერის მოლოდინში…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>კოდის ჩასმა…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>დაკავშირება…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>დაასრულეთ Claude-ში შესვლა</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Claude-ში წვდომის დადასტურების შემდეგ ჩასვით ბრაუზერში ნაჩვენები ავტორიზაციის კოდი.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>ჩასვით Claude კოდი ან დაბრუნების URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>შენახვა და განახლება</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API გასაღები</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>ჩასვით თქვენი API გასაღები…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie სათაური</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie მნიშვნელობა ან მთლიანი კოპირებული cURL ბრძანება</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>დატოვეთ ცარიელი ავტომატური ამოცნობისთვის.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie სათაურები სესიის მონაცემებია. შეინახეთ საიდუმლოდ.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — მიმაგრებულია ვიჯეტში</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI კვოტის მოლოდინში.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin აპის გახსნის მოლოდინში.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude-ის გახსნის მოლოდინში.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build-ის გახსნის მოლოდინში.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>აპის გახსნის მოლოდინში.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>დააყენეთ Grok CLI და გაუშვით grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>დააყენეთ Devin CLI ან აპი და შედით.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>დააყენეთ Codex CLI და გაუშვით codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>გახსენით Claude ბრაუზერში ან დააყენეთ Claude CLI/Desktop და შედით.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>დააყენეთ GitHub CLI ან დაამატეთ ტოკენი პარამეტრებში.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>დააყენეთ Grok Build და შედით.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>შედით opencode.ai-ზე ან ჩასვით cookie-ები გასწორებით.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>შედით OpenCode Go-ში ან დააყენეთ OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>დააყენეთ Cline CLI (npm i -g cline) და შედით.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>დააყენეთ ეს პროვაიდერი აქ გამოყენების სანახავად.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>ხარჯის შეჯამების გაზიარება</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>ხარჯის შეჯამების გაზიარება სურათად</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>შეჯამება</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>შეჯამება და დღიური ხარჯი</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>ყველაფერი</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>ანგარიშის პერიოდი</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 დღე</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 დღე</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 დღე</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 დღე</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>პროვაიდერების შეჯამება</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>შეჯამების მაჩვენებელი</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>ტოკენები</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>ტოკენი</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>ტოკენების საბაზო ფასი</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>დამუშავებული ტოკენები</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API შეფასება</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API ტარიფის ექვივალენტი; გამოწერის გადასახადი შეიძლება განსხვავდებოდეს</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>შეტანა, კეშის წაკითხვა და გამოტანა {0} სესიაში.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>დღიური ხარჯი</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>დღიურად დამუშავებული ტოკენები</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>დღიური გამოყენება პროვაიდერით</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>კეშირებული შეტანა</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>არაკეშირებული შეტანა</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>გამოტანა</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>კეშის დანაზოგი</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} აქტიურ დღეზე</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>დაკვირვებული შეტანის {0}</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} კეშში ჩაწერა</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>მოიცავს {0} მსჯელობას</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x ტოკენების საბაზო ფასი</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>სრულ ტარიფებთან შედარებით</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>განაწილება</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>გამოყენების განაწილება</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>დღე</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>წილი</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>ფასის გარეშე</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>ხარჯი მიუწვდომელია</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>გამოყენების ისტორიის კითხვა…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>ლოკალური ისტორია ვერ მოიძებნა</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>პროვაიდერის ლოკალური ისტორია ვერ მოიძებნა</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>ამ პერიოდში ჩაწერილი აქტივობა არ არის.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>დღეს · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>გამოყენების ისტორია</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>გამოყენების ტენდენცია</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>დღიური მონაცემები არ არის</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>მონაცემები არ არის</value></data>
+  <data name="History_Today" xml:space="preserve"><value>დღეს</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>გუშინ</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>ბოლო 30 დღე</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: ლოკალური მონაცემები არ არის</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-დღიანი ტენდენცია. დღიური ტოკენის მონაცემები არ არის.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-დღიანი ტენდენცია. პიკი {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} ტოკენი</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>აგენტების აქტივობა</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>მონიტორინგი</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>ლოკალური აგენტების აქტივობის მონიტორინგი</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>აქტივობის ვიჯეტი</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>აჩვენეთ აგენტების აქტივობა ვიჯეტში</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>ბოლო დროს აგენტების აქტივობა არ ყოფილა</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>აგენტების მონიტორინგი გამორთულია</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>აგენტების აქტივობის სია</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>მცურავი</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>ამოცანათა პანელი</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>გამოყენების ჩვენება მცურავ ფანჯარაში ყოველთვის ზემოთ პანელის ნაცვლად</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>გამოყენების ჩვენება მცურავ ფანჯარად</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>მიმაგრებული — მიჰყვება აპის ეკრანს</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>მიმაგრებულია {0}-ზე</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>მუშაობს</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>ელოდება</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>უმოქმედო</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>დასრულებული</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>ვერ შესრულდა</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>წინა აგენტი</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>შემდეგი აგენტი</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>აქტივობის პროვაიდერი</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>აგენტების აქტივობის გახსნა</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>დავალება დასრულდა</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>დავალება ყურადღებას ითხოვს</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} ქვეაგენტი</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} ({1}-ით)</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>უფასო და ღია კოდი</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>ვარსკვლავი GitHub-ზე სხვა დეველოპერებს ეხმარება TaskbarQuota-ს პოვნაში.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>აღარ მკითხო</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>ვარსკვლავის მიცემა TaskbarQuota-სთვის GitHub-ზე</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>შემახსენე მოგვიანებით</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>შემახსენე ორ კვირაში</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>მოგვიანებით</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>ვარსკვლავით</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>ახალი განახლება ხელმისაწვდომია!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>ახალი განახლება ხელმისაწვდომია! v{0} მზადაა.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>ახალი განახლება Microsoft Store-ში (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>ახალი განახლება (v{0}) — იხილეთ GitHub-ზე.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>განახლების ჩამოტვირთვა</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>განახლების ჩამოტვირთვა…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0}-ის ჩამოტვირთვა…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>განახლების დაყენება</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>ახალი განახლება ხელმისაწვდომია! დაყენება ახლავე.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>ახალი განახლება ხელმისაწვდომია! v{0}-ის დაყენება.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>ჩამოტვირთვა ვერ მოხერხდა — დააწკაპუნეთ ხელახლა საცდელად (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store-ის გახსნა</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>ვერსიის ნახვა</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>განახლებების შემოწმება</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>განახლებების შემოწმება…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>შეამოწმეთ GitHub განახლებებზე, როცა მზად იქნებით.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>გაქვთ უახლესი ვერსია v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>განახლებების შემოწმება ვერ მოხერხდა. სცადეთ ხელახლა.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>ჩამოტვირთულია {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>ლიმიტი მიღწეულია</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>ტემპშია</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% მარაგი</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% მარაგი</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% მარაგი</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>ამ ტემპით ამოიწურება {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>ამ ტემპით განულებამდე ამოიწურება</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>ლიმიტი {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% დარჩება განულებისას</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% თანაბარ ტემპზე დაბალია</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% თანაბარ ტემპზე მაღალია</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% გამოყენებული განულებამდე ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>მიმდინარე ტემპით ამოიწურება {0}, {1} (~{2}% განულებამდე). მხოლოდ პროგნოზია.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>მიმდინარე ტემპით განულებამდე ამოიწურება (~{0}% განულებამდე). მხოლოდ პროგნოზია.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>მალე</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}დ {1}სთ-ში</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}სთ {1}წთ-ში</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}წთ-ში</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>დღეს {0}-ზე</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>ხვალ {0}-ზე</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1}-ზე</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>ეკრანი {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (ძირითადი)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>ყველა ეკრანი</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>ეს ეკრანი</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>მიმდინარე პანელი</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>მიმაგრებულ პროვაიდერებს მეტი ადგილი სჭირდება პანელზე {0}-ის ({1}) საჩვენებლად. {2}. გამორთეთ რიგები ან მოხსენით მიმაგრება.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 რიგი</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} რიგი</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>უცნობი სიგანე</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>საჭიროა {0}px, ხელმისაწვდომია {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} მიმაგრებული ფილა, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>საჭიროა შესვლა — გახსენით აპი დასაკავშირებლად.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>შესვლა</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>სავალდებულო</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>საჭიროა</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookie</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>ბოლო განახლება {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>დღეს: ~${0}{1} შეფ. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>დღეს: {0} · ხარჯი მიუწვდომელია</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>უძველესი ახლა იწურება</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>უძველესი იწურება {0}-ში</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>განულების კრედიტები: {0} ხელმისაწვდომი</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>განულების კრედიტების განახლება ვერ მოხერხდა. ბოლოს დადასტურდა {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>განულება {0}: გაიცა {1}, იწურება {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} მეტი განულების კრედიტი</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0}-ის {1} კვოტა {2}%-ზეა</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>გადაჭარბებულია {0} ზღვარი ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> განულდება {0}-ში.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>გაფრთხილება</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>კრიტიკული</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0}-ის {1} კვოტა {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>განახლდა</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>შეივსო</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>გაიზარდა</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>ხელმისაწვდომი კვოტა ახლა 100%-ია.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>ხელმისაწვდომი კვოტა გაიზარდა {0}%-დან {1}%-მდე.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0}-ის კვოტები შეივსო</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% ხელმისაწვდომი.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>და კიდევ {0} პერიოდი.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0}-ის განულების კრედიტი მალე იწურება</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>უძველესი კრედიტი იწურება {0}-ში ({1}). გამოიყენეთ ვადის გასვლამდე.</value></data>
+</root>

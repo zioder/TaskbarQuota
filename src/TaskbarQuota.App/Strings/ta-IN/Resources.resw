@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>செலவு</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>வழங்குநர்கள்</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>அமைப்புகள்</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>புதுப்பி</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>ரத்துசெய்</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>இணை</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>தெரியாதது</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>கிடைக்கவில்லை</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>ஏற்றுகிறது…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>புதுப்பிக்கிறது…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>இப்போது</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>இப்போதுதான்</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>படம் கிளிப்போர்டில் நகலெடுக்கப்பட்டது</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>படத்தை நகலெடுக்க முடியவில்லை</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>பதிப்பு {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota திற</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>முகவர் செயல்பாட்டைத் திற</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>பயன்பாட்டு விட்ஜெட்டை நகர்த்து</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>விட்ஜெட் நிலைகளை மீட்டமை</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>மிதக்கும் விட்ஜெட் வழியாக கிளிக் (பயன்படுத்த Ctrl பிடிக்கவும்)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>GitHub-இல் நட்சத்திரம் இடு</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>வெளியேறு</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>அமைப்புகள்</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>இந்த வழங்குநரைப் பின் செய்ய முடியவில்லை</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>தோற்றம்</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>மொழி</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>TaskbarQuota காட்சி மொழியைத் தேர்வுசெய்க. இயல்பாக Windows மொழியைப் பின்பற்றும்.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>கணினி இயல்புநிலை ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>தீம்</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>TaskbarQuota தோற்றத்தைத் தேர்வுசெய்க.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>கணினி அமைப்பைப் பயன்படுத்து</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>ஒளி</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>இருள்</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>விட்ஜெட் அமைப்பு</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>சிறிய அமைப்பைத் தேர்வுசெய்க (பட்டைகள், சதவீதங்கள் அல்லது இரண்டும்).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>பட்டைகள் மட்டும்</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>சதவீதங்கள் மட்டும்</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>பட்டைகள் மற்றும் சதவீதங்கள்</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>விட்ஜெட் அடர்த்தி</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>பணிப்பட்டியின் ஒவ்வொரு கட்டமும் எவ்வளவு சிறியதாக இருக்க வேண்டும் என்பதைத் தேர்வுசெய்க (இயல்பான, சிறிய அல்லது மிகச் சிறிய).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>இயல்பான</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>சிறிய</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>மிகச் சிறிய</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>சதவீதக் காட்சி</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>சதவீதங்கள் பயன்படுத்தப்பட்ட அல்லது மீதமுள்ள ஒதுக்கீட்டைக் காட்டுமா என்பதைத் தேர்வுசெய்க.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>பயன்படுத்தப்பட்டது</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>மீதமுள்ளது</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>பட்டை நிறங்கள்</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>தற்போதைய ஒதுக்கீடு அல்லது மீட்டமைப்பு கணிப்பு அடிப்படையில் பட்டைகளுக்கு நிறமிடு. விவரங்கள் குறிப்பில் இருக்கும்.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>ஒதுக்கீடு நிலை</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>பயன்பாட்டு கணிப்பு</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>AI செயலி செயலில் இல்லாதபோது விட்ஜெட்டை மறை</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>உலாவி அல்லது பிற செயலிக்கு மாறும்போது செயலில் உள்ள கட்டத்தை மறைத்து, திரும்பும்போது காட்டும். பின் செய்யப்பட்டவை எப்போதும் தெரியும்.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>நிற வழங்குநர் ஐகான்கள்</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>ஒரே மாதிரியான சின்னங்களை வேறுபடுத்த ஒவ்வொரு ஐகானுக்கும் நிறமிடும். முகவர் செயல்பாடு நிலைப் புள்ளியாகத் தெரியும். தீம் நிறத்திற்கு அணைக்கவும்.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>வழங்குநர் ஐகான் நிறங்கள்</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>ஒவ்வொரு வழங்குநருக்கும் விட்ஜெட் ஐகான் நிறத்தைத் தேர்வுசெய்க.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>இயல்புநிலைக்கு மீட்டமை</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>{0} ஐகான் நிறத்தை மீட்டமை</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} ஐகான் நிறம்</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>பயன்பாட்டை எங்கே காட்டுவது</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>பணிப்பட்டி விட்ஜெட்டை அறிவிப்புப் பகுதியின் அருகே வைக்கும். மிதக்கும் முறை எப்போதும் மேலே இருக்கும் Acrylic சாளரத்தைப் பயன்படுத்தும். சக்கரம் வலிமையை மாற்றும்; வலது கிளிக் பணிப்பட்டிக்குத் திரும்பும்.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>பணிப்பட்டியில்</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>எப்போதும் மேலே மிதக்கும் சாளரம்</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>பணிப்பட்டி திரைகள்</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>அனைத்து பணிப்பட்டிகளிலும் ஒரே பயன்பாட்டைக் காட்டுக, ஒரு திரையைத் தேர்வுசெய்க அல்லது திரைக்கு ஒரு செயலில் உள்ள வழங்குநர். 2+ திரைகளில் ஏற்பு முறை திரையில் பின் செய்ய உதவும்.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>அனைத்து திரைகள்</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>ஏற்பு (ஒவ்வொரு முகவரையும் பின்தொடர்)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>மிதக்கும் Acrylic வலிமை</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic நிறமியின் ஒளிப்புகாமை (குறைந்த மதிப்புகள் அதிக மங்கலான பின்னணியைக் காட்டும்).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>மிதக்கும் சாளர ஒளிப்புகாமை</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>கீழே உள்ள செயலியைக் காண முழு மிதக்கும் சாளரத்தையும் மங்கலாக்கும். Ctrl + ஸ்க்ரோல் கூட வேலை செய்யும்.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>மிதக்கும் சாளரம் வழியாக கிளிக்</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>கிளிக்குகளை கீழே உள்ள செயலிக்கு அனுப்பும். கிளிக், இழுக்க அல்லது ஸ்க்ரோல் செய்ய Ctrl பிடிக்கவும். தட்டு மெனுவிலும் உள்ளது.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>பணிப்பட்டி காட்சி வரிசை</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>இடமிருந்து வலமாக வரிசைப்படுத்த வழங்குநர்களை இழுக்கவும். விட்ஜெட்டிற்கு இயக்கப்பட்டவை மட்டுமே இங்கே தெரியும். உடனே பொருந்தும்.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>இங்கே சேர்க்க கீழே உள்ள வழங்குநரின் விட்ஜெட் சுவிட்சை இயக்கவும்.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>மேலே நகர்த்து</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>தேர்ந்தெடுத்த வழங்குநரை முன்னே நகர்த்து</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>கீழே நகர்த்து</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>தேர்ந்தெடுத்த வழங்குநரை பின்னே நகர்த்து</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>வழங்குநர்கள்</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>கிடைக்காத வழங்குநர்களை மறை</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>நிறுவப்படாத அல்லது உள்நுழையாத வழங்குநர்களைத் தானாக மறைக்கும். எப்போது வேண்டுமானாலும் மீண்டும் சேர்க்கலாம்.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>டாஷ்போர்டு மற்றும் விட்ஜெட்டில் எந்த வழங்குநர்கள் தோன்ற வேண்டும் என்பதைத் தேர்வுசெய்க.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>டாஷ்போர்டு</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>விட்ஜெட்</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>பின்</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>அமைக்கப்பட்டது</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>செயலிக்காகக் காத்திருக்கிறது</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>அமைக்கப்படவில்லை</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>பின் செய்யப்படவில்லை</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>பின் செய்யப்பட்டது</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>பின் — செயலியைப் பின்தொடர்</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>பின் — அனைத்து திரைகள்</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>பின் — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>பின் — முந்தைய திரை (கிடைக்கவில்லை)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>நடத்தை</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>தொடக்கத்தில் திற</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Windows உடன் TaskbarQuota-ஐத் தொடங்கி பயன்பாட்டு விட்ஜெட்டை மட்டும் காட்டு.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows இந்த தொடக்க செயலியை முடக்கியுள்ளது. Windows அமைப்புகள் &gt; செயலிகள் &gt; தொடக்கம் என்பதில் மீண்டும் இயக்கவும்.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>TaskbarQuota-இன் பழைய நிறுவலும் Windows உடன் தொடங்குகிறது. இரண்டு விட்ஜெட்களைத் தவிர்க்க அதை முடக்கவும் அல்லது நீக்கவும்.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>அறிவிப்புகள்</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>ஒதுக்கீடு எச்சரிக்கைகள்</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>பயன்பாடு உங்கள் வரம்புகளைத் தாண்டும்போது Windows அறிவிப்பைக் காட்டு.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>ஒதுக்கீடு புதுப்பிப்பு</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>கிடைக்கும் ஒதுக்கீடு கணிசமாக அதிகரிக்கும்போது அல்லது காலம் புதுப்பிக்கப்படும்போது அறிவி.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>கடந்த அமர்விலிருந்து மாற்றங்கள்</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>கடைசி வாசிப்பிலிருந்து ஒதுக்கீடு அதிகரித்திருந்தால் தொடக்கத்தில் அறிவி. புதுப்பிப்பு அறிவிப்புகள் தேவை.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>ஒலியடக்கப்பட்ட வழங்குநர்கள்</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>தேர்ந்தெடுக்கப்பட்ட வழங்குநர்களுக்கு வரம்பு அல்லது புதுப்பிப்பு அறிவிப்புகளைக் காட்டாதே.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>{0} அறிவிப்புகளை ஒலியடக்கு</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>எச்சரிக்கை வரம்பு</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>பயன்பாட்டு காலம் இந்த சதவீதத்தை எட்டும்போது அறிவி.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>முக்கியமான வரம்பு</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>இந்த உயர்ந்த சதவீதத்தை எட்டும்போது மீண்டும் அறிவி.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>அறிவிப்பு இடைவெளி</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>அதே எச்சரிக்கையை மீண்டும் காட்டும் முன் குறைந்தபட்ச நிமிடங்கள்.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>நற்சான்றுகள்</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>அனைத்து வழங்குநர்களும் நற்சான்றுகளைத் தானாகக் கண்டறியும். தோல்வியுற்றால் டாஷ்போர்டு அட்டையில் உள்ள "சரிசெய்" பொத்தானைப் பயன்படுத்தவும்.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>பற்றி</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>AI நிரலாக்கக் கருவிகளின் பயன்பாட்டைக் கண்காணிக்கும் சொந்த WinUI விட்ஜெட்.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>TaskbarQuota பிடித்திருக்கிறதா?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHub-இல் ஒரு நட்சத்திரம் மற்றவர்கள் இதைக் கண்டறிய உதவும்.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>GitHub-இல் நட்சத்திரம் இடு</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>நட்சத்திரம் இடப்படுகிறது…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>நட்சத்திரத்திற்கு நன்றி!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>GitHub-இல் TaskbarQuota-க்கு நட்சத்திரம் இட்டுள்ளீர்கள்.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>GitHub-இல் காண்க</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>AI-ஐ வழக்கம் போல் பயன்படுத்தவும்</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Claude அல்லது உங்கள் நிரலாக்கச் செயலிகளை வழக்கம் போல் திறக்கவும். TaskbarQuota செயலில் உள்ள செயலி, உலாவி தாவல் அல்லது முனையத்தைத் தானாகப் பின்தொடரும்.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>அறிமுகத்தை மூடு</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>அமைப்புகளைத் திற</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>பயன்பாட்டு டாஷ்போர்டு</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>பயன்பாட்டு டாஷ்போர்டைத் திற</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>பயன்பாட்டைப் புதுப்பி</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>விட்ஜெட்டில் காட்டு</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0}-ஐ விட்ஜெட்டில் காட்டு</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0}-ஐ விட்ஜெட்டில் பின் செய்</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>வேறு கருவி செயலில் இருந்தாலும் இந்த வழங்குநரை விட்ஜெட்டில் வைத்திரு</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>இங்கே பின் செய்</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>{0}-இல் பின் செய்யப்பட்டது</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0}-ஐ {1}-இல் பின் செய்</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>வழங்குநர் சுருக்கத்தைப் பகிர்</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>இந்தச் சுருக்கத்தைப் படமாக நகலெடு</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>மேலும் அறிக</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>சரிசெய்</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>நற்சான்றுகளைச் சரிசெய்</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>ஒதுக்கீடு விலை</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>கிரெடிட்கள்</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>மீட்டமைப்பு கிரெடிட்கள்</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>கூடுதல் பயன்பாடு</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>செலவு</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>{0}-இல் புதுப்பிக்கப்பட்டது</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>விட்ஜெட்</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>புறக்கணிக்கப்பட்டது</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>பின் செய்யப்பட்டது</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>பின்</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>சேர்க்கப்படவில்லை</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>{0}-இல் மீட்டமைக்கும்</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>இப்போது மீட்டமைக்கிறது</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>மீட்டமைப்பு: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>அமர்வு</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>வாராந்திரம்</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>மாதாந்திரம்</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>மாதிரி</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>பயன்பாடு</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>இருப்பு</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API பயன்பாடு</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>நிறைவுகள்</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} கிரெடிட்கள்</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} கிரெடிட்கள்</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} மீதம்</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>மீட்டமைப்பு {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 கிடைக்கிறது</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} கிடைக்கின்றன</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (கடைசியாக அறியப்பட்டது)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} மேலும்</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0} வழியாக</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>{0} வழியாக கண்டறியப்பட்டது</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>உலாவி</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>கணினி செயலி</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>முனையம்</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>முதன்மை செயலி</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Claude உடன் உள்நுழைக</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Claude இணைக்கவும் அல்லது Claude Code/Desktop மூலம் உள்நுழையவும். அனுமதிக்க உலாவி திறக்கும்.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>பயன்பாட்டைப் படிக்க கணக்கை இணைக்கவும். அனுமதிக்க உலாவி திறக்கும்.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>உலாவிக்காகக் காத்திருக்கிறது…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>குறியீட்டை ஒட்டு…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>இணைக்கிறது…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude உள்நுழைவை நிறைவுசெய்க</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Claude-இல் அணுகலை அனுமதித்த பிறகு, உலாவியில் காட்டப்படும் அங்கீகாரக் குறியீட்டை ஒட்டவும்.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Claude குறியீடு அல்லது callback URL ஒட்டவும்</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>சேமி மற்றும் புதுப்பி</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API விசை</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>உங்கள் API விசையை ஒட்டவும்…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>குக்கீ தலைப்பு</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>குக்கீ மதிப்பு அல்லது நகலெடுக்கப்பட்ட முழு cURL கட்டளை</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>தானியங்கி கண்டறிதலுக்கு காலியாக விடவும்.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>குக்கீ தலைப்புகள் அமர்வு நற்சான்றுகள். அவற்றை ரகசியமாக வைக்கவும்.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — பயன்பாட்டு விட்ஜெட்டில் பின் செய்யப்பட்டது</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI ஒதுக்கீட்டிற்காகக் காத்திருக்கிறது.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin செயலி திறப்பதற்காகக் காத்திருக்கிறது.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude திறப்பதற்காகக் காத்திருக்கிறது.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build திறப்பதற்காகக் காத்திருக்கிறது.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>செயலி திறப்பதற்காகக் காத்திருக்கிறது.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI நிறுவி grok login இயக்கவும்.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI அல்லது செயலியை நிறுவி உள்நுழையவும்.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI நிறுவி codex login இயக்கவும்.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>உலாவியில் Claude திறக்கவும் அல்லது Claude CLI/Desktop நிறுவி உள்நுழையவும்.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI நிறுவவும் அல்லது அமைப்புகளில் டோக்கன் சேர்க்கவும்.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build நிறுவி உள்நுழையவும்.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai-இல் உள்நுழையவும் அல்லது சரிசெய் வழியாக குக்கீகளை ஒட்டவும்.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go-இல் உள்நுழையவும் அல்லது OPENCODE_API_KEY அமைக்கவும்.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) நிறுவி உள்நுழையவும்.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>இங்கே பயன்பாட்டைப் பார்க்க இந்த வழங்குநரை அமைக்கவும்.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>செலவுச் சுருக்கத்தைப் பகிர்</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>செலவுச் சுருக்கத்தைப் படமாகப் பகிர்</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>சுருக்கம்</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>சுருக்கம் &amp; தினசரி செலவு</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>அனைத்தும்</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>அறிக்கை காலம்</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 நாள்</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 நாட்கள்</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 நாட்கள்</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 நாட்கள்</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>வழங்குநர் சுருக்கம்</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>சுருக்க அளவுகோல்</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>டோக்கன்கள்</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>டோக்கன்கள்</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>அடிப்படை டோக்கன் செலவு</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>செயலாக்கப்பட்ட டோக்கன்கள்</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API மதிப்பீடு</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API கட்டணத்திற்குச் சமமானது; சந்தா கட்டணம் மாறுபடலாம்</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>{0} அமர்வுகளில் உள்ளீடு, கேச் வாசிப்பு மற்றும் வெளியீடு.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>தினசரி செலவு</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>தினசரி செயலாக்கப்பட்ட டோக்கன்கள்</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>வழங்குநர் வாரியான தினசரி பயன்பாடு</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>கேச் உள்ளீடு</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>கேச் இல்லாத உள்ளீடு</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>வெளியீடு</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>கேச் சேமிப்பு</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>செயலில் உள்ள நாளுக்கு {0}</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>மொத்த உள்ளீட்டில் {0}</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} கேச் எழுத்துகள்</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>{0} பகுத்தறிவு உட்பட</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x அடிப்படை டோக்கன் செலவு</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>முழு கட்டணங்களுடன் ஒப்பிடுகையில்</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>பிரிவு</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>பயன்பாட்டு பிரிவு</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>நாள்</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>பங்கு</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>விலை இல்லை</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>செலவு கிடைக்கவில்லை</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>பயன்பாட்டு வரலாற்றைப் படிக்கிறது…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>உள்ளூர் பயன்பாட்டு வரலாறு இல்லை</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>உள்ளூர் வழங்குநர் வரலாறு இல்லை</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>இந்த காலகட்டத்தில் பதிவான செயல்பாடு இல்லை.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>இன்று · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} முதல் {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>பயன்பாட்டு வரலாறு</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>பயன்பாட்டுப் போக்கு</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>தினசரி தரவு இல்லை</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>தரவு இல்லை</value></data>
+  <data name="History_Today" xml:space="preserve"><value>இன்று</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>நேற்று</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>கடந்த 30 நாட்கள்</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: உள்ளூர் தரவு இல்லை</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 நாள் போக்கு. தினசரி டோக்கன் தரவு இல்லை.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 நாள் போக்கு. உச்சம் {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} டோக்கன்கள்</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>முகவர் செயல்பாடு</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>கண்காணிப்பு</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>உள்ளூர் முகவர் செயல்பாட்டைக் கண்காணி</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>செயல்பாட்டு விட்ஜெட்</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>பயன்பாட்டு விட்ஜெட்டில் முகவர் செயல்பாட்டைக் காட்டு</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>சமீபத்திய முகவர் செயல்பாடு இல்லை</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>முகவர் கண்காணிப்பு முடக்கப்பட்டுள்ளது</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>முகவர் செயல்பாட்டுப் பட்டியல்</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>மிதக்கும்</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>பணிப்பட்டி</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>பணிப்பட்டிக்குப் பதிலாக எப்போதும் மேலே இருக்கும் மிதக்கும் சாளரத்தில் காட்டு</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>பயன்பாட்டை மிதக்கும் சாளரமாகக் காட்டு</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>பின் — செயலித் திரையைப் பின்தொடர்கிறது</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>{0}-இல் பின் செய்யப்பட்டது</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>வேலை செய்கிறது</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>காத்திருக்கிறது</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>செயலற்றது</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>முடிந்தது</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>தோல்வியுற்றது</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>முந்தைய முகவர்</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>அடுத்த முகவர்</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>செயல்பாட்டு வழங்குநர்</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>முகவர் செயல்பாட்டைத் திற</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>பணி முடிந்தது</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>பணிக்கு கவனம் தேவை</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} துணை முகவர்கள்</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{1} வழியாக {0}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>இலவசம் &amp; திறந்த மூலம்</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>GitHub-இல் ஒரு நட்சத்திரம் மற்ற உருவாக்குநர்கள் TaskbarQuota-ஐக் கண்டறிய உதவும்.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>மீண்டும் கேட்காதே</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>GitHub-இல் TaskbarQuota-க்கு நட்சத்திரம் இடு</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>பின்னர் நினைவூட்டு</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>இரு வாரங்களில் நினைவூட்டு</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>பின்னர்</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>நட்சத்திரமிடப்பட்டது</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>புதிய புதுப்பிப்பு கிடைக்கிறது!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>புதிய புதுப்பிப்பு கிடைக்கிறது! v{0} தயார்.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Microsoft Store-இல் புதிய புதுப்பிப்பு (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>புதிய புதுப்பிப்பு (v{0}) — GitHub வெளியீட்டைப் பார்க்கவும்.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>புதுப்பிப்பைப் பதிவிறக்கு</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>புதுப்பிப்பு பதிவிறக்கப்படுகிறது…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} பதிவிறக்கப்படுகிறது…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>புதுப்பிப்பை நிறுவு</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>புதிய புதுப்பிப்பு கிடைக்கிறது! இப்போது நிறுவு.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>புதிய புதுப்பிப்பு கிடைக்கிறது! v{0} நிறுவு.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>பதிவிறக்கம் தோல்வி — மீண்டும் முயற்சிக்க கிளிக் செய்க (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store திற</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>வெளியீட்டைக் காண்க</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>புதுப்பிப்புகளைச் சரிபார்</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>புதுப்பிப்புகள் சரிபார்க்கப்படுகின்றன…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>தயாராகும்போது GitHub-இல் புதுப்பிப்புகளைச் சரிபார்க்கவும்.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>நீங்கள் சமீபத்திய v{0} பதிப்பில் உள்ளீர்கள்.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} பதிவிறக்கப்பட்டது</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>வரம்பு எட்டப்பட்டது</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>சரியான வேகத்தில்</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% உபரி</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% உபரி</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% உபரி</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>இந்த வேகத்தில் தீரும்: {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>இந்த வேகத்தில் மீட்டமைப்புக்கு முன் தீரும்</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>வரம்பு {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>மீட்டமைப்பில் ~{0}% மீதமிருக்கும்</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · சீரான வேகத்தை விட {0}% குறைவு</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · சீரான வேகத்தை விட {0}% அதிகம்</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>மீட்டமைப்பில் ~{0}% பயன்படுத்தப்படும் ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>தற்போதைய வேகத்தில் {0}, {1} தீரும் (மீட்டமைப்பில் ~{2}%). கணிப்பு மட்டுமே.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>தற்போதைய வேகத்தில் மீட்டமைப்புக்கு முன் தீரும் (மீட்டமைப்பில் ~{0}%). கணிப்பு மட்டுமே.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>விரைவில்</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}நா {1}மணி</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}மணி {1}நிமி</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}நிமி</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>இன்று {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>நாளை {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>திரை {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (முதன்மை)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>அனைத்து திரைகள்</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>இந்தத் திரை</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>தற்போதைய பணிப்பட்டி</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>பின் செய்யப்பட்ட வழங்குநர்களுக்கு {0} ({1}) காட்ட பணிப்பட்டியில் கூடுதல் இடம் தேவை. {2}. சில வரிசைகளை அணைக்கவும் அல்லது ஒரு வழங்குநரை அன்பின் செய்யவும்.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 வரிசை</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} வரிசைகள்</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>அகலம் தெரியவில்லை</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px தேவை, உள்ளது {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} பின் செய்யப்பட்ட கட்டங்கள், {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>உள்நுழைவு தேவை — இணைக்க செயலியைத் திறக்கவும்.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>உள்நுழை</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>அவசியம்</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>தேவை</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>குக்கீகள்</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>கடைசியாகப் புதுப்பித்தது {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>இன்று: ~${0}{1} மதி. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>இன்று: {0} · செலவு கிடைக்கவில்லை</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>பழமையானது இப்போது முடிகிறது</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>பழமையானது {0}-இல் முடியும்</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>மீட்டமைப்பு கிரெடிட்கள்: {0} கிடைக்கின்றன</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>மீட்டமைப்பு கிரெடிட்களைப் புதுப்பிக்க முடியவில்லை. கடைசி உறுதி {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>மீட்டமைப்பு {0}: வழங்கியது {1}, முடிவு {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} மேலும் மீட்டமைப்பு கிரெடிட்கள்</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} ஒதுக்கீடு {2}% எட்டியது</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} வரம்பு தாண்டப்பட்டது ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0}-இல் மீட்டமைக்கும்.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>எச்சரிக்கை</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>முக்கியமானது</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} ஒதுக்கீடு {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>புதுப்பிக்கப்பட்டது</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>நிரப்பப்பட்டது</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>அதிகரித்தது</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>கிடைக்கும் ஒதுக்கீடு இப்போது 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>கிடைக்கும் ஒதுக்கீடு {0}% இலிருந்து {1}% ஆக அதிகரித்தது.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} ஒதுக்கீடுகள் நிரப்பப்பட்டன</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% கிடைக்கிறது.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>மேலும் {0} காலங்கள்.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} மீட்டமைப்பு கிரெடிட் விரைவில் முடிகிறது</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>பழமையான கிரெடிட் {0}-இல் முடிகிறது ({1}). காலாவதியாகும் முன் பயன்படுத்தவும்.</value></data>
+</root>

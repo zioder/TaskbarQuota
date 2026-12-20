@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Kulu</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Pakkujad</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Seaded</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Värskenda</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Tühista</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Ühenda</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Teadmata</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Pole saadaval</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Laadimine…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Värskendamine…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>praegu</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>just praegu</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Pilt kopeeriti lõikelauale</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Pildi kopeerimine ebaõnnestus</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versioon {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Ava TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Ava agentide tegevus</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Teisalda kasutusvidin</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Lähtesta vidinate asukohad</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Läbiklikitav hõljuv vidin (hoia Ctrl suhtlemiseks)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Lisa täht GitHubis</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Välju</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Seaded</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Seda pakkujat ei saa kinnitada</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Välimus</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Keel</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Vali TaskbarQuota kuvakeel. Vaikimisi järgib Windowsi keelt.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Süsteemi vaikekeel ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Teema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Vali TaskbarQuota välimus.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Kasuta süsteemi sätet</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Hele</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tume</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Vidina paigutus</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Vali kompaktne paigutus (ribad, protsendid või mõlemad).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Ainult ribad</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Ainult protsendid</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Ribad ja protsendid</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Vidina tihedus</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Vali tegumiriba iga paani kompaktsus (Tavaline, Kompaktne või Ülikompaktne).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Tavaline</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompaktne</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ülikompaktne</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Protsendi kuvamine</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Vali, kas protsendid näitavad kasutatud või allesjäänud kvooti.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Kasutatud</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Alles</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Kasutusribade värvid</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Värvi ribad praeguse kvooditaseme või lähtestamiseni tehtud prognoosi järgi. Üksikasjad jäävad kohtspikrisse.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kvooditase</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Kasutusprognoos</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Peida vidin, kui ükski AI-rakendus pole aktiivne</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Peidab aktiivse pakkuja, kui lülitad brauserile või muule rakendusele, ja toob tagasi naastes. Kinnitatud pakkujad jäävad alati nähtavale.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Värvilised pakkujaikoonid</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Värvib iga ikooni sarnaste logode eristamiseks. Agendi tegevus kuvatakse olekutäpina. Lülita välja teemavärvi jaoks.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Pakkujaikoonide värvid</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Vali vidina ikooni värv iga pakkuja jaoks.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Taasta vaikeväärtus</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Lähtesta {0} ikooni värv</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} ikooni värv</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Kus kasutust kuvada</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Tegumiriba asetab vidina süsteemisalve kõrvale. Hõljuv kasutab alati peal olevat Acrylic-akent. Kerimisratas muudab tugevust; paremklõps naaseb tegumiribale.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Tegumiribal</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Alati peal hõljuv aken</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Tegumiriba ekraanid</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Kuva sama kasutust igal tegumiribal, vali üks ekraan või üks aktiivne pakkuja ekraani kohta. Mitmel ekraanil võimaldab Kohanduv režiim kinnitamist kindlale ekraanile.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Kõik ekraanid</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Kohanduv (jälgi iga agenti)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Hõljuva Acrylicu tugevus</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic-tooni läbipaistmatus (madalamad väärtused näitavad rohkem hägust tausta).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Hõljuva akna läbipaistmatus</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Hajutab kogu hõljuvat akent (tekst, ikoonid ja ribad), et all olev rakendus oleks nähtav. Töötab ka Ctrl + kerimine.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Hõljuva akna läbiklikkimine</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Laseb klõpsudel minna all olevasse rakendusse. Hoia Ctrl klõpsamiseks, lohistamiseks või kerimiseks. Saadaval ka salvemenüüs.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Tegumiriba järjekord</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Lohista pakkujaid vasakult paremale järjestamiseks. Siin kuvatakse ainult vidina jaoks lubatud pakkujad. Rakendub kohe.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Lülita allpool pakkuja Vidina lüliti sisse, et see siia lisada.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Liiguta üles</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Liiguta valitud pakkuja ettepoole</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Liiguta alla</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Liiguta valitud pakkuja tahapoole</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Pakkujad</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Peida kättesaamatud pakkujad</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Peidab automaatselt installimata või sisselogimata pakkujad. Saad nad igal ajal tagasi lisada.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Vali, millised pakkujad kuvatakse juhtpaneelil ja kasutusvidinas.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Juhtpaneel</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Vidin</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Kinnita</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Seadistatud</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Ootab rakendust</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Seadistamata</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Kinnitamata</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Kinnitatud</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Kinnitatud — järgi rakendust</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Kinnitatud — kõik ekraanid</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Kinnitatud — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Kinnitatud — eelmine ekraan (pole saadaval)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Käitumine</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Käivita süsteemiga</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Käivita TaskbarQuota koos Windowsiga ja kuva ainult kasutusvidinat.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows keelas selle käivitusrakenduse. Luba TaskbarQuota uuesti menüüs Windowsi sätted &gt; Rakendused &gt; Käivitamine.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Vanem TaskbarQuota installatsioon käivitub samuti Windowsiga. Keela või eemalda see, et vältida topeltvidinat.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Teavitused</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kvoodihoiatused</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Kuva Windowsi teavitus, kui kasutus ületab määratud lävendid.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Kvoodi täienemine</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Teavita, kui saadaolev kvoot märgatavalt suureneb või periood uueneb.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Muutused alates eelmisest seansist</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Teavita käivitamisel, kui kvoot suurenes alates viimasest lugemisest. Nõuab täienemise teavitusi.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Vaigistatud pakkujad</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Ära kuva lävendi- ega täienemisteavitusi valitud pakkujatele.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Vaigista teavitused pakkujale {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Hoiatuslävend</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Teavita, kui kasutusperiood jõuab selle protsendini.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kriitiline lävend</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Teavita uuesti selle kõrgema protsendi saavutamisel.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Teavituste intervall</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Minimaalne minutite arv enne sama hoiatuse kordamist.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Mandaadid</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Kõik pakkujad tuvastavad mandaadid automaatselt. Ebaõnnestumisel kasuta juhtpaneeli kaardil nuppu „Paranda“.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Teave</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Kohalik WinUI vidin AI kodeerimistööriistade kasutuse jälgimiseks.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Meeldib TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Täht GitHubis aitab teistel selle leida.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Lisa täht GitHubis</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Tähe lisamine…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Aitäh tähe eest!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Oled TaskbarQuotale GitHubis tähe lisanud.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Vaata GitHubis</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Kasuta AI-d tavapäraselt</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Ava Claude või oma kodeerimisrakendused nagu ikka. TaskbarQuota jälgib automaatselt aktiivset rakendust, brauseri vahekaarti või terminali.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Sulge sissejuhatus</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Ava seaded</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Kasutuse juhtpaneel</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Ava kasutuse juhtpaneel</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Värskenda kasutust</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Kuva kasutusvidinas</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Kuva {0} kasutusvidinas</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Kinnita {0} kasutusvidinasse</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Hoia seda pakkujat vidinas ka siis, kui teine tööriist on aktiivne</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Kinnita siia</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Kinnitatud ekraanile {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Kinnita {0} ekraanile {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Jaga pakkuja kokkuvõtet</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Kopeeri see kokkuvõte pildina</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Lisateave</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Paranda</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Paranda mandaadid</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kvoodi hinnakiri</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Krediidid</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Lähtestamiskrediidid</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Lisakasutus</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Kulutus</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Uuendatud {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Vidin</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Eiratud</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Kinnitatud</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Kinnita</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Ei kuulu paketti</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>lähtestub {0} pärast</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>lähtestub praegu</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Lähtestamine: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Seanss</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Nädalane</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Kuine</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Mudel</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Kasutus</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API kasutus</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Täiendused</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} krediiti</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} krediiti</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} alles</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Lähtestamine {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 saadaval</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} saadaval</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (viimane teadaolev)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} veel</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0} kaudu</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Tuvastatud: {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>brauser</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>töölauarakendus</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>hostrakendus</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Logi sisse Claude'iga</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Ühenda Claude või logi sisse Claude Code/Desktopi kaudu. Juurdepääsu kinnitamiseks avaneb brauser.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Ühenda oma konto kasutuse lugemiseks. Juurdepääsu kinnitamiseks avaneb brauser.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Ootab brauserit…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Kleebi kood…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Ühendamine…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Lõpeta Claude'i sisselogimine</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Pärast juurdepääsu kinnitamist Claude'is kleebi brauseris kuvatud autoriseerimiskood.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Kleebi Claude'i kood või tagasihelistamise URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Salvesta ja värskenda</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API võti</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Kleebi oma API võti…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Küpsise päis</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Küpsise väärtus või kogu kopeeritud cURL-käsk</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Jäta tühjaks automaatseks tuvastamiseks.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Küpsise päised on seansimandaadid. Hoia need privaatsena.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — kinnitatud kasutusvidinasse</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Ootab Antigravity CLI kvooti.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Ootab Devini rakenduse avamist.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Ootab Claude'i avamist.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Ootab Grok Buildi avamist.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Ootab rakenduse avamist.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Paigalda Grok CLI ja käivita grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Paigalda Devin CLI või rakendus ja logi sisse.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Paigalda Codex CLI ja käivita codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Ava Claude brauseris või paigalda Claude CLI/Desktop ja logi sisse.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Paigalda GitHub CLI või lisa luba Seadetes.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Paigalda Grok Build ja logi sisse.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Logi sisse lehel opencode.ai või kleebi küpsised nupu Paranda kaudu.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Logi sisse OpenCode Go'sse või määra OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Paigalda Cline CLI (npm i -g cline) ja logi sisse.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Seadista see pakkuja, et näha kasutust siin.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Jaga kulude kokkuvõtet</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Jaga kulude kokkuvõtet pildina</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Kokkuvõte</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Kokkuvõte ja päevane kulu</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Kõik</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Aruandeperiood</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 päev</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 päeva</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 päeva</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 päeva</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Pakkujate kokkuvõte</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Kokkuvõtte mõõdik</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokenid</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokenit</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Tokenite toorkulu</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Töödeldud tokenid</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API hinnang</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Hinnang API tariifide järgi; tellimusarve võib erineda</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Sisend, vahemälulugemised ja väljund {0} seansi jooksul.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Päevane kulu</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Päevas töödeldud tokenid</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Päevane kasutus pakkuja järgi</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Vahemälu sisend</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Vahemäluta sisend</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Väljund</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Vahemälu sääst</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} aktiivse päeva kohta</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} vaadeldud sisendist</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} vahemälu kirjutust</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>sh {0} arutlemist</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}× tokenite toorkulust</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>võrreldes täishinnaga</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Jaotus</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Kasutuse jaotus</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Päev</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Osakaal</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Hinnata</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>kulu pole saadaval</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Kasutusajaloo lugemine…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Kohalikku kasutusajalugu ei leitud</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Kohalikku pakkuja ajalugu ei leitud</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Selles perioodis ei ole salvestatud tegevust.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Täna · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Kasutusajalugu</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Kasutustrend</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Päevased andmed puuduvad</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Andmed puuduvad</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Täna</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Eile</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Viimased 30 päeva</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: kohalikud andmed puuduvad</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 päeva trend. Päevased tokeniandmed puuduvad.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 päeva trend. Tipp {0} kuupäeval {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokenit</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Agentide tegevus</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Jälgimine</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Jälgi kohalikku agentide tegevust</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Tegevusvidin</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Kuva agentide tegevus kasutusvidinas</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Hiljutine agentide tegevus puudub</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Agentide jälgimine on välja lülitatud</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Agentide tegevuse loend</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Hõljuv</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Tegumiriba</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Kuva kasutust tegumiriba asemel alati peal olevas hõljuvas aknas</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Kuva kasutus hõljuva aknana</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>kinnitatud — järgib rakenduse ekraani</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>kinnitatud ekraanile {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Töötab</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Ootab</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Jõude</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Valmis</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Ebaõnnestus</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Eelmine agent</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Järgmine agent</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Tegevuse pakkuja</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Ava agentide tegevus</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Ülesanne lõpetatud</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Ülesanne vajab tähelepanu</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} alamagenti</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} ({1} kaudu)</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Tasuta ja avatud lähtekoodiga</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Täht GitHubis aitab teistel arendajatel TaskbarQuota leida.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Ära küsi uuesti</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Lisa TaskbarQuotale täht GitHubis</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Meenuta hiljem</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Meenuta kahe nädala pärast</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Hiljem</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Tärniga</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Uus värskendus saadaval!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Uus värskendus saadaval! v{0} on valmis.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Uus värskendus Microsoft Store'is (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Uus värskendus (v{0}) — vaata GitHubi väljalaset.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Laadi värskendus alla</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Värskenduse allalaadimine…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Allalaadimine v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Paigalda värskendus</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Uus värskendus saadaval! Paigalda kohe.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Uus värskendus saadaval! Paigalda v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Allalaadimine ebaõnnestus — klõpsa uuesti proovimiseks (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Ava Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Vaata väljalaset</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Otsi värskendusi</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Värskenduste otsimine…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Kontrolli GitHubist värskendusi, kui oled valmis.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Sul on uusim versioon v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Värskenduste kontroll ebaõnnestus. Proovi uuesti.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>Alla laaditud {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Piir saavutatud</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Graafikus</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% varu</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% varu</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% varu</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Selle tempoga saab otsa {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Selle tempoga saab otsa enne lähtestamist</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Piir {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% jääb lähtestamisel alles</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% alla ühtlase tempo</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% üle ühtlase tempo</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% kulub lähtestamiseks ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Praeguse tempoga saab otsa {0}, {1} (~{2}% lähtestamiseks). Ainult prognoos.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Praeguse tempoga saab otsa enne lähtestamist (~{0}% lähtestamiseks). Ainult prognoos.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>peagi</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}p {1}t pärast</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}t {1}m pärast</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}m pärast</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>täna kell {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>homme kell {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} kell {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Ekraan {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (peamine)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>kõik ekraanid</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>see ekraan</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>praegune tegumiriba</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Kinnitatud pakkujad vajavad tegumiribal rohkem ruumi, et kuvada {0} ({1}). {2}. Lülita osa ridu välja või vabasta pakkuja.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 rida</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} rida</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>laius teadmata</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>vaja {0}px, vaba {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} kinnitatud paani, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Vajalik sisselogimine — ava rakendus ühendamiseks.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Sisselogimine</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>nõutav</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>vajalik</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Küpsised</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Viimati uuendatud {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Täna: ~${0}{1} hinn. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Täna: {0} · kulu pole saadaval</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>vanim aegub praegu</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>vanim aegub {0} pärast</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Lähtestamiskrediidid: {0} saadaval</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Lähtestamiskrediite ei õnnestunud värskendada. Viimati kinnitatud {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Lähtestamine {0}: antud {1}, aegub {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} lähtestamiskrediiti veel</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvoot on {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Lävend {0} ületatud ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Lähtestub {0} pärast.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>HOIATUS</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRIITILINE</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} kvoot {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>uuenes</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>täienes</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>suurenes</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Saadaolev kvoot on nüüd 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Saadaolev kvoot kasvas tasemelt {0}% tasemele {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} kvoodid täienesid</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% saadaval.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Ja veel {0} perioodi.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} lähtestamiskrediit aegub peagi</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Vanim lähtestamiskrediit aegub {0} pärast ({1}). Kasuta see enne aegumist.</value></data>
+</root>

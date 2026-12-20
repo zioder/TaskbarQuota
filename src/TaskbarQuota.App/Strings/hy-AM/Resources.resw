@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Ծախս</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Մատակարարներ</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Կարգավորումներ</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Թարմացնել</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Չեղարկել</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Միանալ</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Անհայտ</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Անհասանելի</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Բեռնվում է…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Թարմացվում է…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>հիմա</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>հենց նոր</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Պատկերը պատճենվեց փոխանակման բուֆերում</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Չհաջողվեց պատճենել պատկերը</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Տարբերակ {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Բացել TaskbarQuota-ն</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Բացել գործակալների ակտիվությունը</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Տեղափոխել վիջեթը</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Վերակայել վիջեթների դիրքերը</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Անցանց սեղմում լողացող վիջեթով (պահեք Ctrl)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Աստղ տալ GitHub-ում</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Ելք</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Կարգավորումներ</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Այս մատակարարին հնարավոր չէ ամրացնել</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Արտաքին տեսք</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Լեզու</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Ընտրեք TaskbarQuota-ի ցուցադրման լեզուն։ Լռելյայն հետևում է Windows-ի լեզվին։</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Համակարգի լռելյայն ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Թեմա</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Ընտրեք TaskbarQuota-ի տեսքը։</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Օգտագործել համակարգի կարգավորումը</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Բաց</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Մուգ</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Վիջեթի դասավորություն</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Ընտրեք կոմպակտ դասավորությունը (գծեր, տոկոսներ կամ երկուսն էլ)։</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Միայն գծեր</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Միայն տոկոսներ</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Գծեր և տոկոսներ</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Վիջեթի խտություն</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Ընտրեք խնդիրների գոտու սալիկների խտությունը (Սովորական, Կոմպակտ կամ Գերկոմպակտ)։</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Սովորական</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Կոմպակտ</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Գերկոմպակտ</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Տոկոսների ցուցադրում</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Ընտրեք՝ տոկոսները ցույց տան սպառված թե մնացած քվոտան։</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Սպառված</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Մնացած</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Գծերի գույներ</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Գունավորել գծերը ընթացիկ քվոտայի կամ վերակայման կանխատեսման համաձայն։ Մանրամասները մնում են հուշումներում։</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Քվոտայի մակարդակ</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Օգտագործման կանխատեսում</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Թաքցնել վիջեթը, երբ AI հավելվածը ակտիվ չէ</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Թաքցնում է ակտիվ սալիկը բրաուզեր կամ այլ հավելված անցնելիս և վերադարձնում վերադառնալիս։ Ամրացվածները միշտ տեսանելի են։</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Մատակարարների գունավոր պատկերակներ</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Գունավորում է պատկերակները նման լոգոները տարբերելու համար։ Ակտիվությունը ցույց է տալիս որպես կարգավիճակի կետ։ Անջատեք՝ թեմայի գույնի համար։</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Պատկերակների գույներ</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Ընտրեք վիջեթի պատկերակի գույնը յուրաքանչյուր մատակարարի համար։</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Վերականգնել լռելյայնը</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Վերակայել {0}-ի պատկերակի գույնը</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0}-ի պատկերակի գույն</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Որտեղ ցուցադրել օգտագործումը</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Խնդիրների գոտին տեղադրում է վիջեթը ծանուցումների մոտ։ Լողացողը օգտագործում է միշտ վերևում գտնվող Acrylic պատուհան։ Անիվը փոխում է ուժգնությունը, աջ սեղմումը վերադարձնում է գոտի։</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Խնդիրների գոտում</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Միշտ վերևում լողացող պատուհան</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Խնդիրների գոտու էկրաններ</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Ցուցադրեք նույն օգտագործումը բոլոր գոտիներում, ընտրեք մեկ էկրան կամ մեկ ակտիվ մատակարար յուրաքանչյուր էկրանին։ 2+ էկրանով Ադապտիվ ռեժիմը թույլ է տալիս ամրացնել էկրանին։</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Բոլոր էկրանները</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Ադապտիվ (հետևել յուրաքանչյուր գործակալին)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Լողացող Acrylic-ի ուժգնություն</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic երանգի անթափանցիկություն (ցածր արժեքները ցույց են տալիս ավելի շատ աղոտ ֆոն)։</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Լողացող պատուհանի անթափանցիկություն</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Մեղմացնում է ամբողջ լողացող պատուհանը՝ տակի հավելվածը տեսնելու համար։ Աշխատում է նաև Ctrl + ոլորում։</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Անցանց սեղմում լողացող պատուհանով</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Սեղմումները փոխանցում է տակի հավելվածին։ Պահեք Ctrl սեղմելու, քաշելու կամ ոլորելու համար։ Հասանելի է նաև տրեյի մենյուում։</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Խնդիրների գոտու հերթականություն</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Քաշեք մատակարարներին ձախից աջ հերթականությունը սահմանելու համար։ Այստեղ միայն վիջեթի համար միացվածներն են։ Կիրառվում է անմիջապես։</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Միացրեք մատակարարի Վիջեթ անջատիչը ներքևում՝ այստեղ ավելացնելու համար։</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Տեղափոխել վերև</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Տեղափոխել ընտրված մատակարարին ավելի առաջ</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Տեղափոխել ներքև</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Տեղափոխել ընտրված մատակարարին ավելի հետ</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Մատակարարներ</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Թաքցնել անհասանելի մատակարարներին</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Ավտոմատ թաքցնում է չտեղադրված կամ չմուտքագրված մատակարարներին։ Միշտ կարող եք վերադարձնել։</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Ընտրեք, թե որ մատակարարները երևան վահանակում և վիջեթում։</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Վահանակ</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Վիջեթ</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Ամրացնել</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Կարգավորված է</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Սպասում է հավելվածին</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Չի կարգավորված</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Ամրացված չէ</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Ամրացված է</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Ամրացված — հետևել հավելվածին</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Ամրացված — բոլոր էկրաններում</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Ամրացված — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Ամրացված — նախորդ էկրան (անհասանելի)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Վարքագիծ</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Բացել մեկնարկին</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Գործարկել TaskbarQuota-ն Windows-ի հետ և ցուցադրել միայն վիջեթը։</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows-ն անջատել է ավտոմեկնարկը։ Կրկին միացրեք TaskbarQuota-ն Windows Կարգավորումներ &gt; Հավելվածներ &gt; Մեկնարկ բաժնում։</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>TaskbarQuota-ի ավելի հին տարբերակը նույնպես գործարկվում է Windows-ի հետ։ Անջատեք կամ հեռացրեք այն՝ երկու վիջեթից խուսափելու համար։</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Ծանուցումներ</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Քվոտայի ահազանգեր</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Ցուցադրել Windows ծանուցումներ, երբ օգտագործումը գերազանցում է սահմանաչափերը։</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Քվոտայի համալրում</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Ծանուցել, երբ հասանելի քվոտան զգալիորեն ավելանում է կամ թարմացվում է ժամանակահատվածը։</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Փոփոխություններ վերջին նստաշրջանից հետո</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Ծանուցել մեկնարկին, եթե քվոտան աճել է վերջին ընթերցումից։ Պահանջում է համալրման ծանուցումներ։</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Խլացված մատակարարներ</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Չցուցադրել սահմանաչափի կամ համալրման ծանուցումներ ընտրված մատակարարների համար։</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Խլացնել ծանուցումները {0}-ի համար</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Նախազգուշացման շեմ</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Ծանուցել, երբ ժամանակահատվածը հասնում է սպառված այս տոկոսին։</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Կրիտիկական շեմ</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Կրկին ծանուցել այս բարձր տոկոսին հասնելիս։</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Ծանուցումների դադար</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Նվազագույն րոպեներ նույն ահազանգը կրկնելուց առաջ։</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Մուտքային տվյալներ</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Բոլոր մատակարարներն ավտոմատ հայտնաբերում են տվյալները։ Խափանման դեպքում օգտագործեք «Ուղղել» կոճակը վահանակի քարտի վրա։</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Մասին</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Բնիկ WinUI վիջեթ՝ AI ծրագրավորման գործիքների օգտագործումը հետևելու համար։</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Հավանո՞ւմ եք TaskbarQuota-ն։</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHub-ում աստղը օգնում է մյուսներին գտնել այն։</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Աստղ տալ GitHub-ում</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Աստղ է տրվում…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Շնորհակալություն աստղի համար։</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Դուք աստղ եք տվել TaskbarQuota-ին GitHub-ում։</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Դիտել GitHub-ում</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Օգտագործեք AI-ն սովորականի պես</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Բացեք Claude-ը կամ ծրագրավորման հավելվածները սովորականի պես։ TaskbarQuota-ն ավտոմատ հետևում է ակտիվ հավելվածին, ներդիրին կամ տերմինալին։</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Փակել ներածությունը</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Բացել կարգավորումները</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Օգտագործման վահանակ</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Բացել օգտագործման վահանակը</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Թարմացնել օգտագործումը</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Ցուցադրել վիջեթում</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Ցուցադրել {0}-ը վիջեթում</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Ամրացնել {0}-ը վիջեթում</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Պահել այս մատակարարին վիջեթում նույնիսկ երբ այլ գործիք է ակտիվ</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Ամրացնել այստեղ</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Ամրացված է՝ {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Ամրացնել {0}-ը {1}-ում</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Կիսվել մատակարարի ամփոփմամբ</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Պատճենել այս ամփոփումը որպես պատկեր</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Իմանալ ավելին</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Ուղղել</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Ուղղել տվյալները</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Քվոտայի գներ</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Կրեդիտներ</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Վերակայման կրեդիտներ</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Լրացուցիչ օգտագործում</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Ծախս</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Թարմացվել է {0}-ին</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Վիջեթ</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Անտեսված</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Ամրացված</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Ամրացնել</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Ներառված չէ</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>վերակայում {0}-ից</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>վերակայում հիմա</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Վերակայում՝ {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Նստաշրջան</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Շաբաթական</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Ամսական</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Մոդել</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Օգտագործում</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Մնացորդ</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API օգտագործում</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Լրացումներ</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} կրեդիտ</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} կրեդիտ</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>մնացել է {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Վերակայում {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 հասանելի</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} հասանելի</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (վերջին հայտնի)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} ավելին</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0}-ի միջոցով</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Հայտնաբերված է {0}-ի միջոցով</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>բրաուզեր</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>դեսքթոփ հավելված</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>տերմինալ</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>հիմնական հավելված</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Մուտք գործել Claude-ով</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Միացրեք Claude-ը կամ մուտք գործեք Claude Code/Desktop-ով։ Կբացվի բրաուզեր՝ մուտքը հաստատելու համար։</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Միացրեք հաշիվը՝ օգտագործումը կարդալու համար։ Կբացվի բրաուզեր՝ մուտքը հաստատելու համար։</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Սպասում է բրաուզերին…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Տեղադրել կոդը…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Միանում է…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Ավարտեք Claude մուտքը</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Claude-ում մուտքը հաստատելուց հետո տեղադրեք բրաուզերում ցուցադրված հաստատման կոդը։</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Տեղադրեք Claude կոդը կամ հետադարձ URL-ը</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Պահել և թարմացնել</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API բանալի</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Տեղադրեք ձեր API բանալին…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie վերնագիր</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie արժեք կամ ամբողջ պատճենված cURL հրամանը</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Թողեք դատարկ՝ ավտոմատ հայտնաբերման համար։</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie վերնագրերը նստաշրջանի տվյալներ են։ Պահեք դրանք գաղտնի։</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — ամրացված է վիջեթում</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Սպասում է Antigravity CLI քվոտային։</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Սպասում է Devin հավելվածի բացմանը։</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Սպասում է Claude-ի բացմանը։</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Սպասում է Grok Build-ի բացմանը։</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Սպասում է հավելվածի բացմանը։</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Տեղադրեք Grok CLI և գործարկեք grok login։</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Տեղադրեք Devin CLI կամ հավելվածը և մուտք գործեք։</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Տեղադրեք Codex CLI և գործարկեք codex login։</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Բացեք Claude-ը բրաուզերում կամ տեղադրեք Claude CLI/Desktop և մուտք գործեք։</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Տեղադրեք GitHub CLI կամ ավելացրեք տոկեն Կարգավորումներում։</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Տեղադրեք Grok Build և մուտք գործեք։</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Մուտք գործեք opencode.ai կամ տեղադրեք cookie-ներ Ուղղել-ով։</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Մուտք գործեք OpenCode Go կամ սահմանեք OPENCODE_API_KEY։</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Տեղադրեք Cline CLI (npm i -g cline) և մուտք գործեք։</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Կարգավորեք այս մատակարարին՝ օգտագործումը այստեղ տեսնելու համար։</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Կիսվել ծախսերի ամփոփմամբ</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Կիսվել ծախսերի ամփոփմամբ որպես պատկեր</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Ամփոփում</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Ամփոփում և օրական ծախս</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Ամեն ինչ</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Հաշվետվության ժամանակահատված</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 օր</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 օր</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 օր</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 օր</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Մատակարարների ամփոփում</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Ամփոփման չափանիշ</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Տոկեններ</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>տոկեն</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Տոկենների բազային գին</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Մշակված տոկեններ</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API գնահատական</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API սակագնի համարժեք. բաժանորդագրության վճարը կարող է տարբերվել</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Մուտք, քեշի ընթերցումներ և ելք {0} նստաշրջանում։</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Օրական ծախս</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Օրական մշակված տոկեններ</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Օրական օգտագործում ըստ մատակարարի</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Քեշավորված մուտք</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Չքեշավորված մուտք</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Ելք</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Քեշի խնայողություն</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} ակտիվ օրվա համար</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>դիտարկված մուտքի {0}-ը</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} քեշի գրառում</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>ներառում է {0} դատողություն</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x տոկենների բազային գին</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>լրիվ սակագների համեմատ</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Բաշխում</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Օգտագործման բաշխում</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Օր</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Բաժին</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Առանց գնի</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>ծախսը անհասանելի է</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Ընթերցվում է օգտագործման պատմությունը…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Տեղական օգտագործման պատմություն չի գտնվել</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Մատակարարի տեղական պատմություն չի գտնվել</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Այս ժամանակահատվածում գրանցված ակտիվություն չկա։</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Այսօր · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Օգտագործման պատմություն</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Օգտագործման միտում</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Օրական տվյալներ չկան</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Տվյալներ չկան</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Այսօր</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Երեկ</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Վերջին 30 օրը</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}՝ տեղական տվյալներ չկան</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-օրյա միտում։ Օրական տոկենների տվյալներ չկան։</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-օրյա միտում։ Առավելագույնը {0} ({1})։</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} տոկեն</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Գործակալների ակտիվություն</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Մշտադիտարկում</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Հետևել տեղական գործակալների ակտիվությանը</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Ակտիվության վիջեթ</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Ցուցադրել գործակալների ակտիվությունը վիջեթում</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Վերջին շրջանում գործակալների ակտիվություն չկա</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Գործակալների մշտադիտարկումն անջատված է</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Գործակալների ակտիվության ցանկ</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Լողացող</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Խնդիրների գոտի</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Ցուցադրել օգտագործումը միշտ վերևում գտնվող լողացող պատուհանում՝ գոտու փոխարեն</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Ցուցադրել օգտագործումը որպես լողացող պատուհան</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>ամրացված — հետևում է հավելվածի էկրանին</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>ամրացված է {0}-ում</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Աշխատում է</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Սպասում է</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Անգործ</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Ավարտված</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Ձախողվեց</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Նախորդ գործակալ</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Հաջորդ գործակալ</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Ակտիվության մատակարար</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Բացել գործակալների ակտիվությունը</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Առաջադրանքն ավարտվեց</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Առաջադրանքն ուշադրություն է պահանջում</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} ենթագործակալ</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} ({1}-ով)</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Անվճար և բաց կոդով</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>GitHub-ում աստղը օգնում է այլ ծրագրավորողներին գտնել TaskbarQuota-ն։</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Այլևս չհարցնել</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Աստղ տալ TaskbarQuota-ին GitHub-ում</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Հիշեցնել ավելի ուշ</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Հիշեցնել երկու շաբաթից</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Ավելի ուշ</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Աստղով</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Հասանելի է նոր թարմացում։</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Հասանելի է նոր թարմացում։ v{0}-ն պատրաստ է։</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Նոր թարմացում Microsoft Store-ում (v{0})։</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Նոր թարմացում (v{0}) — տես GitHub թողարկումը։</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Ներբեռնել թարմացումը</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Թարմացումը ներբեռնվում է…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Ներբեռնվում է v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Տեղադրել թարմացումը</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Հասանելի է նոր թարմացում։ Տեղադրել հիմա։</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Հասանելի է նոր թարմացում։ Տեղադրել v{0}։</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Ներբեռնումը ձախողվեց — սեղմեք կրկին փորձելու համար (v{0})։</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Բացել Store-ը</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Դիտել թողարկումը</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Ստուգել թարմացումները</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Ստուգվում են թարմացումները…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Ստուգեք GitHub-ը թարմացումների համար, երբ պատրաստ լինեք։</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Դուք ունեք վերջին v{0} տարբերակը։</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Չհաջողվեց ստուգել թարմացումները։ Փորձեք կրկին։</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>Ներբեռնված է {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Սահմանը լրացել է</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Ժամանակացույցով</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% պահեստ</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% պահեստ</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% պահեստ</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Այս տեմպով կսպառվի {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Այս տեմպով կսպառվի վերակայումից առաջ</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Սահման {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% կմնա վերակայման պահին</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% հավասար տեմպից ցածր</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% հավասար տեմպից բարձր</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% սպառված վերակայման պահին ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Ընթացիկ տեմպով կսպառվի {0}, {1} (~{2}% մինչ վերակայում)։ Միայն կանխատեսում։</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Ընթացիկ տեմպով կսպառվի վերակայումից առաջ (~{0}% մինչ վերակայում)։ Միայն կանխատեսում։</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>շուտով</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}օ {1}ժ-ից</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}ժ {1}ր-ից</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}ր-ից</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>այսօր {0}-ին</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>վաղը {0}-ին</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1}-ին</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Էկրան {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (հիմնական)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>բոլոր էկրանները</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>այս էկրանը</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>ընթացիկ խնդիրների գոտի</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Ամրացված մատակարարներին ավելի շատ տեղ է պետք խնդիրների գոտում {0}-ը ({1}) ցույց տալու համար։ {2}։ Անջատեք տողեր կամ ապամրացրեք մատակարար։</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 տող</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} տող</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>անհայտ լայնություն</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>անհրաժեշտ է {0}px, առկա՝ {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}՝ {1} ամրացված սալիկ, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Պահանջվում է մուտք — բացեք հավելվածը միանալու համար։</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Մուտք</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>պարտադիր</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>անհրաժեշտ</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookie</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Վերջին թարմացում՝ {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Այսօր՝ ~${0}{1} գնահ. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Այսօր՝ {0} · ծախսը անհասանելի է</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>ամենահինը լրանում է հիմա</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>ամենահինը կլրանա {0}-ից</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Վերակայման կրեդիտներ՝ {0} հասանելի</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Չհաջողվեց թարմացնել վերակայման կրեդիտները։ Վերջին հաստատում՝ {0}։</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Վերակայում {0}՝ տրված {1}, լրանում է {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} այլ վերակայման կրեդիտ</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0}-ի {1} քվոտան {2}% է</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Գերազանցված է {0} շեմը ({1}%)։{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Վերակայում {0}-ից։</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ԶԳՈՒՇԱՑՈՒՄ</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>ԿՐԻՏԻԿԱԿԱՆ</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0}-ի {1} քվոտան {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>թարմացվեց</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>համալրվեց</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>ավելացավ</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Հասանելի քվոտան այժմ 100% է։</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Հասանելի քվոտան աճեց {0}%-ից մինչև {1}%։</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0}-ի քվոտաները համալրվեցին</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}՝ {1}% → {2}% հասանելի։</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Եվ ևս {0} ժամանակահատված։</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0}-ի վերակայման կրեդիտը շուտով լրանում է</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Ամենահին կրեդիտը կլրանա {0}-ից ({1})։ Օգտագործեք այն մինչև լրանալը։</value></data>
+</root>

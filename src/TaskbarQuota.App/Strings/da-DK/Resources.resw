@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Omkostninger</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Udbydere</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Indstillinger</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Opdater</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Annuller</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Forbind</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Ukendt</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Utilgængelig</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Indlæser…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Opdaterer…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>nu</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>lige nu</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Billede kopieret til udklipsholder</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Kunne ikke kopiere billedet</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Version {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Åbn TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Åbn agentaktivitet</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Flyt forbrugswidget</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Nulstil widgetpositioner</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Klikgennemgang på svævende widget (hold Ctrl for at interagere)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Giv stjerne på GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Afslut</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Indstillinger</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Kan ikke fastgøre denne udbyder</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Udseende</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Sprog</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Vælg visningssprog for TaskbarQuota. Bruger som standard dit Windows-sprog.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Systemstandard ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Vælg hvordan TaskbarQuota ser ud.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Brug systemindstilling</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Lys</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Mørk</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Widgetlayout</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Vælg kompakt visning (bjælker, procenter eller begge).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Kun bjælker</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Kun procenter</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Bjælker og procenter</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Widgettæthed</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Vælg hvor kompakt hver proceslinjefelt er (Normal, Kompakt eller Ultrakompakt).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompakt</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultrakompakt</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Procentvisning</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Vælg om procenter viser forbrugt eller resterende kvote.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Forbrugt</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Resterende</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Bjælkefarver</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Farv bjælker efter aktuelt kvoteniveau eller forventet forbrug ved nulstilling. Prognosedetaljer vises fortsat i værktøjstip.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kvoteniveau</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Forbrugsprognose</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Skjul widget når ingen AI-app er aktiv</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Udtoner den aktive udbyder når du skifter til browser eller anden app, og viser den igen når du vender tilbage. Fastgjorte udbydere forbliver synlige.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Farvede udbyderikoner</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Farver hvert ikon i widgetten så lignende logoer let kan skelnes. Agentaktivitet vises som en statusprik. Slå fra for temafarve.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Ikonfarver for udbydere</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Vælg ikonfarve i widgetten for hver udbyder.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Nulstil til standard</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Nulstil ikonfarve for {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Ikonfarve for {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Hvor forbrug vises</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Proceslinje placerer widgetten ved systembakken. Svævende bruger et Acrylic-vindue altid øverst. Rullehjul justerer styrken; højreklik vender tilbage til proceslinjen.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>På proceslinjen</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Svævende vindue altid øverst</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Proceslinjeskærme</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Vis samme forbrug på alle proceslinjer, vælg én skærm eller hold én aktiv udbyder pr. skærm. Ved to eller flere skærme lader Adaptiv tilstand dig fastgøre til en bestemt skærm.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Alle skærme</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptiv (følg hver agent)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Svævende Acrylic-styrke</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Uigennemsigtighed for Acrylic-effekten (lavere værdier viser mere af det slørede skrivebord).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Gennemsigtighed for svævende vindue</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Udtoner hele det svævende vindue (tekst, ikoner og bjælker), så appen under er synlig. Ctrl + rulning justerer også.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Klikgennemgang på svævende vindue</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Lader klik gå igennem til appen under. Hold Ctrl over vinduet for at klikke, trække eller rulle. Også tilgængelig i bakkemenuen.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Rækkefølge på proceslinjen</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Træk udbydere for at vælge rækkefølge fra venstre mod højre. Kun udbydere aktiveret til widgetten vises her. Ændringer træder i kraft straks.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Aktivér Widget-knappen på en udbyder nedenfor for at tilføje den her.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Flyt op</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Flyt valgt udbyder tidligere</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Flyt ned</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Flyt valgt udbyder senere</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Udbydere</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Skjul utilgængelige udbydere</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Skjuler automatisk udbydere, der ikke er installeret eller logget ind. Du kan altid tilføje dem igen.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Vælg hvilke udbydere der vises i oversigten og forbrugswidgetten.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Oversigt</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Fastgør</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Konfigureret</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Venter på app</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Ikke konfigureret</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Ikke fastgjort</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Fastgjort</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Fastgjort — følg app</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Fastgjort — alle skærme</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Fastgjort — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Fastgjort — tidligere valgt skærm (utilgængelig)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Adfærd</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Åbn ved opstart</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Start TaskbarQuota med Windows og vis kun forbrugswidgetten.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows har deaktiveret opstart. Aktivér TaskbarQuota igen i Windows Indstillinger &gt; Apps &gt; Start.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>En ældre TaskbarQuota-installation starter også med Windows. Deaktiver eller afinstaller den for at undgå to widgets.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Meddelelser</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kvoteadvarsler</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Vis Windows-meddelelser, når forbruget krydser dine grænser.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Kvotegenopfyldning</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Giv besked når tilgængelig kvote stiger mærkbart eller en periode fornyes.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Ændringer siden sidste session</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Giv besked ved opstart hvis kvoten steg siden sidste måling. Kræver meddelelser om kvotegenopfyldning.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Lydløse udbydere</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Vis ingen tærskel- eller genopfyldningsmeddelelser for valgte udbydere.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Slå meddelelser fra for {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Advarselstærskel</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Giv besked når et forbrugsinterval når denne forbrugte procent.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritisk tærskel</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Giv besked igen når denne højere forbrugte procent nås.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Pause mellem meddelelser</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Mindste antal minutter før TaskbarQuota gentager samme advarsel.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Legitimationsoplysninger</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Alle udbydere registrerer legitimationsoplysninger automatisk. Hvis det fejler, brug knappen "Ret" på oversigtskortet.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Om</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Indbygget WinUI-widget til forbrug i AI-kodeværktøjer.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Kan du lide TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>En stjerne på GitHub hjælper andre med at finde den.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Giv stjerne på GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Giver stjerne…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Tak for stjernen!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Du har givet TaskbarQuota en stjerne på GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Se på GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Brug AI som normalt</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Åbn Claude eller dine kodeapps som normalt. TaskbarQuota følger automatisk den aktive app, browserfane eller terminal.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Luk introduktion</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Åbn indstillinger</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Forbrugsoversigt</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Åbn forbrugsoversigt</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Opdater forbrug</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Vis i forbrugswidget</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Vis {0} i forbrugswidget</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Fastgør {0} i forbrugswidget</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Behold udbyderen i widgetten, selv når et andet værktøj er aktivt</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Fastgør her</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Fastgjort på {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Fastgør {0} på {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Del udbyderoversigt</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Kopiér denne oversigt som billede</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Læs mere</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Ret</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Ret legitimationsoplysninger</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kvotepriser</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Kreditter</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Nulstillingskreditter</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Ekstra forbrug</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Udgift</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Opdateret kl. {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Ignoreret</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Fastgjort</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Fastgør</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Ikke inkluderet</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>nulstilles om {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>nulstilles nu</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Nulstilles {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Session</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Ugentlig</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Månedlig</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Forbrug</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API-forbrug</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Fuldførelser</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kreditter</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kreditter</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} tilbage</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Nulstilling {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 tilgængelig</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} tilgængelige</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (sidst kendt)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} flere</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>via {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Registreret via {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>browser</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>desktopapp</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>værtsapp</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Log ind med Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Forbind Claude eller log ind med Claude Code/Desktop. Et browservindue åbnes for at godkende adgang.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Forbind din konto for at læse forbrug. Et browservindue åbnes for at godkende adgang.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Venter på browser…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Indsæt kode…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Forbinder…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Fuldfør Claude-login</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Efter godkendelse i Claude skal du indsætte autorisationskoden fra browseren.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Indsæt Claude-kode eller callback-URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Gem &amp; opdater</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API-nøgle</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Indsæt din API-nøgle…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie-header</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie-værdi eller kopieret cURL-kommando</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Lad feltet være tomt for automatisk registrering.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie-headere er sessionsoplysninger. Hold dem private.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — fastgjort i forbrugswidgetten</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Venter på Antigravity CLI-kvote.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Venter på at Devin-appen åbnes.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Venter på at Claude åbnes.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Venter på at Grok Build åbnes.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Venter på at appen åbnes.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installer Grok CLI og kør grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installer Devin CLI eller appen, og log ind.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installer Codex CLI og kør codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Åbn Claude i browseren, eller installer Claude CLI/app og log ind.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installer GitHub CLI eller tilføj et token i Indstillinger.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installer Grok Build og log ind.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Log ind på opencode.ai eller indsæt cookies via Ret.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Log ind på OpenCode Go eller angiv OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installer Cline CLI (npm i -g cline) og log ind.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Konfigurer denne udbyder for at se forbrug her.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Del omkostningsoversigt</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Del omkostningsoversigt som billede</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Oversigt</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Oversigt og daglig omkostning</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Alt</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Rapporteringsperiode</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 dag</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 dage</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 dage</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 dage</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Udbyderoversigt</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Oversigtsmåling</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokens</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokens</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Rå tokenomkostning</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Behandlede tokens</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API-estimat</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API-ækvivalent estimat; abonnementsafregning kan afvige</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Input, cache-læsninger og output på tværs af {0} sessioner.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Daglig omkostning</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Dagligt behandlede tokens</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Dagligt forbrug pr. udbyder</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Cached input</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Ikke-cached input</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Cachebesparelse</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} pr. aktiv dag</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} af observeret input</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} cache-skrivninger</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>inkl. {0} ræsonnement</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x rå tokenomkostning</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>mod fulde inputpriser</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Opdeling</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Forbrugsopdeling</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Dag</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Andel</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Ikke prissat</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>omkostning utilgængelig</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Læser forbrugshistorik…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Ingen lokal forbrugshistorik fundet</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Ingen lokal udbyderhistorik fundet</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Ingen registreret aktivitet i denne periode.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>I dag · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} til {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Forbrugshistorik</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Forbrugstrend</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Ingen dagsdata</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Ingen data</value></data>
+  <data name="History_Today" xml:space="preserve"><value>I dag</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>I går</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Sidste 30 dage</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: ingen lokale data</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-dages trend. Ingen daglige tokendata.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-dages trend. Top på {0} den {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokens</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Agentaktivitet</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Overvågning</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Overvåg lokal agentaktivitet</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Aktivitetswidget</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Vis agentaktivitet i forbrugswidgetten</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Ingen nyere agentaktivitet</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Overvågning af agentaktivitet er slået fra</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Liste over agentaktivitet</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Svævende</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Proceslinje</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Vis forbrug i et svævende vindue altid øverst i stedet for proceslinjen</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Vis forbrug som svævende vindue</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>fastgjort — følger appens skærm</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>fastgjort på {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Arbejder</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Venter</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Inaktiv</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Fuldført</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Mislykkedes</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Forrige agent</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Næste agent</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Aktivitetsudbyder</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Åbn agentaktivitet</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Opgave fuldført</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Opgaven kræver opmærksomhed</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} underagenter</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} via {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Gratis &amp; open source</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>En stjerne på GitHub hjælper andre udviklere med at finde TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Spørg ikke igen</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Giv TaskbarQuota en stjerne på GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Påmind mig senere</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Påmind mig om to uger</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Senere</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Stjernemarkeret</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Ny opdatering tilgængelig!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Ny opdatering tilgængelig! v{0} er klar.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Ny opdatering tilgængelig i Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Ny opdatering tilgængelig (v{0}) — se GitHub-udgivelsen.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Download opdatering</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Downloader opdatering…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Downloader v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Installer opdatering</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Ny opdatering tilgængelig! Installer nu.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Ny opdatering tilgængelig! Installer v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Download mislykkedes — tryk for at prøve igen (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Åbn Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Se udgivelse</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Søg efter opdateringer</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Søger efter opdateringer…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Søg efter opdateringer på GitHub når du er klar.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Du bruger v{0} (nyeste).</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Kunne ikke søge efter opdateringer. Prøv igen.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} downloadet</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Grænse nået</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>I takt</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% margin</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% margin</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% margin</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>I dette tempo opbrugt {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>I dette tempo opbrugt før nulstilling</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Grænse {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% tilbage ved nulstilling</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% under ideelt tempo</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% over ideelt tempo</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% brugt ved nulstilling ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>I nuværende tempo løber det ud {0}, {1} (~{2}% brugt ved nulstilling). En prognose, ikke en garanti.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>I nuværende tempo løber det ud før nulstilling (~{0}% brugt ved nulstilling). En prognose, ikke en garanti.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>snart</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>om {0}d {1}t</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>om {0}t {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>om {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>i dag kl. {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>i morgen kl. {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} kl. {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Skærm {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (primær)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>alle skærme</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>denne skærm</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>aktuel proceslinje</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Fastgjorte udbydere kræver mere plads på proceslinjen for at vise {0} ({1}). {2}. Slå nogle rækker fra eller frigør en udbyder.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 række</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} rækker</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>ukendt bredde</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px krævet mod {1}px ledig</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} fastgjort(e) felt(er), {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Login påkrævet — åbn appen for at forbinde.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>påkrævet</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>nødvendig</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Sidst opdateret {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>I dag: anslået ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>I dag: {0} · omkostning utilgængelig</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>ældste udløber nu</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>ældste udløber om {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Nulstillingskreditter: {0} tilgængelige</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Kunne ikke opdatere nulstillingskreditter. Sidst bekræftet kl. {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Nulstilling {0}: givet {1}, udløber {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} flere nulstillingskreditter</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1}-kvote er på {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-tærskel overskredet ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Nulstilles om {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ADVARSEL</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITISK</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1}-kvote {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>fornyet</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>genopfyldt</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>øget</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Tilgængelig kvote er nu 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Tilgængelig kvote steg fra {0}% til {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0}-kvoter genopfyldt</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% tilgængelig.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Og {0} flere vinduer.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} nulstillingskredit udløber snart</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Ældste nulstillingskredit udløber om {0} ({1}). Brug den inden udløb.</value></data>
+</root>

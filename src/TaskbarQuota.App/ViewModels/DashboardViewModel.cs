@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 
 namespace TaskbarQuota.ViewModels
@@ -56,6 +57,7 @@ namespace TaskbarQuota.ViewModels
             WidgetSettingsService.UsageBarColorModeChanged += OnPercentageModeChanged;
             WidgetSettingsService.Changed += OnWidgetSettingsChanged;
             WidgetSettingsService.DashboardCompositionChanged += OnDashboardCompositionChanged;
+            LocalizationService.LanguageChanged += OnLanguageChanged;
             UsageCoordinator.Instance.StateChanged += OnCoordinatorStateChanged;
             UsageCoordinator.Instance.ActiveProviderChanged += OnActiveProviderChanged;
         }
@@ -138,7 +140,7 @@ namespace TaskbarQuota.ViewModels
         {
             if (IsRefreshing) return;
             IsRefreshing = true;
-            StatusText = "Refreshing...";
+            StatusText = Loc.Get("Common_Refreshing");
             try
             {
                 await LoadProgressiveAsync(force: true);
@@ -160,6 +162,13 @@ namespace TaskbarQuota.ViewModels
 
         private void OnDashboardCompositionChanged(object? sender, EventArgs e)
             => _dispatcher.TryEnqueue(() => UpdateCards(_lastResults, _lastActive, force: true));
+
+        private void OnLanguageChanged(object? sender, EventArgs e)
+            => _dispatcher.TryEnqueue(() =>
+            {
+                UpdateCards(_lastResults, _lastActive, force: true);
+                TotalSpend.RefreshLocalization();
+            });
 
         private void RefreshCardsVisibility()
         {
@@ -190,7 +199,7 @@ namespace TaskbarQuota.ViewModels
                 if (!ReferenceEquals(_loadCts, cts))
                     return;
                 UpdateCards(results, active);
-                StatusText = force ? "Refreshing..." : "Loading...";
+                StatusText = force ? Loc.Get("Common_Refreshing") : Loc.Get("Common_Loading");
             });
 
             try
@@ -242,7 +251,7 @@ namespace TaskbarQuota.ViewModels
                             refreshUsageSnapshot: true,
                             usageResults: completed.UsageResults);
                         TotalSpend.IsLoading = false;
-                        StatusText = $"Updated at {DateTime.Now:HH:mm:ss}";
+                        StatusText = Loc.Format("Dashboard_UpdatedAt", $"{DateTime.Now:HH:mm:ss}");
                     });
                 }
             }
@@ -421,7 +430,7 @@ namespace TaskbarQuota.ViewModels
                 if (result is null && service.TryGetCached(providerId, out var cached))
                     result = cached;
                 if (result is null && service.Get(providerId) is { } provider)
-                    result = UsageResult.Pending(providerId, provider, "Loading...");
+                    result = UsageResult.Pending(providerId, provider, Loc.Get("Common_Loading"));
 
                 if (result is not null)
                 {
@@ -644,6 +653,7 @@ namespace TaskbarQuota.ViewModels
             WidgetSettingsService.UsageBarColorModeChanged -= OnPercentageModeChanged;
             WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
             WidgetSettingsService.DashboardCompositionChanged -= OnDashboardCompositionChanged;
+            LocalizationService.LanguageChanged -= OnLanguageChanged;
             UsageCoordinator.Instance.StateChanged -= OnCoordinatorStateChanged;
             UsageCoordinator.Instance.ActiveProviderChanged -= OnActiveProviderChanged;
             _loadCts?.Cancel();

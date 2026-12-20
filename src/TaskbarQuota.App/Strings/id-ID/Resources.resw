@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Biaya</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Penyedia</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Segarkan</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Hubungkan</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Tidak diketahui</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Tidak tersedia</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Memuat…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Menyegarkan…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>sekarang</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>baru saja</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Gambar disalin ke papan klip</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Tidak dapat menyalin gambar</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versi {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Buka TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Buka aktivitas agen</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Pindahkan widget penggunaan</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Atur ulang posisi widget</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Klik tembus widget mengambang (tahan Ctrl untuk interaksi)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Beri bintang di GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Keluar</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Tidak dapat menyematkan penyedia ini</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Tampilan</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Bahasa</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Pilih bahasa tampilan untuk TaskbarQuota. Secara default mengikuti bahasa Windows Anda.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Default sistem ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Pilih tampilan TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Gunakan pengaturan sistem</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Terang</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Gelap</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Tata letak widget</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Pilih tata letak ringkas (bilah, persentase, atau keduanya).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Hanya bilah</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Hanya persentase</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Bilah dan persentase</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Kepadatan widget</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Pilih seberapa ringkas setiap ubin bilah tugas (Normal, Ringkas, atau Sangat ringkas).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Ringkas</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Sangat ringkas</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Tampilan persentase</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Pilih apakah persentase menampilkan kuota terpakai atau tersisa.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Terpakai</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Tersisa</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Warna bilah penggunaan</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Warnai bilah menurut tingkat kuota saat ini atau prakiraan saat reset. Detail prakiraan tetap tersedia di tooltip.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Tingkat kuota</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Prakiraan penggunaan</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Sembunyikan widget saat tidak ada aplikasi AI aktif</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Menyembunyikan ubin aktif saat beralih ke browser atau aplikasi lain dan menampilkannya kembali saat kembali. Penyedia tersemat selalu terlihat.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Ikon penyedia berwarna</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Mewarnai setiap ikon penyedia agar logo mirip mudah dibedakan. Aktivitas agen tampil sebagai titik status. Matikan untuk warna tema.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Warna ikon penyedia</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Pilih warna ikon widget untuk setiap penyedia.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Atur ulang ke default</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Atur ulang warna ikon {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Warna ikon {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Tempat menampilkan penggunaan</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Bilah tugas menempatkan widget di dekat baki sistem. Mengambang memakai jendela Acrylic selalu di atas. Roda gulir mengatur intensitas; klik kanan kembali ke bilah tugas.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Di bilah tugas</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Jendela mengambang selalu di atas</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Layar bilah tugas</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Tampilkan penggunaan yang sama di semua bilah tugas, pilih satu layar, atau satu penyedia aktif per layar. Pada beberapa layar, mode Adaptif memungkinkan penyematan per layar.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Semua layar</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptif (ikuti setiap agen)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Kekuatan Acrylic mengambang</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Opasitas warna Acrylic asli (nilai lebih rendah menampilkan lebih banyak latar buram).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Opasitas jendela mengambang</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Memudarkan seluruh jendela mengambang (teks, ikon, dan bilah) agar aplikasi di bawah tetap terlihat. Ctrl + gulir juga menyesuaikannya.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Klik tembus jendela mengambang</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Biarkan klik menembus jendela mengambang ke aplikasi di bawahnya. Tahan Ctrl untuk klik, seret, atau gulir. Juga tersedia di menu baki.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Urutan tampilan bilah tugas</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Seret penyedia untuk mengatur urutan dari kiri ke kanan. Hanya penyedia yang aktif untuk widget yang tampil di sini. Perubahan langsung berlaku.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Aktifkan sakelar Widget pada penyedia di bawah untuk menambahkannya ke sini.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Pindah naik</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Pindahkan penyedia terpilih lebih awal</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Pindah turun</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Pindahkan penyedia terpilih lebih akhir</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Penyedia</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Sembunyikan penyedia tidak tersedia</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Sembunyikan otomatis penyedia yang belum terpasang atau belum masuk. Anda selalu dapat menambahkannya kembali.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Pilih penyedia mana yang tampil di dasbor dan widget penggunaan.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Dasbor</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Sematkan</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Terkonfigurasi</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Menunggu aplikasi</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Belum diatur</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Tidak disematkan</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Disematkan</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Disematkan — ikuti aplikasi</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Disematkan — semua layar</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Disematkan — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Disematkan — layar sebelumnya (tidak tersedia)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Perilaku</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Buka saat startup</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Mulai TaskbarQuota bersama Windows dan tampilkan widget penggunaan saja.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows menonaktifkan aplikasi startup ini. Aktifkan kembali TaskbarQuota di Pengaturan Windows &gt; Aplikasi &gt; Startup.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Instalasi TaskbarQuota lama juga dimulai bersama Windows. Nonaktifkan atau hapus instalan untuk menghindari dua widget.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Notifikasi</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Peringatan kuota</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Tampilkan notifikasi Windows saat penggunaan melampaui ambang yang Anda atur.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Pengisian ulang kuota</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Beri tahu saat kuota tersedia meningkat signifikan atau jendela penggunaan diperbarui.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Perubahan sejak sesi terakhir</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Beri tahu saat mulai jika kuota meningkat sejak pembacaan langsung terakhir. Memerlukan notifikasi pengisian ulang.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Penyedia dibisukan</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Jangan tampilkan notifikasi ambang atau pengisian ulang untuk penyedia terpilih.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Bisukan notifikasi untuk {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Ambang peringatan</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Beri tahu saat periode penggunaan mencapai persentase terpakai ini.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Ambang kritis</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Beri tahu lagi saat mencapai persentase terpakai yang lebih tinggi ini.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Jeda notifikasi</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Jumlah menit minimum sebelum TaskbarQuota mengulang peringatan yang sama.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Kredensial</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Semua penyedia mendeteksi kredensial otomatis. Jika gagal, gunakan tombol "Perbaiki" pada kartu dasbor.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Tentang</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Widget WinUI asli untuk penggunaan alat pemrograman AI.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Suka TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Bintang di GitHub membantu orang lain menemukannya.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Beri bintang di GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Memberi bintang…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Terima kasih atas bintangnya!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Anda telah memberi bintang TaskbarQuota di GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Lihat di GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Gunakan AI seperti biasa</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Buka Claude atau aplikasi pemrograman Anda seperti biasa. TaskbarQuota otomatis mengikuti aplikasi, tab browser, atau terminal yang aktif.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Tutup pengenalan</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Buka pengaturan</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Dasbor penggunaan</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Buka dasbor penggunaan</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Segarkan penggunaan</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Tampilkan di widget penggunaan</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Tampilkan {0} di widget penggunaan</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Sematkan {0} di widget penggunaan</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Pertahankan penyedia ini di widget meski alat lain sedang aktif</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Sematkan di sini</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Disematkan di {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Sematkan {0} di {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Bagikan ringkasan penyedia</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Salin ringkasan ini sebagai gambar</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Pelajari selengkapnya</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Perbaiki</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Perbaiki kredensial</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Harga kuota</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Kredit</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Kredit Reset</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Penggunaan tambahan</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Pengeluaran</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Diperbarui {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Diabaikan</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Disematkan</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Sematkan</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Tidak termasuk</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>reset dalam {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>reset sekarang</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Reset: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sesi</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Mingguan</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Bulanan</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Penggunaan</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Penggunaan API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Penyelesaian</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kredit</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kredit</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>tersisa {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Reset {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 tersedia</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} tersedia</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (terakhir diketahui)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} lagi</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>melalui {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Terdeteksi melalui {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>browser</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>aplikasi desktop</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>aplikasi host</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Masuk dengan Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Hubungkan Claude atau masuk dengan Claude Code/Desktop. Jendela browser akan terbuka untuk menyetujui akses.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Hubungkan akun Anda untuk membaca penggunaan. Jendela browser akan terbuka untuk menyetujui akses.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Menunggu browser…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Tempel kode…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Menghubungkan…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Selesaikan login Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Setelah menyetujui akses di Claude, tempel kode otorisasi yang tampil di browser.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Tempel kode Claude atau URL panggilan balik</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Simpan &amp; Segarkan</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>Kunci API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Tempel kunci API Anda…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Header Cookie</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Nilai cookie atau perintah cURL lengkap yang disalin</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Biarkan kosong untuk deteksi otomatis.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Header Cookie adalah kredensial sesi. Jaga kerahasiaannya.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — disematkan di widget penggunaan</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Menunggu kuota Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Menunggu aplikasi Devin dibuka.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Menunggu Claude dibuka.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Menunggu Grok Build dibuka.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Menunggu aplikasi dibuka.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Pasang Grok CLI lalu jalankan grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Pasang Devin CLI atau aplikasi, lalu masuk.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Pasang Codex CLI lalu jalankan codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Buka Claude di browser, atau pasang Claude CLI/Desktop lalu masuk.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Pasang GitHub CLI atau tambahkan token di Pengaturan.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Pasang Grok Build dan masuk.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Masuk di opencode.ai atau tempel cookie lewat Perbaiki.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Masuk ke OpenCode Go atau atur OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Pasang Cline CLI (npm i -g cline) lalu masuk.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Atur penyedia ini untuk melihat penggunaan di sini.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Bagikan ringkasan biaya</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Bagikan ringkasan biaya sebagai gambar</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Ringkasan</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Ringkasan &amp; biaya harian</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Semua</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Periode laporan penggunaan</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 hari</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 hari</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 hari</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 hari</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Ringkasan penyedia</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Metrik ringkasan</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Token</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>token</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Biaya token mentah</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Token diproses</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Estimasi API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Estimasi setara tarif API; tagihan langganan dapat berbeda</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Input, pembacaan cache, dan output dalam {0} sesi.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Biaya harian</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Token diproses harian</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Penggunaan harian menurut penyedia</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Input cache</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Input tanpa cache</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Penghematan cache</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} per hari aktif</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} dari input teramati</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} penulisan cache</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>termasuk {0} penalaran</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x biaya token mentah</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>dibanding tarif input penuh</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Rincian</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Rincian penggunaan</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Hari</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Porsi</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Tanpa harga</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>biaya tidak tersedia</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Membaca riwayat penggunaan…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Tidak ada riwayat penggunaan lokal</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Tidak ada riwayat penyedia lokal</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Tidak ada aktivitas tercatat pada periode ini.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Hari ini · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} hingga {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Riwayat penggunaan</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Tren penggunaan</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Tidak ada data harian</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Tidak ada data</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Hari ini</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Kemarin</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>30 Hari Terakhir</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: tidak ada data lokal</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>Tren 30 hari. Tidak ada data token harian.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>Tren 30 hari. Puncak {0} pada {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} token</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Aktivitas agen</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Pemantauan</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Pantau aktivitas agen lokal</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Widget Aktivitas</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Tampilkan aktivitas agen di widget penggunaan</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Tidak ada aktivitas agen terbaru</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Pemantauan aktivitas agen mati</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Daftar aktivitas agen</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Mengambang</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Bilah tugas</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Tampilkan penggunaan di jendela mengambang selalu di atas alih-alih bilah tugas</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Tampilkan penggunaan sebagai jendela mengambang</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>disematkan — mengikuti layar aplikasi</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>disematkan di {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Bekerja</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Menunggu</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Diam</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Selesai</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Gagal</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Agen sebelumnya</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Agen berikutnya</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Penyedia aktivitas</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Buka aktivitas agen</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Tugas selesai</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Tugas perlu perhatian</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} sub-agen</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} melalui {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Gratis &amp; sumber terbuka</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Bintang di GitHub membantu pengembang lain menemukan TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Jangan tanya lagi</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Beri bintang TaskbarQuota di GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Ingatkan nanti</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Ingatkan dalam dua minggu</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Nanti</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Berbintang</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Pembaruan baru tersedia!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Pembaruan baru tersedia! v{0} siap.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Pembaruan baru tersedia di Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Pembaruan baru tersedia (v{0}) — lihat rilis GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Unduh pembaruan</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Mengunduh pembaruan…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Mengunduh v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Pasang pembaruan</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Pembaruan baru tersedia! Pasang sekarang.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Pembaruan baru tersedia! Pasang v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Unduhan gagal — ketuk untuk mencoba lagi (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Buka Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Lihat rilis</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Periksa pembaruan</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Memeriksa pembaruan…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Periksa pembaruan di GitHub kapan pun Anda siap.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Anda menggunakan v{0} (terbaru).</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Tidak dapat memeriksa pembaruan. Coba lagi.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} diunduh</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Batas tercapai</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Sesuai laju</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% cadangan</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% cadangan</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% cadangan</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Dengan laju ini, habis {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Dengan laju ini, habis sebelum reset</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Batas {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% tersisa saat reset</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% lebih hemat dari laju ideal</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% lebih cepat dari laju ideal</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% terpakai saat reset ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Pada laju saat ini, habis {0}, {1} (~{2}% terpakai hingga reset). Prakiraan, bukan kepastian.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Pada laju saat ini, habis sebelum reset (~{0}% terpakai hingga reset). Prakiraan, bukan kepastian.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>segera</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>dalam {0}h {1}j</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>dalam {0}j {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>dalam {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>hari ini pukul {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>besok pukul {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} pukul {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Layar {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (utama)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>semua layar</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>layar ini</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>bilah tugas saat ini</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Penyedia yang disematkan memerlukan ruang bilah tugas lebih untuk menampilkan {0} ({1}). {2}. Matikan beberapa baris atau lepaskan penyedia.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 baris</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} baris</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>lebar tidak diketahui</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>butuh {0}px vs {1}px tersedia</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} ubin disematkan, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Perlu masuk — buka aplikasi untuk terhubung.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Masuk</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>diperlukan</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>diperlukan</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookie</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Terakhir diperbarui {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Hari ini: perkiraan ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Hari ini: {0} · biaya tidak tersedia</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>terlama kedaluwarsa sekarang</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>terlama kedaluwarsa dalam {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Kredit Reset: {0} tersedia</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Tidak dapat menyegarkan kredit reset. Terakhir dikonfirmasi {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: diberikan {1}, kedaluwarsa {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} kredit reset lainnya</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kuota {1} {0} mencapai {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Ambang {0} terlampaui ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Reset dalam {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>PERINGATAN</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITIS</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Kuota {1} {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>diperbarui</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>terisi ulang</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>meningkat</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Kuota tersedia kini 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Kuota tersedia meningkat dari {0}% menjadi {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Kuota {0} terisi ulang</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% tersedia.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Dan {0} periode lainnya.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Kredit reset {0} segera kedaluwarsa</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Kredit reset terlama kedaluwarsa dalam {0} ({1}). Gunakan sebelum kedaluwarsa.</value></data>
+</root>

@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Izmaksas</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Pakalpojumu sniedzēji</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Iestatījumi</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Atsvaidzināt</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Atcelt</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Pievienot</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Nezināms</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Nav pieejams</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Ielādē…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Atsvaidzina…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>tagad</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>tikko</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Attēls nokopēts starpliktuvē</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Neizdevās nokopēt attēlu</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versija {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Atvērt TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Atvērt aģentu aktivitāti</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Pārvietot lietojuma logrīku</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Atiestatīt logrīku pozīcijas</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Klikšķis cauri peldošajam logrīkam (turiet Ctrl darbībai)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Pievienot zvaigznīti GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Iziet</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Iestatījumi</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Nevar piespraust šo pakalpojumu sniedzēju</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Izskats</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Valoda</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Izvēlieties TaskbarQuota saskarnes valodu. Pēc noklusējuma seko Windows valodai.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Sistēmas noklusējums ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Motīvs</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Izvēlieties TaskbarQuota izskatu.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Izmantot sistēmas iestatījumu</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Gaišs</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tumšs</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Logrīka izkārtojums</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Izvēlieties kompakto izkārtojumu (joslas, procenti vai abi).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Tikai joslas</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Tikai procenti</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Joslas un procenti</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Logrīka blīvums</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Izvēlieties katra uzdevumjoslas elementa kompaktumu (Parasts, Kompakts vai Ļoti kompakts).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Parasts</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompakts</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ļoti kompakts</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Procentu attēlojums</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Izvēlieties, vai procenti rāda izlietoto vai atlikušo kvotu.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Izlietots</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Atlicis</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Lietojuma joslu krāsas</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Krāso joslas pēc pašreizējās kvotas vai prognozes līdz atiestatīšanai. Sīkāka informācija paliek rīka padomā.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kvotas līmenis</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Lietojuma prognoze</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Slēpt logrīku, kad nav aktīvas MI lietotnes</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Paslēpj aktīvo elementu, pārslēdzoties uz pārlūku vai citu lietotni, un atgriež to, kad atgriežaties. Piespraustie vienmēr ir redzami.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Krāsainas sniedzēju ikonas</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Iekrāso katru ikonu līdzīgu logotipu atšķiršanai. Aģenta aktivitāte redzama kā statusa punkts. Izslēdziet motīva krāsai.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Sniedzēju ikonu krāsas</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Izvēlieties logrīka ikonas krāsu katram pakalpojumu sniedzējam.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Atjaunot noklusējumu</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Atiestatīt {0} ikonas krāsu</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} ikonas krāsa</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Kur rādīt lietojumu</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Uzdevumjosla novieto logrīku pie paziņojumiem. Peldošais izmanto Acrylic logu vienmēr virspusē. Ritenītis maina stiprumu; labais klikšķis atgriež uzdevumjoslā.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Uzdevumjoslā</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Peldošs logs vienmēr virspusē</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Uzdevumjoslas ekrāni</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Rādiet to pašu lietojumu uz visām joslām, izvēlieties vienu ekrānu vai vienu aktīvu sniedzēju katrā ekrānā. Ar 2+ ekrāniem Adaptīvais režīms ļauj piespraust ekrānam.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Visi ekrāni</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptīvs (sekot katram aģentam)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Peldošā Acrylic stiprums</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic toņa necaurredzamība (mazākas vērtības parāda vairāk izpludināta fona).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Peldošā loga necaurredzamība</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Padara visu peldošo logu (tekstu, ikonas un joslas) caurspīdīgāku, lai redzētu lietotni zem tā. Darbojas arī Ctrl + ritenītis.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Klikšķis cauri peldošajam logam</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Ļauj klikšķiem iziet cauri uz apakšējo lietotni. Turiet Ctrl, lai klikšķinātu, vilktu vai ritinātu. Pieejams arī teknes izvēlnē.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Uzdevumjoslas secība</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Velciet sniedzējus, lai iestatītu secību no kreisās uz labo. Šeit redzami tikai logrīkam ieslēgtie sniedzēji. Izmaiņas stājas spēkā uzreiz.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Ieslēdziet sniedzēja Logrīka slēdzi zemāk, lai pievienotu to šeit.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Pārvietot augšup</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Pārvietot atlasīto sniedzēju agrāk</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Pārvietot lejup</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Pārvietot atlasīto sniedzēju vēlāk</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Pakalpojumu sniedzēji</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Slēpt nepieejamos sniedzējus</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Automātiski paslēpj neinstalētos vai nepieteikušos sniedzējus. Jebkurā laikā varat tos pievienot atpakaļ.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Izvēlieties, kuri sniedzēji parādās panelī un logrīkā.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Panelis</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Logrīks</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Piespraust</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Konfigurēts</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Gaida lietotni</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Nav iestatīts</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Nav piesprausts</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Piesprausts</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Piesprausts — seko lietotnei</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Piesprausts — visi ekrāni</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Piesprausts — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Piesprausts — iepriekšējais ekrāns (nav pieejams)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Uzvedība</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Atvērt startējot</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Startēt TaskbarQuota kopā ar Windows un rādīt tikai lietojuma logrīku.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows atspējoja šo startēšanas lietotni. Iespējojiet TaskbarQuota sadaļā Windows iestatījumi &gt; Lietotnes &gt; Startēšana.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Kopā ar Windows startējas arī vecāka TaskbarQuota versija. Atspējojiet vai atinstalējiet to, lai izvairītos no diviem logrīkiem.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Paziņojumi</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kvotas brīdinājumi</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Rādīt Windows paziņojumus, kad lietojums pārsniedz iestatītos sliekšņus.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Kvotas papildināšana</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Paziņot, kad pieejamā kvota būtiski palielinās vai logs tiek atjaunots.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Izmaiņas kopš pēdējās sesijas</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Paziņot palaižot, ja kvota palielinājās kopš pēdējā nolasījuma. Nepieciešami papildināšanas paziņojumi.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Apklusinātie sniedzēji</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Nerādīt sliekšņa vai papildināšanas paziņojumus izvēlētajiem sniedzējiem.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Izslēgt paziņojumus: {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Brīdinājuma slieksnis</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Paziņot, kad lietojuma periods sasniedz šo izlietoto procentu.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritiskais slieksnis</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Paziņot vēlreiz, sasniedzot šo augstāko procentu.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Paziņojumu intervāls</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Minimālais minūšu skaits pirms tā paša brīdinājuma atkārtošanas.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Akreditācijas dati</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Visi sniedzēji nosaka datus automātiski. Ja tas neizdodas, izmantojiet pogu „Labot“ paneļa kartītē.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Par lietotni</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Vietējais WinUI logrīks MI programmēšanas rīku lietojuma uzraudzībai.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Patīk TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Zvaigznīte GitHub palīdz citiem atrast projektu.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Pievienot zvaigznīti GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Pievieno zvaigznīti…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Paldies par zvaigznīti!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Jūs pievienojāt zvaigznīti TaskbarQuota vietnē GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Skatīt GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Lietojiet MI kā ierasts</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Atveriet Claude vai savas programmēšanas lietotnes kā parasti. TaskbarQuota automātiski seko aktīvajai lietotnei, pārlūka cilnei vai terminālim.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Aizvērt ievadu</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Atvērt iestatījumus</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Lietojuma panelis</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Atvērt lietojuma paneli</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Atsvaidzināt lietojumu</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Rādīt lietojuma logrīkā</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Rādīt {0} lietojuma logrīkā</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Piespraust {0} lietojuma logrīkā</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Paturēt šo sniedzēju logrīkā arī tad, kad aktīvs ir cits rīks</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Piespraust šeit</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Piesprausts: {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Piespraust {0} ekrānā {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Kopīgot sniedzēja kopsavilkumu</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Kopēt šo kopsavilkumu kā attēlu</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Uzzināt vairāk</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Labot</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Labot akreditācijas datus</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kvotu cenrādis</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Kredīti</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Atiestatīšanas kredīti</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Papildu lietojums</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Tēriņi</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Atjaunināts {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Logrīks</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Ignorēts</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Piesprausts</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Piespraust</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Nav iekļauts</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>atiestatīsies pēc {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>atiestatās tagad</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Atiestatīšana: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sesija</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Nedēļas</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Mēneša</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Modelis</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Lietojums</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Bilance</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API lietojums</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Pabeigumi</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kredīti</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kredīti</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>atlicis {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Atiestatīšana {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 pieejams</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} pieejami</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (pēdējie zināmie)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} vēl</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>caur {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Noteikts caur {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>pārlūks</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>darbvirsmas lietotne</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminālis</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>galvenā lietotne</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Pieteikties ar Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Pievienojiet Claude vai piesakieties ar Claude Code/Desktop. Atvērsies pārlūks piekļuves apstiprināšanai.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Pievienojiet kontu lietojuma nolasīšanai. Atvērsies pārlūks piekļuves apstiprināšanai.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Gaida pārlūku…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Ielīmēt kodu…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Savienojas…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Pabeigt Claude pieteikšanos</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Pēc piekļuves apstiprināšanas Claude ielīmējiet pārlūkā redzamo autorizācijas kodu.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Ielīmējiet Claude kodu vai atzvanīšanas URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Saglabāt un atsvaidzināt</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API atslēga</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Ielīmējiet savu API atslēgu…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Sīkdatņu galvene</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Sīkdatnes vērtība vai visa nokopētā cURL komanda</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Atstājiet tukšu automātiskai noteikšanai.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Sīkdatņu galvenes ir sesijas dati. Glabājiet tās privāti.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — piesprausts lietojuma logrīkā</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Gaida Antigravity CLI kvotu.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Gaida lietotnes Devin atvēršanu.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Gaida Claude atvēršanu.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Gaida Grok Build atvēršanu.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Gaida lietotnes atvēršanu.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instalējiet Grok CLI un palaidiet grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instalējiet Devin CLI vai lietotni un piesakieties.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instalējiet Codex CLI un palaidiet codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Atveriet Claude pārlūkā vai instalējiet Claude CLI/Desktop un piesakieties.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instalējiet GitHub CLI vai pievienojiet pilnvaru Iestatījumos.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalējiet Grok Build un piesakieties.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Piesakieties opencode.ai vai ielīmējiet sīkdatnes caur Labot.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Piesakieties OpenCode Go vai iestatiet OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instalējiet Cline CLI (npm i -g cline) un piesakieties.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Iestatiet šo sniedzēju, lai šeit redzētu lietojumu.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Kopīgot izmaksu kopsavilkumu</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Kopīgot izmaksu kopsavilkumu kā attēlu</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Kopsavilkums</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Kopsavilkums un dienas izmaksas</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Viss</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Pārskata periods</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 diena</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 dienas</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 dienas</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 dienas</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Sniedzēju kopsavilkums</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Kopsavilkuma rādītājs</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Žetoni</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>žetoni</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Žetonu pamatizmaksas</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Apstrādātie žetoni</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API aplēse</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Aplēse pēc API tarifiem; abonementa rēķins var atšķirties</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Ievade, kešatmiņas nolasījumi un izvade {0} sesijās.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Dienas izmaksas</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Dienā apstrādātie žetoni</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Dienas lietojums pa sniedzējiem</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Kešotā ievade</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Nekešotā ievade</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Izvade</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Kešatmiņas ietaupījums</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} aktīvajā dienā</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} no novērotās ievades</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} keša ieraksti</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>ietver {0} spriešanu</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}× žetonu pamatizmaksas</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>pret pilnajiem ievades tarifiem</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Sadalījums</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Lietojuma sadalījums</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Diena</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Daļa</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Bez cenas</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>izmaksas nav pieejamas</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Lasa lietojuma vēsturi…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Lokālā lietojuma vēsture nav atrasta</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Lokālā sniedzēja vēsture nav atrasta</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Šajā periodā nav fiksētas aktivitātes.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Šodien · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} līdz {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Lietojuma vēsture</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Lietojuma tendence</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Nav dienas datu</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Nav datu</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Šodien</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Vakar</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Pēdējās 30 dienas</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: nav lokālo datu</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 dienu tendence. Nav dienas žetonu datu.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 dienu tendence. Maksimums {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} žetoni</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Aģentu aktivitāte</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Uzraudzība</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Uzraudzīt lokālo aģentu aktivitāti</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Aktivitātes logrīks</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Rādīt aģentu aktivitāti lietojuma logrīkā</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Nav nesenas aģentu aktivitātes</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Aģentu uzraudzība ir izslēgta</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Aģentu aktivitātes saraksts</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Peldošs</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Uzdevumjosla</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Rādīt lietojumu peldošā logā vienmēr virspusē, nevis uzdevumjoslā</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Rādīt lietojumu kā peldošu logu</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>piesprausts — seko lietotnes ekrānam</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>piesprausts ekrānā {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Strādā</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Gaida</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Dīkstāve</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Pabeigts</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Neizdevās</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Iepriekšējais aģents</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Nākamais aģents</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Aktivitātes sniedzējs</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Atvērt aģentu aktivitāti</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Uzdevums pabeigts</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Uzdevumam nepieciešama uzmanība</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} apakšaģenti</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} caur {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Bezmaksas un atvērtā koda</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Zvaigznīte GitHub palīdz citiem izstrādātājiem atrast TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Vairs nejautāt</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Pievienot zvaigznīti TaskbarQuota vietnē GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Atgādināt vēlāk</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Atgādināt pēc divām nedēļām</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Vēlāk</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Ar zvaigznīti</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Pieejams jauns atjauninājums!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Pieejams jauns atjauninājums! v{0} ir gatava.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Jauns atjauninājums Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Jauns atjauninājums (v{0}) — skatiet GitHub laidienu.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Lejupielādēt atjauninājumu</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Lejupielādē atjauninājumu…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Lejupielādē v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Instalēt atjauninājumu</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Pieejams jauns atjauninājums! Instalēt tagad.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Pieejams jauns atjauninājums! Instalēt v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Lejupielāde neizdevās — noklikšķiniet, lai mēģinātu vēlreiz (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Atvērt Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Skatīt laidienu</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Pārbaudīt atjauninājumus</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Pārbauda atjauninājumus…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Pārbaudiet atjauninājumus GitHub, kad esat gatavs.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Jums ir jaunākā versija v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Neizdevās pārbaudīt atjauninājumus. Mēģiniet vēlreiz.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>Lejupielādēti {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limits sasniegts</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Pēc grafika</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% rezerve</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% rezerve</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% rezerve</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Šādā tempā beigsies {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Šādā tempā beigsies pirms atiestatīšanas</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limits {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% paliks atiestatīšanas brīdī</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% zem vienmērīga tempa</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% virs vienmērīga tempa</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% izlietots līdz atiestatīšanai ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Pašreizējā tempā beigsies {0}, {1} (~{2}% līdz atiestatīšanai). Tikai prognoze.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Pašreizējā tempā beigsies pirms atiestatīšanas (~{0}% līdz atiestatīšanai). Tikai prognoze.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>drīz</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>pēc {0}d {1}st</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>pēc {0}st {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>pēc {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>šodien plkst. {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>rīt plkst. {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} plkst. {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Ekrāns {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (galvenais)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>visi ekrāni</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>šis ekrāns</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>pašreizējā uzdevumjosla</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Piespraustajiem sniedzējiem nepieciešama papildu vieta uzdevumjoslā, lai parādītu {0} ({1}). {2}. Izslēdziet rindas vai atspraudiet sniedzēju.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 rinda</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} rindas</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>nezināms platums</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>nepieciešami {0}px no {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} piesprausti elementi, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Nepieciešama pieteikšanās — atveriet lietotni savienošanai.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Pieteikšanās</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>obligāta</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>nepieciešama</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Sīkdatnes</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Pēdējo reizi atjaunināts {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Šodien: ~${0}{1} apl. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Šodien: {0} · izmaksas nav pieejamas</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>vecākais beidzas tagad</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>vecākais beidzas pēc {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Atiestatīšanas kredīti: {0} pieejami</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Neizdevās atsvaidzināt atiestatīšanas kredītus. Pēdējo reizi apstiprināts {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Atiestatīšana {0}: piešķirts {1}, beidzas {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} citi atiestatīšanas kredīti</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvota ir {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Pārsniegts slieksnis {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Atiestatīsies pēc {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>BRĪDINĀJUMS</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITISKS</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} kvota {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>atjaunota</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>papildināta</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>palielināta</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Pieejamā kvota tagad ir 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Pieejamā kvota palielinājās no {0}% līdz {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} kvotas papildinātas</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% pieejams.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Un vēl {0} periodi.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} atiestatīšanas kredīts drīz beigsies</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Vecākais atiestatīšanas kredīts beidzas pēc {0} ({1}). Izmantojiet to pirms termiņa beigām.</value></data>
+</root>

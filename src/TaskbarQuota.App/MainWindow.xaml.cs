@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Media.Animation;
 using Windows.Graphics;
 using TaskbarQuota.Diagnostics;
 using TaskbarQuota.Interop;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Taskbar;
 using TaskbarQuota.Usage;
 using TaskbarQuota.ViewModels;
@@ -34,19 +35,36 @@ namespace TaskbarQuota
             DashboardPage.SharedViewModel = _dashboardViewModel;
             ApplyFluentChrome();
             ThemeService.Register(Root);
+            LocalizationService.RegisterFlowDirection(Root);
+            LocalizationService.LanguageChanged += OnLanguageChanged;
             _navigationBinder = new DashboardNavigationBinder(Nav, ProvidersNavigationItem, _dashboardViewModel);
             Root.SizeChanged += (_, _) => UpdateResponsiveNavigation();
             Root.Loaded += OnRootLoaded;
-            Nav.Loaded += (_, _) => _navigationBinder?.ReapplySelection();
+            Nav.Loaded += (_, _) =>
+            {
+                UpdateSettingsNavLabel();
+                _navigationBinder?.ReapplySelection();
+            };
             // The window is discarded on close and rebuilt on the next tray open, so the binder has to let
             // go of the static settings event or every reopen leaks one.
             Closed += (_, _) =>
             {
                 ThemeService.Unregister(Root);
+                LocalizationService.UnregisterFlowDirection(Root);
+                LocalizationService.LanguageChanged -= OnLanguageChanged;
                 _navigationBinder?.Dispose();
                 _navigationBinder = null;
             };
             UpdateResponsiveNavigation();
+        }
+
+        private void OnLanguageChanged(object? sender, EventArgs e)
+            => DispatcherQueue.TryEnqueue(UpdateSettingsNavLabel);
+
+        private void UpdateSettingsNavLabel()
+        {
+            if (Nav.SettingsItem is NavigationViewItem settingsItem)
+                settingsItem.Content = Loc.Get("Common_Settings");
         }
 
         private void OnRootLoaded(object sender, RoutedEventArgs e)

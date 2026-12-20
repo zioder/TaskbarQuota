@@ -1,4 +1,5 @@
 using System;
+using TaskbarQuota.Localization;
 
 namespace TaskbarQuota.Usage;
 
@@ -52,19 +53,19 @@ public static class QuotaPacing
     public static string? Tooltip(PaceProjection projection, DateTimeOffset now)
     {
         if (projection.Severity == PaceSeverity.Spent)
-            return "Limit reached";
+            return Loc.Get("Pace_LimitReached");
         if (!projection.HasForecast)
             return null;
         return projection.Severity switch
         {
             PaceSeverity.Healthy when projection.ProjectedUsedPercent is { } p
-                => $"~{Math.Max(0, Math.Round(100 - p)):0}% left at reset" + FormatDelta(projection),
+                => Loc.Format("Pace_TooltipHealthy", $"{Math.Max(0, Math.Round(100 - p)):0}") + FormatDelta(projection),
             PaceSeverity.Close when projection.ProjectedUsedPercent is { } p
-                => $"~{Math.Round(p):0}% used at reset ({FormatSpare(p)})",
+                => Loc.Format("Pace_TooltipClose", $"{Math.Round(p):0}", FormatSpare(p)),
             PaceSeverity.RunningOut when projection.RunOutAt is { } at
-                => $"At your current rate, runs out {FormatRelative(at, now)}, {FormatAbsolute(at, now)} (~{Math.Round(projection.ProjectedUsedPercent ?? 100):0}% used by reset). A forecast, not a certainty.",
+                => Loc.Format("Pace_TooltipRunningOutAt", FormatRelative(at, now), FormatAbsolute(at, now), $"{Math.Round(projection.ProjectedUsedPercent ?? 100):0}"),
             PaceSeverity.RunningOut
-                => $"At your current rate, runs out before reset (~{Math.Round(projection.ProjectedUsedPercent ?? 100):0}% used by reset). A forecast, not a certainty.",
+                => Loc.Format("Pace_TooltipRunningOutBefore", $"{Math.Round(projection.ProjectedUsedPercent ?? 100):0}"),
             _ => null,
         };
     }
@@ -74,17 +75,17 @@ public static class QuotaPacing
     public static string? CardText(PaceProjection projection, DateTimeOffset now)
     {
         if (projection.Severity == PaceSeverity.Spent)
-            return "Limit reached";
+            return Loc.Get("Pace_LimitReached");
         if (!projection.HasForecast)
             return null;
         return projection.Severity switch
         {
-            PaceSeverity.Healthy => "On pace",
+            PaceSeverity.Healthy => Loc.Get("Pace_OnPace"),
             PaceSeverity.Close when projection.ProjectedUsedPercent is { } p
                 => FormatSpare(p),
             PaceSeverity.RunningOut when projection.RunOutAt is { } at
-                => $"At this rate, runs out {FormatRelative(at, now)}",
-            PaceSeverity.RunningOut => "At this rate, runs out before reset",
+                => Loc.Format("Pace_RunsOutRelative", FormatRelative(at, now)),
+            PaceSeverity.RunningOut => Loc.Get("Pace_RunsOutBeforeReset"),
             _ => null,
         };
     }
@@ -92,9 +93,9 @@ public static class QuotaPacing
     public static string? WarningText(PaceProjection projection, DateTimeOffset now)
     {
         if (projection.Severity == PaceSeverity.Spent)
-            return "Limit reached";
+            return Loc.Get("Pace_LimitReached");
         if (projection.Severity == PaceSeverity.RunningOut && projection.RunOutAt is { } at)
-            return $"Limit {FormatRelative(at, now)}";
+            return Loc.Format("Pace_LimitRelative", FormatRelative(at, now));
         if (projection.Severity == PaceSeverity.Close && projection.ProjectedUsedPercent is { } p)
             return FormatSpare(p);
         return null;
@@ -104,32 +105,32 @@ public static class QuotaPacing
     {
         var spare = 100 - projectedUsedPercent;
         if (spare <= 0)
-            return "0% spare";
+            return Loc.Get("Pace_ZeroSpare");
         if (spare < 1)
-            return "<1% spare";
-        return $"~{Math.Round(spare):0}% spare";
+            return Loc.Get("Pace_LessThanOneSpare");
+        return Loc.Format("Pace_ApproxSpare", $"{Math.Round(spare):0}");
     }
 
     private static PaceProjection Untracked() => new(PaceSeverity.Untracked, null, null, null, null);
     private static string FormatDelta(PaceProjection p)
         => p.AheadBehindPercent is { } d && Math.Abs(d) >= 1
-            ? $" · {Math.Abs(d):0}% {(d < 0 ? "ahead" : "behind")} ideal pace" : string.Empty;
+            ? Loc.Format(d < 0 ? "Pace_TooltipDeltaAhead" : "Pace_TooltipDeltaBehind", $"{Math.Abs(d):0}") : string.Empty;
     private static string FormatAbsolute(DateTimeOffset target, DateTimeOffset now)
     {
         var local = target.ToLocalTime();
         var current = now.ToLocalTime();
-        if (local.Date == current.Date) return $"today at {local:h:mm tt}";
-        if (local.Date == current.Date.AddDays(1)) return $"tomorrow at {local:h:mm tt}";
-        return $"{local:MMM d} at {local:h:mm tt}";
+        if (local.Date == current.Date) return Loc.Format("Pace_TodayAt", $"{local:h:mm tt}");
+        if (local.Date == current.Date.AddDays(1)) return Loc.Format("Pace_TomorrowAt", $"{local:h:mm tt}");
+        return Loc.Format("Pace_DateAt", $"{local:MMM d}", $"{local:h:mm tt}");
     }
 
     private static string FormatRelative(DateTimeOffset target, DateTimeOffset now)
     {
         var diff = target - now;
-        if (diff <= TimeSpan.Zero) return "soon";
-        if (diff.TotalDays >= 1) return $"in {(int)diff.TotalDays}d {diff.Hours}h";
-        if (diff.TotalHours >= 1) return $"in {(int)diff.TotalHours}h {diff.Minutes}m";
-        return $"in {Math.Max(1, diff.Minutes)}m";
+        if (diff <= TimeSpan.Zero) return Loc.Get("Pace_Soon");
+        if (diff.TotalDays >= 1) return Loc.Format("Pace_InDaysHours", (int)diff.TotalDays, diff.Hours);
+        if (diff.TotalHours >= 1) return Loc.Format("Pace_InHoursMinutes", (int)diff.TotalHours, diff.Minutes);
+        return Loc.Format("Pace_InMinutes", Math.Max(1, diff.Minutes));
     }
 }
 

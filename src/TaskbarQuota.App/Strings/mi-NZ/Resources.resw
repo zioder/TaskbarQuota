@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Utu</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Kaiwhakarato</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Ngā tautuhinga</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Tāmata</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Whakakore</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Tūhono</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Kāore i mōhiotia</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Kāore i te wātea</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>E uta ana…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>E tāmata ana…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>ināianei</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>inātonu nei</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Kua tāruatia te atahanga ki te papatopenga</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Kāore i taea te tārua i te atahanga</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Putanga {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Huaki TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Huaki Mahi Kāiāwhina</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Neke taupānga iti whakamahi</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Tautuhi anō tūranga taupānga iti</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Pāwhiri mā roto taupānga iti mānu (puritia Ctrl)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Whetūtia ki GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Puta</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Ngā tautuhinga</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Kāore e taea te pine i tēnei kaiwhakarato</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Āhua</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Reo</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Kōwhiria te reo whakaatu mō TaskbarQuota. Ka whai i te reo Windows hei taunoa.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Taunoa pūnaha ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Tāhuhu</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Kōwhiria te āhua o TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Whakamahi tautuhinga pūnaha</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Mārama</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Pōuri</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Tahora taupānga iti</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Kōwhiria te tahora kiato (ngā pae, ōrau, ngā mea e rua rānei).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Ngā pae anake</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Ōrau anake</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Ngā pae me ngā ōrau</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Kiato taupānga iti</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Kōwhiria te kiato o ia tāpae ki te paetūmahi (Pūnoa, Kiato, Kiato rawa rānei).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Pūnoa</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kiato</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Kiato rawa</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Whakaatu ōrau</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Kōwhiria mēnā ka whakaatu ngā ōrau i te rohe kua pau, kua toe rānei.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Kua pau</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>E toe ana</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Ngā tae pae</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Tae ngā pae mā te rohe o nāianei, te matapae tautuhi anō rānei. Ka noho ngā taipitopito ki te tīpako.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Taumata rohe</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Matapae whakamahi</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Huna taupānga iti ina kore he taupānga AI e hohe ana</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Ka huna te tāpae hohe ina huri ki te pūtirotiro, ka whakaatu anō ina hoki mai. Ka kitea tonu ngā mea kua pinea.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Ngā ata kaiwhakarato tae</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Ka tae i ia ata hei wehe i ngā tohu rite. Ka kitea te mahi hei ira tūnga. Whakawetohia mō te tae tāhuhu.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Ngā tae ata</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Kōwhiria te tae ata taupānga iti mō ia kaiwhakarato.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Tautuhi anō taunoa</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Tautuhi anō tae ata mō {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Tae ata mō {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Kei hea whakaatu ai te whakamahi</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Ka noho te paetūmahi ki te taha o te paepae. Ka whakamahi te mānu i te matapihi Acrylic i runga tonu. Ka huri te wīra i te kaha; pāwhiri-matau hei hoki ki te paetūmahi.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Ki te paetūmahi</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Matapihi mānu i runga tonu</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Ngā mata paetūmahi</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Whakaatu rite ki ngā paetūmahi katoa, kōwhiria tētahi mata, kia kotahi kaiwhakarato hohe rānei mō ia mata. Ki 2+ mata ka āhei te pine mata ki te aratau Urutau.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Ngā mata katoa</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Urutau (whai i ia kāiāwhina)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Kaha Acrylic mānu</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Te pūataata o te tae Acrylic (ka whakaatu ngā uara iti i te papamuri pōuriuri ake).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Pūataata matapihi mānu</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Ka whakapōuri i te matapihi mānu kia kitea te taupānga i raro. Ka mahi hoki a Ctrl + panuku.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Pāwhiri mā roto matapihi mānu</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Ka tuku i ngā pāwhiri ki te taupānga i raro. Puritia Ctrl hei pāwhiri, tō, panuku rānei. Kei te tahua paepae hoki.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Raupapa paetūmahi</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Tōia ngā kaiwhakarato hei whakarite mai i te mauī ki te matau. Ko ngā mea kua whakahohea mō te taupānga iti anake ka kitea. Ka huri tonu.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Whakakāngia te pātene Taupānga iti o tētahi kaiwhakarato i raro nei hei tāpiri.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Neke whakarunga</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Neke kaiwhakarato kōwhiria ki mua</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Neke whakararo</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Neke kaiwhakarato kōwhiria ki muri</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Ngā kaiwhakarato</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Huna kaiwhakarato kāore i te wātea</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Ka huna aunoa i ngā kaiwhakarato kāore i tāutahia, i takiuru rānei. Ka taea te tāpiri anō i ngā wā katoa.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Kōwhiria ko ēhea kaiwhakarato ka kitea ki te papatohu me te taupānga iti.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Papatohu</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Taupānga iti</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Pine</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Kua whirihora</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>E tatari ana ki te taupānga</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Kāore i tautuhia</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Kāore i pinea</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Kua pinea</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Kua pinea — whai taupānga</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Kua pinea — ngā mata katoa</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Kua pinea — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Kua pinea — mata o mua (kāore i te wātea)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Whanonga</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Huaki i te tīmatanga</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Tīmata TaskbarQuota me Windows, ā, whakaatu i te taupānga iti whakamahi anake.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Kua monokia tēnei taupānga tīmata e Windows. Whakahohea anō i Tautuhinga Windows &gt; Taupānga &gt; Tīmatanga.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Kei te tīmata hoki tētahi putanga tawhito o TaskbarQuota me Windows. Monokia, tangoa rānei kia kore ai e rua ngā taupānga iti.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Ngā whakamōhiotanga</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Ngā matohi rohe</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Whakaatu whakamōhiotanga Windows ina hipa te whakamahi i ō paepae.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Whakakī anō rohe</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Whakamōhio ina piki nui te rohe wātea, ina whakahoutia rānei te wā.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Ngā huringa mai i te wātū whakamutunga</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Whakamōhio i te tīmatanga mēnā kua piki te rohe mai i te pānui whakamutunga. Me whakakā ngā whakamōhiotanga whakakī anō.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Ngā kaiwhakarato kua wahangū</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Kaua e whakaatu whakamōhiotanga paepae, whakakī anō rānei mō ngā kaiwhakarato kua kōwhiria.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Wahangū ngā whakamōhiotanga mō {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Paepae whakatūpato</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Whakamōhio ina eke te wā whakamahi ki tēnei ōrau.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Paepae tino nui</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Whakamōhio anō ina eke ki tēnei ōrau teitei.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Wā tatari whakamōhiotanga</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Ngā meneti iti rawa i mua i te tukurua i te matohi ōrite.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Ngā taipitopito takiuru</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Ka kitea aunoa ngā taipitopito e ngā kaiwhakarato katoa. Ki te rahua, whakamahia te pātene "Whakatika" ki te kāri papatohu.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Mō</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Taupānga iti WinUI taketake hei aroturuki i te whakamahi utauta waehere AI.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>E pai ana ki a koe a TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Ka āwhina te whetū ki GitHub kia kitea e ētahi atu.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Whetūtia ki GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>E whetū ana…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Ngā mihi mō te whetū!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Kua whetūtia e koe a TaskbarQuota ki GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Tiro ki GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Whakamahia te AI pēnei i mua</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Huakina a Claude, ō taupānga waehere rānei pēnei i mua. Ka whai aunoa a TaskbarQuota i te taupānga, ripa, kāpeka hohe rānei.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Kati whakataki</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Huaki ngā tautuhinga</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Papatohu whakamahi</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Huaki papatohu whakamahi</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Tāmata whakamahi</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Whakaatu ki te taupānga iti</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Whakaatu {0} ki te taupānga iti</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Pinea {0} ki te taupānga iti</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Puritia tēnei kaiwhakarato ki te taupānga iti ahakoa he utauta kē e hohe ana</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Pine ki konei</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Kua pinea ki {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Pinea {0} ki {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Tuari whakarāpopoto kaiwhakarato</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Tārua tēnei whakarāpopoto hei atahanga</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Ako anō</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Whakatika</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Whakatika taipitopito</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Utu rohe</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Ngā nama</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Ngā nama tautuhi anō</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Whakamahi tāpiri</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Whakapaunga</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Kua whakahoutia i {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Taupānga iti</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Kua waiho</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Kua pinea</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Pine</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Kāore i whakaurua</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>Ka tautuhi anō ā {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>ka tautuhi anō ināianei</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Tautuhi anō: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Wātū</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Ia wiki</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Ia marama</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Tauira</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Whakamahi</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Toenga</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Whakamahi API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Whakaotinga</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} nama</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} nama</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} e toe ana</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Tautuhi anō {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 e wātea ana</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} e wātea ana</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (mōhiotia whakamutunga)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} anō</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>mā {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Kitea mā {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>pūtirotiro</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>taupānga papamahi</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>kāpeka</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>taupānga matua</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Takiuru ki Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Tūhonoa a Claude, takiuru rānei ki Claude Code/Desktop. Ka huaki te pūtirotiro hei whakaae.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Tūhonoa tō pūkete hei pānui i te whakamahi. Ka huaki te pūtirotiro hei whakaae.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>E tatari ana ki te pūtirotiro…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Whakapiri waehere…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>E tūhono ana…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Whakaotia te takiuru Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>I muri i te whakaae ki Claude, whakapiria te waehere whakamana e kitea ana i tō pūtirotiro.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Whakapiri waehere Claude, URL rānei</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Tiaki me te tāmata</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>Kī API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Whakapiria tō kī API…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Pane Pihikete</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Uara pihikete, tono cURL katoa kua tāruatia rānei</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Waiho kia wātea mō te rapu aunoa.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>He taipitopito wātū ngā pane pihikete. Puritia kia tūmataiti.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — kua pinea ki te taupānga iti</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>E tatari ana ki te rohe Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>E tatari ana kia huaki te taupānga Devin.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>E tatari ana kia huaki a Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>E tatari ana kia huaki a Grok Build.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>E tatari ana kia huaki te taupānga.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Tāutahia te Grok CLI ka whakahaere i te grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Tāutahia te Devin CLI, taupānga rānei ka takiuru.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Tāutahia te Codex CLI ka whakahaere i te codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Huakina a Claude i te pūtirotiro, tāutahia rānei a Claude CLI/Desktop ka takiuru.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Tāutahia te GitHub CLI, tāpirihia rānei he tohu ki Ngā tautuhinga.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Tāutahia a Grok Build ka takiuru.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Takiuru ki opencode.ai, whakapiri pihikete rānei mā Whakatika.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Takiuru ki OpenCode Go, tautuhia rānei OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Tāutahia te Cline CLI (npm i -g cline) ka takiuru.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Tautuhia tēnei kaiwhakarato kia kitea te whakamahi i konei.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Tuari whakarāpopoto utu</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Tuari whakarāpopoto utu hei atahanga</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Whakarāpopoto</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Whakarāpopoto me te utu ia rā</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Ngā mea katoa</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Wā pūrongo</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 rā</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 rā</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 rā</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 rā</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Whakarāpopoto kaiwhakarato</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Inenga whakarāpopoto</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tohu</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tohu</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Utu tohu taketake</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Ngā tohu kua tukatuka</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Whakatau tata API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Rite ki te utu API; ka rerekē pea te pire ohauru</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Tāuru, pānui keteroki me te tāputa i ngā wātū {0}.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Utu ia rā</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Ngā tohu tukatuka ia rā</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Whakamahi ia rā mā te kaiwhakarato</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Tāuru keteroki</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Tāuru kāore i keteroki</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Tāputa</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Penapena keteroki</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} ia rā hohe</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} o te tāuru katoa</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} tuhinga keteroki</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>tāpiri {0} whakaaroaro</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x utu tohu taketake</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>ki ngā utu katoa</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Whakawehenga</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Whakawehenga whakamahi</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Rā</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Wāhanga</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Kāore he utu</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>kāore te utu i te wātea</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>E pānui ana i te hītori whakamahi…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Kāore i kitea he hītori whakamahi ā-rohe</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Kāore i kitea he hītori kaiwhakarato ā-rohe</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Kāore he mahi i tuhi i tēnei wā.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Tēnei rā · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} ki {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Hītori whakamahi</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Ia whakamahi</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Kāore he raraunga ia rā</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Kāore he raraunga</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Tēnei rā</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Inanahi</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Ngā rā 30 kua hipa</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: kāore he raraunga ā-rohe</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>Ia 30-rā. Kāore he raraunga tohu ia rā.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>Ia 30-rā. Tihi {0} i {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tohu</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Mahi kāiāwhina</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Aroturuki</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Aroturuki mahi kāiāwhina ā-rohe</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Taupānga iti mahi</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Whakaatu mahi kāiāwhina ki te taupānga iti</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Kāore he mahi kāiāwhina nō nā tata nei</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Kua weto te aroturuki kāiāwhina</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Rārangi mahi kāiāwhina</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Mānu</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Paetūmahi</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Whakaatu ki te matapihi mānu i runga tonu hei whakakapi i te paetūmahi</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Whakaatu whakamahi hei matapihi mānu</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>kua pinea — whai mata taupānga</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>kua pinea ki {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>E mahi ana</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>E tatari ana</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Noho kore</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Kua oti</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>I rahua</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Kāiāwhina o mua</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Kāiāwhina o muri</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Kaiwhakarato mahi</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Huaki mahi kāiāwhina</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Kua oti te mahi</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Me aro ki te mahi</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} kāiāwhina iti</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} mā {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Koreutu me te pūtake tuwhera</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Ka āwhina te whetū ki GitHub i ētahi atu kaiwhakawhanake kia kite i a TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Kaua e pātai anō</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Whetūtia a TaskbarQuota ki GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Whakamahara ā muri ake</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Whakamahara ā ngā wiki e rua</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Ā muri ake</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Kua whetūtia</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>He whakahou hou e wātea ana!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>He whakahou hou! Kua rite a v{0}.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>He whakahou hou ki Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Whakahou hou (v{0}) — tirohia te putanga GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Tikiake whakahou</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>E tikiake whakahou ana…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>E tikiake ana i v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Tāuta whakahou</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>He whakahou hou! Tāuta ināianei.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>He whakahou hou! Tāuta v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>I rahua te tikiake — pāwhiri hei ngana anō (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Huaki Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Tiro putanga</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Tiro whakahou</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>E tiro whakahou ana…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Tirohia ngā whakahou GitHub ina rite koe.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Kei a koe te putanga hou rawa v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Kāore i taea te tiro whakahou. Ngana anō.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} kua tikiake</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Kua eke ki te rohe</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Kei te tika te tere</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% toenga</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% toenga</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% toenga</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Ka pau i tēnei tere: {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Ka pau i tēnei tere i mua i te tautuhi anō</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Rohe {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>Ka toe ~{0}% i te tautuhi anō</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% iti iho i te tere ōrite</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% nui ake i te tere ōrite</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% kua pau i te tautuhi anō ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>I te tere o nāianei ka pau {0}, {1} (~{2}% ki te tautuhi anō). He matapae noa.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>I te tere o nāianei ka pau i mua i te tautuhi anō (~{0}% ki te tautuhi anō). He matapae noa.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>ākuanei</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>ā {0}r {1}h</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>ā {0}h {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>ā {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>tēnei rā i {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>āpōpō i {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} i {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Mata {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (matua)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>ngā mata katoa</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>tēnei mata</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>paetūmahi o nāianei</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Me nui ake te wāhi ki te paetūmahi mō ngā kaiwhakarato kua pinea hei whakaatu i {0} ({1}). {2}. Whakawetohia ētahi rārangi, wetepinea rānei.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 rārangi</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} rārangi</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>kāore e mōhiotia te whānui</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px e hiahiatia ana, {1}px wātea</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} tāpae kua pinea, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Me takiuru — huakina te taupānga hei tūhono.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Takiuru</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>e hiahiatia</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>me whai</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Pihikete</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Whakahou whakamutunga {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Tēnei rā: ~${0}{1} tata · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Tēnei rā: {0} · kāore he utu</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>ka pau te tawhito rawa ināianei</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>ka pau te tawhito rawa ā {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Ngā nama tautuhi anō: {0} e wātea ana</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Kāore i taea te tāmata i ngā nama tautuhi anō. Whakaū whakamutunga {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Tautuhi anō {0}: tukua {1}, pau {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} anō nama tautuhi anō</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kua eke te rohe {1} o {0} ki {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Kua hipa te paepae {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Ka tautuhi anō ā {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>WHAKATŪPATO</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>TINO NUI</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Te rohe {1} o {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>kua whakahoutia</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>kua whakakī anō</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>kua piki</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>He 100% te rohe e wātea ana ināianei.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Kua piki te rohe wātea mai i {0}% ki {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Kua whakakī anō ngā rohe o {0}</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% e wātea ana.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Me ngā wā anō e {0}.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Ka pau ākuanei te nama tautuhi anō o {0}</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Ka pau te nama tawhito rawa ā {0} ({1}). Whakamahia i mua i te paunga.</value></data>
+</root>

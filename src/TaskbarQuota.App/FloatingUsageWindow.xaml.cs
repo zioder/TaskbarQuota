@@ -18,6 +18,7 @@ using TaskbarQuota.AgentActivity;
 using TaskbarQuota.Controls;
 using TaskbarQuota.Diagnostics;
 using TaskbarQuota.Interop;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 using WinRT;
 using ThemeSettings = Microsoft.UI.System.ThemeSettings;
@@ -140,6 +141,7 @@ public sealed partial class FloatingUsageWindow : Window
         // non-activating HUD can keep its material active without stealing focus from the user's app.
         SystemBackdrop = null;
         ThemeService.Register(Root);
+        LocalizationService.RegisterFlowDirection(Root);
 
         var presenter = OverlappedPresenter.CreateForContextMenu();
         presenter.IsAlwaysOnTop = true;
@@ -188,6 +190,7 @@ public sealed partial class FloatingUsageWindow : Window
     {
         Closed -= OnClosed;
         ThemeService.Unregister(Root);
+        LocalizationService.UnregisterFlowDirection(Root);
         WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
         ContentHost.Clicked -= OnContentClicked;
         Root.RemoveHandler(UIElement.PointerPressedEvent, _rootPointerPressed);

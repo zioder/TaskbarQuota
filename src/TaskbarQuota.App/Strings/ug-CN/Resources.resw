@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>چىقىم</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>تەمىنلىگۈچىلەر</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>تەڭشەكلەر</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>يېڭىلاش</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>بىكار قىلىش</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>ئۇلاش</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>نامەلۇم</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>ئىشلەتكىلى بولمايدۇ</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>يۈكلىنىۋاتىدۇ…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>يېڭىلىنىۋاتىدۇ…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>ھازىر</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>بايا</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>رەسىم چاپلاش تاختىسىغا كۆچۈرۈلدى</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>رەسىمنى كۆچۈرگىلى بولمىدى</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>نەشرى {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota نى ئېچىش</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>ۋاكالەتچى پائالىيىتىنى ئېچىش</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>ئىشلىتىش قورالىنى يۆتكەش</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>قورال ئورۇنلىرىنى ئەسلىگە قايتۇرۇش</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>لەيلىمە قورالدىن ئۆتكۈزۈپ چېكىش (باشقۇرۇش ئۈچۈن Ctrl نى بېسىڭ)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>GitHub دا يۇلتۇز بېرىش</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>چېكىنىش</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>تەڭشەكلەر</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>بۇ تەمىنلىگۈچىنى مۇقىملىغىلى بولمايدۇ</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>كۆرۈنۈش</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>تىل</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>TaskbarQuota كۆرسىتىش تىلىنى تاللاڭ. سۈكۈتتە Windows تىلىغا ئەگىشىدۇ.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>سىستېما سۈكۈتى ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>ئۇسلۇب</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>TaskbarQuota كۆرۈنۈشىنى تاللاڭ.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>سىستېما تەڭشىكىنى ئىشلىتىش</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>يورۇق</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>قاراڭغۇ</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>قورال جايلىشىشى</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>ئىخچام جايلىشىشنى تاللاڭ (سىزىقچىلار، پىرسەنتلەر ياكى ھەر ئىككىسى).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>پەقەت سىزىقچىلار</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>پەقەت پىرسەنتلەر</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>سىزىقچىلار ۋە پىرسەنتلەر</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>قورال زىچلىقى</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>ۋەزىپە بالدىقىدىكى كاتەكچە زىچلىقىنى تاللاڭ (نورمال، ئىخچام ياكى دەرىجىدىن تاشقىرى ئىخچام).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>نورمال</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>ئىخچام</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>دەرىجىدىن تاشقىرى ئىخچام</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>پىرسەنت كۆرسىتىش</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>پىرسەنتلەرنىڭ ئىشلىتىلگەن ياكى قالغان نورمىنى كۆرسىتىشىنى تاللاڭ.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>ئىشلىتىلگەن</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>قالغان</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>سىزىقچە رەڭلىرى</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>سىزىقچىلارنى نۆۋەتتىكى نورما ياكى ئەسلىگە قايتۇرۇش مۆلچەرى بويىچە رەڭلەڭ. تەپسىلاتلار ئەسكەرتمىدە قالىدۇ.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>نورما دەرىجىسى</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>ئىشلىتىش مۆلچەرى</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>AI ئەپى ئاكتىپ بولمىغاندا قورالنى يوشۇرۇش</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>توركۆرگۈ ياكى باشقا ئەپكە ئالماشقاندا ئاكتىپ كاتەكچىنى يوشۇرۇپ، قايتقاندا كۆرسىتىدۇ. مۇقىملانغانلىرى دائىم كۆرۈنىدۇ.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>رەڭلىك تەمىنلىگۈچى سىنبەلگىلىرى</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>ئوخشاش بەلگىلەرنى پەرقلەندۈرۈش ئۈچۈن سىنبەلگىلەرنى رەڭلەيدۇ. پائالىيەت ھالەت نۇقتىسى قىلىپ كۆرسىتىلىدۇ. ئۇسلۇب رەڭگى ئۈچۈن ئۆچۈرۈڭ.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>سىنبەلگە رەڭلىرى</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>ھەر بىر تەمىنلىگۈچى ئۈچۈن قورال سىنبەلگىسى رەڭگىنى تاللاڭ.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>سۈكۈتكە قايتۇرۇش</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>{0} سىنبەلگە رەڭگىنى ئەسلىگە قايتۇرۇش</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} سىنبەلگە رەڭگى</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>ئىشلىتىشنى قەيەردە كۆرسىتىش</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>ۋەزىپە بالدىقى قورالنى ئۇقتۇرۇش رايونىنىڭ يېنىغا قويىدۇ. لەيلىمە ھالەت دائىم ئۈستىدە تۇرىدىغان Acrylic كۆزنىكىنى ئىشلىتىدۇ. چاق كۈچىنى تەڭشەيدۇ؛ ئوڭ چېكىش بالداققا قايتۇرىدۇ.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>ۋەزىپە بالدىقىدا</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>دائىم ئۈستىدە لەيلىمە كۆزنەك</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>ۋەزىپە بالدىقى ئېكرانلىرى</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>بارلىق بالداقلاردا ئوخشاش كۆرسىتىڭ، بىر ئېكران تاللاڭ ياكى ھەر ئېكراندا بىر ئاكتىپ تەمىنلىگۈچى كۆرسىتىڭ. 2+ ئېكراندا ماسلىشىشچان ھالەت ئېكرانغا مۇقىملىيالايدۇ.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>بارلىق ئېكرانلار</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>ماسلىشىشچان (ھەر ۋاكالەتچىگە ئەگىشىش)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>لەيلىمە Acrylic كۈچى</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic تۈسىنىڭ تۇتۇقلۇقى (تۆۋەن قىممەت تۇتۇق تەگلىكنى كۆپرەك كۆرسىتىدۇ).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>لەيلىمە كۆزنەك تۇتۇقلۇقى</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>ئاستىدىكى ئەپنى كۆرۈش ئۈچۈن پۈتۈن لەيلىمە كۆزنەكنى سۇسلاشتۇرىدۇ. Ctrl + دومىلىتىشمۇ ئىشلەيدۇ.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>لەيلىمە كۆزنەكتىن ئۆتكۈزۈپ چېكىش</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>چېكىشلەرنى ئاستىدىكى ئەپكە ئۆتكۈزىدۇ. چېكىش، سۆرەش ياكى دومىلىتىش ئۈچۈن Ctrl نى بېسىپ تۇرۇڭ. سىستېما تىزىملىكىدىمۇ بار.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>ۋەزىپە بالدىقى تەرتىپى</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>تەرتىپنى سولدىن ئوڭغا تەڭشەش ئۈچۈن تەمىنلىگۈچىلەرنى سۆرەڭ. بۇ يەردە پەقەت قورال ئۈچۈن ئېچىلغانلىرى كۆرۈنىدۇ. دەرھال كۈچكە ئىگە بولىدۇ.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>بۇ يەرگە قوشۇش ئۈچۈن تۆۋەندىكى تەمىنلىگۈچىنىڭ قورال ئۈزچاتىنى ئېچىڭ.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>ئۈستىگە يۆتكەش</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>تاللانغان تەمىنلىگۈچىنى ئالدىغا يۆتكەش</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>ئاستىغا يۆتكەش</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>تاللانغان تەمىنلىگۈچىنى ئارقىغا يۆتكەش</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>تەمىنلىگۈچىلەر</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>ئىشلەتكىلى بولمايدىغان تەمىنلىگۈچىلەرنى يوشۇرۇش</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>قاچىلانمىغان ياكى كىرمىگەن تەمىنلىگۈچىلەرنى ئاپتوماتىك يوشۇرىدۇ. خالىغان چاغدا قايتا قوشالايسىز.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>باشقۇرۇش تاختىسى ۋە قورالدا قايسى تەمىنلىگۈچىلەرنىڭ كۆرۈنىدىغانلىقىنى تاللاڭ.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>تاختا</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>قورال</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>مۇقىملاش</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>سەپلەنگەن</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>ئەپنى كۈتۈۋاتىدۇ</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>سەپلەنمىگەن</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>مۇقىملانمىغان</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>مۇقىملانغان</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>مۇقىملانغان — ئەپكە ئەگىشىش</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>مۇقىملانغان — بارلىق ئېكرانلار</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>مۇقىملانغان — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>مۇقىملانغان — ئالدىنقى ئېكران (ئىشلەتكىلى بولمايدۇ)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>قىلمىش</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>قوزغالغاندا ئېچىش</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Windows بىلەن بىللە TaskbarQuota نى قوزغىتىپ پەقەت قورالنىلا كۆرسىتىش.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows بۇ قوزغىلىش ئەپىنى چەكلىگەن. Windows تەڭشىكى &gt; ئەپلەر &gt; قوزغىلىش ئارقىلىق قايتا ئېچىڭ.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>TaskbarQuota نىڭ كونا نۇسخىسىمۇ Windows بىلەن قوزغىلىۋاتىدۇ. قوش قورالدىن ساقلىنىش ئۈچۈن ئۆچۈرۈڭ ياكى ئۆچۈرۈۋېتىڭ.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>ئۇقتۇرۇشلار</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>نورما ئاگاھلاندۇرۇشلىرى</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>ئىشلىتىش چېكىڭىزدىن ئاشقاندا Windows ئۇقتۇرۇشى كۆرسىتىش.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>نورما تولۇقلاش</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>ئىشلەتكىلى بولىدىغان نورما كۆرۈنەرلىك ئاشقاندا ياكى مەزگىل يېڭىلانغاندا ئۇقتۇرۇش.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>ئاخىرقى قېتىمدىن بۇيانقى ئۆزگىرىشلەر</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>ئاخىرقى ئوقۇشتىن بۇيان نورما ئاشقان بولسا قوزغالغاندا ئۇقتۇرۇش. تولۇقلاش ئۇقتۇرۇشىنى تەلەپ قىلىدۇ.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>ئاۋازسىز تەمىنلىگۈچىلەر</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>تاللانغان تەمىنلىگۈچىلەر ئۈچۈن چەك ياكى تولۇقلاش ئۇقتۇرۇشى كۆرسەتمەسلىك.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>{0} ئۇقتۇرۇشلىرىنى ئۆچۈرۈش</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>ئاگاھلاندۇرۇش چېكى</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>ئىشلىتىش مەزگىلى مۇشۇ پىرسەنتكە يەتكەندە ئۇقتۇرۇش.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>جىددىي چەك</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>بۇ يۇقىرى پىرسەنتكە يەتكەندە قايتا ئۇقتۇرۇش.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>ئۇقتۇرۇش ئارىلىقى</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>ئوخشاش ئاگاھلاندۇرۇشنى تەكرارلاشتىن بۇرۇنقى ئەڭ ئاز مىنۇت.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>كىرىش ئۇچۇرلىرى</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>بارلىق تەمىنلىگۈچىلەر ئۇچۇرلارنى ئاپتوماتىك بايقايدۇ. مەسىلە بولسا تاختا كارتىسىدىكى «ئوڭشاش» كۇنۇپكىسىنى ئىشلىتىڭ.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>ھەققىدە</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>AI كودلاش قوراللىرىنى كۆزىتىدىغان ئەسلى WinUI قورالى.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>TaskbarQuota يارىدىمۇ؟</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHub دىكى يۇلتۇز باشقىلارنىڭ ئۇنى تېپىشىغا ياردەم بېرىدۇ.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>GitHub دا يۇلتۇز بېرىش</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>يۇلتۇز بېرىلىۋاتىدۇ…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>يۇلتۇز بەرگىنىڭىزگە رەھمەت!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>سىز GitHub دا TaskbarQuota غا يۇلتۇز بەردىڭىز.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>GitHub دا كۆرۈش</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>AI نى ئادەتتىكىدەك ئىشلىتىڭ</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Claude ياكى كودلاش ئەپلىرىڭىزنى ئادەتتىكىدەك ئېچىڭ. TaskbarQuota ئاكتىپ ئەپ، توركۆرگۈ بەتكۈچى ياكى تېرمىنالنى ئاپتوماتىك كۆزىتىدۇ.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>تونۇشتۇرۇشنى تاقاش</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>تەڭشەكلەرنى ئېچىش</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>ئىشلىتىش تاختىسى</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>ئىشلىتىش تاختىسىنى ئېچىش</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>ئىشلىتىشنى يېڭىلاش</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>قورالدا كۆرسىتىش</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0} نى قورالدا كۆرسىتىش</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0} نى قورالغا مۇقىملاش</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>باشقا قورال ئاكتىپ بولسىمۇ بۇ تەمىنلىگۈچىنى قورالدا ساقلاش</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>بۇ يەرگە مۇقىملاش</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>{0} ئېكرانىغا مۇقىملانغان</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0} نى {1} ئېكرانىغا مۇقىملاش</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>تەمىنلىگۈچى خۇلاسىسىنى ھەمبەھىرلەش</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>بۇ خۇلاسىنى رەسىم قىلىپ كۆچۈرۈش</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>تېخىمۇ كۆپ</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>ئوڭشاش</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>كىرىش ئۇچۇرىنى ئوڭشاش</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>نورما باھاسى</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>نومۇرلار</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>ئەسلىگە قايتۇرۇش نومۇرى</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>قوشۇمچە ئىشلىتىش</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>چىقىم</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>{0} دا يېڭىلاندى</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>قورال</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>نەزەردىن ساقىت</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>مۇقىملانغان</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>مۇقىملاش</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>ئۆز ئىچىگە ئالمايدۇ</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>{0} دىن كېيىن يېڭىلىنىدۇ</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>ھازىر يېڭىلىنىدۇ</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>يېڭىلىنىش: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>سۆھبەت</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>ھەپتىلىك</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>ئايلىق</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>مودېل</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>ئىشلىتىش</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>قالدۇق</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API ئىشلىتىش</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>تولۇقلاشلار</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} نومۇر</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} نومۇر</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} قالدى</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>يېڭىلىنىش {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 ئىشلەتكىلى بولىدۇ</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} ئىشلەتكىلى بولىدۇ</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (ئاخىرقى مەلۇم)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} تېخىمۇ كۆپ</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0} ئارقىلىق</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>{0} ئارقىلىق بايقالدى</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>توركۆرگۈ</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>ئۈستەليۈزى ئەپى</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>تېرمىنال</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>ئاساسىي ئەپ</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Claude بىلەن كىرىش</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Claude نى ئۇلاڭ ياكى Claude Code/Desktop بىلەن كىرىڭ. رۇخسەت تەستىقلاش ئۈچۈن توركۆرگۈ ئېچىلىدۇ.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>ئىشلىتىشنى ئوقۇش ئۈچۈن ھېساباتىڭىزنى ئۇلاڭ. رۇخسەت تەستىقلاش ئۈچۈن توركۆرگۈ ئېچىلىدۇ.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>توركۆرگۈنى كۈتۈۋاتىدۇ…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>كود چاپلاش…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>ئۇلىنىۋاتىدۇ…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude كىرىشىنى تاماملاڭ</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Claude دا رۇخسەت بەرگەندىن كېيىن، توركۆرگۈدە كۆرسىتىلگەن ھوقۇق كودىنى چاپلاڭ.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Claude كودى ياكى قايتۇرۇش URL نى چاپلاڭ</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>ساقلاش ۋە يېڭىلاش</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API ئاچقۇچى</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>API ئاچقۇچىڭىزنى چاپلاڭ…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie بېشى</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie قىممىتى ياكى پۈتۈن كۆچۈرۈلگەن cURL بۇيرۇقى</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>ئاپتوماتىك بايقاش ئۈچۈن بوش قويۇڭ.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie بېشى سۆھبەت كىنىشكىسىدۇر. مەخپىي ساقلاڭ.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — قورالدا مۇقىملانغان</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI نورمىسىنى كۈتۈۋاتىدۇ.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ئەپىنىڭ ئېچىلىشىنى كۈتۈۋاتىدۇ.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude نىڭ ئېچىلىشىنى كۈتۈۋاتىدۇ.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build نىڭ ئېچىلىشىنى كۈتۈۋاتىدۇ.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>ئەپنىڭ ئېچىلىشىنى كۈتۈۋاتىدۇ.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI نى قاچىلاپ grok login نى ئىجرا قىلىڭ.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI ياكى ئەپىنى قاچىلاپ كىرىڭ.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI نى قاچىلاپ codex login نى ئىجرا قىلىڭ.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>توركۆرگۈدە Claude نى ئېچىڭ ياكى Claude CLI/Desktop نى قاچىلاپ كىرىڭ.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI نى قاچىلاڭ ياكى تەڭشەكلەردە بەلگە قوشۇڭ.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build نى قاچىلاپ كىرىڭ.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai غا كىرىڭ ياكى ئوڭشاش ئارقىلىق cookie چاپلاڭ.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go غا كىرىڭ ياكى OPENCODE_API_KEY نى تەڭشەڭ.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) نى قاچىلاپ كىرىڭ.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>ئىشلىتىشنى بۇ يەردە كۆرۈش ئۈچۈن بۇ تەمىنلىگۈچىنى تەڭشەڭ.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>چىقىم خۇلاسىسىنى ھەمبەھىرلەش</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>چىقىم خۇلاسىسىنى رەسىم قىلىپ ھەمبەھىرلەش</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>خۇلاسە</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>خۇلاسە ۋە كۈندىلىك چىقىم</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>ھەممىسى</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>دوكلات مەزگىلى</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 كۈن</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 كۈن</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 كۈن</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 كۈن</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>تەمىنلىگۈچىلەر خۇلاسىسى</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>خۇلاسە كۆرسەتكۈچى</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>توكېنلار</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>توكېن</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>ئاساسىي توكېن باھاسى</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>بىر تەرەپ قىلىنغان توكېنلار</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API مۆلچەرى</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API باھا تەڭدىشى؛ مۇشتەرى ھەققى پەرقلىنىشى مۇمكىن</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>{0} سۆھبەتتىكى كىرىش، كەش ئوقۇش ۋە چىقىش.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>كۈندىلىك چىقىم</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>كۈندىلىك بىر تەرەپ قىلىنغان توكېنلار</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>تەمىنلىگۈچى بويىچە كۈندىلىك ئىشلىتىش</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>كەشلەنگەن كىرىش</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>كەشسىز كىرىش</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>چىقىش</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>كەش تېجەش</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>ھەر ئاكتىپ كۈنگە {0}</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>كۆزىتىلگەن كىرىشنىڭ {0}</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} كەش يېزىش</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>{0} تەپەككۇرنى ئۆز ئىچىگە ئالىدۇ</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x ئاساسىي توكېن باھاسى</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>تولۇق باھا بىلەن سېلىشتۇرغاندا</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>تەپسىلات</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>ئىشلىتىش تەپسىلاتى</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>كۈن</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>ئۈلۈش</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>باھاسىز</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>چىقىم ئىشلەتكىلى بولمايدۇ</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>ئىشلىتىش تارىخى ئوقۇلۇۋاتىدۇ…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>يەرلىك ئىشلىتىش تارىخى تېپىلمىدى</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>تەمىنلىگۈچىنىڭ يەرلىك تارىخى تېپىلمىدى</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>بۇ مەزگىلدە خاتىرىلەنگەن پائالىيەت يوق.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>بۈگۈن · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>ئىشلىتىش تارىخى</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>ئىشلىتىش يۈزلىنىشى</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>كۈندىلىك سانلىق مەلۇمات يوق</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>سانلىق مەلۇمات يوق</value></data>
+  <data name="History_Today" xml:space="preserve"><value>بۈگۈن</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>تۈنۈگۈن</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>ئاخىرقى 30 كۈن</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: يەرلىك سانلىق مەلۇمات يوق</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 كۈنلۈك يۈزلىنىش. كۈندىلىك توكېن سانلىق مەلۇماتى يوق.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 كۈنلۈك يۈزلىنىش. ئەڭ يۇقىرىسى {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} توكېن</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>ۋاكالەتچى پائالىيىتى</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>كۆزىتىش</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>يەرلىك ۋاكالەتچى پائالىيىتىنى كۆزىتىش</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>پائالىيەت قورالى</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>ئىشلىتىش قورالىدا ۋاكالەتچى پائالىيىتىنى كۆرسىتىش</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>يېقىنقى ۋاكالەتچى پائالىيىتى يوق</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>ۋاكالەتچى كۆزىتىش ئۆچۈرۈلگەن</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>ۋاكالەتچى پائالىيەت تىزىملىكى</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>لەيلىمە</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>ۋەزىپە بالدىقى</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>ۋەزىپە بالدىقىنىڭ ئورنىغا دائىم ئۈستىدە لەيلىمە كۆزنەكتە كۆرسىتىش</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>ئىشلىتىشنى لەيلىمە كۆزنەك قىلىپ كۆرسىتىش</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>مۇقىملانغان — ئەپ ئېكرانىغا ئەگىشىدۇ</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>{0} ئېكرانىدا مۇقىملانغان</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>ئىشلەۋاتىدۇ</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>كۈتۈۋاتىدۇ</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>بىكار</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>تاماملاندى</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>مەغلۇپ بولدى</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>ئالدىنقى ۋاكالەتچى</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>كېيىنكى ۋاكالەتچى</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>پائالىيەت تەمىنلىگۈچىسى</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>ۋاكالەتچى پائالىيىتىنى ئېچىش</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>ۋەزىپە تاماملاندى</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>ۋەزىپە دىققەت تەلەپ قىلىدۇ</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} تارماق ۋاكالەتچى</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{1} ئارقىلىق {0}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>ھەقسىز ۋە ئوچۇق مەنبەلىك</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>GitHub دىكى يۇلتۇز باشقا ئاچقۇچىلارنىڭ TaskbarQuota نى تېپىشىغا ياردەم بېرىدۇ.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>قايتا سورىماسلىق</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>GitHub دا TaskbarQuota غا يۇلتۇز بېرىش</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>كېيىن ئەسكەرتىش</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>ئىككى ھەپتىدىن كېيىن ئەسكەرتىش</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>كېيىن</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>يۇلتۇزلۇق</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>يېڭى يېڭىلاش بار!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>يېڭى يېڭىلاش بار! v{0} تەييار.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Microsoft Store دا يېڭى يېڭىلاش بار (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>يېڭى يېڭىلاش (v{0}) — GitHub تارقىتىشىنى كۆرۈڭ.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>يېڭىلاشنى چۈشۈرۈش</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>يېڭىلاش چۈشۈۋاتىدۇ…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} چۈشۈۋاتىدۇ…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>يېڭىلاشنى قاچىلاش</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>يېڭى يېڭىلاش بار! ھازىر قاچىلاش.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>يېڭى يېڭىلاش بار! v{0} قاچىلاش.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>چۈشۈرۈش مەغلۇپ بولدى — قايتا سىناش ئۈچۈن چېكىڭ (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store نى ئېچىش</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>تارقىتىشنى كۆرۈش</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>يېڭىلاشلارنى تەكشۈرۈش</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>يېڭىلاشلار تەكشۈرۈلۈۋاتىدۇ…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>تەييار بولغاندا GitHub دىن يېڭىلاش تەكشۈرۈڭ.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>سىزدە ئەڭ يېڭى v{0} نەشرى بار.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>يېڭىلاشلارنى تەكشۈرگىلى بولمىدى. قايتا سىناڭ.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} چۈشۈرۈلدى</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>چەككە يەتتى</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>نورمال سۈرئەتتە</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% زاپاس</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% زاپاس</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% زاپاس</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>بۇ سۈرئەتتە تۈگەيدۇ: {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>بۇ سۈرئەتتە يېڭىلىنىشتىن بۇرۇن تۈگەيدۇ</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>چەك {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>يېڭىلىنىشتا ~{0}% قالىدۇ</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · تەكشى سۈرئەتتىن {0}% تۆۋەن</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · تەكشى سۈرئەتتىن {0}% يۇقىرى</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>يېڭىلىنىشتا ~{0}% ئىشلىتىلىدۇ ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>ھازىرقى سۈرئەتتە {0}، {1} تۈگەيدۇ (يېڭىلىنىشقا ~{2}%). پەقەت مۆلچەر.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>ھازىرقى سۈرئەتتە يېڭىلىنىشتىن بۇرۇن تۈگەيدۇ (يېڭىلىنىشقا ~{0}%). پەقەت مۆلچەر.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>پات ئارىدا</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}ك {1}س دىن كېيىن</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}س {1}م دىن كېيىن</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}م دىن كېيىن</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>بۈگۈن {0} دە</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>ئەتە {0} دە</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} سائەت {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>ئېكران {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (ئاساسىي)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>بارلىق ئېكرانلار</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>بۇ ئېكران</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>نۆۋەتتىكى ۋەزىپە بالدىقى</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>مۇقىملانغان تەمىنلىگۈچىلەر {0} ({1}) نى كۆرسىتىش ئۈچۈن تېخىمۇ كۆپ ئورۇن تەلەپ قىلىدۇ. {2}. بەزى قۇرلارنى ئۆچۈرۈڭ ياكى بىر تەمىنلىگۈچىنى بوشىتىڭ.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 قۇر</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} قۇر</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>كەڭلىك نامەلۇم</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px كېرەك، بوش {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} مۇقىملانغان كاتەكچە، {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>كىرىش تەلەپ قىلىنىدۇ — ئۇلاش ئۈچۈن ئەپنى ئېچىڭ.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>كىرىش</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>مەجبۇرىي</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>كېرەك</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookie</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>ئاخىرقى يېڭىلاش {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>بۈگۈن: ~${0}{1} مۆلچ. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>بۈگۈن: {0} · چىقىم ئىشلەتكىلى بولمايدۇ</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>ئەڭ كونىسى ھازىر تۈگەيدۇ</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>ئەڭ كونىسى {0} دىن كېيىن تۈگەيدۇ</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>ئەسلىگە قايتۇرۇش نومۇرى: {0} ئىشلەتكىلى بولىدۇ</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>ئەسلىگە قايتۇرۇش نومۇرىنى يېڭىلىغىلى بولمىدى. ئاخىرقى جەزملەش {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>يېڭىلىنىش {0}: بېرىلگەن {1}، تۈگەيدۇ {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} تېخىمۇ كۆپ ئەسلىگە قايتۇرۇش نومۇرى</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} نىڭ {1} نورمىسى {2}% كە يەتتى</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} چېكىدىن ئاشتى ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} دىن كېيىن يېڭىلىنىدۇ.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ئاگاھلاندۇرۇش</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>جىددىي</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} نىڭ {1} نورمىسى {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>يېڭىلاندى</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>تولۇقلاندى</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>ئاشتى</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>ئىشلەتكىلى بولىدىغان نورما ھازىر 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>ئىشلەتكىلى بولىدىغان نورما {0}% تىن {1}% كە ئاشتى.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} نورمىلىرى تولۇقلاندى</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% ئىشلەتكىلى بولىدۇ.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>ۋە يەنە {0} مەزگىل.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} ئەسلىگە قايتۇرۇش نومۇرى پات ئارىدا تۈگەيدۇ</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>ئەڭ كونا نومۇر {0} دىن كېيىن تۈگەيدۇ ({1}). ۋاقتى توشۇشتىن بۇرۇن ئىشلىتىڭ.</value></data>
+</root>

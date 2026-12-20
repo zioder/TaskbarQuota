@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Трошок</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Даватели</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Поставки</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Освежи</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Откажи</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Поврзи</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Непознато</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Недостапно</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Се вчитува…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Се освежува…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>сега</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>штотуку</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Сликата е копирана во привремената меморија</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Сликата не може да се копира</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Верзија {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Отвори TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Отвори активност на агентите</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Премести виџет за користење</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Ресетирај позиции на виџетите</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Клик низ пловечки виџет (задржете Ctrl за интеракција)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Дај ѕвезда на GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Излез</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Поставки</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Овој давател не може да се закачи</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Изглед</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Јазик</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Изберете јазик за TaskbarQuota. Стандардно го следи јазикот на Windows.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Системски стандард ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Тема</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Изберете го изгледот на TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Користи системска поставка</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Светла</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Темна</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Распоред на виџетот</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Изберете компактен распоред (ленти, проценти или обете).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Само ленти</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Само проценти</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Ленти и проценти</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Густина на виџетот</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Изберете колку компактна е секоја плочка на лентата со задачи (Нормална, Компактна или Ултракомпактна).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Нормална</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Компактна</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ултракомпактна</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Приказ на проценти</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Изберете дали процентите прикажуваат потрошена или преостаната квота.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Потрошено</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Преостанато</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Бои на лентите за користење</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Обои ги лентите според тековната квота или прогнозата при ресетирање. Деталите остануваат во описот.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Ниво на квота</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Прогноза за користење</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Скриј виџет кога нема активна AI апликација</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Ја крие активната плочка при премин на прелистувач или друга апликација и ја враќа при враќање. Закачените даватели се секогаш видливи.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Икони на даватели во боја</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Ја бои секоја икона за полесно разликување на слични логоа. Активноста на агентите се прикажува како точка. Исклучете за боја на темата.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Бои на иконите</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Изберете боја на иконата на виџетот за секој давател.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Врати стандардно</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Врати боја на икона за {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Боја на икона за {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Каде да се прикажува користењето</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Лентата со задачи го става виџетот до известувањата. Пловечкиот режим користи Acrylic прозорец секогаш одозгора. Тркалцето ја мести јачината; десен клик враќа на лентата.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>На лентата со задачи</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Пловечки прозорец секогаш одозгора</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Екрани на лентата со задачи</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Прикажете исто користење на секоја лента, изберете еден екран или по еден активен давател на екран. На повеќе екрани Адаптивниот режим овозможува закачување на одреден екран.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Сите екрани</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Адаптивно (следи го секој агент)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Јачина на пловечки Acrylic</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Непроѕирност на Acrylic нијансата (помали вредности покажуваат повеќе заматена позадина).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Непроѕирност на пловечкиот прозорец</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Го затемнува целиот пловечки прозорец (текст, икони и ленти) за да се гледа апликацијата под него. Работи и Ctrl + тркалце.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Клик низ пловечки прозорец</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Ги пропушта кликовите до апликацијата одоздола. Задржете Ctrl за клик, влечење или лизгање. Достапно и во системското мени.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Редослед на лентата со задачи</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Влечете ги давателите за ред одлево надесно. Овде се само давателите вклучени за виџетот. Важи веднаш.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Вклучете го прекинувачот Виџет за давател подолу за да го додадете овде.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Помести горе</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Помести го избраниот давател порано</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Помести долу</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Помести го избраниот давател подоцна</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Даватели</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Скриј недостапни даватели</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Автоматски ги крие неинсталираните или одјавените даватели. Секогаш можете повторно да ги додадете.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Изберете кои даватели се прикажуваат на контролната табла и во виџетот.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Табла</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Виџет</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Закачи</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Конфигуриран</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Чека апликација</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Не е поставен</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Не е закачен</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Закачен</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Закачен — следи апликација</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Закачен — сите екрани</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Закачен — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Закачен — претходен екран (недостапен)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Однесување</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Отвори при вклучување</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Стартувај TaskbarQuota со Windows и прикажи го само виџетот за користење.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows го оневозможи автоматското стартување. Овозможете TaskbarQuota во Поставки на Windows &gt; Апликации &gt; Стартување.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Постара инсталација на TaskbarQuota исто така се стартува со Windows. Исклучете ја или деинсталирајте ја за да избегнете два виџети.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Известувања</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Предупредувања за квота</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Прикажува известувања на Windows кога користењето ги надминува вашите прагови.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Дополнување на квота</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Известува кога достапната квота значително ќе порасне или периодот ќе се обнови.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Промени од последната сесија</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Извести при старт ако квотата пораснала од последното мерење. Бара известувања за дополнување.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Замолчени даватели</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Не прикажувај известувања за праг или дополнување за избраните даватели.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Замолчи известувања за {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Праг за предупредување</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Извести кога периодот ќе го достигне овој потрошен процент.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Критичен праг</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Извести повторно кога ќе се достигне овој повисок процент.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Пауза за известувања</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Минимален број минути пред TaskbarQuota да го повтори истото предупредување.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Акредитиви</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Сите даватели автоматски препознаваат акредитиви. Ако не успее, користете го копчето „Поправи“ на картичката.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>За апликацијата</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Изворен WinUI виџет за следење на AI алатки за програмирање.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Ви се допаѓа TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Ѕвезда на GitHub им помага на другите да го пронајдат.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Дај ѕвезда на GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Се додава ѕвезда…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Ви благодариме за ѕвездата!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Му дадовте ѕвезда на TaskbarQuota на GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Погледни на GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Користете AI како обично</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Отворете Claude или вашите апликации за кодирање како обично. TaskbarQuota автоматски ја следи активната апликација, картичка или терминал.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Затвори вовед</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Отвори поставки</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Табла за користење</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Отвори табла за користење</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Освежи користење</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Прикажи во виџет за користење</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Прикажи {0} во виџет за користење</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Закачи {0} во виџет за користење</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Задржи го овој давател во виџетот дури и кога друга алатка е активна</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Закачи тука</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Закачено на {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Закачи {0} на {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Сподели резиме на давател</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Копирај го ова резиме како слика</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Дознај повеќе</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Поправи</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Поправи акредитиви</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Ценовник на квоти</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Кредити</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Кредити за ресетирање</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Дополнително користење</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Потрошувачка</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Ажурирано во {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Виџет</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Игнорирано</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Закачено</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Закачи</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Не е вклучено</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>се ресетира за {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>се ресетира сега</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Ресет: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Сесија</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Неделно</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Месечно</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Модел</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Користење</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Салдо</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API користење</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Довршувања</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} кредити</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} кредити</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>преостануваат {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Ресет {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 достапен</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} достапни</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (последно познато)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} повеќе</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>преку {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Откриено преку {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>прелистувач</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>десктоп апликација</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>терминал</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>домаќин апликација</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Најава со Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Поврзете Claude или најавете се со Claude Code/Desktop. Ќе се отвори прелистувач за одобрување пристап.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Поврзете ја сметката за читање на користењето. Ќе се отвори прелистувач за одобрување пристап.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Се чека прелистувач…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Залепи код…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Се поврзува…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Завршете најава во Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>По одобрувањето пристап во Claude, залепете го кодот за авторизација од прелистувачот.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Залепете Claude код или повратен URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Зачувај и освежи</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API клуч</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Залепете го вашиот API клуч…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Заглавие на колаче</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Вредност на колаче или целата копирана cURL команда</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Оставете празно за автоматско откривање.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Заглавијата на колачиња се акредитиви на сесија. Чувајте ги приватни.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — закачено во виџетот за користење</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Се чека квота од Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Се чека да се отвори апликацијата Devin.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Се чека да се отвори Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Се чека да се отвори Grok Build.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Се чека да се отвори апликацијата.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Инсталирајте Grok CLI и извршете grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Инсталирајте Devin CLI или апликација и најавете се.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Инсталирајте Codex CLI и извршете codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Отворете Claude во прелистувач или инсталирајте Claude CLI/Desktop и најавете се.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Инсталирајте GitHub CLI или додајте токен во Поставки.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Инсталирајте Grok Build и најавете се.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Најавете се на opencode.ai или залепете колачиња преку Поправи.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Најавете се во OpenCode Go или поставете OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Инсталирајте Cline CLI (npm i -g cline) и најавете се.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Поставете го овој давател за да го гледате користењето тука.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Сподели резиме на трошоци</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Сподели резиме на трошоци како слика</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Резиме</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Резиме и дневен трошок</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Сè</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Период на извештај</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 ден</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 дена</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 дена</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 дена</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Резиме по даватели</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Метрика на резиме</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Токени</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>токени</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Основен трошок на токени</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Обработени токени</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API проценка</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Проценка по API цени; претплатата може да се разликува</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Влез, читања од кеш и излез низ {0} сесии.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Дневен трошок</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Дневно обработени токени</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Дневно користење по давател</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Кеширан влез</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Некеширан влез</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Излез</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Заштеда од кеш</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} по активен ден</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} од вкупниот влез</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} записи во кеш</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>вклучува {0} расудување</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}× основен трошок на токени</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>наспроти полни цени на влез</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Преглед</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Преглед на користењето</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Ден</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Удел</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Без цена</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>трошокот е недостапен</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Се чита историјата на користење…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Не е пронајдена локална историја</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Не е пронајдена локална историја за давателот</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Нема евидентирана активност во овој период.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Денес · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} до {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Историја на користење</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Тренд на користење</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Нема дневни податоци</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Нема податоци</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Денес</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Вчера</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Последни 30 дена</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: нема локални податоци</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-дневен тренд. Нема дневни податоци за токени.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-дневен тренд. Врв од {0} на {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} токени</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Активност на агентите</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Следење</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Следи локална активност на агентите</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Виџет за активност</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Прикажи активност на агентите во виџетот за користење</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Нема неодамнешна активност на агентите</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Следењето на агентите е исклучено</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Листа на активност на агентите</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Пловечки</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Лента со задачи</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Прикажи користење во пловечки прозорец секогаш одозгора наместо на лентата со задачи</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Прикажи користење како пловечки прозорец</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>закачено — го следи екранот на апликацијата</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>закачено на {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Работи</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Чека</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Неактивен</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Завршено</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Неуспешно</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Претходен агент</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Следен агент</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Давател на активност</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Отвори активност на агентите</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Задачата е завршена</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Задачата бара внимание</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} подагенти</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} преку {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Бесплатно и со отворен код</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Ѕвезда на GitHub им помага на други програмери да го најдат TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Не прашувај повторно</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Дај ѕвезда за TaskbarQuota на GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Потсети ме подоцна</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Потсети за две недели</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Подоцна</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Со ѕвезда</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Достапно е ново ажурирање!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Достапно е ново ажурирање! v{0} е подготвена.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Ново ажурирање во Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Ново ажурирање (v{0}) — види издание на GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Преземи ажурирање</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Се презема ажурирање…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Се презема v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Инсталирај ажурирање</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Достапно е ново ажурирање! Инсталирај сега.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Достапно е ново ажурирање! Инсталирај v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Преземањето не успеа — кликнете за нов обид (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Отвори Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Види издание</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Провери ажурирања</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Се проверуваат ажурирања…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Проверете на GitHub за ажурирања кога сакате.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Ја имате најновата верзија v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Не можеше да се проверат ажурирања. Обидете се повторно.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>Преземено {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Достигнат лимит</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Во темпо</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% резерва</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% резерва</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% резерва</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Со ова темпо завршува {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Со ова темпо завршува пред ресет</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Лимит {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% преостанува при ресет</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% под рамномерно темпо</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% над рамномерно темпо</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% потрошено при ресет ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Со тековното темпо завршува {0}, {1} (~{2}% до ресет). Само прогноза.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Со тековното темпо завршува пред ресет (~{0}% до ресет). Само прогноза.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>наскоро</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>за {0}д {1}ч</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>за {0}ч {1}м</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>за {0}м</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>денес во {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>утре во {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} во {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Екран {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (главен)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>сите екрани</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>овој екран</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>тековна лента со задачи</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Закачените даватели бараат повеќе простор на лентата со задачи за да прикажат {0} ({1}). {2}. Исклучете редови или откачи давател.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 ред</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} реда</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>непозната ширина</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>потребни {0}px од {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} закачени плочки, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Потребна е најава — отворете ја апликацијата за поврзување.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Најава</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>задолжително</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>потребно</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Колачиња</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Последно ажурирано {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Денес: ~${0}{1} проц. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Денес: {0} · трошокот е недостапен</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>најстариот истекува сега</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>најстариот истекува за {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Кредити за ресет: {0} достапни</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Не може да се освежат кредитите за ресет. Последно потврдено {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Ресет {0}: доделен {1}, истекува {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} повеќе кредити за ресет</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Квотата {1} на {0} е на {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Надминат праг {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Се ресетира за {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ПРЕДУПРЕДУВАЊЕ</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>КРИТИЧНО</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Квотата {1} на {0} е {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>обновена</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>дополнета</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>зголемена</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Достапната квота сега е 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Достапната квота се зголеми од {0}% на {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Квотите на {0} се дополнети</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% достапни.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>И уште {0} периоди.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Кредитот за ресет на {0} наскоро истекува</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Најстариот кредит истекува за {0} ({1}). Искористете го пред истекот.</value></data>
+</root>

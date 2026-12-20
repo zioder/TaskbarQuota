@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 using TaskbarQuota.Services;
 using TaskbarQuota.Taskbar;
@@ -84,6 +85,7 @@ namespace TaskbarQuota.Views
             ViewModel.DetailContentWidthChanged += OnDetailContentWidthChanged;
             DashboardContent.SizeChanged += DashboardContent_SizeChanged;
             WidgetSettingsService.Changed += OnWidgetSettingsChanged;
+            LocalizationService.LanguageChanged += OnWidgetSettingsChanged;
         }
 
         private void DetachEvents()
@@ -98,6 +100,7 @@ namespace TaskbarQuota.Views
             ViewModel.DetailContentWidthChanged -= OnDetailContentWidthChanged;
             DashboardContent.SizeChanged -= DashboardContent_SizeChanged;
             WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
+            LocalizationService.LanguageChanged -= OnWidgetSettingsChanged;
         }
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -239,10 +242,10 @@ namespace TaskbarQuota.Views
 
             if (vm.IsApiKey)
             {
-                var pwd = new PasswordBox { Password = vm.ApiKey, MinWidth = 280, PlaceholderText = "Paste your API key..." };
+                var pwd = new PasswordBox { Password = vm.ApiKey, MinWidth = 280, PlaceholderText = Loc.Get("Card_ApiKeyPlaceholder") };
                 pwd.PasswordChanged += (_, _) => vm.ApiKey = pwd.Password;
 
-                stack.Children.Add(new TextBlock { Text = "API key", FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
+                stack.Children.Add(new TextBlock { Text = Loc.Get("Card_ApiKey"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
                 stack.Children.Add(Caption(vm.ApiKeyHeader));
                 stack.Children.Add(pwd);
             }
@@ -253,15 +256,15 @@ namespace TaskbarQuota.Views
                 {
                     Text = vm.CookieHeader,
                     MinWidth = 280,
-                    PlaceholderText = isOpenCode ? "Cookie value or full copied cURL command" : "name1=value1; name2=value2",
+                    PlaceholderText = isOpenCode ? Loc.Get("Card_CookiePlaceholderOpenCode") : "name1=value1; name2=value2",
                     AcceptsReturn = isOpenCode,
                     TextWrapping = isOpenCode ? TextWrapping.Wrap : TextWrapping.NoWrap,
                     MaxHeight = isOpenCode ? 120 : double.PositiveInfinity,
                 };
                 tb.TextChanged += (_, _) => vm.CookieHeader = tb.Text;
 
-                stack.Children.Add(new TextBlock { Text = "Cookie header", FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
-                stack.Children.Add(Caption("Leave blank to keep auto-detection."));
+                stack.Children.Add(new TextBlock { Text = Loc.Get("Card_CookieHeader"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
+                stack.Children.Add(Caption(Loc.Get("Card_CookieLeaveBlank")));
                 stack.Children.Add(tb);
 
                 if (isOpenCode)
@@ -288,11 +291,11 @@ namespace TaskbarQuota.Views
                     stack.Children.Add(Caption("Only fill this when detection fails or you have multiple workspaces. Copy the wrk_... part from the OpenCode workspace URL; a full workspace URL also works."));
                     stack.Children.Add(workspace);
 
-                    stack.Children.Add(Caption("Cookie headers are session credentials. Keep them private."));
+                    stack.Children.Add(Caption(Loc.Get("Card_CookiePrivate")));
                 }
             }
 
-            var saveBtn = new Button { Content = "Save & Refresh", Style = (Style)Application.Current.Resources["AccentButtonStyle"], Margin = new Thickness(0, 4, 0, 0) };
+            var saveBtn = new Button { Content = Loc.Get("Card_SaveAndRefresh"), Style = (Style)Application.Current.Resources["AccentButtonStyle"], Margin = new Thickness(0, 4, 0, 0) };
             saveBtn.Click += (_, _) =>
             {
                 vm.SaveCommand.Execute(null);
@@ -324,7 +327,7 @@ namespace TaskbarQuota.Views
         {
             button.IsEnabled = false;
             var original = button.Content;
-            button.Content = "Waiting for browser…";
+            button.Content = Loc.Get("Card_WaitingForBrowser");
             try
             {
                 if (id == ProviderId.Claude)
@@ -348,12 +351,12 @@ namespace TaskbarQuota.Views
             var request = TaskbarQuota.Services.ClaudeOAuth.CreateLoginRequest();
             TaskbarQuota.Services.ClaudeOAuth.OpenLoginPage(request);
 
-            button.Content = "Paste code…";
+            button.Content = Loc.Get("Card_PasteCode");
             var code = await PromptForClaudeCodeAsync(button);
             if (string.IsNullOrWhiteSpace(code))
                 throw new OperationCanceledException("Claude login cancelled.");
 
-            button.Content = "Connecting…";
+            button.Content = Loc.Get("Card_Connecting");
             await TaskbarQuota.Services.ClaudeOAuth.CompleteLoginAsync(request, code);
         }
 
@@ -363,13 +366,13 @@ namespace TaskbarQuota.Views
             {
                 AcceptsReturn = false,
                 MinWidth = 360,
-                PlaceholderText = "Paste Claude code or callback URL",
+                PlaceholderText = Loc.Get("Card_ClaudeDialogPlaceholder"),
             };
 
             var panel = new StackPanel { Spacing = 10 };
             panel.Children.Add(new TextBlock
             {
-                Text = "After approving access in Claude, paste the authorization code shown in the browser.",
+                Text = Loc.Get("Card_ClaudeDialogPrompt"),
                 TextWrapping = TextWrapping.Wrap,
                 MaxWidth = 420,
             });
@@ -377,10 +380,10 @@ namespace TaskbarQuota.Views
 
             var dialog = new ContentDialog
             {
-                Title = "Complete Claude login",
+                Title = Loc.Get("Card_ClaudeDialogTitle"),
                 Content = panel,
-                PrimaryButtonText = "Connect",
-                CloseButtonText = "Cancel",
+                PrimaryButtonText = Loc.Get("Common_Connect"),
+                CloseButtonText = Loc.Get("Common_Cancel"),
                 DefaultButton = ContentDialogButton.Primary,
                 XamlRoot = owner.XamlRoot,
             };
@@ -476,7 +479,7 @@ namespace TaskbarQuota.Views
 
             ShareCardHelper.ShowTransientTip(
                 ProviderShareTip,
-                copied ? "Image copied to clipboard" : "Couldn't copy the image",
+                copied ? Loc.Get("Common_ImageCopied") : Loc.Get("Common_ImageCopyFailed"),
                 ShareProviderButton);
         }
 
@@ -551,9 +554,6 @@ namespace TaskbarQuota.Views
             UpdatePinPresentation(card);
         }
 
-        private const string DefaultPinTooltip =
-            "Keep this provider on the taskbar even when another tool is active";
-
         private void UpdatePinPresentation(ProviderCardViewModel? card)
         {
             if (card is null || ProviderPinText is null || ProviderPinToggle is null)
@@ -563,15 +563,15 @@ namespace TaskbarQuota.Views
                 && _pinHereDisplayKey.Length > 0
                 && WidgetSettingsService.CurrentSurface == WidgetSurfaceMode.Taskbar
                 && WidgetSettingsService.CurrentTaskbarPlacement == TaskbarPlacementMode.Adaptive;
-            ProviderPinText.Text = canPinHere ? "Pin here" : card.ProviderPinToggleText;
+            ProviderPinText.Text = canPinHere ? Loc.Get("Dashboard_PinHere") : card.ProviderPinToggleText;
 
             TaskbarWindowTarget.TryFindAll(out var pinDisplays);
             string? fixedDisplay = WidgetSettingsService.GetPinnedProviderDisplay(card.ProviderId);
             string tooltip = card.IsProviderPinned && fixedDisplay is not null
-                ? $"Pinned to {TaskbarWindowTarget.GetDisplayLabel(fixedDisplay, pinDisplays)}"
+                ? Loc.Format("Dashboard_PinnedToDisplay", TaskbarWindowTarget.GetDisplayLabel(fixedDisplay, pinDisplays))
                 : canPinHere
-                    ? $"Pin {card.DisplayName} to {TaskbarWindowTarget.GetDisplayLabel(_pinHereDisplayKey, pinDisplays)}"
-                    : DefaultPinTooltip;
+                    ? Loc.Format("Dashboard_PinProviderToDisplay", card.DisplayName, TaskbarWindowTarget.GetDisplayLabel(_pinHereDisplayKey, pinDisplays))
+                    : Loc.Get("Dashboard_PinTooltipDefault");
             ToolTipService.SetToolTip(ProviderPinToggle, tooltip);
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(ProviderPinToggle, tooltip);
         }

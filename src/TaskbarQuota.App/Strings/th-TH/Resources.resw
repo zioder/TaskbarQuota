@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>ค่าใช้จ่าย</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>ผู้ให้บริการ</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>รีเฟรช</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>เชื่อมต่อ</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>ไม่ทราบ</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>ไม่พร้อมใช้งาน</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>กำลังโหลด…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>กำลังรีเฟรช…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>ตอนนี้</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>เมื่อสักครู่</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>คัดลอกรูปภาพไปยังคลิปบอร์ดแล้ว</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>ไม่สามารถคัดลอกรูปภาพได้</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>เวอร์ชัน {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>เปิด TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>เปิดกิจกรรมเอเจนต์</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>ย้ายวิดเจ็ตการใช้งาน</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>รีเซ็ตตำแหน่งวิดเจ็ต</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>คลิกทะลุวิดเจ็ตลอยตัว (กด Ctrl ค้างเพื่อโต้ตอบ)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>ให้ดาวบน GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>ออก</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>ไม่สามารถปักหมุดผู้ให้บริการนี้ได้</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>รูปลักษณ์</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>ภาษา</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>เลือกภาษาที่แสดงผลสำหรับ TaskbarQuota ค่าเริ่มต้นใช้ภาษาแสดงผลของ Windows</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>ค่าเริ่มต้นของระบบ ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>ธีม</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>เลือกรูปแบบการแสดงผลของ TaskbarQuota</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>ใช้การตั้งค่าระบบ</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>สว่าง</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>มืด</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>เค้าโครงวิดเจ็ต</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>เลือกเค้าโครงแบบกะทัดรัด (แถบ เปอร์เซ็นต์ หรือทั้งสองอย่าง)</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>แถบเท่านั้น</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>เปอร์เซ็นต์เท่านั้น</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>แถบและเปอร์เซ็นต์</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>ความหนาแน่นวิดเจ็ต</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>เลือกความกะทัดรัดของแต่ละช่องบนแถบงาน (ปกติ กะทัดรัด หรือกะทัดรัดมาก)</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>ปกติ</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>กะทัดรัด</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>กะทัดรัดมาก</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>การแสดงเปอร์เซ็นต์</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>เลือกว่าเปอร์เซ็นต์จะแสดงโควตาที่ใช้ไปหรือคงเหลือ</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>ใช้ไป</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>คงเหลือ</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>สีแถบการใช้งาน</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>ระบายสีแถบตามระดับโควตาปัจจุบันหรือการคาดการณ์ก่อนรีเซ็ต รายละเอียดยังอยู่ในคำแนะนำเครื่องมือ</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>ระดับโควตา</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>คาดการณ์การใช้งาน</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>ซ่อนวิดเจ็ตเมื่อไม่ได้ใช้งานแอป AI</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>ซ่อนช่องผู้ให้บริการที่ใช้งานอยู่เมื่อสลับไปเบราว์เซอร์หรือแอปอื่น และแสดงอีกครั้งเมื่อกลับมา ผู้ให้บริการที่ปักหมุดจะแสดงเสมอ</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>ไอคอนผู้ให้บริการแบบมีสี</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>เติมสีให้ไอคอนแต่ละผู้ให้บริการเพื่อแยกโลโก้ที่คล้ายกัน กิจกรรมเอเจนต์แสดงเป็นจุดสถานะ ปิดเพื่อใช้สีธีม</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>สีไอคอนผู้ให้บริการ</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>เลือกสีไอคอนวิดเจ็ตสำหรับแต่ละผู้ให้บริการ</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>คืนค่าเริ่มต้น</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>รีเซ็ตสีไอคอน {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>สีไอคอน {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>ตำแหน่งแสดงการใช้งาน</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>แถบงานวางวิดเจ็ตไว้ข้างถาดระบบ หน้าต่างลอยใช้ Acrylic อยู่บนสุดเสมอ ล้อเลื่อนปรับความเข้ม คลิกขวาเพื่อกลับไปที่แถบงาน</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>ในแถบงาน</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>หน้าต่างลอยอยู่บนสุดเสมอ</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>หน้าจอแถบงาน</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>แสดงเหมือนกันทุกแถบงาน เลือกหน้าจอเดียว หรือแยกผู้ให้บริการที่ใช้งานตามหน้าจอ เมื่อมีหลายหน้าจอ โหมดปรับอัตโนมัติสามารถปักหมุดลงแต่ละหน้าจอได้</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>ทุกหน้าจอ</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>ปรับอัตโนมัติ (ติดตามเอเจนต์)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>ความเข้ม Acrylic หน้าต่างลอย</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>ความทึบของสี Acrylic (ค่าน้อยลงจะเห็นพื้นหลังเบลอมากขึ้น)</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>ความทึบหน้าต่างลอย</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>ปรับทั้งหน้าต่างลอย (ข้อความ ไอคอน และแถบ) ให้จางลงเพื่อให้เห็นแอปด้านล่าง ปรับได้ด้วย Ctrl + เลื่อนเมาส์</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>คลิกทะลุหน้าต่างลอย</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>ให้คลิกทะลุหน้าต่างลอยไปยังแอปด้านล่าง กด Ctrl ค้างเพื่อคลิก ลาก หรือเลื่อน มีในเมนูถาดระบบด้วย</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>ลำดับการแสดงบนแถบงาน</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>ลากผู้ให้บริการเพื่อจัดลำดับซ้ายไปขวา แสดงเฉพาะผู้ให้บริการที่เปิดใช้วิดเจ็ต มีผลทันที</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>เปิดสวิตช์วิดเจ็ตของผู้ให้บริการด้านล่างเพื่อเพิ่มที่นี่</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>ย้ายขึ้น</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>ย้ายผู้ให้บริการที่เลือกไปก่อนหน้า</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>ย้ายลง</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>ย้ายผู้ให้บริการที่เลือกไปทีหลัง</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>ผู้ให้บริการ</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>ซ่อนผู้ให้บริการที่ไม่พร้อมใช้งาน</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>ซ่อนผู้ให้บริการที่ไม่ได้ติดตั้งหรือไม่ได้ลงชื่อเข้าใช้โดยอัตโนมัติ คุณสามารถเพิ่มกลับได้เสมอ</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>เลือกผู้ให้บริการที่จะแสดงในแดชบอร์ดและวิดเจ็ตการใช้งาน</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>แดชบอร์ด</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>วิดเจ็ต</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>ปักหมุด</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>ตั้งค่าแล้ว</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>รอแอปเปิด</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>ยังไม่ตั้งค่า</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>ไม่ปักหมุด</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>ปักหมุดแล้ว</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>ปักหมุด — ตามแอป</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>ปักหมุด — ทุกหน้าจอ</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>ปักหมุด — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>ปักหมุด — หน้าจอเดิม (ไม่พร้อมใช้งาน)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>พฤติกรรม</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>เปิดเมื่อเริ่มต้นระบบ</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>เริ่ม TaskbarQuota พร้อม Windows โดยแสดงเฉพาะวิดเจ็ตการใช้งาน</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows ปิดการเริ่มต้นอัตโนมัติของแอปนี้ไว้ เปิดอีกครั้งได้ที่ การตั้งค่า Windows &gt; แอป &gt; การเริ่มต้นระบบ</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>มีการติดตั้ง TaskbarQuota เวอร์ชันเก่าที่เริ่มพร้อม Windows ด้วย ปิดหรือถอนการติดตั้งเพื่อเลี่ยงวิดเจ็ตซ้ำ</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>การแจ้งเตือน</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>การแจ้งเตือนโควตา</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>แสดงการแจ้งเตือน Windows เมื่อการใช้งานเกินเกณฑ์ที่กำหนด</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>การเติมโควตา</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>แจ้งเตือนเมื่อโควตาคงเหลือเพิ่มขึ้นอย่างชัดเจนหรือรอบเวลาใหม่เริ่มขึ้น</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>การเปลี่ยนแปลงจากเซสชันล่าสุด</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>แจ้งเตือนหลังเปิดแอปหากโควตาเพิ่มขึ้นตั้งแต่การอ่านค่าล่าสุด ต้องเปิดการแจ้งเตือนการเติมโควตา</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>ผู้ให้บริการที่ปิดเสียง</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>ไม่แสดงการแจ้งเตือนเกณฑ์หรือการเติมโควตาสำหรับผู้ให้บริการที่เลือก</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>ปิดการแจ้งเตือนสำหรับ {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>เกณฑ์คำเตือน</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>แจ้งเตือนเมื่อรอบการใช้งานถึงเปอร์เซ็นต์ที่ใช้ไปนี้</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>เกณฑ์วิกฤต</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>แจ้งเตือนอีกครั้งเมื่อถึงเปอร์เซ็นต์ที่ใช้ไปที่สูงกว่านี้</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>ระยะเว้นการแจ้งเตือน</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>จำนวนนาทีขั้นต่ำก่อน TaskbarQuota แจ้งเตือนเรื่องเดิมซ้ำ</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>ข้อมูลรับรอง</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>ผู้ให้บริการทั้งหมดตรวจหาข้อมูลรับรองโดยอัตโนมัติ หากไม่สำเร็จให้ใช้ปุ่ม "แก้ไข" บนการ์ดแดชบอร์ด</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>เกี่ยวกับ</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>วิดเจ็ต WinUI สำหรับติดตามการใช้งานเครื่องมือเขียนโค้ด AI</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>ชอบ TaskbarQuota ไหม?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>การให้ดาวบน GitHub ช่วยให้คนอื่นค้นพบโปรเจกต์นี้ได้ง่ายขึ้น</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>ให้ดาวบน GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>กำลังให้ดาว…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>ขอบคุณสำหรับดาว!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>คุณได้ให้ดาว TaskbarQuota บน GitHub แล้ว</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>ดูบน GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>ใช้งาน AI ตามปกติ</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>เปิด Claude หรือแอปเขียนโค้ดของคุณตามปกติ TaskbarQuota จะติดตามแอป แท็บเบราว์เซอร์ หรือเทอร์มินัลที่ใช้งานอยู่โดยอัตโนมัติ</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>ปิดคำแนะนำ</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>เปิดการตั้งค่า</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>แดชบอร์ดการใช้งาน</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>เปิดแดชบอร์ดการใช้งาน</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>รีเฟรชการใช้งาน</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>แสดงในวิดเจ็ตการใช้งาน</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>แสดง {0} ในวิดเจ็ตการใช้งาน</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>ปักหมุด {0} ในวิดเจ็ตการใช้งาน</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>คงผู้ให้บริการนี้ไว้ในวิดเจ็ตแม้เมื่อเครื่องมืออื่นกำลังใช้งานอยู่</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>ปักหมุดที่นี่</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>ปักหมุดไว้ที่ {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>ปักหมุด {0} ไว้ที่ {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>แชร์สรุปผู้ให้บริการ</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>คัดลอกสรุปผู้ให้บริการนี้เป็นรูปภาพ</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>เรียนรู้เพิ่มเติม</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>แก้ไข</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>แก้ไขข้อมูลรับรอง</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>ราคาโควตา</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>เครดิต</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>เครดิตรีเซ็ต</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>การใช้งานเพิ่มเติม</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>ค่าใช้จ่าย</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>อัปเดตเมื่อ {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>วิดเจ็ต</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>ละเว้น</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>ปักหมุดแล้ว</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>ปักหมุด</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>ไม่รวม</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>รีเซ็ตใน {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>รีเซ็ตตอนนี้</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>รีเซ็ต: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>เซสชัน</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>รายสัปดาห์</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>รายเดือน</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>โมเดล</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>การใช้งาน</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>ยอดคงเหลือ</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>การใช้งาน API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>การเติมคำอัตโนมัติ</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} เครดิต</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} เครดิต</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>เหลือ {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>รีเซ็ต {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>ใช้ได้ 1</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>ใช้ได้ {0}</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (ข้อมูลล่าสุด)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} เพิ่มเติม</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>ผ่าน {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>ตรวจพบผ่าน {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>เบราว์เซอร์</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>แอปเดสก์ท็อป</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>เทอร์มินัล</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>แอปโฮสต์</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>เข้าสู่ระบบด้วย Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>เชื่อมต่อ Claude หรือลงชื่อเข้าใช้ด้วย Claude Code/Desktop หน้าต่างเบราว์เซอร์จะเปิดเพื่ออนุมัติสิทธิ์</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>เชื่อมต่อบัญชีเพื่ออ่านการใช้งาน หน้าต่างเบราว์เซอร์จะเปิดเพื่ออนุมัติสิทธิ์</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>กำลังรอเบราว์เซอร์…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>วางรหัส…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>กำลังเชื่อมต่อ…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>ดำเนินการเข้าสู่ระบบ Claude ให้เสร็จสิ้น</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>หลังจากอนุมัติสิทธิ์ใน Claude แล้ว ให้วางรหัสอนุญาตที่แสดงในเบราว์เซอร์</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>วางรหัส Claude หรือ URL เรียกกลับ</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>บันทึกและรีเฟรช</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>คีย์ API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>วางคีย์ API ของคุณ…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>ส่วนหัวคุกกี้</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>ค่าคุกกี้หรือคำสั่ง cURL ที่คัดลอกมาทั้งหมด</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>เว้นว่างไว้เพื่อคงการตรวจจับอัตโนมัติ</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>ส่วนหัวคุกกี้เป็นข้อมูลเซสชัน โปรดเก็บเป็นความลับ</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — ปักหมุดในวิดเจ็ตการใช้งาน</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>กำลังรอโควตา Antigravity CLI</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>กำลังรอให้แอป Devin เปิด</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>กำลังรอให้ Claude เปิด</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>กำลังรอให้ Grok Build เปิด</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>กำลังรอให้แอปเปิด</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>ติดตั้ง Grok CLI แล้วรัน grok login</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>ติดตั้ง Devin CLI หรือแอป แล้วลงชื่อเข้าใช้</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>ติดตั้ง Codex CLI แล้วรัน codex login</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>เปิด Claude ในเบราว์เซอร์ หรือติดตั้ง Claude CLI/Desktop แล้วลงชื่อเข้าใช้</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>ติดตั้ง GitHub CLI หรือเพิ่มโทเค็นในการตั้งค่า</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>ติดตั้ง Grok Build และลงชื่อเข้าใช้</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>ลงชื่อเข้าใช้ที่ opencode.ai หรือวางคุกกี้ผ่านปุ่มแก้ไข</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>ลงชื่อเข้าใช้ OpenCode Go หรือตั้งค่า OPENCODE_API_KEY</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>ติดตั้ง Cline CLI (npm i -g cline) แล้วลงชื่อเข้าใช้</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>ตั้งค่าผู้ให้บริการนี้เพื่อดูการใช้งานที่นี่</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>แชร์สรุปค่าใช้จ่าย</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>แชร์สรุปค่าใช้จ่ายเป็นรูปภาพ</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>สรุป</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>สรุปและค่าใช้จ่ายรายวัน</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>ทั้งหมด</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>ช่วงเวลารายงาน</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 วัน</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 วัน</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 วัน</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 วัน</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>สรุปตามผู้ให้บริการ</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>ตัวชี้วัดสรุป</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>โทเค็น</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>โทเค็น</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>ค่าโทเค็นดิบ</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>โทเค็นที่ประมวลผล</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>ประมาณการ API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>ประมาณการเทียบเท่าอัตรา API ค่าสมาชิกจริงอาจแตกต่าง</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>อินพุต การอ่านแคช และเอาต์พุตใน {0} เซสชัน</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>ค่าใช้จ่ายรายวัน</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>โทเค็นประมวลผลรายวัน</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>การใช้งานรายวันตามผู้ให้บริการ</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>อินพุตจากแคช</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>อินพุตไม่ผ่านแคช</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>เอาต์พุต</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>ประหยัดจากแคช</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} ต่อวันที่ใช้งาน</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} ของอินพุตทั้งหมด</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>เขียนแคช {0}</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>รวมการให้เหตุผล {0}</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x ของค่าโทเค็นดิบ</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>เทียบอัตราอินพุตเต็ม</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>รายละเอียด</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>รายละเอียดการใช้งาน</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>วัน</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>สัดส่วน</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>ไม่มีราคา</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>ไม่มีข้อมูลค่าใช้จ่าย</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>กำลังอ่านประวัติการใช้งาน…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>ไม่พบประวัติการใช้งานในเครื่อง</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>ไม่พบประวัติผู้ให้บริการในเครื่อง</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>ไม่มีกิจกรรมในช่วงเวลานี้</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>วันนี้ · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} ถึง {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>ประวัติการใช้งาน</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>แนวโน้มการใช้งาน</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>ไม่มีข้อมูลรายวัน</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>ไม่มีข้อมูล</value></data>
+  <data name="History_Today" xml:space="preserve"><value>วันนี้</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>เมื่อวาน</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>30 วันที่ผ่านมา</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: ไม่มีข้อมูลในเครื่อง</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>แนวโน้ม 30 วัน ไม่มีข้อมูลโทเค็นรายวัน</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>แนวโน้ม 30 วัน สูงสุด {0} เมื่อ {1}</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} โทเค็น</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>กิจกรรมเอเจนต์</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>การติดตาม</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>ติดตามกิจกรรมเอเจนต์ในเครื่อง</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>วิดเจ็ตกิจกรรม</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>แสดงกิจกรรมเอเจนต์ในวิดเจ็ตการใช้งาน</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>ไม่มีกิจกรรมเอเจนต์ล่าสุด</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>ปิดการติดตามกิจกรรมเอเจนต์แล้ว</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>รายการกิจกรรมเอเจนต์</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>ลอยตัว</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>แถบงาน</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>แสดงการใช้งานในหน้าต่างลอยอยู่บนสุดแทนแถบงาน</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>แสดงการใช้งานเป็นหน้าต่างลอย</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>ปักหมุด — ตามหน้าจอแอป</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>ปักหมุดบน {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>กำลังทำงาน</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>กำลังรอ</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>ว่าง</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>เสร็จสิ้น</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>ล้มเหลว</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>เอเจนต์ก่อนหน้า</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>เอเจนต์ถัดไป</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>ผู้ให้บริการกิจกรรม</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>เปิดกิจกรรมเอเจนต์</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>งานเสร็จสิ้น</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>งานต้องการความสนใจ</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>เอเจนต์ย่อย {0}</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} ผ่าน {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>ฟรีและโอเพนซอร์ส</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>การให้ดาวบน GitHub ช่วยให้นักพัฒนาคนอื่นค้นพบ TaskbarQuota</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>ไม่ต้องถามอีก</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>ให้ดาว TaskbarQuota บน GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>เตือนภายหลัง</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>เตือนในอีกสองสัปดาห์</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>ภายหลัง</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>ให้ดาวแล้ว</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>มีอัปเดตใหม่!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>มีอัปเดตใหม่! v{0} พร้อมแล้ว</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>มีอัปเดตใหม่ใน Microsoft Store (v{0})</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>มีอัปเดตใหม่ (v{0}) — ดูรีลีสบน GitHub</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>ดาวน์โหลดอัปเดต</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>กำลังดาวน์โหลดอัปเดต…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>กำลังดาวน์โหลด v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>ติดตั้งอัปเดต</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>มีอัปเดตใหม่! ติดตั้งเลย</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>มีอัปเดตใหม่! ติดตั้ง v{0}</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>ดาวน์โหลดล้มเหลว — แตะเพื่อลองใหม่ (v{0})</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>เปิด Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>ดูรีลีส</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>ตรวจสอบอัปเดต</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>กำลังตรวจสอบอัปเดต…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>ตรวจสอบอัปเดตบน GitHub เมื่อพร้อม</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>คุณใช้เวอร์ชันล่าสุด v{0} แล้ว</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>ตรวจสอบอัปเดตไม่สำเร็จ โปรดลองอีกครั้ง</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>ดาวน์โหลดแล้ว {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>ครบขีดจำกัดแล้ว</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>ตามจังหวะ</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>เหลือเผื่อ 0%</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>เหลือเผื่อ &lt;1%</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>เหลือเผื่อ ~{0}%</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>อัตรานี้จะหมด {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>อัตรานี้จะหมดก่อนรีเซ็ต</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>เต็ม {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>เหลือ ~{0}% ตอนรีเซ็ต</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · ช้ากว่าจังหวะเฉลี่ย {0}%</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · เร็วกว่าจังหวะเฉลี่ย {0}%</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>ใช้ ~{0}% ตอนรีเซ็ต ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>ด้วยอัตราปัจจุบันจะหมด {0}, {1} (~{2}% ก่อนรีเซ็ต) เป็นเพียงการคาดการณ์</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>ด้วยอัตราปัจจุบันจะหมดก่อนรีเซ็ต (~{0}% ก่อนรีเซ็ต) เป็นเพียงการคาดการณ์</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>เร็วๆ นี้</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>ใน {0}วัน {1}ชม.</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>ใน {0}ชม. {1}นาที</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>ใน {0}นาที</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>วันนี้เวลา {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>พรุ่งนี้เวลา {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} เวลา {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>หน้าจอ {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (หลัก)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>ทุกหน้าจอ</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>หน้าจอนี้</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>แถบงานปัจจุบัน</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>ผู้ให้บริการที่ปักหมุดต้องการพื้นที่บนแถบงานเพิ่มเพื่อแสดง {0} ({1}) {2} โปรดปิดบางแถวหรือยกเลิกการปักหมุด</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 แถว</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} แถว</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>ไม่ทราบความกว้าง</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>ต้องการ {0}px จาก {1}px ที่ว่าง</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} ช่องที่ปักหมุด, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>ต้องเข้าสู่ระบบ — เปิดแอปเพื่อเชื่อมต่อ</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>เข้าสู่ระบบ</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>จำเป็น</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>จำเป็น</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>คุกกี้</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>อัปเดตล่าสุด {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>วันนี้: ประมาณ ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>วันนี้: {0} · ไม่มีข้อมูลค่าใช้จ่าย</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>เก่าสุดหมดอายุตอนนี้</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>เก่าสุดหมดอายุใน {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>เครดิตรีเซ็ต: ใช้ได้ {0}</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>รีเฟรชเครดิตรีเซ็ตไม่ได้ ยืนยันล่าสุดเมื่อ {0}</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>รีเซ็ต {0}: ได้รับ {1}, หมดอายุ {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} เครดิตรีเซ็ตเพิ่มเติม</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>โควตา {1} ของ {0} ถึง {2}% แล้ว</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>เกินเกณฑ์ {0} ({1}%) แล้ว{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> รีเซ็ตใน {0}</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>คำเตือน</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>วิกฤต</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>โควตา {1} ของ {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>ต่ออายุแล้ว</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>เติมเต็มแล้ว</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>เพิ่มขึ้นแล้ว</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>โควตาที่ใช้งานได้กลับมาเป็น 100% แล้ว</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>โควตาที่ใช้งานได้เพิ่มจาก {0}% เป็น {1}%</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>เติมโควตา {0} แล้ว</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: ใช้ได้ {1}% → {2}%</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>และอีก {0} รอบเวลา</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>เครดิตรีเซ็ต {0} ใกล้หมดอายุ</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>เครดิตรีเซ็ตที่เก่าที่สุดจะหมดอายุใน {0} ({1}) โปรดใช้ก่อนหมดอายุ</value></data>
+</root>

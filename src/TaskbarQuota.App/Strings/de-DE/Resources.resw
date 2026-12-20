@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Kosten</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Anbieter</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Verbinden</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Unbekannt</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Nicht verfügbar</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Wird geladen…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Wird aktualisiert…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>jetzt</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>gerade eben</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Bild in die Zwischenablage kopiert</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Bild konnte nicht kopiert werden</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Version {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota öffnen</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Agentenaktivität öffnen</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Nutzungs-Widget verschieben</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Widget-Positionen zurücksetzen</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Schwebendes Widget durchklickbar (Strg halten zur Bedienung)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Auf GitHub mit Stern markieren</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Beenden</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Anbieter kann nicht angeheftet werden</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Darstellung</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Sprache</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Wählen Sie die Anzeigesprache für TaskbarQuota. Standardmäßig wird Ihre Windows-Anzeigesprache verwendet.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Systemstandard ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Design</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Wählen Sie das Erscheinungsbild von TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Systemeinstellung verwenden</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Hell</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Dunkel</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Widget-Layout</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Wählen Sie das kompakte Nutzungslayout (Balken, Prozentwerte oder beides).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Nur Balken</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Nur Prozentwerte</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Balken und Prozentwerte</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Widget-Dichte</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Wählen Sie, wie kompakt jede Taskleisten-Kachel ist (Normal, Kompakt oder Ultrakompakt).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompakt</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultrakompakt</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Prozentanzeige</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Wählen Sie, ob verbrauchtes oder verbleibendes Kontingent angezeigt wird.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Verbraucht</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Verbleibend</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Farben der Nutzungsbalken</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Färbt Balken nach dem aktuellen Kontingent oder der Prognose bis zur Zurücksetzung. Prognosedetails bleiben in Tooltips sichtbar.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kontingentstand</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Nutzungsprognose</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Widget ausblenden, wenn keine KI-App aktiv ist</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Blendet die aktive Kachel aus, wenn Sie zu einem Browser oder einer anderen App wechseln, und zeigt sie bei Rückkehr wieder an. Angeheftete Anbieter bleiben sichtbar.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Farbige Anbietersymbole</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Färbt jedes Anbietersymbol ein, damit ähnliche Logos leicht unterscheidbar sind. Agentenaktivität erscheint als Statuspunkt. Deaktivieren für einheitliche Designfarbe.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Symbolfarben der Anbieter</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Wählen Sie die Widget-Symbolfarbe für jeden Anbieter.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Auf Standard zurücksetzen</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Symbolfarbe von {0} zurücksetzen</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Symbolfarbe von {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Anzeigeort der Nutzung</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Taskleiste platziert das kompakte Widget neben dem Infobereich. Schwebend nutzt ein immer sichtbares Acrylic-Fenster. Mausrad ändert die Stärke; Rechtsklick kehrt zur Taskleiste zurück.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>In der Taskleiste</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Schwebendes Fenster im Vordergrund</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Taskleisten-Bildschirme</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Zeigt dieselbe Nutzung auf jeder Taskleiste, wählt einen Bildschirm oder hält pro Bildschirm einen aktiven Anbieter. Ab zwei Bildschirmen erlaubt Adaptiv feste Ziele für angeheftete Anbieter.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Alle Bildschirme</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptiv (jedem Agenten folgen)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Schwebende Acrylic-Stärke</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Deckkraft der nativen Acrylic-Tönung (niedrigere Werte lassen mehr vom Desktop durchscheinen).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Deckkraft des schwebenden Fensters</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Blendet das gesamte schwebende Fenster samt Text, Symbolen und Balken ab, damit die App darunter sichtbar bleibt. Strg + Mausrad passt sie ebenfalls an.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Klicks durch schwebendes Fenster leiten</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Leitet Klicks an die App darunter weiter. Halten Sie Strg über dem Fenster gedrückt zum Klicken, Ziehen oder Scrollen. Auch im Infobereichsmenü verfügbar.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Anzeigereihenfolge in der Taskleiste</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Ziehen Sie Anbieter, um die Reihenfolge von links nach rechts festzulegen. Nur für das Widget aktivierte Anbieter erscheinen hier. Änderungen gelten sofort.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Aktivieren Sie unten den Widget-Schalter eines Anbieters, um ihn hinzuzufügen.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Nach oben</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Ausgewählten Anbieter weiter nach vorn verschieben</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Nach unten</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Ausgewählten Anbieter weiter nach hinten verschieben</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Anbieter</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Nicht verfügbare Anbieter ausblenden</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Blendet nicht installierte oder abgemeldete Anbieter automatisch aus. Sie können sie jederzeit wieder hinzufügen.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Wählen Sie, welche Anbieter im Dashboard und im Nutzungs-Widget angezeigt werden.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Anheften</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Konfiguriert</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Wartet auf App</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Nicht eingerichtet</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Nicht angeheftet</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Angeheftet</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Angeheftet — App folgen</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Angeheftet — alle Bildschirme</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Angeheftet — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Angeheftet — zuvor gewählter Bildschirm (nicht verfügbar)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Verhalten</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Beim Systemstart öffnen</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Startet TaskbarQuota mit Windows und zeigt nur das Nutzungs-Widget an.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows hat diese Autostart-App deaktiviert. Aktivieren Sie TaskbarQuota wieder unter Windows-Einstellungen &gt; Apps &gt; Autostart.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Eine ältere TaskbarQuota-Installation startet ebenfalls mit Windows. Deaktivieren Sie deren Autostart oder deinstallieren Sie sie, um doppelte Widgets zu vermeiden.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Benachrichtigungen</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kontingentwarnungen</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Zeigt Windows-Benachrichtigungen an, wenn die Nutzung Ihre Schwellenwerte überschreitet.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Kontingent-Auffüllung</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Benachrichtigt, wenn das verfügbare Kontingent deutlich steigt oder ein Nutzungsfenster erneuert wird.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Änderungen seit letzter Sitzung</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Benachrichtigt nach dem Start, wenn das Kontingent seit der letzten Live-Messung gestiegen ist. Erfordert Auffüllungs-Benachrichtigungen.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Stummgeschaltete Anbieter</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Keine Schwellenwert- oder Auffüllungs-Benachrichtigungen für ausgewählte Anbieter anzeigen.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Benachrichtigungen für {0} stummschalten</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Warnschwelle</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Benachrichtigen, wenn ein Nutzungsfenster diesen verbrauchten Prozentsatz erreicht.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritische Schwelle</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Erneut benachrichtigen, wenn ein Nutzungsfenster diesen höheren Prozentsatz erreicht.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Abklingzeit für Benachrichtigungen</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Mindestanzahl an Minuten, bevor TaskbarQuota dieselbe Warnung wiederholt.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Anmeldedaten</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Alle Anbieter erkennen Anmeldedaten automatisch. Falls die Erkennung fehlschlägt, nutzen Sie „Reparieren“ auf der Dashboard-Karte.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Info</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Natives WinUI-Widget für die Nutzung von KI-Programmierwerkzeugen.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Gefällt Ihnen TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Ein Stern auf GitHub hilft anderen, die App zu entdecken.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Auf GitHub mit Stern markieren</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Wird markiert…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Vielen Dank für den Stern!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Sie haben TaskbarQuota auf GitHub mit einem Stern markiert.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Auf GitHub ansehen</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>KI wie gewohnt nutzen</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Öffnen Sie Claude oder Ihre Coding-Apps wie gewohnt. TaskbarQuota folgt automatisch der aktiven App, dem Browser-Tab oder Terminal.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Einführung schließen</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Einstellungen öffnen</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Nutzungs-Dashboard</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Nutzungs-Dashboard öffnen</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Nutzung aktualisieren</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Im Nutzungs-Widget anzeigen</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0} im Nutzungs-Widget anzeigen</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0} im Nutzungs-Widget anheften</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Diesen Anbieter im Nutzungs-Widget behalten, auch wenn ein anderes Werkzeug aktiv ist</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Hier anheften</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Angeheftet an {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0} an {1} anheften</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Anbieterübersicht teilen</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Diese Anbieterübersicht als Bild kopieren</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Mehr erfahren</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Reparieren</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Anmeldedaten reparieren</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kontingenttarif</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Guthaben</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Reset-Guthaben</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Zusätzliche Nutzung</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Ausgaben</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Aktualisiert um {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Ignoriert</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Angeheftet</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Anheften</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Nicht enthalten</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>Zurücksetzung in {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>wird jetzt zurückgesetzt</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Zurücksetzung: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sitzung</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Wöchentlich</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Monatlich</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Nutzung</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Kontostand</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API-Nutzung</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Vervollständigungen</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} Guthaben</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} Guthaben</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} verbleibend</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Reset {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 verfügbar</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} verfügbar</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (zuletzt bekannt)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} weitere</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>über {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Erkannt über {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>Browser</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>Desktop-App</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>Terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>Host-App</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Mit Claude anmelden</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Verbinden Sie Claude oder melden Sie sich mit Claude Code/Desktop an. Zum Genehmigen öffnet sich ein Browserfenster.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Verbinden Sie Ihr Konto, um die Nutzung auszulesen. Zum Genehmigen öffnet sich ein Browserfenster.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Warte auf Browser…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Code einfügen…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Verbinden…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude-Anmeldung abschließen</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Fügen Sie nach der Genehmigung in Claude den im Browser angezeigten Autorisierungscode ein.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Claude-Code oder Rückruf-URL einfügen</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Speichern &amp; Aktualisieren</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API-Schlüssel</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>API-Schlüssel einfügen…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie-Header</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie-Wert oder kopierter cURL-Befehl</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Leer lassen für automatische Erkennung.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie-Header sind Sitzungsdaten. Bitte vertraulich behandeln.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — im Nutzungs-Widget angeheftet</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Warte auf Antigravity-CLI-Kontingent.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Warte darauf, dass die Devin-App geöffnet wird.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Warte darauf, dass Claude geöffnet wird.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Warte darauf, dass Grok Build geöffnet wird.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Warte darauf, dass die App geöffnet wird.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installieren Sie die Grok CLI und führen Sie grok login aus.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installieren Sie die Devin CLI oder App und melden Sie sich an.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installieren Sie die Codex CLI und führen Sie codex login aus.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Öffnen Sie Claude im Browser oder installieren Sie Claude CLI/Desktop und melden Sie sich an.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installieren Sie die GitHub CLI oder fügen Sie in den Einstellungen ein Token hinzu.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installieren Sie Grok Build und melden Sie sich an.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Melden Sie sich bei opencode.ai an oder fügen Sie Cookies über Reparieren ein.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Melden Sie sich bei OpenCode Go an oder setzen Sie OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installieren Sie die Cline CLI (npm i -g cline) und melden Sie sich an.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Richten Sie diesen Anbieter ein, um die Nutzung hier anzuzeigen.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Kostenübersicht teilen</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Kostenübersicht als Bild teilen</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Übersicht</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Übersicht und Tageskosten</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Alles</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Berichtszeitraum</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 Tag</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 Tage</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 Tage</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 Tage</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Anbieterübersicht</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Übersichtsmetrik</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokens</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>Tokens</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Rohe Token-Kosten</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Verarbeitete Tokens</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API-Schätzung</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API-äquivalente Schätzung; Abo-Abrechnung kann abweichen</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Eingabe, Cache-Lesezugriffe und Ausgabe aus {0} Sitzungen.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Tageskosten</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Täglich verarbeitete Tokens</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Tägliche Nutzung nach Anbieter</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Gecachte Eingabe</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Ungecachte Eingabe</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Ausgabe</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Cache-Ersparnis</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} pro aktivem Tag</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} der erfassten Eingabe</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} Cache-Schreibvorgänge</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>inkl. {0} Reasoning</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}× rohe Token-Kosten</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>ggü. regulären Eingabetarifen</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Aufschlüsselung</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Nutzungsaufschlüsselung</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Tag</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Anteil</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Kein Preis</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>Kosten nicht verfügbar</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Nutzungsverlauf wird gelesen…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Kein lokaler Nutzungsverlauf gefunden</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Kein lokaler Anbieter-Nutzungsverlauf gefunden</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Keine Protokollaktivität in diesem Zeitraum.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Heute · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} bis {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Nutzungsverlauf</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Nutzungstrend</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Keine Tagesdaten</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Keine Daten</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Heute</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Gestern</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Letzte 30 Tage</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: keine lokalen Nutzungsdaten</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-Tage-Nutzungstrend. Keine täglichen Token-Daten.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-Tage-Nutzungstrend. Höchstwert {0} am {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} Tokens</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Agentenaktivität</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Überwachung</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Lokale Agentenaktivität überwachen</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Aktivitäts-Widget</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Agentenaktivität im Nutzungs-Widget anzeigen</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Keine aktuelle Agentenaktivität</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Überwachung der Agentenaktivität ist aus</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Liste der Agentenaktivitäten</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Schwebend</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Taskleiste</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Nutzung in einem schwebenden Fenster im Vordergrund statt in der Taskleiste anzeigen</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Nutzung als schwebendes Fenster anzeigen</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>angeheftet — folgt dem App-Bildschirm</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>angeheftet an {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Aktiv</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Wartend</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Inaktiv</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Abgeschlossen</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Fehlgeschlagen</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Vorheriger Agent</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Nächster Agent</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Aktivitätsanbieter</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Agentenaktivität öffnen</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Aufgabe abgeschlossen</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Aufgabe erfordert Aufmerksamkeit</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} Unteragenten</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} über {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Kostenlos &amp; Open Source</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Ein GitHub-Stern hilft anderen Entwicklern, TaskbarQuota zu finden.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Nicht mehr fragen</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>TaskbarQuota auf GitHub mit Stern markieren</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Später erinnern</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>In zwei Wochen erinnern</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Später</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Mit Stern markiert</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Neues Update verfügbar!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Neues Update verfügbar! v{0} ist bereit.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Neues Update im Microsoft Store verfügbar (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Neues Update verfügbar (v{0}) — siehe GitHub-Release.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Update herunterladen</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Update wird heruntergeladen…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Lade v{0} herunter…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Update installieren</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Neues Update verfügbar! Jetzt installieren.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Neues Update verfügbar! v{0} installieren.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Download fehlgeschlagen — tippen für neuen Versuch (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store öffnen</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Release ansehen</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Nach Updates suchen</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Suche nach Updates…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Prüfen Sie bei Bedarf auf GitHub nach Updates.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Sie nutzen v{0} (aktuell).</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Konnte nicht nach Updates suchen. Bitte erneut versuchen.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} heruntergeladen</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limit erreicht</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Im Plan</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0 % Reserve</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1 % Reserve</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0} % Reserve</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Bei diesem Tempo leer {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Bei diesem Tempo vor Reset aufgebraucht</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limit {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0} % frei beim Reset</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0} % sparsamer als Idealtempo</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0} % über Idealtempo</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0} % verbraucht beim Reset ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Bei aktuellem Tempo aufgebraucht {0}, {1} (~{2} % bis Reset). Prognose, keine Gewissheit.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Bei aktuellem Tempo vor dem Reset aufgebraucht (~{0} % bis Reset). Prognose, keine Gewissheit.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>bald</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>in {0}T {1}Std</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>in {0}Std {1}Min</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>in {0}Min</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>heute um {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>morgen um {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>am {0} um {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Bildschirm {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (primär)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>alle Bildschirme</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>dieser Bildschirm</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>aktuelle Taskleiste</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Die angehefteten Anbieter benötigen mehr Platz in der Taskleiste für {0} ({1}). {2}. Deaktivieren Sie Zeilen oder lösen Sie einen Anbieter.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 Zeile</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} Zeilen</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>Breite unbekannt</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px benötigt vs. {1}px verfügbar</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} angeheftete Kachel(n), {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Anmeldung erforderlich — App zum Verbinden öffnen.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Anmeldung</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>erforderlich</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>benötigt</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Zuletzt aktualisiert {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Heute: ca. ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Heute: {0} · Kosten nicht verfügbar</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>ältestes läuft jetzt ab</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>ältestes läuft ab in {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Reset-Guthaben: {0} verfügbar</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Reset-Guthaben konnte nicht aktualisiert werden. Zuletzt bestätigt: {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: gewährt {1}, läuft ab {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} weitere Reset-Guthaben</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1}-Kontingent bei {2} %</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-Schwelle überschritten ({1} %).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Zurücksetzung in {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>WARNUNG</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITISCH</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1}-Kontingent {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>erneuert</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>aufgefüllt</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>erhöht</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Das verfügbare Kontingent beträgt jetzt 100 %.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Das verfügbare Kontingent stieg von {0} % auf {1} %.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0}-Kontingente aufgefüllt</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1} % → {2} % verfügbar.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Und {0} weitere Fenster.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} Reset-Guthaben läuft bald ab</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Ältestes Reset-Guthaben läuft in {0} ab ({1}). Vor Ablauf verwenden.</value></data>
+</root>

@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Kostoja</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Ofruesit</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Cilësimet</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Rifresko</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Anulo</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Lidhu</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>E panjohur</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Jo e disponueshme</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Po ngarkohet…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Po rifreskohet…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>tani</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>sapo</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Imazhi u kopjua në kujtesë</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Imazhi nuk u kopjua dot</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versioni {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Hap TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Hap aktivitetin e agjentëve</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Zhvendos miniaplikacionin e përdorimit</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Rivendos pozicionet e miniaplikacioneve</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Klikim tejdukshëm në miniaplikacionin lundrues (mbaj Ctrl)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Jep yll në GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Dil</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Cilësimet</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Ky ofrues nuk mund të fiksohet</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Pamja</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Gjuha</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Zgjidh gjuhën e shfaqjes për TaskbarQuota. Si parazgjedhje ndjek gjuhën e Windows.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Parazgjedhja e sistemit ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Zgjidh si duket TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Përdor cilësimin e sistemit</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>E çelët</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>E errët</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Paraqitja e miniaplikacionit</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Zgjidh paraqitjen kompakte (shiritat, përqindjet ose të dyja).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Vetëm shiritat</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Vetëm përqindjet</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Shiritat dhe përqindjet</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Dendësia e miniaplikacionit</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Zgjidh sa kompakte është secila pllakë në shiritin e detyrave (Normale, Kompakte ose Ultrakompakte).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normale</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompakte</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultrakompakte</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Shfaqja e përqindjes</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Zgjidh nëse përqindjet tregojnë kuotën e përdorur apo të mbetur.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>E përdorur</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>E mbetur</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Ngjyrat e shiritave</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Ngjyros shiritat sipas kuotës aktuale ose parashikimit deri në rivendosje. Detajet mbeten në shpjegime.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Niveli i kuotës</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Parashikimi i përdorimit</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Fshih miniaplikacionin kur asnjë aplikacion IA nuk është aktiv</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Fsheh pllakën aktive kur kalon te shfletuesi ose një aplikacion tjetër dhe e rikthen kur kthehesh. Të fiksuarit qëndrojnë gjithmonë të dukshëm.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Ikona ofruesish me ngjyra</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Ngjyros çdo ikonë për të dalluar logot e ngjashme. Aktiviteti i agjentëve shfaqet si pikë statusi. Çaktivizoje për ngjyrën e temës.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Ngjyrat e ikonave</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Zgjidh ngjyrën e ikonës së miniaplikacionit për secilin ofrues.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Rivendos parazgjedhjen</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Rivendos ngjyrën e ikonës për {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Ngjyra e ikonës për {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Ku të shfaqet përdorimi</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Shiriti i detyrave e vendos miniaplikacionin pranë zonës së njoftimeve. Lundrues përdor dritare Acrylic gjithmonë sipër. Rrota rregullon forcën; klikimi i djathtë e kthen në shirit.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Në shiritin e detyrave</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Dritare lundruese gjithmonë sipër</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Ekranet e shiritit të detyrave</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Shfaq të njëjtin përdorim në çdo shirit, zgjidh një ekran ose nga një ofrues aktiv për ekran. Me 2+ ekrane, Adaptiv lejon fiksimin në një ekran.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Të gjitha ekranet</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptiv (ndjek çdo agjent)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Forca e Acrylic lundrues</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Opaciteti i efektit Acrylic (vlerat më të ulëta shfaqin më shumë sfond të turbulluar).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Opaciteti i dritares lundruese</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Zbeh të gjithë dritaren lundruese (tekstin, ikonat dhe shiritat) që të shohësh aplikacionin poshtë. Funksionon edhe Ctrl + rrota.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Klikim tejdukshëm në dritaren lundruese</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Lejon klikimet të kalojnë te aplikacioni poshtë. Mbaj Ctrl për të klikuar, zvarritur ose lëvizur. Gjendet edhe në menynë e zonës së njoftimeve.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Renditja në shiritin e detyrave</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Zvarrit ofruesit për rendin nga e majta në të djathtë. Shfaqen vetëm ofruesit e aktivizuar për miniaplikacionin. Ndryshimet zbatohen menjëherë.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Aktivizo çelësin Miniaplikacion për një ofrues më poshtë për ta shtuar këtu.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Zhvendos lart</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Zhvendos ofruesin e zgjedhur më herët</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Zhvendos poshtë</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Zhvendos ofruesin e zgjedhur më vonë</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Ofruesit</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Fshih ofruesit e padisponueshëm</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Fsheh automatikisht ofruesit e painstaluar ose të paidentifikuar. Mund t'i rikthesh kurdo.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Zgjidh cilët ofrues shfaqen në panel dhe në miniaplikacion.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Paneli</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Miniaplikacioni</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Fikso</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>I konfiguruar</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Duke pritur aplikacionin</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>I pakonfiguruar</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>I pafiksuar</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>I fiksuar</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>I fiksuar — ndjek aplikacionin</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>I fiksuar — të gjitha ekranet</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>I fiksuar — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>I fiksuar — ekrani i mëparshëm (i padisponueshëm)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Sjellja</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Hap në nisje</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Nis TaskbarQuota me Windows dhe shfaq vetëm miniaplikacionin e përdorimit.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows e ka çaktivizuar këtë aplikacion nisjeje. Riaktivizo TaskbarQuota te Cilësimet e Windows &gt; Aplikacionet &gt; Nisja.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Një instalim më i vjetër i TaskbarQuota nis gjithashtu me Windows. Çaktivizoje ose çinstaloje për të shmangur dy miniaplikacione.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Njoftimet</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Sinjalizimet e kuotës</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Shfaq njoftime Windows kur përdorimi kalon pragjet e vendosura.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Rimbushja e kuotës</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Njofto kur kuota e disponueshme rritet ndjeshëm ose periudha rinovohet.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Ndryshimet nga sesioni i fundit</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Njofto pas nisjes nëse kuota u rrit që nga matja e fundit. Kërkon njoftimet e rimbushjes.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Ofruesit pa zë</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Mos shfaq njoftime pragu ose rimbushjeje për ofruesit e zgjedhur.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Hesht njoftimet për {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Pragu i paralajmërimit</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Njofto kur një periudhë përdorimi arrin këtë përqindje.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Pragu kritik</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Njofto sërish kur arrihet kjo përqindje më e lartë.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Pritja e njoftimeve</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Minutat minimale para se TaskbarQuota të përsërisë të njëjtin sinjalizim.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Kredencialet</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Të gjithë ofruesit zbulojnë kredencialet automatikisht. Nëse dështon, përdor butonin "Rregullo" në kartën e panelit.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Rreth</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Miniaplikacion origjinal WinUI për ndjekjen e mjeteve të kodimit me IA.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Ju pëlqen TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Një yll në GitHub ndihmon të tjerët ta zbulojnë.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Jep yll në GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Duke shtuar yll…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Faleminderit për yllin!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>I dhatë yll TaskbarQuota në GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Shiko në GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Përdor IA si zakonisht</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Hap Claude ose aplikacionet e tua të kodimit si zakonisht. TaskbarQuota ndjek automatikisht aplikacionin, skedën ose terminalin aktiv.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Mbyll hyrjen</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Hap cilësimet</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Paneli i përdorimit</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Hap panelin e përdorimit</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Rifresko përdorimin</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Shfaq në miniaplikacion</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Shfaq {0} në miniaplikacion</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Fikso {0} në miniaplikacion</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Mbaje këtë ofrues në miniaplikacion edhe kur është aktiv një mjet tjetër</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Fikso këtu</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Fiksuar në {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Fikso {0} në {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Ndaj përmbledhjen e ofruesit</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Kopjo këtë përmbledhje si imazh</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Mëso më shumë</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Rregullo</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Rregullo kredencialet</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Çmimet e kuotave</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Kredite</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Kredite rivendosjeje</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Përdorim shtesë</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Shpenzime</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Përditësuar në {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Miniaplikacioni</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Shpërfillur</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Fiksuar</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Fikso</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Nuk përfshihet</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>rivendoset pas {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>rivendoset tani</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Rivendosja: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sesioni</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Javore</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Mujore</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Modeli</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Përdorimi</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Bilanci</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Përdorimi i API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Plotësime</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kredite</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kredite</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} të mbetura</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Rivendosja {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 e disponueshme</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} të disponueshme</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (e fundit e njohur)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} të tjera</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>përmes {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Zbuluar përmes {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>shfletues</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>aplikacion desktop</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>aplikacion pritës</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Hyr me Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Lidh Claude ose hyr me Claude Code/Desktop. Do të hapet shfletuesi për të miratuar qasjen.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Lidh llogarinë për të lexuar përdorimin. Do të hapet shfletuesi për të miratuar qasjen.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Duke pritur shfletuesin…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Ngjit kodin…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Duke u lidhur…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Përfundo hyrjen në Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Pasi të miratosh qasjen në Claude, ngjit kodin e autorizimit të shfaqur në shfletues.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Ngjit kodin Claude ose URL-në e kthimit</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Ruaj dhe rifresko</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>Çelësi API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Ngjit çelësin tënd API…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Koka Cookie</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Vlera e cookie ose komanda e plotë cURL e kopjuar</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Lëre bosh për zbulim automatik.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Kokat Cookie janë kredenciale sesioni. Mbaji private.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — fiksuar në miniaplikacion</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Duke pritur kuotën e Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Duke pritur hapjen e aplikacionit Devin.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Duke pritur hapjen e Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Duke pritur hapjen e Grok Build.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Duke pritur hapjen e aplikacionit.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instalo Grok CLI dhe ekzekuto grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instalo Devin CLI ose aplikacionin dhe hyr.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instalo Codex CLI dhe ekzekuto codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Hap Claude në shfletues ose instalo Claude CLI/Desktop dhe hyr.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instalo GitHub CLI ose shto një token te Cilësimet.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalo Grok Build dhe hyr.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Hyr në opencode.ai ose ngjit cookies përmes Rregullo.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Hyr në OpenCode Go ose cakto OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instalo Cline CLI (npm i -g cline) dhe hyr.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Konfiguro këtë ofrues për të parë përdorimin këtu.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Ndaj përmbledhjen e kostove</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Ndaj përmbledhjen e kostove si imazh</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Përmbledhje</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Përmbledhje dhe kosto ditore</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Gjithçka</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Periudha e raportit</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 ditë</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 ditë</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 ditë</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 ditë</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Përmbledhje sipas ofruesve</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Metrika e përmbledhjes</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokena</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokena</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Kostoja bazë e tokenave</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Tokena të përpunuar</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Vlerësim API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Vlerësim sipas çmimeve API; abonimi mund të ndryshojë</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Hyrje, lexime nga cache dhe dalje në {0} sesione.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Kostoja ditore</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Tokena të përpunuar ditorë</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Përdorimi ditor sipas ofruesit</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Hyrje nga cache</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Hyrje pa cache</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Dalje</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Kursime nga cache</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} për ditë aktive</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} e hyrjes së vëzhguar</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} shkrime në cache</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>përfshin {0} arsyetim</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x kostoja bazë e tokenave</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>kundrejt tarifave të plota</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Zbërthimi</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Zbërthimi i përdorimit</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Dita</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Pjesa</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Pa çmim</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>kostoja e padisponueshme</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Po lexohet historiku i përdorimit…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Nuk u gjet historik lokal përdorimi</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Nuk u gjet historik lokal i ofruesit</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Asnjë aktivitet i regjistruar në këtë periudhë.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Sot · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} deri {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Historiku i përdorimit</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Tendenca e përdorimit</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Nuk ka të dhëna ditore</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Nuk ka të dhëna</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Sot</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Dje</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>30 ditët e fundit</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: nuk ka të dhëna lokale</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>Tendenca 30-ditore. Nuk ka të dhëna ditore tokenash.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>Tendenca 30-ditore. Kulmi {0} më {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokena</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Aktiviteti i agjentëve</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Monitorimi</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Monitoro aktivitetin lokal të agjentëve</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Miniaplikacioni i aktivitetit</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Shfaq aktivitetin e agjentëve në miniaplikacion</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Asnjë aktivitet i fundit i agjentëve</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Monitorimi i agjentëve është çaktivizuar</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Lista e aktivitetit të agjentëve</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Lundrues</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Shiriti i detyrave</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Shfaq përdorimin në dritare lundruese gjithmonë sipër në vend të shiritit të detyrave</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Shfaq përdorimin si dritare lundruese</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>fiksuar — ndjek ekranin e aplikacionit</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>fiksuar në {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Po punon</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Duke pritur</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Joaktiv</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Përfunduar</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Dështoi</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Agjenti i mëparshëm</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Agjenti tjetër</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Ofruesi i aktivitetit</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Hap aktivitetin e agjentëve</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Detyra përfundoi</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Detyra kërkon vëmendje</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} nënagjentë</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} përmes {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Falas dhe me kod të hapur</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Një yll në GitHub ndihmon zhvilluesit e tjerë të gjejnë TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Mos pyet më</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Jep yll për TaskbarQuota në GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Më kujto më vonë</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Më kujto pas dy javësh</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Më vonë</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Me yll</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Përditësim i ri i disponueshëm!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Përditësim i ri i disponueshëm! v{0} është gati.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Përditësim i ri në Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Përditësim i ri (v{0}) — shiko versionin në GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Shkarko përditësimin</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Po shkarkohet përditësimi…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Po shkarkohet v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Instalo përditësimin</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Përditësim i ri i disponueshëm! Instalo tani.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Përditësim i ri i disponueshëm! Instalo v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Shkarkimi dështoi — prek për të provuar përsëri (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Hap Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Shiko versionin</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Kontrollo për përditësime</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Po kontrollohet për përditësime…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Kontrollo GitHub për përditësime kur të jesh gati.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Ke versionin më të fundit v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Nuk u kontrolluan dot përditësimet. Provo përsëri.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} të shkarkuara</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Kufiri u arrit</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Në ritëm</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% rezervë</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% rezervë</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% rezervë</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Me këtë ritëm mbaron {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Me këtë ritëm mbaron para rivendosjes</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Kufiri {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% mbetet në rivendosje</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% nën ritmin e barabartë</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% mbi ritmin e barabartë</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% përdorur në rivendosje ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Me ritmin aktual mbaron {0}, {1} (~{2}% në rivendosje). Vetëm parashikim.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Me ritmin aktual mbaron para rivendosjes (~{0}% në rivendosje). Vetëm parashikim.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>së shpejti</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>pas {0}d {1}o</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>pas {0}o {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>pas {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>sot në {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>nesër në {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} në {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Ekrani {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (kryesor)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>të gjitha ekranet</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>ky ekran</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>shiriti aktual i detyrave</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Ofruesit e fiksuar kërkojnë më shumë hapësirë në shiritin e detyrave për të shfaqur {0} ({1}). {2}. Çaktivizo disa rreshta ose çfikso një ofrues.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 rresht</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} rreshta</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>gjerësi e panjohur</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>duhen {0}px kundrejt {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} pllaka të fiksuara, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Kërkohet hyrja — hap aplikacionin për t'u lidhur.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Hyrje</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>e detyrueshme</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>e nevojshme</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Përditësimi i fundit {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Sot: ~${0}{1} vler. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Sot: {0} · kostoja e padisponueshme</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>më i vjetri skadon tani</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>më i vjetri skadon pas {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Kredite rivendosjeje: {0} të disponueshme</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nuk u rifreskuan dot kreditet e rivendosjes. Konfirmuar së fundi {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Rivendosja {0}: dhënë {1}, skadon {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} kredite rivendosjeje të tjera</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kuota {1} e {0} është në {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Pragu {0} u kalua ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Rivendoset pas {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>PARALAJMËRIM</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITIKE</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Kuota {1} e {0} u {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>rinovua</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>rimbush</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>rrit</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Kuota e disponueshme është tani 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Kuota e disponueshme u rrit nga {0}% në {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Kuotat e {0} u rimbushën</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% e disponueshme.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Dhe {0} periudha të tjera.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Krediti i rivendosjes për {0} skadon së shpejti</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Krediti më i vjetër skadon pas {0} ({1}). Përdore para skadimit.</value></data>
+</root>

@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 
 namespace TaskbarQuota.ViewModels
 {
     public sealed class ProviderUsageHistoryViewModel
     {
-        private sealed record CachedProjection(DateTime Today, ProviderUsageHistoryViewModel ViewModel);
+        private sealed record CachedProjection(DateTime Today, string LanguageCode, ProviderUsageHistoryViewModel ViewModel);
 
         private static readonly ConditionalWeakTable<UsageHistory, CachedProjection> ProjectionCache = new();
 
@@ -37,10 +38,10 @@ namespace TaskbarQuota.ViewModels
             var peak = trendPoints.OrderByDescending(point => point.Tokens).FirstOrDefault();
             var peakGrokBot = trendPoints.OrderByDescending(point => point.GrokBot?.Requests ?? 0).FirstOrDefault();
             TrendAutomationName = peak is not null && peak.Tokens > 0
-                ? $"30-day usage trend. Peak {FormatTokens(peak.Tokens)} on {peak.Date:MMM d}."
+                ? Loc.Format("History_TrendPeak", FormatTokens(peak.Tokens), $"{peak.Date:MMM d}")
                 : peakGrokBot?.GrokBot is { Requests: > 0 } peakBot
-                    ? $"30-day usage trend. Peak {GrokBotUsageSummary.FormatRequests(peakBot.Requests)} on {peakGrokBot.Date:MMM d}."
-                    : "30-day usage trend. No daily token data.";
+                    ? Loc.Format("History_TrendPeak", GrokBotUsageSummary.FormatRequests(peakBot.Requests), $"{peakGrokBot.Date:MMM d}")
+                    : Loc.Get("History_TrendNoData");
         }
 
         public static ProviderUsageHistoryViewModel From(UsageHistory? history)
@@ -52,11 +53,14 @@ namespace TaskbarQuota.ViewModels
                 return Empty;
 
             var day = today.Date;
-            if (ProjectionCache.TryGetValue(history, out var cached) && cached.Today == day)
+            var languageCode = LocalizationService.CurrentLanguage.Code;
+            if (ProjectionCache.TryGetValue(history, out var cached)
+                && cached.Today == day
+                && string.Equals(cached.LanguageCode, languageCode, StringComparison.OrdinalIgnoreCase))
                 return cached.ViewModel;
 
             var viewModel = Create(history, day);
-            ProjectionCache.AddOrUpdate(history, new CachedProjection(day, viewModel));
+            ProjectionCache.AddOrUpdate(history, new CachedProjection(day, languageCode, viewModel));
             return viewModel;
         }
 
@@ -70,9 +74,9 @@ namespace TaskbarQuota.ViewModels
 
             var periods = new[]
             {
-                new ProviderUsagePeriodRowViewModel("Today", history.Today),
-                new ProviderUsagePeriodRowViewModel("Yesterday", history.Yesterday),
-                new ProviderUsagePeriodRowViewModel("Last 30 Days", history.Last30Days),
+                new ProviderUsagePeriodRowViewModel(Loc.Get("History_Today"), history.Today),
+                new ProviderUsagePeriodRowViewModel(Loc.Get("History_Yesterday"), history.Yesterday),
+                new ProviderUsagePeriodRowViewModel(Loc.Get("History_Last30Days"), history.Last30Days),
             };
             var byDate = history.Daily
                 .Select(usage => (Usage: usage, Parsed: ParseDate(usage.Date)))
@@ -104,12 +108,12 @@ namespace TaskbarQuota.ViewModels
         internal static string FormatTokens(ulong tokens)
         {
             if (tokens >= 1_000_000_000)
-                return $"{tokens / 1_000_000_000d:0.##}B tokens";
+                return Loc.Format("History_TokensFormatted", $"{tokens / 1_000_000_000d:0.##}B");
             if (tokens >= 1_000_000)
-                return $"{tokens / 1_000_000d:0.##}M tokens";
+                return Loc.Format("History_TokensFormatted", $"{tokens / 1_000_000d:0.##}M");
             if (tokens >= 1_000)
-                return $"{tokens / 1_000d:0.##}K tokens";
-            return $"{tokens:N0} tokens";
+                return Loc.Format("History_TokensFormatted", $"{tokens / 1_000d:0.##}K");
+            return Loc.Format("History_TokensFormatted", $"{tokens:N0}");
         }
     }
 
@@ -126,8 +130,8 @@ namespace TaskbarQuota.ViewModels
             HasData = period is not null;
             if (period is null)
             {
-                Reading = "No data";
-                TooltipText = $"{label}: no local usage data";
+                Reading = Loc.Get("History_NoData");
+                TooltipText = Loc.Format("History_NoLocalDataTooltip", label);
                 return;
             }
 
@@ -161,11 +165,12 @@ namespace TaskbarQuota.ViewModels
             Reading = period.EstimatedCostUsd is { } cost
                 ? $"${cost:N2} · {tokens}"
                 : tokens;
+            var exactTokens = Loc.Format("History_TokensFormatted", $"{period.Tokens:N0}");
             var figures = period.EstimatedCostUsd is { } exactCost
-                ? $"${exactCost:N2} · {period.Tokens:N0} tokens"
-                : $"{period.Tokens:N0} tokens · cost unavailable";
+                ? $"${exactCost:N2} · {exactTokens}"
+                : $"{exactTokens} · {Loc.Get("Cost_Unavailable")}";
             TooltipText = period.CostEstimated && period.EstimatedCostUsd.HasValue
-                ? $"{figures}\nAPI-equivalent estimate; subscription billing may differ"
+                ? $"{figures}\n{Loc.Get("Cost_ApiEquivalentDetail")}"
                 : figures;
         }
     }
@@ -184,9 +189,10 @@ namespace TaskbarQuota.ViewModels
             Tokens = usage?.Tokens ?? 0;
             CostUsd = usage?.EstimatedCostUsd;
             GrokBot = usage?.GrokBot;
+            var exactTokens = Loc.Format("History_TokensFormatted", $"{Tokens:N0}");
             var baseText = CostUsd is { } cost
-                ? $"{Date:dddd, MMM d}: {Tokens:N0} tokens · ${cost:N2}"
-                : $"{Date:dddd, MMM d}: {Tokens:N0} tokens";
+                ? $"{Date:dddd, MMM d}: {exactTokens} · ${cost:N2}"
+                : $"{Date:dddd, MMM d}: {exactTokens}";
             TooltipText = GrokBot is { Requests: > 0 } grokBot
                 ? $"{baseText}\n{grokBot.FormatSummary()}"
                 : baseText;

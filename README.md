@@ -112,6 +112,105 @@ Notifications use the coordinator's existing provider refreshes. They work with 
 
 TaskbarQuota reuses credentials already stored by supported tools when possible. If automatic detection fails, use **Fix** on the provider card to enter the required token or cookie manually.
 
+## Supported languages
+
+TaskbarQuota supports **87 languages** and automatically matches your Windows display language on launch (falling back to English for unsupported locales). You can switch languages at any time in **Settings > Appearance > Language** without restarting, including automatic right-to-left (RTL) layout for Arabic, Persian, Urdu, and Uyghur.
+
+<details>
+<summary>View all 87 supported languages</summary>
+
+| Language | Native name | Locale |
+| --- | --- | --- |
+| Afrikaans | Afrikaans | `af-ZA` |
+| Albanian | Shqip | `sq-AL` |
+| Amharic | አማርኛ | `am-ET` |
+| Arabic (RTL) | العربية | `ar-SA` |
+| Armenian | Հայերեն | `hy-AM` |
+| Assamese | অসমীয়া | `as-IN` |
+| Azerbaijani | Azərbaycan | `az-Latn-AZ` |
+| Bangla | বাংলা | `bn-IN` |
+| Basque | Euskara | `eu-ES` |
+| Belarusian | Беларуская | `be-BY` |
+| Bosnian | Bosanski | `bs-Latn-BA` |
+| Bulgarian | Български | `bg-BG` |
+| Catalan | Català | `ca-ES` |
+| Cherokee | ᏣᎳᎩ | `chr-Cher-US` |
+| Chinese (Simplified) | 简体中文 | `zh-CN` |
+| Chinese (Traditional) | 繁體中文 | `zh-TW` |
+| Croatian | Hrvatski | `hr-HR` |
+| Czech | Čeština | `cs-CZ` |
+| Danish | Dansk | `da-DK` |
+| Dutch | Nederlands | `nl-NL` |
+| English | English | `en-US` |
+| Estonian | Eesti | `et-EE` |
+| Filipino | Filipino | `fil-PH` |
+| Finnish | Suomi | `fi-FI` |
+| French (Canada) | Français (Canada) | `fr-CA` |
+| French (France) | Français (France) | `fr-FR` |
+| Galician | Galego | `gl-ES` |
+| Georgian | ქართული | `ka-GE` |
+| German | Deutsch | `de-DE` |
+| Greek | Ελληνικά | `el-GR` |
+| Gujarati | ગુજરાતી | `gu-IN` |
+| Hindi | हिन्दी | `hi-IN` |
+| Hungarian | Magyar | `hu-HU` |
+| Icelandic | Íslenska | `is-IS` |
+| Indonesian | Bahasa Indonesia | `id-ID` |
+| Irish | Gaeilge | `ga-IE` |
+| Italian | Italiano | `it-IT` |
+| Japanese | 日本語 | `ja-JP` |
+| Kannada | ಕನ್ನಡ | `kn-IN` |
+| Kazakh | Қазақ тілі | `kk-KZ` |
+| Khmer | ខ្មែរ | `km-KH` |
+| Konkani | कोंकणी | `kok-IN` |
+| Korean | 한국어 | `ko-KR` |
+| Kyrgyz | Кыргызча | `ky-KG` |
+| Lao | ລາວ | `lo-LA` |
+| Latvian | Latviešu | `lv-LV` |
+| Lithuanian | Lietuvių | `lt-LT` |
+| Luxembourgish | Lëtzebuergesch | `lb-LU` |
+| Macedonian | Македонски | `mk-MK` |
+| Malay | Bahasa Melayu | `ms-MY` |
+| Malayalam | മലയാളം | `ml-IN` |
+| Maltese | Malti | `mt-MT` |
+| Maori | Māori | `mi-NZ` |
+| Marathi | मराठी | `mr-IN` |
+| Nepali | नेपाली | `ne-NP` |
+| Norwegian Bokmål | Norsk bokmål | `nb-NO` |
+| Norwegian Nynorsk | Norsk nynorsk | `nn-NO` |
+| Odia | ଓଡ଼ିଆ | `or-IN` |
+| Persian (RTL) | فارسی | `fa-IR` |
+| Polish | Polski | `pl-PL` |
+| Portuguese (Brazil) | Português (Brasil) | `pt-BR` |
+| Portuguese (Portugal) | Português (Portugal) | `pt-PT` |
+| Punjabi | ਪੰਜਾਬੀ | `pa-IN` |
+| Quechua | Runasimi | `quz-PE` |
+| Romanian | Română | `ro-RO` |
+| Russian | Русский | `ru-RU` |
+| Scottish Gaelic | Gàidhlig | `gd-GB` |
+| Serbian (Cyrillic) | Српски (ћирилица) | `sr-Cyrl-RS` |
+| Serbian (Latin) | Srpski (latinica) | `sr-Latn-RS` |
+| Sinhala | සිංහල | `si-LK` |
+| Slovak | Slovenčina | `sk-SK` |
+| Slovenian | Slovenščina | `sl-SI` |
+| Spanish (Mexico) | Español (México) | `es-MX` |
+| Spanish (Spain) | Español (España) | `es-ES` |
+| Swedish | Svenska | `sv-SE` |
+| Tamil | தமிழ் | `ta-IN` |
+| Tatar | Татар | `tt-RU` |
+| Telugu | తెలుగు | `te-IN` |
+| Thai | ไทย | `th-TH` |
+| Turkish | Türkçe | `tr-TR` |
+| Ukrainian | Українська | `uk-UA` |
+| Urdu (RTL) | اردو | `ur-PK` |
+| Uyghur (RTL) | ئۇيغۇرچە | `ug-CN` |
+| Uzbek | Oʻzbek | `uz-Latn-UZ` |
+| Valencian | Valencià | `ca-ES-valencia` |
+| Vietnamese | Tiếng Việt | `vi-VN` |
+| Welsh | Cymraeg | `cy-GB` |
+
+</details>
+
 ## Privacy
 
 - Usage requests go directly from your PC to the provider.

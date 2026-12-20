@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>ᎠᏕᎳ</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>ᏗᏓᏁᎯ</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>ᏗᎧᎿᏩᏛᏍᏗ</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>ᎢᏤ ᏘᏲᎯ</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>ᎠᏲᏍᏙᏗ</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>ᏗᏠᏯᏍᏙᏗ</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>ᏂᎦᏔᎲᎾ</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>ᏁᎲᎾ</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>ᎦᎵᏦᏕ…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>ᎢᏤ ᏂᎦᎵᏍᏗ…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>ᏃᏊ</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>ᏃᏊᏉ</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>ᏗᏓᏟᎶᏍᏔᏅ ᎠᏠᏯᏍᏔᏅ</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Ꮭ ᏱᏰᎵ ᏗᏓᏟᎶᏍᏔᏅ ᎠᏠᏯᏍᏙᏗ</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>ᎢᏯᏛᏁᎵᏓᏍᏗ {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota ᏘᏍᏚᎢ</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᎯ ᏘᏍᏚᎢ</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>ᎠᏛᏁᎵᏓᏍᏗ ᎤᏍᏗ ᏘᏪᎯ</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>ᎤᏍᏗ ᏗᏜᏅᏓᏕᎯ ᎢᏤ ᏘᏲᎯ</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>ᎦᏙᎯ ᎤᏍᏗ ᏄᏠᏯᏍᏛᎾ ᎠᏐᏅᏍᏙᏗ (Ctrl ᏘᏂᏴ)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>GitHub ᏃᏈᏏ ᏘᏁᎯ</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>ᎠᏑᎳᎪᎢᏍᏗ</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>ᏗᎧᎿᏩᏛᏍᏗ</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Ꮭ ᏱᏰᎵ ᎯᎠ ᏗᏓᏁᎯ ᎠᏍᏆᏂᎪᏙᏗ</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>ᏄᏍᏛ ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>ᎦᏬᏂᎯᏍᏗ</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>TaskbarQuota ᎦᏬᏂᎯᏍᏗ ᏘᏑᏰᏍᎩ. ᎢᎬᏱ Windows ᎦᏬᏂᎯᏍᏗ ᎠᏍᏓᏩᏕᎦ.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᎢᎬᏱ ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>ᎤᏠᏯᏍᏗ ᏄᏍᏛ</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>TaskbarQuota ᏄᏍᏛ ᎠᎪᏩᏛᏗ ᏘᏑᏰᏍᎩ.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᏗᎧᎿᏩᏛᏍᏗ</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>ᎢᎦ</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>ᎤᎵᏏᎩ</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>ᎤᏍᏗ ᎠᏠᏯᏍᏗ</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>ᎤᏍᏗ ᎠᏠᏯᏍᏗ ᏘᏑᏰᏍᎩ (ᏗᏜᏅᏓᏕᎯ, ᎠᏍᎪᎯᏧᏈ, ᎠᎴ ᎢᏧᎳ).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>ᏗᏜᏅᏓᏕᎯ ᎤᏩᏌ</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>ᎠᏍᎪᎯᏧᏈ ᎤᏩᏌ</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>ᏗᏜᏅᏓᏕᎯ ᎠᎴ ᎠᏍᎪᎯᏧᏈ</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>ᎤᏍᏗ ᎢᎦᎢ</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᏗ ᏜᏅᏓᏕᎯ ᎤᏍᏗ ᎢᎦᎢ ᏘᏑᏰᏍᎩ (ᎤᏠᏯᏍᏗ, ᎤᏍᏗ, ᎠᎴ ᎤᏣᏘ ᎤᏍᏗ).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>ᎤᏠᏯᏍᏗ</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>ᎤᏍᏗ</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>ᎤᏣᏘ ᎤᏍᏗ</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>ᎠᏍᎪᎯᏧᏈ ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>ᎠᏍᎪᎯᏧᏈ ᎬᏔᏅᎯ ᎠᎴ ᎤᏘᏴᎯ ᏘᏑᏰᏍᎩ.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>ᎬᏔᏅᎯ</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>ᎤᏘᏴᎯ</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>ᏗᏜᏅᏓᏕᎯ ᏗᏑᏫᏍᏗ</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>ᏃᏊ ᎠᏠᏯᏍᏗ ᎠᎴ ᎢᏤ ᎠᏓᏅᏖᏗ ᏗᏑᏫᏍᏗ. ᎧᏃᎮᏓ ᎠᏍᏆᏂᎪᏛ.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>ᎠᏠᏯᏍᏗ ᎢᎦᎢ</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᎠᏓᏅᏖᏗ</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>AI ᏄᏠᏯᏍᏛᎾ ᎤᏍᏗ ᏘᏈᏍᎦ</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>ᏐᎢ ᎠᏛᏁᎵᏓᏍᏗ ᏣᏪᏙᎲ ᎤᏍᏗ ᎠᏈᏍᎦ, ᏣᎷᏨ ᎠᎪᏩᏛᏗ. ᏗᏍᏆᏂᎪᏛ ᏂᎪᎯᎸ ᎠᎪᏩᏛᏗ.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>ᏗᏑᏫᏍᏗ ᏗᏓᏁᎯ ᏗᏓᏟᎶᏍᏔᏅ</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>ᏗᏓᏟᎶᏍᏔᏅ ᏗᏑᏫᏍᏗ ᏧᏠᏯᏍᏗ ᏗᎪᏩᏛᏗ. ᏗᎦᎸᏫᏍᏓᏁᎯ ᎤᏍᏗ ᎠᏐᏅᏍᏙᏗ. ᎤᏠᏯᏍᏗ ᏗᏑᏫᏍᏗ ᏘᏍᏚᎲᎦ.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>ᏗᏓᏟᎶᏍᏔᏅ ᏗᏑᏫᏍᏗ</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>ᎠᏂᏏᏴᏫᎭ ᏗᏓᏁᎯ ᏗᏑᏫᏍᏗ ᏘᏑᏰᏍᎩ.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>ᎢᎬᏱ ᏘᏲᎯ</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>{0} ᏗᏑᏫᏍᏗ ᎢᏤ ᏘᏲᎯ</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} ᏗᏑᏫᏍᏗ</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>ᎭᏢ ᎬᏔᏂᏓᏍᏗ ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᏗ ᏜᏅᏓᏕᎯ ᎤᏍᏗ ᎠᏠᏯᏍᏗ. ᎦᏙᎯ ᏂᎪᎯᎸ ᎦᎸᎳᏗ Acrylic ᏧᏜᏅᏓᏕᎯ. ᎠᎦᏘᏏ ᎠᏐᏅᏍᏙᏗ ᏗᎦᎸᏫᏍᏓᏁᏗ ᏜᏅᏓᏕᎯ ᎠᏲᎯ.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᏗ ᏜᏅᏓᏕᎯ</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>ᏂᎪᎯᎸ ᎦᎸᎳᏗ ᎦᏙᎯ ᏧᏜᏅᏓᏕᎯ</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᏗ ᏜᏅᏓᏕᎯ ᏗᎪᏩᏛᏗ</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>ᏂᎦᏓ ᏗᎪᏩᏛᏗ, ᏌᏊ ᏗᎪᏩᏛᏗ, ᎠᎴ ᏌᏊ ᏗᏓᏁᎯ ᎠᏂᏏᏴᏫᎭ ᏗᎪᏩᏛᏗ ᏘᏑᏰᏍᎩ.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>ᏂᎦᏓ ᏗᎪᏩᏛᏗ</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>ᎠᏍᏓᏩᏕᎩ (ᎠᏂᏏᏴᏫᎭ ᏗᎦᎸᏫᏍᏓᏁᎯ)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>ᎦᏙᎯ Acrylic ᎤᎵᏂᎩᏛ</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic ᏗᏑᏫᏍᏗ ᎤᎵᏏᎩ (ᎤᏍᏗ ᎢᎦᎢ ᎤᏟ ᎠᎪᏩᏛᏗ).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>ᎦᏙᎯ ᏧᏜᏅᏓᏕᎯ ᎤᎵᏏᎩ</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>ᎭᏫᏂ ᎠᏛᏁᎵᏓᏍᏗ ᎠᎪᏩᏛᏗ ᎦᏙᎯ ᏧᏜᏅᏓᏕᎯ ᎠᏈᏍᎦ. Ctrl + ᎠᏠᏯᏍᏗ ᎾᏍᏊ ᏚᎸᏫᏍᏓᏁᎰ.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>ᎦᏙᎯ ᏧᏜᏅᏓᏕᎯ ᏄᏠᏯᏍᏛᎾ ᎠᏐᏅᏍᏙᏗ</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>ᎠᏐᏅᏍᏙᏗ ᎭᏫᏂ ᎠᏛᏁᎵᏓᏍᏗ ᎠᏲᎯ. Ctrl ᏘᏂᏴ ᎠᏐᏅᏍᏙᏗ ᎠᎴ ᎠᏪᎲᏍᏗ.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᏗ ᏜᏅᏓᏕᎯ ᏗᏜᏅᏓᏕᎯ</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>ᏗᏓᏁᎯ ᏘᏪᎯ ᎠᎦᏍᎦᏂ ᎠᎦᏘᏏ ᎢᏗᏢ. ᎤᏍᏗ ᏗᏓᏁᎯ ᎤᏩᏌ ᎠᏂ ᎠᎪᏩᏛᏗ.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>ᎭᏫᏂ ᏗᏓᏁᎯ ᎤᏍᏗ ᏘᏍᏚᎢ ᎠᏂ ᎠᏠᏯᏍᏙᏗ.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>ᎦᎸᎳᏗ ᏘᏪᎯ</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>ᎠᏑᏰᏛ ᏗᏓᏁᎯ ᎢᎬᏱ ᏘᏪᎯ</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>ᎭᏫᏂ ᏘᏪᎯ</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>ᎠᏑᏰᏛ ᏗᏓᏁᎯ ᎣᏂ ᏘᏪᎯ</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>ᏗᏓᏁᎯ</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>ᏁᎲᎾ ᏗᏓᏁᎯ ᏘᏈᏍᎦ</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>ᏂᏚᏂᏰᏐᎲᎾ ᏗᏓᏁᎯ ᎠᏈᏍᎦ. ᏂᎪᎯᎸ ᏰᎵ ᎢᏤ ᎠᏠᏯᏍᏙᏗ.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>ᎦᎪ ᏗᏓᏁᎯ ᎠᎪᏩᏛᏗ ᏘᏑᏰᏍᎩ.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>ᎤᏍᏗ</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>ᎠᏍᏆᏂᎪᏙᏗ</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>ᎠᏠᏯᏍᏔᏅ</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>ᎠᏛᏁᎵᏓᏍᏗ ᎠᎦᏘᏯ</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>ᏄᏠᏯᏍᏛᎾ</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>ᏄᏍᏆᏂᎪᏛᎾ</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>ᎠᏍᏆᏂᎪᏛ</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>ᎠᏍᏆᏂᎪᏛ — ᎠᏛᏁᎵᏓᏍᏗ ᎠᏍᏓᏩᏕᎩ</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>ᎠᏍᏆᏂᎪᏛ — ᏂᎦᏓ ᏗᎪᏩᏛᏗ</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>ᎠᏍᏆᏂᎪᏛ — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>ᎠᏍᏆᏂᎪᏛ — ᎢᎬᏱ ᏗᎪᏩᏛᏗ (ᏁᎲᎾ)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>ᏄᏍᏛ ᏚᎸᏫᏍᏓᏁᎲ</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>ᎠᎴᏂᏍᎬ ᏘᏍᏚᎢ</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Windows ᎠᎴᏂᏍᎬ TaskbarQuota ᏘᎴᏂ, ᎤᏍᏗ ᎤᏩᏌ ᎠᎪᏩᏛᏗ.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows ᎯᎠ ᎠᎴᏂᏍᎬ ᎤᏍᏚᎲ. Windows ᏗᎧᎿᏩᏛᏍᏗ &gt; ᏗᏛᏁᎵᏓᏍᏗ &gt; ᎠᎴᏂᏍᎬ ᏘᏍᏚᎢ.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>ᎤᏪᏘ TaskbarQuota ᎾᏍᏊ Windows ᎠᎴᏂᏍᎬ. ᏘᏍᏚᎲᎦ ᏔᎵ ᎤᏍᏗ ᏄᏠᏯᏍᏛᎾ.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>ᏗᎧᏃᎮᏓ</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>ᎠᏠᏯᏍᏗ ᏗᎧᏃᎮᏓ</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᎢᎦᎢ ᎤᎶᏒ Windows ᎧᏃᎮᏓ ᎠᎪᏩᏛᏗ.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>ᎠᏠᏯᏍᏗ ᎢᏤ ᏂᎦᎵᏍᏗ</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>ᎠᏠᏯᏍᏗ ᎤᏣᏘ ᎤᏁᏉᏨ ᎠᎴ ᎢᏤ ᏄᎵᏍᏔᏅ ᎧᏃᎮᏓ.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>ᎣᏂ ᎠᏛᏁᎵᏓᏍᏗ ᏧᏠᏯᏍᏗ</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>ᎣᏂ ᎠᎪᎵᏰᏍᎬ ᎠᏠᏯᏍᏗ ᎤᏁᏉᏨ ᎠᎴᏂᏍᎬ ᎧᏃᎮᏓ.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>ᎡᎳᏪ ᏗᏓᏁᎯ</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>ᎠᏑᏰᏛ ᏗᏓᏁᎯ ᏗᎧᏃᎮᏓ ᏞᏍᏗ ᎠᎪᏩᏛᏗ.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>{0} ᏗᎧᏃᎮᏓ ᎡᎳᏪ</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>ᎠᏓᏅᏖᏗ ᎢᎦᎢ</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>ᎯᎠ ᎠᏍᎪᎯᏧᏈ ᎤᎷᏨ ᎧᏃᎮᏓ.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>ᎤᏣᏘ ᎢᎦᎢ</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>ᎯᎠ ᎦᎸᎳᏗ ᎠᏍᎪᎯᏧᏈ ᎤᎷᏨ ᏔᎵᏁ ᎧᏃᎮᏓ.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>ᎧᏃᎮᏓ ᎠᎦᏘᏯ</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>ᎢᎦᎢ ᎢᏯᏔᏬᏍᏔᏅ ᏔᎵᏁ ᎧᏃᎮᏓ ᎢᎬᏱ.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>ᏗᏓᏃᎮᏗ</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>ᏂᎦᏓ ᏗᏓᏁᎯ ᏗᏓᏃᎮᏗ ᎠᏩᏘᎰ. ᏄᏠᏯᏍᏛᎾ "ᎣᏍᏓ ᏘᏲᎯ" ᏘᏐᏅᏍᏓ.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>ᎤᏠᏯᏍᏗ</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>WinUI ᎤᏍᏗ AI ᏗᎦᎸᏫᏍᏓᏁᏗ ᎠᎪᏩᏛᏗ.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>TaskbarQuota ᎣᏍᏓ ᏣᏰᎸ?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHub ᏃᏈᏏ ᎠᏂᏐᎢ ᎠᏂᏩᏘᎲ ᎠᏍᏕᎵᎰ.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>GitHub ᏃᏈᏏ ᏘᏁᎯ</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>ᏃᏈᏏ ᎠᏁᎲ…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>ᏩᏙ ᏃᏈᏏ!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>GitHub TaskbarQuota ᏃᏈᏏ ᎯᏁᎸ.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>GitHub ᏘᎪᏩᏛ</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>AI ᏂᎪᎯᎸ ᏄᏍᏛ ᏘᎬᏔ</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Claude ᎠᎴ ᏗᎦᎸᏫᏍᏓᏁᏗ ᏘᏍᏚᎢ. TaskbarQuota ᎠᏍᏓᏩᏕᎦ.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>ᏘᏍᏚᎲᎦ</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>ᏗᎧᎿᏩᏛᏍᏗ ᏘᏍᏚᎢ</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᎠᎪᏩᏛᏗ ᏘᏍᏚᎢ</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᎢᏤ ᏘᏲᎯ</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>ᎤᏍᏗ ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0} ᎤᏍᏗ ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0} ᎤᏍᏗ ᎠᏍᏆᏂᎪᏙᏗ</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>ᎯᎠ ᏗᏓᏁᎯ ᎤᏍᏗ ᏘᏍᏆᏂᎪᏓ ᏐᎢ ᏚᎸᏫᏍᏓᏁᎲ</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>ᎠᏂ ᎠᏍᏆᏂᎪᏙᏗ</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>{0} ᎠᏍᏆᏂᎪᏛ</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0} → {1} ᎠᏍᏆᏂᎪᏙᏗ</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>ᏗᏓᏁᎯ ᎧᏃᎮᏓ ᎠᏠᏯᏍᏙᏗ</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>ᎯᎠ ᎧᏃᎮᏓ ᏗᏓᏟᎶᏍᏔᏅ ᎠᏠᏯᏍᏙᏗ</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>ᎤᏟ ᏘᎦᏙᎲᏍᎩ</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>ᎣᏍᏓ ᏘᏲᎯ</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>ᏗᏓᏃᎮᏗ ᎣᏍᏓ ᏘᏲᎯ</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>ᎠᏠᏯᏍᏗ ᎠᏕᎳ</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>ᏗᏓᏁᎳ</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>ᎢᏤ ᏗᏓᏁᎳ</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>ᎤᏟ ᎬᏔᏂᏓᏍᏗ</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>ᎠᏕᎳ ᎬᏔᏅᎯ</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>ᎢᏤ ᏄᎵᏍᏔᏅ {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>ᎤᏍᏗ</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>ᏂᎦᎵᏍᏔᏅᎾ</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>ᎠᏍᏆᏂᎪᏛ</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>ᎠᏍᏆᏂᎪᏙᏗ</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>ᏄᏠᏯᏍᏛᎾ</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>{0} ᎢᏤ ᏂᎦᎵᏍᏗ</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>ᏃᏊ ᎢᏤ ᏂᎦᎵᏍᏗ</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>ᎢᏤ: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>ᎠᏛᏁᎵᏓᏍᏗ</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>ᏑᎾᏙᏓᏆᏍᏗ</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>ᏏᏅᏙ</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>ᎤᏠᏯᏍᏗ</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>ᎤᏘᏴᎯ</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API ᎬᏔᏂᏓᏍᏗ</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>ᏗᏍᏆᏗᏍᏗ</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} ᏗᏓᏁᎳ</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} ᏗᏓᏁᎳ</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} ᎤᏘᏴᎯ</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>ᎢᏤ {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 ᎡᎭ</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} ᎡᎭ</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (ᎣᏂ ᎠᎦᏔᎲ)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} ᎤᏟ</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0} ᏄᎵᏍᏔᏅ</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>{0} ᎠᏩᏘᎲ</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>ᎠᏛᏁᎵᏓᏍᏗ</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>ᎤᎬᏫᏳᎯ ᎠᏛᏁᎵᏓᏍᏗ</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Claude ᎠᏴᏍᏗ</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Claude ᏘᏠᏯᏍᏓ ᎠᎴ Claude Code/Desktop ᎠᏴᏍᏗ. ᎠᎪᏩᏛᏗ ᎠᏍᏚᎢ.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᎠᎪᎵᏰᏍᏗ ᏘᏠᏯᏍᏓ. ᎠᎪᏩᏛᏗ ᎠᏍᏚᎢ.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>ᎠᎪᏩᏛᏗ ᎠᎦᏘᏯ…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>ᏗᎪᏪᎵ ᏘᏠᏯᏍᏓ…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>ᎠᏠᏯᏍᏗ…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude ᎠᏴᏍᏗ ᏘᏍᏆᏗ</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Claude ᎠᏠᏯᏍᏔᏅ, ᎠᎪᏩᏛᏗ ᏗᎪᏪᎵ ᏘᏠᏯᏍᏓ.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Claude ᏗᎪᏪᎵ ᎠᎴ URL ᏘᏠᏯᏍᏓ</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>ᏘᏍᏆᏂᎪᏓ &amp; ᎢᏤ ᏘᏲᎯ</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API ᎠᏍᏚᎢᏍᏗ</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>API ᎠᏍᏚᎢᏍᏗ ᏘᏠᏯᏍᏓ…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie ᎤᏍᎪᎵ</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie ᎠᎴ cURL ᏗᎪᏪᎵ</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>ᏄᏠᏯᏍᏛᎾ ᏘᏲᎯ ᎠᏩᏘᎲ.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie ᎤᏍᎪᎵ ᎤᏕᎵᏛ. ᏘᏍᏆᏂᎪᏓ.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — ᎤᏍᏗ ᎠᏍᏆᏂᎪᏛ</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI ᎠᎦᏘᏯ.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ᎠᏍᏚᎢ ᎠᎦᏘᏯ.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude ᎠᏍᏚᎢ ᎠᎦᏘᏯ.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build ᎠᏍᏚᎢ ᎠᎦᏘᏯ.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>ᎠᏛᏁᎵᏓᏍᏗ ᎠᏍᏚᎢ ᎠᎦᏘᏯ.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ᏘᏠᏯᏍᏓ, grok login ᏘᎴᏂ.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI ᎠᎴ ᎠᏛᏁᎵᏓᏍᏗ ᏘᏠᏯᏍᏓ.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ᏘᏠᏯᏍᏓ, codex login ᏘᎴᏂ.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Claude ᏘᏍᏚᎢ ᎠᎴ Claude CLI/Desktop ᏘᏠᏯᏍᏓ.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ᏘᏠᏯᏍᏓ ᎠᎴ ᏗᎧᎿᏩᏛᏍᏗ token ᏘᏠᏯᏍᏓ.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build ᏘᏠᏯᏍᏓ, ᏘᏴᏍᏓ.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai ᏘᏴᏍᏓ ᎠᎴ ᎣᏍᏓ ᏘᏲᎯ cookie.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go ᏘᏴᏍᏓ ᎠᎴ OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ᏘᏠᏯᏍᏓ.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>ᎯᎠ ᏗᏓᏁᎯ ᏘᏠᏯᏍᏓ ᎬᏔᏂᏓᏍᏗ ᎠᎪᏩᏛᏗ.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>ᎠᏕᎳ ᎧᏃᎮᏓ ᎠᏠᏯᏍᏙᏗ</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>ᎠᏕᎳ ᎧᏃᎮᏓ ᏗᏓᏟᎶᏍᏔᏅ ᎠᏠᏯᏍᏙᏗ</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>ᎧᏃᎮᏓ</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>ᎧᏃᎮᏓ &amp; ᏂᏓᏙᏓᏈ ᎠᏕᎳ</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>ᏂᎦᏓ</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>ᎢᎪᎯᏓ ᎧᏃᎮᏓ</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 ᎢᎦ</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 ᎯᎸᏍᎩ ᎢᎦ</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 ᎢᎦ</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 ᎢᎦ</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>ᏗᏓᏁᎯ ᎧᏃᎮᏓ</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>ᎧᏃᎮᏓ ᎠᏟᎶᏍᏗ</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokens</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokens</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Token ᎠᏕᎳ</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>ᏚᎸᏫᏍᏓᏁᎸ Tokens</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API ᎠᏓᏅᏖᏗ</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API ᎠᏕᎳ ᎤᏠᏯᏍᏗ</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>{0} ᎠᏛᏁᎵᏓᏍᏗ ᎠᏴᏍᏗ, ᎠᏍᏆᏂᎪᏛ, ᎠᎴ ᎠᏄᎪᏫᏍᏗ.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>ᏂᏓᏙᏓᏈ ᎠᏕᎳ</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>ᏂᏓᏙᏓᏈ tokens</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>ᏂᏓᏙᏓᏈ ᎬᏔᏂᏓᏍᏗ ᏗᏓᏁᎯ</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>ᎠᏍᏆᏂᎪᏛ ᎠᏴᏍᏗ</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>ᏄᏍᏆᏂᎪᏛᎾ ᎠᏴᏍᏗ</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>ᎠᏄᎪᏫᏍᏗ</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>ᎠᏍᏆᏂᎪᏛ ᎠᏕᎳ</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} ᏌᏊ ᎢᎦ</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} ᏂᎦᏓ ᎠᏴᏍᏗ</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} ᎠᏍᏆᏂᎪᏛ ᏗᎪᏪᎵ</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>{0} ᎠᏓᏅᏖᏗ ᎠᏠᏯᏍᏗ</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x token ᎠᏕᎳ</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>ᏂᎦᏓ ᎠᏕᎳ ᎤᏠᏯᏍᏗ</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>ᏗᎦᎴᏴᏍᏗ</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᏗᎦᎴᏴᏍᏗ</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>ᎢᎦ</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>ᎠᏰᎵ</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>ᎠᏕᎳ ᏁᎲᎾ</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>ᎠᏕᎳ ᏁᎲᎾ</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᎧᏃᎮᏓ ᎠᎪᎵᏰᏍᏗ…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᎧᏃᎮᏓ ᏁᎲᎾ</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>ᏗᏓᏁᎯ ᎧᏃᎮᏓ ᏁᎲᎾ</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>ᎯᎠ ᎢᎪᎯᏓ ᏚᎸᏫᏍᏓᏁᎲ ᏁᎲᎾ.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>ᎪᎯ ᎢᎦ · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᎧᏃᎮᏓ</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ ᏄᏍᏛ</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>ᏂᏓᏙᏓᏈ ᎧᏃᎮᏓ ᏁᎲᎾ</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>ᎧᏃᎮᏓ ᏁᎲᎾ</value></data>
+  <data name="History_Today" xml:space="preserve"><value>ᎪᎯ ᎢᎦ</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>ᏒᎯ</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>ᎣᏂ 30 ᎢᎦ</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: ᎧᏃᎮᏓ ᏁᎲᎾ</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 ᎢᎦ. ᏂᏓᏙᏓᏈ tokens ᏁᎲᎾ.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 ᎢᎦ. ᎦᎸᎳᏗ {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokens</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᎯ</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>ᎠᎦᏘᏯ</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᎯ ᎠᎦᏘᏯ</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᎯ ᎤᏍᏗ</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>ᎤᏍᏗ ᏗᎦᎸᏫᏍᏓᏁᎯ ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>ᏃᏊ ᏗᎦᎸᏫᏍᏓᏁᎯ ᏁᎲᎾ</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>ᎠᎦᏘᏯ ᎠᏍᏚᎲ</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᎯ ᏗᎪᏪᎵ</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>ᎦᏙᎯ</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᏗ ᏜᏅᏓᏕᎯ</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>ᏂᎪᎯᎸ ᎦᎸᎳᏗ ᎦᏙᎯ ᏧᏜᏅᏓᏕᎯ ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>ᎦᏙᎯ ᏧᏜᏅᏓᏕᎯ ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>ᎠᏍᏆᏂᎪᏛ — ᎠᏛᏁᎵᏓᏍᏗ ᎠᏍᏓᏩᏕᎩ</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>{0} ᎠᏍᏆᏂᎪᏛ</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>ᏚᎸᏫᏍᏓᏁᎲ</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>ᎠᎦᏘᏯ</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>ᏄᎸᏫᏍᏓᏁᎲᎾ</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>ᎤᏍᏆᏓ</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>ᏄᏠᏯᏍᏛᎾ</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>ᎢᎬᏱ ᏗᎦᎸᏫᏍᏓᏁᎯ</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>ᎣᏂ ᏗᎦᎸᏫᏍᏓᏁᎯ</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>ᏗᏓᏁᎯ</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᎯ ᏘᏍᏚᎢ</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᏗ ᎤᏍᏆᏓ</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>ᏗᎦᎸᏫᏍᏓᏁᏗ ᎠᎪᏩᏛᏗ</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} ᎤᏍᏗ ᏗᎦᎸᏫᏍᏓᏁᎯ</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} ({1})</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>ᏄᏕᎳᎾ &amp; ᎤᏍᏚᎢ</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>GitHub ᏃᏈᏏ ᎠᏂᏐᎢ TaskbarQuota ᎠᏂᏩᏘᎲ ᎠᏍᏕᎵᎰ.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>ᏞᏍᏗ ᏔᎵᏁ ᏘᏛᏛᎲᏍᎩ</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>GitHub TaskbarQuota ᏃᏈᏏ ᏘᏁᎯ</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>ᎣᏂ ᏘᏯᏓᏅᏖᏓ</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>ᏔᎵ ᏑᎾᏙᏓᏆᏍᏗ ᏘᏯᏓᏅᏖᏓ</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>ᎣᏂ</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>ᏃᏈᏏ ᎠᏁᎸ</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>ᎢᏤ ᎡᎭ!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>ᎢᏤ ᎡᎭ! v{0} ᎠᏛᏅᎢᏍᏔᏅ.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Microsoft Store ᎢᏤ ᎡᎭ (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>ᎢᏤ (v{0}) — GitHub ᏘᎪᏩᏛ.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>ᎢᏤ ᏘᎩ</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>ᎢᏤ ᎠᎩᏍᏗ…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} ᎠᎩᏍᏗ…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>ᎢᏤ ᏘᏠᏯᏍᏓ</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>ᎢᏤ ᎡᎭ! ᏃᏊ ᏘᏠᏯᏍᏓ.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>ᎢᏤ ᎡᎭ! v{0} ᏘᏠᏯᏍᏓ.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>ᏄᏠᏯᏍᏛᎾ — ᏔᎵᏁ ᏘᏐᏅᏍᏓ (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store ᏘᏍᏚᎢ</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>ᏘᎪᏩᏛ</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>ᎢᏤ ᏘᏲᎱ</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>ᎢᏤ ᎠᏲᎱ…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>GitHub ᎢᏤ ᏘᏲᎱ.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>ᎢᏤ v{0} ᏣᏪᎭ.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Ꮭ ᏱᏰᎵ ᎢᏤ ᎠᏲᎱ. ᏔᎵᏁ ᏘᏲᎱ.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} ᎠᎩᏒ</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>ᎢᎦᎢ ᎤᎷᏨ</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>ᎣᏍᏓ ᏄᏍᏛ</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% ᎤᏘᏴᎯ</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% ᎤᏘᏴᎯ</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% ᎤᏘᏴᎯ</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>ᎠᏍᏆᏗ: {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>ᎢᏤ ᎢᎬᏱ ᎠᏍᏆᏗ</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>ᎢᎦᎢ {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>ᎢᏤ ~{0}% ᎤᏘᏴᎯ</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% ᎡᎳᏗ</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% ᎦᎸᎳᏗ</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>ᎢᏤ ~{0}% ᎬᏔᏅᎯ ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>ᏃᏊ {0}, {1} ᎠᏍᏆᏗ (~{2}%). ᎠᏓᏅᏖᏗ ᎤᏩᏌ.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>ᏃᏊ ᎢᏤ ᎢᎬᏱ ᎠᏍᏆᏗ (~{0}%). ᎠᏓᏅᏖᏗ ᎤᏩᏌ.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>ᎪᎯᏳ</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}d {1}h</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}h {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>ᎪᎯ ᎢᎦ {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>ᏌᎾᎴ {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>ᏗᎪᏩᏛᏗ {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (ᎢᎬᏱ)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>ᏂᎦᏓ ᏗᎪᏩᏛᏗ</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>ᎯᎠ ᏗᎪᏩᏛᏗ</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>ᏃᏊ ᏗᎦᎸᏫᏍᏓᏁᏗ ᏜᏅᏓᏕᎯ</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>ᏗᏍᏆᏂᎪᏛ ᏗᏓᏁᎯ ᎤᏟ ᎢᎦᎢ ᎤᏚᎵ {0} ({1}) ᎠᎪᏩᏛᏗ. {2}.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 ᎠᏠᏯᏍᏗ</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} ᏗᏠᏯᏍᏗ</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>ᏂᎦᏔᎲᎾ</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px ᎤᏚᎵ, {1}px ᎡᎭ</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} ᎠᏍᏆᏂᎪᏛ, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>ᎠᏴᏍᏗ ᎤᏚᎵ — ᎠᏛᏁᎵᏓᏍᏗ ᏘᏍᏚᎢ.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>ᎠᏴᏍᏗ</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>ᎤᏚᎵ</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>ᎤᏚᎵ</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>ᎣᏂ ᎢᏤ {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>ᎪᎯ ᎢᎦ: ~${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>ᎪᎯ ᎢᎦ: {0} · ᎠᏕᎳ ᏁᎲᎾ</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>ᎤᏪᏘ ᏃᏊ ᎠᏍᏆᏗ</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>ᎤᏪᏘ {0} ᎠᏍᏆᏗ</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>ᎢᏤ ᏗᏓᏁᎳ: {0} ᎡᎭ</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Ꮭ ᏱᏰᎵ ᎢᏤ ᏗᏓᏁᎳ ᎢᏤ ᏘᏲᎯ. ᎣᏂ {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>ᎢᏤ {0}: {1}, ᎠᏍᏆᏗ {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} ᎤᏟ ᎢᏤ ᏗᏓᏁᎳ</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} ᎠᏠᏯᏍᏗ {2}% ᎤᎷᏨ</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} ᎢᎦᎢ ᎤᎶᏒ ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} ᎢᏤ ᏂᎦᎵᏍᏗ.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ᎠᏓᏅᏖᏗ</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>ᎤᏣᏘ</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} ᎠᏠᏯᏍᏗ {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>ᎢᏤ ᏄᎵᏍᏔᏅ</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>ᎤᎧᎵᏨ</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>ᎤᏁᏉᏨ</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>ᎠᏠᏯᏍᏗ ᏃᏊ 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>ᎠᏠᏯᏍᏗ {0}% → {1}% ᎤᏁᏉᏨ.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} ᎠᏠᏯᏍᏗ ᎤᎧᎵᏨ</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% ᎡᎭ.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>ᎠᎴ {0} ᎤᏟ.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} ᎢᏤ ᏗᏓᏁᎳ ᎪᎯᏳ ᎠᏍᏆᏗ</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>ᎤᏪᏘ ᏗᏓᏁᎳ {0} ᎠᏍᏆᏗ ({1}). ᏘᎬᏔ ᎠᏍᏆᏗ ᎢᎬᏱ.</value></data>
+</root>

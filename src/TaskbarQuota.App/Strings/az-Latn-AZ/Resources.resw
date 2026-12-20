@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Xərc</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Provayderlər</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Parametrlər</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Yenilə</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Ləğv et</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Qoşul</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Naməlum</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Əlçatan deyil</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Yüklənir…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Yenilənir…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>indi</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>indicə</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Şəkil mübadilə buferinə kopyalandı</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Şəkli kopyalamaq mümkün olmadı</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versiya {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota-nı aç</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Agent fəaliyyətini aç</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>İstifadə vidcetini köçür</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Vidcet mövqelərini sıfırla</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Üzən vidcetdən keçid klik (qarşılıqlı əlaqə üçün Ctrl saxlayın)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>GitHub-da ulduz ver</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Çıxış</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Parametrlər</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Bu provayderi bərkidə bilmirik</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Görünüş</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Dil</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>TaskbarQuota üçün interfeys dilini seçin. Standart olaraq Windows dilini izləyir.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Sistem standartı ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Mövzu</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>TaskbarQuota-nın görünüşünü seçin.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Sistem parametrini istifadə et</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>İşıqlı</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Qaranlıq</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Vidcet düzümü</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Kompakt düzümü seçin (zolaqlar, faizlər və ya hər ikisi).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Yalnız zolaqlar</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Yalnız faizlər</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Zolaqlar və faizlər</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Vidcet sıxlığı</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Tapşırıq panelindəki hər plitənin sıxlığını seçin (Normal, Kompakt və ya Ultrakompakt).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompakt</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultrakompakt</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Faiz göstəricisi</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Faizlərin istifadə olunmuş yoxsa qalan kvotanı göstərməsini seçin.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>İstifadə olunmuş</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Qalan</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>İstifadə zolağı rəngləri</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Zolaqları cari kvotaya və ya sıfırlama proqnozuna görə rəngləyin. Təfərrüatlar ipucunda qalır.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kvota səviyyəsi</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>İstifadə proqnozu</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Heç bir AI tətbiqi fokusda olmayanda vidceti gizlət</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Brauzerə və ya başqa tətbiqə keçəndə aktiv plitəni gizlədir, qayıdanda geri gətirir. Bərkidilənlər həmişə görünür.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Rəngli provayder ikonları</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Oxşar loqoları fərqləndirmək üçün hər ikonu rəngləyir. Agent fəaliyyəti status nöqtəsi kimi görünür. Mövzu rəngi üçün söndürün.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Provayder ikon rəngləri</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Hər provayder üçün vidcet ikonunun rəngini seçin.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Standarta qaytar</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>{0} ikon rəngini sıfırla</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} ikon rəngi</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>İstifadəni harada göstərməli</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Tapşırıq paneli vidceti bildiriş bölməsinin yanına qoyur. Üzən rejim həmişə yuxarıda olan Acrylic pəncərəsi istifadə edir. Çarx gücü tənzimləyir; sağ klik panelə qaytarır.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Tapşırıq panelində</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Həmişə üstə olan üzən pəncərə</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Tapşırıq paneli ekranları</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Bütün panellərdə eyni istifadəni göstərin, bir ekran seçin və ya hər ekranda bir aktiv provayder göstərin. 2+ ekranda Adaptiv rejim ekrana bərkitməyə imkan verir.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Bütün ekranlar</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptiv (hər agenti izlə)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Üzən Acrylic gücü</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic çalarının qeyri-şəffaflığı (aşağı dəyərlər daha çox bulanıq fon göstərir).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Üzən pəncərə qeyri-şəffaflığı</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Altdakı tətbiqi görmək üçün bütün üzən pəncərəni (mətn, ikonlar və zolaqlar) solğunlaşdırır. Ctrl + çarx da işləyir.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Üzən pəncərədən keçid klik</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Kliklərin altdakı tətbiqə keçməsinə imkan verir. Klikləmək, sürüşdürmək və ya fırlatmaq üçün Ctrl saxlayın. Trey menyusunda da mövcuddur.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Tapşırıq paneli sırası</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Soldan sağa sıranı təyin etmək üçün provayderləri sürükləyin. Burada yalnız vidcet üçün aktiv olanlar görünür. Dərhal tətbiq olunur.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Bura əlavə etmək üçün aşağıdakı provayderin Vidcet açarını yandırın.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Yuxarı qaldır</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Seçilmiş provayderi irəli çək</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Aşağı sal</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Seçilmiş provayderi geri çək</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Provayderlər</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Əlçatan olmayan provayderləri gizlət</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Quraşdırılmamış və ya daxil olunmamış provayderləri avtomatik gizlədir. İstənilən vaxt geri əlavə edə bilərsiniz.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>İdarə panelində və vidcetdə hansı provayderlərin görünəcəyini seçin.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>İdarə paneli</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Vidcet</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Bərkit</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Konfiqurasiya olunub</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Tətbiq gözlənilir</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Qurulmayıb</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Bərkidilməyib</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Bərkidilib</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Bərkidilib — tətbiqi izlə</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Bərkidilib — bütün ekranlar</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Bərkidilib — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Bərkidilib — əvvəlki ekran (əlçatan deyil)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Davranış</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Başlanğıcda aç</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>TaskbarQuota-nı Windows ilə başlat və yalnız istifadə vidcetini göstər.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows bu başlanğıc tətbiqini söndürüb. Windows Parametrləri &gt; Tətbiqlər &gt; Başlanğıc bölməsində yenidən aktiv edin.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>TaskbarQuota-nın köhnə quraşdırması da Windows ilə başlayır. İki vidcetdən qaçmaq üçün onu söndürün və ya silin.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Bildirişlər</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kvota xəbərdarlıqları</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>İstifadə həddinizi keçdikdə Windows bildirişi göstər.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Kvota yenilənməsi</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Mövcud kvota nəzərəçarpacaq dərəcədə artdıqda və ya pəncərə yeniləndikdə bildir.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Son sessiyadan bəri dəyişikliklər</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Son oxumadan bəri kvota artıbsa, başlanğıcda bildir. Yenilənmə bildirişlərini tələb edir.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Səssiz provayderlər</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Seçilmiş provayderlər üçün hədd və ya yenilənmə bildirişləri göstərmə.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>{0} üçün bildirişləri səssiz et</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Xəbərdarlıq həddi</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>İstifadə dövrü bu faizə çatdıqda bildir.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritik hədd</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Bu daha yüksək faizə çatdıqda yenidən bildir.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Bildiriş fasiləsi</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Eyni xəbərdarlığın təkrarlanmasından əvvəl minimum dəqiqə sayı.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Giriş məlumatları</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Bütün provayderlər məlumatları avtomatik aşkarlayır. Uğursuz olarsa, idarə panelindəki "Düzəlt" düyməsindən istifadə edin.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Haqqında</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>AI kodlaşdırma alətlərinin istifadəsini izləyən yerli WinUI vidceti.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>TaskbarQuota xoşunuza gəlir?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHub-da ulduz başqalarının onu tapmasına kömək edir.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>GitHub-da ulduz ver</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Ulduz verilir…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Ulduz üçün təşəkkürlər!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>GitHub-da TaskbarQuota-ya ulduz verdiniz.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>GitHub-da bax</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>AI-dən həmişəki kimi istifadə edin</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Claude və ya kodlaşdırma tətbiqlərinizi adi qaydada açın. TaskbarQuota aktiv tətbiqi, brauzer vərəqini və ya terminalı avtomatik izləyir.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Girişi bağla</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Parametrləri aç</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>İstifadə idarə paneli</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>İstifadə idarə panelini aç</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>İstifadəni yenilə</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>İstifadə vidcetində göstər</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0}-ı istifadə vidcetində göstər</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0}-ı istifadə vidcetinə bərkit</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Başqa alət aktiv olsa belə bu provayderi vidcetdə saxla</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Burada bərkit</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>{0} ekranında bərkidilib</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0}-ı {1} ekranına bərkit</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Provayder xülasəsini paylaş</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Bu xülasəni şəkil kimi kopyala</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Ətraflı öyrən</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Düzəlt</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Giriş məlumatlarını düzəlt</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kvota qiymətləri</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Kreditlər</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Sıfırlama kreditləri</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Əlavə istifadə</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Xərcləmə</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>{0}-da yeniləndi</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Vidcet</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Nəzərə alınmır</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Bərkidilib</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Bərkit</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Daxil deyil</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>{0} sonra sıfırlanır</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>indi sıfırlanır</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Sıfırlama: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sessiya</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Həftəlik</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Aylıq</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>İstifadə</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Balans</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API istifadəsi</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Tamamlamalar</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kredit</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kredit</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} qalıb</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Sıfırlama {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 əlçatan</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} əlçatan</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (son məlum)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} əlavə</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0} vasitəsilə</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>{0} vasitəsilə aşkarlandı</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>brauzer</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>masaüstü tətbiq</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>əsas tətbiq</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Claude ilə daxil ol</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Claude qoşun və ya Claude Code/Desktop ilə daxil olun. Girişi təsdiqləmək üçün brauzer açılacaq.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>İstifadəni oxumaq üçün hesabınızı qoşun. Girişi təsdiqləmək üçün brauzer açılacaq.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Brauzer gözlənilir…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Kodu yapışdır…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Qoşulur…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude girişini tamamlayın</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Claude-da girişi təsdiqlədikdən sonra brauzerdə göstərilən icazə kodunu yapışdırın.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Claude kodunu və ya callback URL-ni yapışdırın</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Saxla və yenilə</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API açarı</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>API açarınızı yapışdırın…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Kuki başlığı</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Kuki dəyəri və ya kopyalanmış tam cURL əmri</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Avtomatik aşkarlama üçün boş buraxın.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Kuki başlıqları sessiya məlumatlarıdır. Onları gizli saxlayın.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — istifadə vidcetində bərkidilib</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI kvotası gözlənilir.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin tətbiqinin açılması gözlənilir.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude-un açılması gözlənilir.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build-un açılması gözlənilir.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Tətbiqin açılması gözlənilir.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI quraşdırın və grok login işə salın.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI və ya tətbiqi quraşdırın və daxil olun.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI quraşdırın və codex login işə salın.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Brauzerdə Claude açın və ya Claude CLI/Desktop quraşdırıb daxil olun.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI quraşdırın və ya Parametrlərdə token əlavə edin.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build quraşdırın və daxil olun.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai saytına daxil olun və ya Düzəlt ilə kukiləri yapışdırın.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go-ya daxil olun və ya OPENCODE_API_KEY təyin edin.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) quraşdırın və daxil olun.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>İstifadəni burada görmək üçün bu provayderi qurun.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Xərc xülasəsini paylaş</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Xərc xülasəsini şəkil kimi paylaş</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Xülasə</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Xülasə və gündəlik xərc</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Hər şey</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Hesabat dövrü</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 gün</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 gün</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 gün</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 gün</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Provayder xülasəsi</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Xülasə göstəricisi</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokenlər</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>token</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Xam token dəyəri</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Emal olunmuş tokenlər</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API təxmini</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API tarif ekvivalenti; abunə ödənişi fərqlənə bilər</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>{0} sessiyada giriş, keş oxumaları və çıxış.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Gündəlik xərc</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Gündəlik emal olunmuş tokenlər</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Provayder üzrə gündəlik istifadə</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Keşlənmiş giriş</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Keşsiz giriş</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Çıxış</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Keş qənaəti</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>aktiv günə {0}</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>ümumi girişin {0}-i</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} keş yazısı</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>{0} mühakimə daxil olmaqla</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x xam token dəyəri</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>tam tariflərlə müqayisədə</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Təhlil</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>İstifadə təhlili</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Gün</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Pay</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Qiymətsiz</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>xərc əlçatan deyil</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>İstifadə tarixçəsi oxunur…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Yerli istifadə tarixçəsi tapılmadı</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Yerli provayder tarixçəsi tapılmadı</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Bu dövrdə qeydə alınmış fəaliyyət yoxdur.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Bu gün · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>İstifadə tarixçəsi</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>İstifadə trendi</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Gündəlik məlumat yoxdur</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Məlumat yoxdur</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Bu gün</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Dünən</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Son 30 gün</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: yerli məlumat yoxdur</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 günlük trend. Gündəlik token məlumatı yoxdur.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 günlük trend. {1} tarixində {0} pik hədd.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} token</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Agent fəaliyyəti</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>İzləmə</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Yerli agent fəaliyyətini izlə</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Fəaliyyət vidceti</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>İstifadə vidcetində agent fəaliyyətini göstər</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Son agent fəaliyyəti yoxdur</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Agent izləməsi söndürülüb</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Agent fəaliyyəti siyahısı</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Üzən</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Tapşırıq paneli</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Tapşırıq paneli əvəzinə həmişə üstə olan üzən pəncərədə göstər</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>İstifadəni üzən pəncərə kimi göstər</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>bərkidilib — tətbiq ekranını izləyir</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>{0} ekranında bərkidilib</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>İşləyir</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Gözləyir</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Boşda</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Tamamlandı</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Uğursuz oldu</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Əvvəlki agent</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Növbəti agent</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Fəaliyyət provayderi</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Agent fəaliyyətini aç</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Tapşırıq tamamlandı</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Tapşırıq diqqət tələb edir</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} alt agent</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{1} vasitəsilə {0}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Pulsuz və açıq mənbəli</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>GitHub-da ulduz digər tərtibatçılara TaskbarQuota-nı tapmağa kömək edir.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Bir daha soruşma</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>GitHub-da TaskbarQuota-ya ulduz ver</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Sonra xatırlat</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>İki həftə sonra xatırlat</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Sonra</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Ulduzlanıb</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Yeni yeniləmə mövcuddur!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Yeni yeniləmə mövcuddur! v{0} hazırdır.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Microsoft Store-da yeni yeniləmə (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Yeni yeniləmə (v{0}) — GitHub buraxılışına baxın.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Yeniləməni yüklə</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Yeniləmə yüklənir…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} yüklənir…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Yeniləməni quraşdır</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Yeni yeniləmə mövcuddur! İndi quraşdır.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Yeni yeniləmə mövcuddur! v{0} quraşdır.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Yükləmə uğursuz oldu — yenidən cəhd üçün klikləyin (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store-u aç</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Buraxılışa bax</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Yeniləmələri yoxla</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Yeniləmələr yoxlanılır…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Hazır olduqda GitHub-da yeniləmələri yoxlayın.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Ən son v{0} versiyasındasınız.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Yeniləmələri yoxlamaq olmadı. Yenidən cəhd edin.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} yükləndi</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limitə çatdı</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Normal tempdə</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% ehtiyat</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% ehtiyat</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% ehtiyat</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Bu templə bitəcək: {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Bu templə sıfırlanmadan əvvəl bitəcək</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limit {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>Sıfırlanmada ~{0}% qalacaq</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · bərabər tempdən {0}% aşağı</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · bərabər tempdən {0}% yuxarı</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>Sıfırlanmada ~{0}% istifadə ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Cari templə {0}, {1} bitəcək (sıfırlanmaya ~{2}%). Bu yalnız proqnozdur.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Cari templə sıfırlanmadan əvvəl bitəcək (sıfırlanmaya ~{0}%). Bu yalnız proqnozdur.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>tezliklə</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}g {1}s sonra</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}s {1}d sonra</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}d sonra</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>bu gün {0}-da</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>sabah {0}-da</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} saat {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Ekran {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (əsas)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>bütün ekranlar</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>bu ekran</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>cari tapşırıq paneli</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Bərkidilmiş provayderlər {0} ({1}) göstərmək üçün daha çox yer tələb edir. {2}. Bəzi sətirləri söndürün və ya bir provayderi ayırın.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 sətir</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} sətir</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>naməlum en</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px lazımdır, {1}px boşdur</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} bərkidilmiş plitə, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Giriş tələb olunur — qoşulmaq üçün tətbiqi açın.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Giriş</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>tələb olunur</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>lazımdır</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Kukilər</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Son yeniləmə {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Bu gün: ~${0}{1} təxm. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Bu gün: {0} · xərc əlçatan deyil</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>ən köhnə indi bitir</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>ən köhnə {0} sonra bitir</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Sıfırlama kreditləri: {0} əlçatan</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Sıfırlama kreditləri yenilənmədi. Son təsdiq {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Sıfırlama {0}: verilib {1}, bitir {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} əlavə sıfırlama krediti</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvotası {2}% oldu</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} həddi keçildi ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} sonra sıfırlanır.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>XƏBƏRDARLIQ</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRİTİK</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} kvotası {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>yeniləndi</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>dolduruldu</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>artdı</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Mövcud kvota indi 100%-dir.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Mövcud kvota {0}%-dən {1}%-ə yüksəldi.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} kvotası dolduruldu</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% mövcuddur.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Və daha {0} dövr.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} sıfırlama krediti tezliklə bitir</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Ən köhnə kredit {0} sonra bitir ({1}). Bitmədən istifadə edin.</value></data>
+</root>

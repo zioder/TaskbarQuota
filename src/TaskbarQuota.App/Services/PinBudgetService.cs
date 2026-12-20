@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using TaskbarQuota.Controls;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Taskbar;
 using TaskbarQuota.Usage;
 
@@ -192,9 +193,8 @@ public static class PinBudgetService
             string calculationText = DescribeCalculations(calculations);
 
             LogPinRefusal(provider, calculations, calculationText);
-            string blockedDisplays = string.Join(" and ", blockingWidths.Select(FormatCalculation));
-            reason = $"The pinned providers need more taskbar space to show {name} ({Describe(provider)}). "
-                  + $"{blockedDisplays}. Turn off some widget rows or unpin a provider.";
+            string blockedDisplays = string.Join(" / ", blockingWidths.Select(FormatCalculation));
+            reason = Loc.Format("Pin_RefusedReason", name, Describe(provider), blockedDisplays);
             return false;
         }
 
@@ -215,7 +215,7 @@ public static class PinBudgetService
     private static string Describe(ProviderId provider)
     {
         int rows = RowCount(provider);
-        return rows == 1 ? "1 row" : $"{rows} rows";
+        return rows == 1 ? Loc.Get("Pin_RowOne") : Loc.Format("Pin_RowMany", rows);
     }
 
     /// <summary>
@@ -575,9 +575,9 @@ public static class PinBudgetService
     private static string FormatCalculation(DisplayBudgetCalculation calculation)
     {
         string width = calculation.AvailableWidth <= TaskbarSpace.UnknownWidth
-            ? "width unknown"
-            : $"{calculation.RequiredWidth}px needed vs {calculation.AvailableWidth}px available";
-        return $"{DisplayLabel(calculation.DisplayKey)}: {calculation.Providers.Length} routed pinned tile(s), {width}";
+            ? Loc.Get("Pin_WidthUnknown")
+            : Loc.Format("Pin_WidthNeeded", calculation.RequiredWidth, calculation.AvailableWidth);
+        return Loc.Format("Pin_DisplayCalc", DisplayLabel(calculation.DisplayKey), calculation.Providers.Length, width);
     }
 
     private static string FormatCalculationForLog(DisplayBudgetCalculation calculation)
@@ -587,10 +587,10 @@ public static class PinBudgetService
     private static string DisplayLabel(string displayKey)
     {
         if (displayKey.Length == 0)
-            return "current taskbar";
+            return Loc.Get("Screen_CurrentTaskbar");
 
         string label = TaskbarWindowTarget.GetDisplayLabel(displayKey);
-        return label == "this screen" ? $"{label} ({displayKey})" : label;
+        return label == Loc.Get("Screen_This") ? $"{label} ({displayKey})" : label;
     }
 
     private readonly record struct DisplayBudgetCalculation(

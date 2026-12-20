@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Cost</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Furnizori</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Setări</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Reîmprospătare</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Anulare</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Conectare</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Necunoscut</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Indisponibil</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Se încarcă…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Se actualizează…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>acum</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>chiar acum</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Imagine copiată în clipboard</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Nu s-a putut copia imaginea</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versiunea {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Deschide TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Deschide activitatea agenților</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Mută widgetul de utilizare</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Resetează pozițiile widgeturilor</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Clic prin widgetul plutitor (ține Ctrl pentru interacțiune)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Acordă o stea pe GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Ieșire</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Setări</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Acest furnizor nu poate fi fixat</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Aspect</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Limbă</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Alegeți limba de afișare pentru TaskbarQuota. Implicit folosește limba Windows.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Implicit de sistem ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Temă</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Alegeți aspectul TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Folosește setarea sistemului</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Luminos</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Întunecat</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Aspect widget</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Alegeți aspectul compact (bare, procente sau ambele).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Doar bare</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Doar procente</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Bare și procente</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Densitate widget</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Alegeți cât de compact este fiecare panou din bara de activități (Normal, Compact sau Ultracompact).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Compact</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultracompact</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Afișare procente</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Alegeți dacă procentele afișează cota consumată sau rămasă.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Consumată</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Rămasă</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Culorile barelor de utilizare</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Colorează barele după nivelul curent sau prognoza până la resetare. Detaliile rămân în sfaturile de ecran.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Nivel cotă</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Prognoză utilizare</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Ascunde widgetul când nicio aplicație AI nu este activă</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Ascunde furnizorul activ când treceți la browser sau altă aplicație și îl readuce la revenire. Furnizorii fixați rămân mereu vizibili.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Pictograme colorate pentru furnizori</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Colorează pictograma fiecărui furnizor pentru a distinge ușor siglele similare. Activitatea agentului apare ca un punct de stare. Dezactivați pentru culoarea temei.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Culorile pictogramelor</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Alegeți culoarea pictogramei din widget pentru fiecare furnizor.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Resetează la implicit</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Resetează culoarea pictogramei {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Culoarea pictogramei {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Unde se afișează utilizarea</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Bara de activități plasează widgetul lângă zona de notificare. Modul plutitor folosește o fereastră Acrylic mereu deasupra. Rotița reglează intensitatea; clic dreapta revine la bară.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>În bara de activități</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Fereastră plutitoare mereu deasupra</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Ecrane bară de activități</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Afișați aceeași utilizare pe toate barele, alegeți un ecran sau păstrați un furnizor activ pe ecran. Cu mai multe ecrane, modul Adaptiv permite fixarea pe un anumit ecran.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Toate ecranele</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptiv (urmărește fiecare agent)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Intensitate Acrylic plutitor</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Opacitatea efectului Acrylic nativ (valorile mai mici dezvăluie mai mult din desktopul estompat).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Opacitate fereastră plutitoare</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Estompează întreaga fereastră plutitoare (text, pictograme și bare) pentru a vedea aplicația de dedesubt. Se reglează și cu Ctrl + derulare.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Clic prin fereastra plutitoare</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Permite clicurilor să treacă la aplicația de dedesubt. Țineți apăsat Ctrl pentru a face clic, trage sau derula. Disponibil și în meniul tăvii.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Ordine în bara de activități</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Trageți furnizorii pentru ordinea de la stânga la dreapta. Apar doar furnizorii activați pentru widget. Modificările se aplică imediat.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Activați opțiunea Widget a unui furnizor de mai jos pentru a-l adăuga aici.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Mută în sus</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Mută furnizorul selectat mai devreme</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Mută în jos</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Mută furnizorul selectat mai târziu</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Furnizori</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Ascunde furnizorii indisponibili</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Ascunde automat furnizorii neinstalați sau neautentificați. Îi puteți readăuga oricând.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Alegeți ce furnizori apar în panou și în widgetul de utilizare.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Panou</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Fixează</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Configurat</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Se așteaptă aplicația</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Neconfigurat</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Nefixat</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Fixat</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Fixat — urmărește aplicația</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Fixat — toate ecranele</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Fixat — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Fixat — ecranul ales anterior (indisponibil)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Comportament</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Deschide la pornire</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Pornește TaskbarQuota cu Windows și afișează doar widgetul de utilizare.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows a dezactivat pornirea automată. Reactivați TaskbarQuota în Setări Windows &gt; Aplicații &gt; Pornire.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>O versiune mai veche TaskbarQuota pornește și ea cu Windows. Dezactivați-o sau dezinstalați-o pentru a evita două widgeturi.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Notificări</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Alerte de cotă</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Afișează notificări Windows când utilizarea depășește pragurile configurate.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Reînnoire cotă</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Notifică atunci când cota disponibilă crește semnificativ sau un interval se reînnoiește.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Modificări de la ultima sesiune</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Notifică după pornire dacă cota a crescut de la ultima citire. Necesită notificări de reînnoire.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Furnizori fără sunet</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Nu afișa notificări de prag sau reînnoire pentru furnizorii selectați.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Dezactivează notificările pentru {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Prag de avertizare</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Notifică atunci când un interval atinge acest procent consumat.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Prag critic</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Notifică din nou când atinge acest procent consumat mai mare.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Interval între notificări</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Numărul minim de minute înainte ca TaskbarQuota să repete aceeași alertă.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Date de autentificare</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Toți furnizorii detectează datele automat. Dacă detectarea eșuează, folosiți butonul „Repară” de pe cardul furnizorului.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Despre</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Widget WinUI nativ pentru monitorizarea utilizării instrumentelor de programare AI.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Îți place TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>O stea pe GitHub îi ajută și pe alții să îl descopere.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Acordă o stea pe GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Se acordă steaua…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Mulțumim pentru stea!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Ai acordat o stea proiectului TaskbarQuota pe GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Vezi pe GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Folosește AI ca de obicei</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Deschide Claude sau aplicațiile tale de programare ca de obicei. TaskbarQuota urmărește automat aplicația, fila sau terminalul activ.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Închide introducerea</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Deschide setările</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Panou de utilizare</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Deschide panoul de utilizare</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Actualizează utilizarea</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Afișează în widgetul de utilizare</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Afișează {0} în widgetul de utilizare</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Fixează {0} în widgetul de utilizare</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Păstrează acest furnizor în widget chiar și când alt instrument este activ</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Fixează aici</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Fixat pe {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Fixează {0} pe {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Distribuie rezumatul furnizorului</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Copiază acest rezumat ca imagine</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Află mai multe</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Repară</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Repară datele de autentificare</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Tarifare cotă</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Credite</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Credite de resetare</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Utilizare suplimentară</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Cheltuieli</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Actualizat la {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Ignorat</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Fixat</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Fixează</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Neinclus</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>se resetează în {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>se resetează acum</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Resetare: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sesiune</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Săptămânal</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Lunar</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Utilizare</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Sold</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Utilizare API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Completări</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} credite</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} credite</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} rămase</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Resetare {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 disponibil</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} disponibile</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (ultimul cunoscut)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} mai multe</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>prin {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Detectat prin {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>browser</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>aplicație desktop</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>aplicație gazdă</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Autentificare cu Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Conectați Claude sau autentificați-vă cu Claude Code/Desktop. Se va deschide browserul pentru aprobarea accesului.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Conectați contul pentru a citi utilizarea. Se va deschide browserul pentru aprobarea accesului.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Se așteaptă browserul…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Lipește codul…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Se conectează…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Finalizează autentificarea Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>După aprobarea accesului în Claude, lipiți codul de autorizare afișat în browser.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Lipește codul Claude sau URL-ul de apel invers</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Salvează și actualizează</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>Cheie API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Lipește cheia API…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Antet Cookie</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Valoare cookie sau comanda cURL copiată complet</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Lăsați gol pentru detectare automată.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Anteturile Cookie sunt date de sesiune. Păstrați-le private.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — fixat în widgetul de utilizare</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Se așteaptă cota Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Se așteaptă deschiderea aplicației Devin.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Se așteaptă deschiderea Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Se așteaptă deschiderea Grok Build.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Se așteaptă deschiderea aplicației.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instalați Grok CLI și rulați grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instalați Devin CLI sau aplicația, apoi autentificați-vă.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instalați Codex CLI și rulați codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Deschideți Claude în browser sau instalați Claude CLI/Desktop și autentificați-vă.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instalați GitHub CLI sau adăugați un token în Setări.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalați Grok Build și autentificați-vă.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Autentificați-vă pe opencode.ai sau lipiți cookie-uri prin Repară.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Autentificați-vă în OpenCode Go sau setați OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instalați Cline CLI (npm i -g cline) și autentificați-vă.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Configurați acest furnizor pentru a vedea utilizarea aici.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Distribuie rezumatul costurilor</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Distribuie rezumatul costurilor ca imagine</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Rezumat</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Rezumat și cost zilnic</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Tot</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Perioada raportului</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 zi</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 zile</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 zile</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 zile</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Rezumat furnizori</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Indicator rezumat</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokeni</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokeni</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Cost brut tokeni</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Tokeni procesați</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Estimare API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Estimare echivalentă API; facturarea abonamentului poate diferi</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Intrare, citiri cache și ieșire în {0} sesiuni.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Cost zilnic</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Tokeni procesați zilnic</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Utilizare zilnică pe furnizori</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Intrare din cache</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Intrare fără cache</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Ieșire</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Economii din cache</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} pe zi activă</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} din intrarea observată</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} scrieri în cache</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>include {0} raționament</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x costul brut al tokenilor</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>față de tarifele integrale de intrare</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Detaliere</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Detaliere utilizare</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Zi</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Cotă</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Fără preț</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>cost indisponibil</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Se citește istoricul de utilizare…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Nu s-a găsit istoric local de utilizare</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Nu s-a găsit istoric local pentru furnizor</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Nicio activitate înregistrată în acest interval.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Astăzi · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Istoric utilizare</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Tendință utilizare</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Fără date zilnice</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Fără date</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Astăzi</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Ieri</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Ultimele 30 de zile</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: fără date locale</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>Tendință pe 30 de zile. Fără date zilnice de tokeni.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>Tendință pe 30 de zile. Vârf de {0} pe {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokeni</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Activitatea agenților</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Monitorizare</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Monitorizează activitatea locală a agenților</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Widget activitate</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Afișează activitatea agenților în widgetul de utilizare</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Nicio activitate recentă a agenților</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Monitorizarea activității este oprită</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Lista activității agenților</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Plutitor</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Bară de activități</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Afișează utilizarea într-o fereastră plutitoare mereu deasupra în locul barei de activități</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Afișează utilizarea ca fereastră plutitoare</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>fixat — urmărește ecranul aplicației</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>fixat pe {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Lucrează</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Așteaptă</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Inactiv</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Finalizat</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Eșuat</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Agentul anterior</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Agentul următor</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Furnizor activitate</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Deschide activitatea agenților</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Sarcină finalizată</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Sarcina necesită atenție</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} subagenți</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} prin {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Gratuit și open source</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>O stea pe GitHub îi ajută pe alți dezvoltatori să descopere TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Nu mai întreba</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Acordă o stea lui TaskbarQuota pe GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Amintește-mi mai târziu</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Amintește-mi peste două săptămâni</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Mai târziu</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Cu stea</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Actualizare nouă disponibilă!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Actualizare nouă disponibilă! v{0} este gata.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Actualizare nouă disponibilă în Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Actualizare nouă disponibilă (v{0}) — vezi versiunea pe GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Descarcă actualizarea</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Se descarcă actualizarea…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Se descarcă v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Instalează actualizarea</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Actualizare nouă disponibilă! Instalează acum.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Actualizare nouă disponibilă! Instalează v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Descărcare eșuată — atinge pentru a reîncerca (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Deschide Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Vezi versiunea</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Caută actualizări</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Se caută actualizări…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Verifică actualizările pe GitHub când ești gata.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Folosești ultima versiune v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Nu s-au putut verifica actualizările. Încearcă din nou.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} descărcați</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limită atinsă</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>În ritm</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% rezervă</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% rezervă</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% rezervă</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>În acest ritm, se epuizează {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>În acest ritm, se epuizează înainte de resetare</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limită {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% rămas la resetare</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% sub ritmul ideal</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% peste ritmul ideal</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% folosit la resetare ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>În ritmul actual se epuizează {0}, {1} (~{2}% folosit până la resetare). Este o prognoză, nu o certitudine.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>În ritmul actual se epuizează înainte de resetare (~{0}% folosit până la resetare). Este o prognoză, nu o certitudine.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>curând</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>în {0}z {1}h</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>în {0}h {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>în {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>azi la {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>mâine la {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} la {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Ecran {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (principal)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>toate ecranele</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>acest ecran</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>bara de activități curentă</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Furnizorii fixați au nevoie de mai mult spațiu în bara de activități pentru a afișa {0} ({1}). {2}. Dezactivați câteva rânduri sau anulați fixarea unui furnizor.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 rând</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} rânduri</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>lățime necunoscută</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px necesari vs. {1}px disponibili</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} panou(ri) fixat(e), {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Autentificare necesară — deschide aplicația pentru a te conecta.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Autentificare</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>necesară</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>necesar</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookie-uri</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Ultima actualizare {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Astăzi: estimat ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Astăzi: {0} · cost indisponibil</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>cel mai vechi expiră acum</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>cel mai vechi expiră în {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Credite de resetare: {0} disponibile</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nu s-au putut actualiza creditele de resetare. Ultima confirmare la {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Resetare {0}: acordat {1}, expiră {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} mai multe credite de resetare</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Cota {1} pentru {0} este la {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Prag {0} depășit ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Se resetează în {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>AVERTISMENT</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>CRITIC</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Cota {1} pentru {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>reînnoită</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>reîncărcată</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>crescută</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Cota disponibilă este acum 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Cota disponibilă a crescut de la {0}% la {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Cotele {0} au fost reîncărcate</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% disponibil.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Și încă {0} ferestre.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Un credit de resetare {0} expiră curând</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Cel mai vechi credit de resetare expiră în {0} ({1}). Folosește-l înainte să expire.</value></data>
+</root>

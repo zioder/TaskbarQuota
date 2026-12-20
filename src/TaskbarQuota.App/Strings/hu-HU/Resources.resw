@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Költség</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Szolgáltatók</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Beállítások</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Frissítés</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Mégse</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Csatlakozás</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Ismeretlen</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Nem érhető el</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Betöltés…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Frissítés…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>most</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>épp most</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Kép a vágólapra másolva</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Nem sikerült a kép másolása</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Verzió: {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota megnyitása</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Ügynöktevékenység megnyitása</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Használati widget áthelyezése</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Widget pozíciók visszaállítása</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Átkattintás a lebegő widgeten (tartsa nyomva a Ctrl gombot)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Csillagozás a GitHubon</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Kilépés</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Beállítások</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Ez a szolgáltató nem rögzíthető</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Megjelenés</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Nyelv</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Válassza ki a TaskbarQuota megjelenítési nyelvét. Alapértelmezés szerint a Windows nyelvét használja.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Rendszer alapértelmezett ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Téma</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Válassza ki a TaskbarQuota megjelenését.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Rendszerbeállítás használata</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Világos</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Sötét</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Widget elrendezés</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Válassza ki a kompakt elrendezést (sávok, százalékok vagy mindkettő).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Csak sávok</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Csak százalékok</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Sávok és százalékok</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Widget sűrűsége</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Válassza ki a tálcán megjelenő csempék tömörségét (Normál, Kompakt vagy Ultrakompakt).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normál</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompakt</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultrakompakt</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Százalék megjelenítése</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Válassza ki, hogy az elhasznált vagy a fennmaradó kvóta jelenjen meg.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Elhasznált</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Fennmaradó</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Használati sávok színei</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Sávok színezése a jelenlegi kvótaszint vagy a visszaállításig becsült használat szerint. A részletek az eszköztippekben maradnak.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kvótaszint</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Használati előrejelzés</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Widget elrejtése, ha nincs aktív AI alkalmazás</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Elhalványítja az aktív csempét, ha böngészőre vagy más alkalmazásra vált, majd visszatéréskor megjeleníti. A rögzített szolgáltatók mindig láthatók.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Színes szolgáltatói ikonok</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Színezi az ikonokat, hogy a hasonló logók könnyen megkülönböztethetők legyenek. Az ügynöktevékenység állapotpontként jelenik meg. Kikapcsolva a témaszínt használja.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Szolgáltatói ikonszínek</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Válassza ki a widget ikon színét az egyes szolgáltatókhoz.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Alapértelmezett visszaállítása</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>{0} ikonszínének visszaállítása</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} ikonszíne</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Használat megjelenítésének helye</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>A Tálca az értesítési terület mellé teszi a widgetet. A Lebegő mód mindig felül maradó Acrylic ablakot használ. A görgő állítja az erősséget; a jobb klikk visszavisz a tálcára.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>A tálcán</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Mindig felül lévő lebegő ablak</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Tálca képernyők</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Azonos használat minden tálcán, egy képernyő választása vagy képernyőnként egy aktív szolgáltató. Több képernyőn az Adaptív mód lehetővé teszi az egyes szolgáltatók adott képernyőhöz rögzítését.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Összes képernyő</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptív (minden ügynök követése)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Lebegő Acrylic erőssége</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Az Acrylic áttetszősége (alacsonyabb érték többet mutat az elmosott háttérből).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Lebegő ablak átlátszatlansága</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Halványítja az egész lebegő ablakot (szöveg, ikonok és sávok), hogy az alatta lévő alkalmazás látható maradjon. Ctrl + görgetéssel is állítható.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Átkattintás a lebegő ablakon</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Átengedi a kattintásokat az alatta lévő alkalmazásra. Tartsa lenyomva a Ctrl gombot kattintáshoz, húzáshoz vagy görgetéshez. A tálcamenüből is elérhető.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Tálca megjelenítési sorrend</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Húzza a szolgáltatókat a balról jobbra sorrend beállításához. Csak a widgethez engedélyezett szolgáltatók jelennek meg itt. A módosítások azonnal életbe lépnek.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Kapcsolja be alább egy szolgáltató Widget opcióját a hozzáadáshoz.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Mozgatás fel</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Kijelölt szolgáltató előrébb mozgatása</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Mozgatás le</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Kijelölt szolgáltató hátrébb mozgatása</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Szolgáltatók</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Elérhetetlen szolgáltatók elrejtése</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Automatikusan elrejti a nem telepített vagy kijelentkezett szolgáltatókat. Bármikor újra hozzáadhatók.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Válassza ki, mely szolgáltatók jelenjenek meg az irányítópulton és a widgetben.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Irányítópult</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Rögzítés</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Beállítva</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Várakozás az alkalmazásra</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Nincs beállítva</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Nincs rögzítve</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Rögzítve</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Rögzítve — alkalmazás követése</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Rögzítve — összes képernyő</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Rögzítve — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Rögzítve — korábbi képernyő (nem érhető el)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Viselkedés</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Indítás rendszerindításkor</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>A TaskbarQuota elindítása a Windows rendszerrel, csak a widget megjelenítésével.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>A Windows letiltotta az automatikus indítást. Engedélyezze újra a Windows Gépház &gt; Alkalmazások &gt; Indítás menüpontban.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Egy régebbi TaskbarQuota telepítés is elindul a Windows rendszerrel. Tiltsa le vagy távolítsa el a dupla widget elkerüléséhez.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Értesítések</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kvótarisaztások</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Windows értesítések megjelenítése a beállított küszöbértékek átlépésekor.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Kvóta feltöltődése</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Értesítés, ha az elérhető kvóta jelentősen nő vagy új ciklus indul.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Változások az előző munkamenet óta</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Értesítés indításkor, ha a kvóta nőtt az utolsó élő mérés óta. A kvótafeltöltődési értesítéseket igényli.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Némított szolgáltatók</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Ne jelenjen meg küszöb- vagy feltöltődési értesítés a kiválasztott szolgáltatóknál.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>{0} értesítéseinek némítása</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Figyelmeztetési küszöb</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Értesítés, amikor egy időszak eléri ezt az elhasznált százalékot.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritikus küszöb</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Újabb értesítés, amikor eléri ezt a magasabb elhasznált százalékot.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Értesítési szünet</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Legalább hány perc teljen el ugyanazon riasztás megismétlése előtt.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Hitelesítő adatok</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Minden szolgáltató automatikusan felismeri a hitelesítő adatokat. Ha ez sikertelen, használja a „Javítás” gombot az irányítópult kártyáján.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Névjegy</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Natív WinUI widget az AI kódolóeszközök használatának követéséhez.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Tetszik a TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Egy GitHub-csillag segít másoknak is megtalálni.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Csillagozás a GitHubon</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Csillagozás…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Köszönjük a csillagot!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Megcsillagozta a TaskbarQuota projektet a GitHubon.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Megtekintés a GitHubon</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Használja az AI-t a szokásos módon</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Nyissa meg a Claude-ot vagy fejlesztői alkalmazásait megszokott módon. A TaskbarQuota automatikusan követi az aktív alkalmazást, böngészőlapot vagy terminált.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Üdvözlés bezárása</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Beállítások megnyitása</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Használati irányítópult</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Használati irányítópult megnyitása</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Használat frissítése</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Megjelenítés a widgetben</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0} megjelenítése a widgetben</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0} rögzítése a widgetben</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>A szolgáltató megtartása a widgetben akkor is, ha másik eszköz aktív</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Rögzítés ide</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Rögzítve ide: {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0} rögzítése ide: {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Szolgáltató összefoglalójának megosztása</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Összefoglaló másolása képként</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>További információ</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Javítás</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Hitelesítő adatok javítása</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kvótaárazás</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Kreditek</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Visszaállítási kreditek</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>További használat</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Költés</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Frissítve: {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Kihagyva</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Rögzítve</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Rögzítés</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Nem tartozik bele</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>megújul {0} múlva</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>most megújul</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Megújul: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Munkamenet</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Heti</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Havi</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Használat</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Egyenleg</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API-használat</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Kiegészítések</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kredit</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kredit</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} maradt</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Visszaállítás {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 elérhető</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} elérhető</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (utolsó ismert)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} további</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0} útján</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Észlelve: {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>böngésző</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>asztali alkalmazás</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminál</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>gazdaalkalmazás</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Bejelentkezés Claude-dal</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Csatlakoztassa a Claude-ot vagy lépjen be a Claude Code/Desktop segítségével. Böngészőablak nyílik a jóváhagyáshoz.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Csatlakoztassa fiókját a használat olvasásához. Böngészőablak nyílik a jóváhagyáshoz.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Várakozás a böngészőre…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Kód beillesztése…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Csatlakozás…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude bejelentkezés befejezése</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>A Claude jóváhagyása után illessze be a böngészőben megjelenő engedélyezési kódot.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Illessze be a Claude kódot vagy visszahívási URL-t</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Mentés és frissítés</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API-kulcs</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Illessze be az API-kulcsot…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie fejléc</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie érték vagy másolt teljes cURL parancs</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Hagyja üresen az automatikus felismeréshez.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>A Cookie fejlécek munkamenet-adatok. Kezelje őket bizalmasan.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — rögzítve a widgetben</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Várakozás az Antigravity CLI kvótájára.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Várakozás a Devin alkalmazás megnyitására.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Várakozás a Claude megnyitására.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Várakozás a Grok Build megnyitására.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Várakozás az alkalmazás megnyitására.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Telepítse a Grok CLI-t és futtassa a grok login parancsot.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Telepítse a Devin CLI-t vagy alkalmazást, majd jelentkezzen be.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Telepítse a Codex CLI-t és futtassa a codex login parancsot.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Nyissa meg a Claude-ot böngészőben, vagy telepítse a Claude CLI/alkalmazást és lépjen be.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Telepítse a GitHub CLI-t vagy adjon hozzá tokent a Beállításokban.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Telepítse a Grok Buildt és jelentkezzen be.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Jelentkezzen be az opencode.ai oldalon vagy illessze be a sütiket a Javítással.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Jelentkezzen be az OpenCode Go-ba vagy állítsa be az OPENCODE_API_KEY változót.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Telepítse a Cline CLI-t (npm i -g cline) és jelentkezzen be.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Állítsa be ezt a szolgáltatót a használat megtekintéséhez.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Költségösszegzés megosztása</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Költségösszegzés megosztása képként</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Összegzés</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Összegzés és napi költség</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Minden</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Jelentési időszak</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 nap</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 nap</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 nap</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 nap</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Szolgáltatói összegzés</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Összegző mérőszám</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokenek</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>token</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Nyers tokenköltség</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Feldolgozott tokenek</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API-becslés</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API-egyenértékű becslés; az előfizetési díj eltérhet</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Bemenet, gyorsítótár-olvasás és kimenet {0} munkamenetben.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Napi költség</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Napi feldolgozott tokenek</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Napi használat szolgáltatónként</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Gyorsítótárazott bemenet</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Közvetlen bemenet</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Kimenet</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Gyorsítótár-megtakarítás</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} aktív naponként</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>a megfigyelt bemenet {0}-a</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} gyorsítótár-írás</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>ebből {0} érvelés</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>nyers tokenköltség {0}x-osa</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>a teljes bemeneti díjhoz képest</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Részletezés</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Használat részletezése</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Nap</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Arány</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Nincs ár</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>költség nem érhető el</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Használati előzmények olvasása…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Nem található helyi használati előzmény</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Nem található helyi szolgáltatói előzmény</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Nincs rögzített tevékenység ebben az időszakban.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Ma · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Használati előzmények</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Használati trend</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Nincs napi adat</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Nincs adat</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Ma</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Tegnap</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Elmúlt 30 nap</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: nincs helyi adat</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 napos trend. Nincs napi tokenadat.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 napos trend. Csúcs: {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} token</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Ügynöktevékenység</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Figyelés</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Helyi ügynöktevékenység figyelése</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Tevékenység widget</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Ügynöktevékenység megjelenítése a widgetben</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Nincs friss ügynöktevékenység</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Az ügynöktevékenység figyelése ki van kapcsolva</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Ügynöktevékenység lista</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Lebegő</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Tálca</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Használat megjelenítése mindig felül lévő lebegő ablakban a tálca helyett</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Használat megjelenítése lebegő ablakként</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>rögzítve — követi az alkalmazás képernyőjét</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>rögzítve ide: {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Dolgozik</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Várakozik</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Tétlen</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Kész</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Sikertelen</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Előző ügynök</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Következő ügynök</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Tevékenység szolgáltatója</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Ügynöktevékenység megnyitása</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Feladat befejezve</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>A feladat figyelmet igényel</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} alügynök</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} ({1} segítségével)</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Ingyenes és nyílt forráskódú</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Egy GitHub-csillag segít más fejlesztőknek is megtalálni a TaskbarQuota-t.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Ne kérdezze újra</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>TaskbarQuota csillagozása a GitHubon</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Emlékeztessen később</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Emlékeztessen két hét múlva</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Később</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Csillagozva</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Új frissítés érhető el!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Új frissítés érhető el! A v{0} készen áll.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Új frissítés érhető el a Microsoft Store-ban (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Új frissítés érhető el (v{0}) — lásd a GitHub kiadást.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Frissítés letöltése</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Frissítés letöltése…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} letöltése…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Frissítés telepítése</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Új frissítés érhető el! Telepítés most.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Új frissítés érhető el! v{0} telepítése.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Letöltés sikertelen — koppintson az újrapróbáláshoz (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store megnyitása</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Kiadás megtekintése</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Frissítések keresése</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Frissítések keresése…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Keressen frissítéseket a GitHubon, amikor készen áll.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>A legújabb v{0} verziót használja.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Nem sikerült a frissítések ellenőrzése. Próbálja újra.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} letöltve</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limit elérve</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Ütemben</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% tartalék</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% tartalék</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% tartalék</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Ebben az ütemben elfogy {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Ebben az ütemben elfogy megújulás előtt</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limit {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% marad megújuláskor</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}%-kal az ideális ütem alatt</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}%-kal az ideális ütem felett</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% fogy el megújulásig ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Jelenlegi ütemben elfogy {0}, {1} (~{2}% a megújulásig). Becslés, nem garancia.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Jelenlegi ütemben megújulás előtt elfogy (~{0}% a megújulásig). Becslés, nem garancia.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>hamarosan</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}n {1}ó múlva</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}ó {1}p múlva</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}p múlva</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>ma {0}-kor</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>holnap {0}-kor</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>{0}. képernyő</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (elsődleges)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>összes képernyő</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>ez a képernyő</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>aktuális tálca</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>A rögzített szolgáltatóknak több tálcahely kell a(z) {0} ({1}) megjelenítéséhez. {2}. Kapcsoljon ki néhány sort vagy oldjon fel egy szolgáltatót.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 sor</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} sor</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>ismeretlen szélesség</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px szükséges / {1}px elérhető</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} rögzített csempe, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Bejelentkezés szükséges — nyissa meg az alkalmazást a csatlakozáshoz.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Belépés</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>szükséges</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>kell</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Sütik</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Utoljára frissítve: {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Ma: becsült ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Ma: {0} · költség nem érhető el</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>a legrégebbi most jár le</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>a legrégebbi {0} múlva jár le</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Visszaállítási kreditek: {0} elérhető</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nem sikerült frissíteni a visszaállítási krediteket. Utolsó megerősítés: {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Visszaállítás {0}: kapott {1}, lejár {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} további visszaállítási kredit</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvóta: {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} küszöb átlépve ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Megújul {0} múlva.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>FIGYELMEZTETÉS</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITIKUS</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} kvóta {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>megújult</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>feltöltődött</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>nőtt</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Az elérhető kvóta most 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Az elérhető kvóta {0}%-ról {1}%-ra nőtt.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} kvóták feltöltődtek</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% elérhető.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>És még {0} ablak.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} visszaállítási kredit hamarosan lejár</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>A legrégebbi visszaállítási kredit {0} múlva lejár ({1}). Használja fel lejárat előtt.</value></data>
+</root>

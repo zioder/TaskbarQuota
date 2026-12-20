@@ -7,6 +7,7 @@ using Xunit;
 
 namespace TaskbarQuota.Tests
 {
+    [Collection(WidgetRowSettingsCollection.Name)]
     public sealed class TotalSpendViewModelTests
     {
         [Fact]
