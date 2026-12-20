@@ -108,6 +108,32 @@ namespace TaskbarQuota.ViewModels
                 return;
             }
 
+            if (period.GrokBot is { Requests: > 0 } grokBot)
+            {
+                var compactReqs = GrokBotUsageSummary.FormatCompactRequests(grokBot.Requests);
+                var grokBotDetail = grokBot.FormatSummary();
+                if (period.Tokens == 0)
+                {
+                    Reading = grokBot.ChargedUsd is { } charged
+                        ? $"${charged:N2} · Grok Bot ({compactReqs})"
+                        : $"Grok Bot ({compactReqs}) · cost unavailable";
+                    TooltipText = grokBotDetail;
+                    return;
+                }
+
+                var mixedTokens = ProviderUsageHistoryViewModel.FormatTokens(period.Tokens);
+                Reading = period.EstimatedCostUsd is { } mixedCost
+                    ? $"${mixedCost:N2} · {mixedTokens} · Grok Bot ({compactReqs})"
+                    : $"{mixedTokens} · Grok Bot ({compactReqs})";
+                var mixedFigures = period.EstimatedCostUsd is { } mixedExactCost
+                    ? $"${mixedExactCost:N2} · {period.Tokens:N0} tokens"
+                    : $"{period.Tokens:N0} tokens · cost unavailable";
+                TooltipText = period.CostEstimated && period.EstimatedCostUsd.HasValue
+                    ? $"{mixedFigures}\nAPI-equivalent estimate; subscription billing may differ\n{grokBotDetail}"
+                    : $"{mixedFigures}\n{grokBotDetail}";
+                return;
+            }
+
             var tokens = ProviderUsageHistoryViewModel.FormatTokens(period.Tokens);
             Reading = period.EstimatedCostUsd is { } cost
                 ? $"${cost:N2} · {tokens}"
@@ -126,6 +152,7 @@ namespace TaskbarQuota.ViewModels
         public DateTime Date { get; }
         public ulong Tokens { get; }
         public double? CostUsd { get; }
+        public GrokBotUsageSummary? GrokBot { get; }
         public string TooltipText { get; }
 
         public ProviderUsageTrendPointViewModel(DateTime date, DailyUsage? usage)
@@ -133,9 +160,13 @@ namespace TaskbarQuota.ViewModels
             Date = date.Date;
             Tokens = usage?.Tokens ?? 0;
             CostUsd = usage?.EstimatedCostUsd;
-            TooltipText = CostUsd is { } cost
+            GrokBot = usage?.GrokBot;
+            var baseText = CostUsd is { } cost
                 ? $"{Date:dddd, MMM d}: {Tokens:N0} tokens · ${cost:N2}"
                 : $"{Date:dddd, MMM d}: {Tokens:N0} tokens";
+            TooltipText = GrokBot is { Requests: > 0 } grokBot
+                ? $"{baseText}\n{grokBot.FormatSummary()}"
+                : baseText;
         }
     }
 }

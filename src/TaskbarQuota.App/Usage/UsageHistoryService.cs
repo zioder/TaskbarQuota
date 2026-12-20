@@ -43,7 +43,8 @@ namespace TaskbarQuota.Usage
             TokenBreakdown Tokens,
             double? ReportedCostUsd,
             string SessionId,
-            string? DedupeKey);
+            string? DedupeKey,
+            bool IsGrokBot = false);
 
         public static bool TryLoad(ProviderId providerId, out UsageHistory history)
         {
@@ -242,19 +243,40 @@ namespace TaskbarQuota.Usage
                     || !reported.Contains(item.SessionId)).ToList();
         }
 
+        internal static bool IsGrokBotModel(string? model)
+            => !string.IsNullOrWhiteSpace(model)
+                && (model.Equals("grok-bot", StringComparison.OrdinalIgnoreCase)
+                    || model.StartsWith("grok-bot-", StringComparison.OrdinalIgnoreCase));
+
         internal static UsageHistory BuildFromCursorDashboardEvents(
             IEnumerable<CursorDashboardUsageEvent> dashboardEvents,
             DateTimeOffset now)
         {
             var index = 0;
-            var events = dashboardEvents.Where(item => item.Tokens.TotalTokens > 0).Select(item => new UsageEvent(
-                item.Timestamp,
-                string.IsNullOrWhiteSpace(item.Model) ? "cursor-unknown" : item.Model,
-                item.Tokens,
-                item.ReportedCostUsd,
-                item.SessionId ?? string.Empty,
-                $"cursor-dashboard:{index++}"));
-            return Aggregate(events, now, "Cursor dashboard reported tokens and API-rate costs", ProviderId.Cursor);
+            var events = new List<UsageEvent>();
+            var hasGrokBot = false;
+            foreach (var item in dashboardEvents)
+            {
+                var model = string.IsNullOrWhiteSpace(item.Model) ? "cursor-unknown" : item.Model;
+                var isTokenlessGrokBot = item.Tokens.TotalTokens == 0 && IsGrokBotModel(model);
+                if (item.Tokens.TotalTokens == 0 && !isTokenlessGrokBot)
+                    continue;
+                if (isTokenlessGrokBot)
+                    hasGrokBot = true;
+
+                events.Add(new UsageEvent(
+                    item.Timestamp,
+                    model,
+                    item.Tokens,
+                    isTokenlessGrokBot ? item.MeteredCostUsd : item.ReportedCostUsd,
+                    item.SessionId ?? string.Empty,
+                    $"cursor-dashboard:{index++}",
+                    isTokenlessGrokBot));
+            }
+            var sourceNote = hasGrokBot
+                ? "Cursor dashboard reported tokens, API-rate costs, and Grok Bot charged spend"
+                : "Cursor dashboard reported tokens and API-rate costs";
+            return Aggregate(events, now, sourceNote, ProviderId.Cursor);
         }
 
         private static IEnumerable<UsageEvent> ParseFile(ProviderId providerId, string path, DateTimeOffset now)
@@ -1208,7 +1230,8 @@ namespace TaskbarQuota.Usage
                 period.CacheSavingsUsd,
                 period.Records,
                 period.Sessions,
-                period.ModelBreakdown);
+                period.ModelBreakdown,
+                period.GrokBot);
         }
 
         private static UsagePeriod? BuildPeriod(
@@ -1233,19 +1256,32 @@ namespace TaskbarQuota.Usage
                         group.Select(item => item.SessionId).Where(id => id.Length > 0).Distinct(StringComparer.Ordinal).Count());
                 })
                 .OrderByDescending(entry => entry.TotalTokens)
+                .ThenByDescending(entry => entry.CostUsd ?? 0)
+                .ThenByDescending(entry => entry.Records)
                 .ToArray();
             var allTokens = SumTokens(events.Select(item => item.Tokens));
             var pricedEntries = entries.Where(item => item.CostUsd.HasValue).ToArray();
+            var grokBotEvents = events.Where(item => item.IsGrokBot).ToArray();
+            GrokBotUsageSummary? grokBot = null;
+            if (grokBotEvents.Length > 0)
+            {
+                var unpriced = grokBotEvents.Count(item => !item.ReportedCostUsd.HasValue);
+                grokBot = new GrokBotUsageSummary(
+                    unpriced == 0 ? grokBotEvents.Sum(item => item.ReportedCostUsd!.Value) : null,
+                    grokBotEvents.Length,
+                    unpriced);
+            }
             return new UsagePeriod(
                 allTokens.TotalTokens,
                 pricedEntries.Length == 0 ? null : pricedEntries.Sum(item => item.CostUsd!.Value),
-                costEstimated: events.Any(item => !item.ReportedCostUsd.HasValue),
+                costEstimated: events.Any(item => !item.ReportedCostUsd.HasValue && !item.IsGrokBot),
                 estimateComplete: entries.All(item => item.CostUsd.HasValue),
                 modelBreakdown: new ModelUsageBreakdown(entries, sourceNote),
                 tokenBreakdown: allTokens,
                 cacheSavingsUsd: entries.Sum(item => item.CacheSavingsUsd),
                 records: events.Count,
-                sessions: events.Select(item => item.SessionId).Where(id => id.Length > 0).Distinct(StringComparer.Ordinal).Count());
+                sessions: events.Select(item => item.SessionId).Where(id => id.Length > 0).Distinct(StringComparer.Ordinal).Count(),
+                grokBot: grokBot);
         }
 
         private static TokenBreakdown SumTokens(IEnumerable<TokenBreakdown> values)
@@ -1259,8 +1295,12 @@ namespace TaskbarQuota.Usage
         private static double? Cost(UsageEvent item)
             // Grok's local log carries no billed cost, so it is estimated from the bundled pricing
             // supplement (grok-4.5, composer-*, grok-build aliases) rather than left unpriced.
-            => item.ReportedCostUsd
-                ?? PricingEngine.EstimateCostUsd(NormalizeModelName(item.Model), item.Tokens, item.Timestamp);
+            // Grok Bot events are tokenless dashboard rows billed directly via chargedCents;
+            // never fabricate a token-based estimate when chargedCents is omitted.
+            => item.IsGrokBot
+                ? item.ReportedCostUsd
+                : item.ReportedCostUsd
+                    ?? PricingEngine.EstimateCostUsd(NormalizeModelName(item.Model), item.Tokens, item.Timestamp);
 
         /// <summary>
         /// T3 Code / Synara-style transcripts prefix the model id with the underlying provider id
@@ -1275,7 +1315,9 @@ namespace TaskbarQuota.Usage
             => model.StartsWith("opencode-go/", StringComparison.OrdinalIgnoreCase);
 
         private static double CacheSavings(UsageEvent item)
-            => PricingEngine.EstimateCacheSavingsUsd(NormalizeModelName(item.Model), item.Tokens, item.Timestamp) ?? 0;
+            => item.IsGrokBot
+                ? 0
+                : PricingEngine.EstimateCacheSavingsUsd(NormalizeModelName(item.Model), item.Tokens, item.Timestamp) ?? 0;
 
         private static string SourceNote(ProviderId providerId) => providerId switch
         {

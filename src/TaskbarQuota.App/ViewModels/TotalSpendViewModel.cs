@@ -22,6 +22,8 @@ namespace TaskbarQuota.ViewModels
         [ObservableProperty] public partial string HeadlineLabel { get; private set; } = "Raw token cost";
         [ObservableProperty] public partial string FormattedCenterValue { get; private set; } = "$0.00";
         [ObservableProperty] public partial string HeadlineDetail { get; private set; } = "* if billed at full API rate";
+        [ObservableProperty] public partial string GrokBotSummaryText { get; private set; } = string.Empty;
+        [ObservableProperty] public partial Visibility GrokBotSummaryVisibility { get; private set; } = Visibility.Collapsed;
         [ObservableProperty] public partial string RingCenterValue { get; private set; } = "$0.00";
         [ObservableProperty] public partial string RingCenterUnit { get; private set; } = "API estimate";
         [ObservableProperty] public partial string RingTooltip { get; private set; } = "Raw token cost: $0.00";
@@ -144,6 +146,9 @@ namespace TaskbarQuota.ViewModels
             var totalBreakdown = SumTokens(providerPeriods.Select(item => item.Period.TokenBreakdown));
             var cacheSavings = providerPeriods.Sum(item => item.Period.CacheSavingsUsd);
             var sessions = providerPeriods.Sum(item => item.Period.Sessions);
+            var grokBotSummary = SumGrokBot(providerPeriods.Select(item => item.Period.GrokBot));
+            GrokBotSummaryText = grokBotSummary?.FormatSummary() ?? string.Empty;
+            GrokBotSummaryVisibility = grokBotSummary is null ? Visibility.Collapsed : Visibility.Visible;
             var dayLookup = BuildDayLookup(histories, since, until);
             var activeDays = dayLookup.Values.Count(values =>
                 values.Aggregate<(UsageResult Result, DailyUsage Usage), ulong>(0, (sum, value) => sum + value.Usage.Tokens) > 0);
@@ -270,15 +275,17 @@ namespace TaskbarQuota.ViewModels
                     Provider = group.Key.DisplayName,
                     Model = group.Key.Model,
                     Tokens = group.Aggregate<(string DisplayName, ModelUsageEntry Model), ulong>(0, (sum, item) => sum + item.Model.TotalTokens),
+                    Records = group.Sum(item => item.Model.Records),
                     Cost = group.All(item => item.Model.CostUsd.HasValue)
                         ? group.Sum(item => item.Model.CostUsd!.Value)
                         : (double?)null,
                 })
                 .OrderByDescending(item => item.Cost ?? 0)
-                .ThenByDescending(item => item.Tokens);
+                .ThenByDescending(item => item.Tokens)
+                .ThenByDescending(item => item.Records);
 
             foreach (var model in models)
-                ModelItems.Add(new CombinedModelUsageItemViewModel(model.Provider, model.Model, model.Tokens, model.Cost, totalCost));
+                ModelItems.Add(new CombinedModelUsageItemViewModel(model.Provider, model.Model, model.Tokens, model.Cost, totalCost, model.Records));
         }
 
         private void BuildDayBreakdown(IReadOnlyDictionary<DateTime, List<(UsageResult Result, DailyUsage Usage)>> lookup)
@@ -287,8 +294,30 @@ namespace TaskbarQuota.ViewModels
             {
                 var tokens = pair.Value.Aggregate<(UsageResult Result, DailyUsage Usage), ulong>(0, (sum, value) => sum + value.Usage.Tokens);
                 var cost = pair.Value.Sum(value => value.Usage.EstimatedCostUsd ?? 0);
-                DayItems.Add(new CombinedDayUsageItemViewModel(pair.Key, tokens, cost));
+                var grokBotRequests = pair.Value.Sum(value => value.Usage.GrokBot?.Requests ?? 0);
+                DayItems.Add(new CombinedDayUsageItemViewModel(pair.Key, tokens, cost, grokBotRequests));
             }
+        }
+
+        internal static GrokBotUsageSummary? SumGrokBot(IEnumerable<GrokBotUsageSummary?> summaries)
+        {
+            int requests = 0;
+            int unpriced = 0;
+            double charged = 0;
+            foreach (var summary in summaries)
+            {
+                if (summary is null || summary.Requests <= 0)
+                    continue;
+                requests += summary.Requests;
+                unpriced += summary.UnpricedRequests;
+                if (summary.ChargedUsd is { } usd)
+                    charged += usd;
+            }
+
+            if (requests == 0)
+                return null;
+
+            return new GrokBotUsageSummary(unpriced == 0 ? charged : null, requests, unpriced);
         }
 
         private static int BuildSnapshotSignature(IEnumerable<UsageResult> results)
@@ -307,11 +336,16 @@ namespace TaskbarQuota.ViewModels
                     hash.Add(day.Tokens);
                     hash.Add(day.EstimatedCostUsd);
                     hash.Add(day.EstimateComplete);
+                    hash.Add(day.Records);
+                    hash.Add(day.GrokBot?.ChargedUsd);
+                    hash.Add(day.GrokBot?.Requests ?? 0);
+                    hash.Add(day.GrokBot?.UnpricedRequests ?? 0);
                     foreach (var model in day.ModelBreakdown?.Models ?? Array.Empty<ModelUsageEntry>())
                     {
                         hash.Add(model.Model, StringComparer.OrdinalIgnoreCase);
                         hash.Add(model.TotalTokens);
                         hash.Add(model.CostUsd);
+                        hash.Add(model.Records);
                     }
                 }
             }
@@ -351,6 +385,8 @@ namespace TaskbarQuota.ViewModels
             HeadlineLabel = "Raw token cost";
             FormattedCenterValue = "$0.00";
             HeadlineDetail = "No local provider usage history found";
+            GrokBotSummaryText = string.Empty;
+            GrokBotSummaryVisibility = Visibility.Collapsed;
             RingCenterValue = "$0.00";
             RingCenterUnit = "API estimate";
             RingTooltip = "Raw token cost: $0.00";
@@ -395,13 +431,15 @@ namespace TaskbarQuota.ViewModels
         public string CostText { get; }
         public string ShareText { get; }
         public string TokensText { get; }
-        public CombinedModelUsageItemViewModel(string provider, string model, ulong tokens, double? cost, double totalCost)
+        public CombinedModelUsageItemViewModel(string provider, string model, ulong tokens, double? cost, double totalCost, int records = 0)
         {
             ProviderName = provider;
             ModelName = model;
             CostText = cost.HasValue ? $"${cost.Value:F2}" : "Not priced";
             ShareText = cost.HasValue && totalCost > 0 ? $"{cost.Value / totalCost:P1}" : "—";
-            TokensText = $"{tokens:N0}";
+            TokensText = tokens == 0 && records > 0 && UsageHistoryService.IsGrokBotModel(model)
+                ? GrokBotUsageSummary.FormatCompactRequests(records)
+                : $"{tokens:N0}";
         }
     }
 
@@ -410,11 +448,13 @@ namespace TaskbarQuota.ViewModels
         public string DayText { get; }
         public string CostText { get; }
         public string TokensText { get; }
-        public CombinedDayUsageItemViewModel(DateTime day, ulong tokens, double cost)
+        public CombinedDayUsageItemViewModel(DateTime day, ulong tokens, double cost, int grokBotRequests = 0)
         {
             DayText = day.ToString("MMM d", CultureInfo.CurrentCulture);
             CostText = $"${cost:F2}";
-            TokensText = $"{tokens:N0}";
+            TokensText = tokens == 0 && grokBotRequests > 0
+                ? GrokBotUsageSummary.FormatCompactRequests(grokBotRequests)
+                : $"{tokens:N0}";
         }
     }
 }
