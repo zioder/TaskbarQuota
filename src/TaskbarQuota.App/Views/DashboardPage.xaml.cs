@@ -378,7 +378,7 @@ namespace TaskbarQuota.Views
             ProviderId.Copilot => new ProviderCredentialViewModel(id, "GitHub Copilot",
                 "Paste a GitHub token if `gh auth login` is not available.",
                 CredentialKind.ApiKey, "GITHUB_TOKEN / GH_TOKEN"),
-            ProviderId.Cursor => new ProviderCredentialViewModel(id, "Cursor",
+            ProviderId.Cursor => new ProviderCredentialViewModel(id, "Grok Build",
                 "Paste a cursor.com Cookie header to override browser detection.",
                 CredentialKind.Cookie),
             ProviderId.OpenCode => new ProviderCredentialViewModel(id, "OpenCode",

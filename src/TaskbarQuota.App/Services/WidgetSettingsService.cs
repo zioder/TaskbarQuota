@@ -885,7 +885,7 @@ public static class WidgetSettingsService
             ],
             ProviderId.Cursor =>
             [
-                new(RowSecondary, "Auto + Composer"),
+                new(RowSecondary, "Build Models"),
                 new(RowModelSpecific, "API usage"),
                 new(RowPrimary, "Total usage"),
                 new(RowCursorGrokBot, "Grok Bot"),
