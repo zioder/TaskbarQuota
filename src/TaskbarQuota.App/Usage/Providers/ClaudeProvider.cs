@@ -329,8 +329,8 @@ namespace TaskbarQuota.Usage.Providers
 
             if (fableWeekly is { } fable)
                 usage.ExtraRateWindows.Add(new NamedRateWindow("claude-fable", "Fable", fable));
-            if (duet is { } duetCredit)
-                usage.ExtraRateWindows.Add(new NamedRateWindow("claude-duet", "Duet", duetCredit.Window));
+            if (duet?.Window is { } duetWindow)
+                usage.ExtraRateWindows.Add(new NamedRateWindow("claude-duet", "Duet", duetWindow));
             AddExtraWindow(usage, json, "claude-oauth-apps", "OAuth apps", "seven_day_oauth_apps", "seven_day_claude_oauth_apps", "oauth_apps", "oauth", "sevenDayOauthApps");
             AddExtraWindow(usage, json, "claude-design", "Claude Design", "seven_day_design", "seven_day_claude_design", "claude_design", "design", "seven_day_omelette", "omelette", "sevenDayDesign");
             AddExtraWindow(usage, json, "claude-routines", "Daily Routines", "seven_day_routines", "seven_day_claude_routines", "claude_routines", "routines", "routine", "seven_day_cowork", "cowork", "sevenDayRoutines");
@@ -517,7 +517,7 @@ namespace TaskbarQuota.Usage.Providers
             return null;
         }
 
-        private sealed record DuetCreditResult(RateWindow Window, CostSnapshot? Cost);
+        private sealed record DuetCreditResult(RateWindow? Window, CostSnapshot? Cost);
 
         private static DuetCreditResult? ParseDuetCredit(JsonElement root, DateTimeOffset now)
         {
@@ -554,31 +554,25 @@ namespace TaskbarQuota.Usage.Providers
                 unitKeys: new[] { "limit_usd", "limitUsd", "allowance_usd", "allowanceUsd", "limit", "allowance", "total" });
 
             double? usedPercent = utilization;
-            if (usedPercent is null)
+            if (usedPercent is null && limit is > 0)
             {
-                if (limit is > 0)
-                {
-                    if (used is { } u)
-                        usedPercent = u / limit.Value * 100.0;
-                    else if (remaining is { } r)
-                        usedPercent = (limit.Value - r) / limit.Value * 100.0;
-                }
-                else if (remaining is { } rem)
-                {
-                    usedPercent = rem > 0 ? 0 : 100;
-                }
+                if (used is { } u)
+                    usedPercent = u / limit.Value * 100.0;
+                else if (remaining is { } r)
+                    usedPercent = (limit.Value - r) / limit.Value * 100.0;
             }
 
-            if (usedPercent is null)
-                return null;
-
-            string? resetDesc = effectiveDeadline is { } target ? CodexProvider.FormatResetCountdown(target) : null;
-            var window = new RateWindow(usedPercent.Value, 10080, effectiveDeadline, resetDesc, "Duet");
+            RateWindow? window = null;
+            if (usedPercent is { } pct)
+            {
+                string? resetDesc = effectiveDeadline is { } target ? CodexProvider.FormatResetCountdown(target) : null;
+                window = new RateWindow(pct, 10080, effectiveDeadline, resetDesc, "Duet");
+            }
 
             CostSnapshot? cost = null;
-            if (limit is > 0)
+            if (limit is > 0 && (used is not null || remaining is not null || usedPercent is not null))
             {
-                double spentAmount = used ?? (remaining is { } rem ? Math.Max(0, limit.Value - rem) : Math.Clamp(usedPercent.Value / 100.0, 0, 1) * limit.Value);
+                double spentAmount = used ?? (remaining is { } rem ? Math.Max(0, limit.Value - rem) : Math.Clamp(usedPercent!.Value / 100.0, 0, 1) * limit.Value);
                 cost = new CostSnapshot(spentAmount, currency, "Duet").WithLimit(limit.Value);
                 if (effectiveDeadline is { } dl)
                     cost.WithResetsAt(dl);
@@ -589,6 +583,9 @@ namespace TaskbarQuota.Usage.Providers
                 if (effectiveDeadline is { } dl)
                     cost.WithResetsAt(dl);
             }
+
+            if (window is null && cost is null)
+                return null;
 
             return new DuetCreditResult(window, cost);
         }
@@ -878,17 +875,20 @@ namespace TaskbarQuota.Usage.Providers
             string cookie,
             HttpClient httpClient,
             Func<DateTimeOffset>? utcNow = null,
-            CancellationToken ct = default)
-            => FetchWebUsageAsync(cookie, httpClient, utcNow ?? (() => DateTimeOffset.UtcNow), ct);
+            CancellationToken ct = default,
+            TimeSpan? fallbackBudget = null)
+            => FetchWebUsageAsync(cookie, httpClient, utcNow ?? (() => DateTimeOffset.UtcNow), ct, fallbackBudget ?? OrganizationFallbackBudget);
 
         private static async Task<ProviderFetchResult?> FetchWebUsageAsync(
             string cookie,
             HttpClient httpClient,
             Func<DateTimeOffset> getNow,
-            CancellationToken ct)
+            CancellationToken ct,
+            TimeSpan? fallbackBudgetOverride = null)
         {
             var headers = BuildWebHeaders(cookie);
             var lastActiveOrg = CookieValue(cookie, "lastActiveOrg");
+            var fallbackBudget = fallbackBudgetOverride ?? OrganizationFallbackBudget;
 
             using var accountDoc = await TryGetWebJson(httpClient, $"{WebApiBaseUrl}/account", headers, ct, ct).ConfigureAwait(false);
             string? email = null;
@@ -920,43 +920,68 @@ namespace TaskbarQuota.Usage.Providers
                 throw new ProviderException(ProviderErrorKind.Parse, "Claude web API did not return an organization id.");
 
             ProviderFetchResult? firstResult = null;
-            DateTimeOffset? fallbackDeadline = null;
+            CancellationTokenSource? fallbackCts = null;
             int fallbackAttempts = 0;
 
-            for (int i = 0; i < candidates.Count; i++)
+            try
             {
-                var candidate = candidates[i];
-                if (i > 0)
+                for (int i = 0; i < candidates.Count; i++)
                 {
-                    fallbackDeadline ??= getNow() + OrganizationFallbackBudget;
-                    if (fallbackAttempts >= MaxOrganizationFallbackAttempts || getNow() >= fallbackDeadline.Value)
+                    var candidate = candidates[i];
+                    if (i > 0)
+                    {
+                        if (fallbackCts is null)
+                        {
+                            fallbackCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                            if (fallbackBudget <= TimeSpan.Zero)
+                                fallbackCts.Cancel();
+                            else
+                                fallbackCts.CancelAfter(fallbackBudget);
+                        }
+
+                        if (fallbackAttempts >= MaxOrganizationFallbackAttempts || fallbackCts.IsCancellationRequested)
+                            break;
+                        fallbackAttempts++;
+                    }
+
+                    var requestCt = fallbackCts?.Token ?? ct;
+                    (ProviderFetchResult? Result, bool RateLimited) probe;
+                    try
+                    {
+                        probe = await TryFetchOrganizationUsageAsync(
+                            httpClient,
+                            candidate,
+                            headers,
+                            email,
+                            getNow,
+                            requestCt,
+                            ct).ConfigureAwait(false);
+                    }
+                    catch (OperationCanceledException) when (fallbackCts is not null && !ct.IsCancellationRequested)
+                    {
                         break;
-                    fallbackAttempts++;
+                    }
+
+                    var (result, rateLimited) = probe;
+                    if (rateLimited)
+                    {
+                        if (firstResult != null)
+                            return firstResult;
+                        throw new ProviderException(ProviderErrorKind.RateLimited, "Claude web usage rate limited (429).");
+                    }
+
+                    if (result == null)
+                        continue;
+
+                    if (HasAnyWebUsage(result.Usage))
+                        return result;
+
+                    firstResult ??= result;
                 }
-
-                var (result, rateLimited) = await TryFetchOrganizationUsageAsync(
-                    httpClient,
-                    candidate,
-                    headers,
-                    email,
-                    getNow,
-                    fallbackDeadline,
-                    ct).ConfigureAwait(false);
-
-                if (rateLimited)
-                {
-                    if (firstResult != null)
-                        return firstResult;
-                    throw new ProviderException(ProviderErrorKind.RateLimited, "Claude web usage rate limited (429).");
-                }
-
-                if (result == null)
-                    continue;
-
-                if (HasAnyWebUsage(result.Usage))
-                    return result;
-
-                firstResult ??= result;
+            }
+            finally
+            {
+                fallbackCts?.Dispose();
             }
 
             return firstResult;
@@ -968,11 +993,11 @@ namespace TaskbarQuota.Usage.Providers
             Dictionary<string, string> headers,
             string? email,
             Func<DateTimeOffset> getNow,
-            DateTimeOffset? fallbackDeadline,
-            CancellationToken ct)
+            CancellationToken requestCt,
+            CancellationToken outerCt)
         {
             var now = getNow();
-            using var usageResponse = await SendWebGetResponseAsync(httpClient, $"{WebApiBaseUrl}/organizations/{candidate.Id}/usage", headers, ct).ConfigureAwait(false);
+            using var usageResponse = await SendWebGetResponseAsync(httpClient, $"{WebApiBaseUrl}/organizations/{candidate.Id}/usage", headers, requestCt).ConfigureAwait(false);
             if (usageResponse.StatusCode == HttpStatusCode.TooManyRequests)
                 return (null, true);
             if (usageResponse.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
@@ -980,7 +1005,7 @@ namespace TaskbarQuota.Usage.Providers
             if (!usageResponse.IsSuccessStatusCode)
                 throw new ProviderException(ProviderErrorKind.Other, $"Claude web usage returned {(int)usageResponse.StatusCode}");
 
-            var usageText = await usageResponse.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+            var usageText = await usageResponse.Content.ReadAsStringAsync(requestCt).ConfigureAwait(false);
             using var usageDoc = JsonDocument.Parse(usageText);
 
             var result = BuildResult(usageDoc.RootElement, new Credentials(string.Empty, null, null), now);
@@ -988,15 +1013,14 @@ namespace TaskbarQuota.Usage.Providers
             result.Usage.Email = email;
             result.Usage.UsageDashboardUrl = "https://claude.ai/new#settings/usage";
 
-            using var billingCts = CreateBoundedCancellation(ct, fallbackDeadline, now);
-            if (billingCts == null || !billingCts.IsCancellationRequested)
+            if (!requestCt.IsCancellationRequested)
             {
                 using var extraDoc = await TryGetWebJson(
                     httpClient,
                     $"{WebApiBaseUrl}/organizations/{candidate.Id}/overage_spend_limit",
                     headers,
-                    billingCts?.Token ?? ct,
-                    ct).ConfigureAwait(false);
+                    requestCt,
+                    outerCt).ConfigureAwait(false);
                 if (extraDoc != null && TryParseExtraUsage(extraDoc.RootElement, out var cost, out var additional))
                 {
                     result.Usage.Cost = cost;
@@ -1005,20 +1029,6 @@ namespace TaskbarQuota.Usage.Providers
             }
 
             return (new ProviderFetchResult(result.Usage, "web", now), false);
-        }
-
-        private static CancellationTokenSource? CreateBoundedCancellation(CancellationToken outerCt, DateTimeOffset? deadline, DateTimeOffset now)
-        {
-            if (deadline is not { } limit)
-                return null;
-
-            var remaining = limit - now;
-            var cts = CancellationTokenSource.CreateLinkedTokenSource(outerCt);
-            if (remaining <= TimeSpan.Zero)
-                cts.Cancel();
-            else
-                cts.CancelAfter(remaining);
-            return cts;
         }
 
         internal static bool HasAnyWebUsage(UsageSnapshot usage)

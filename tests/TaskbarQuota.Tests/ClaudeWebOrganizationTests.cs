@@ -430,6 +430,101 @@ public class ClaudeWebOrganizationTests
         Assert.DoesNotContain(fallbackResult.Usage.ExtraRateWindows, w => w.Id == "claude-duet");
     }
 
+    [Fact]
+    public void BuildResult_BalanceOnlyDuet_PreservesCostWithoutFakeZeroPercentWindow()
+    {
+        using var doc = JsonDocument.Parse("""
+            {
+              "maple_sundial": {
+                "remaining_usd": 1.0,
+                "currency": "USD",
+                "resets_at": "2026-06-05T12:00:00Z"
+              }
+            }
+            """);
+
+        var result = ClaudeProvider.BuildResultForTesting(
+            doc.RootElement,
+            new ClaudeProvider.Credentials(string.Empty, null, null),
+            FixedNow);
+
+        Assert.DoesNotContain(result.Usage.ExtraRateWindows, w => w.Id == "claude-duet");
+        Assert.Equal("Duet left", result.Usage.Cost?.Label);
+        Assert.Equal(1.0, result.Usage.Cost?.Amount);
+        Assert.True(ClaudeProvider.HasAnyWebUsage(result.Usage));
+    }
+
+    [Fact]
+    public async Task WebFallback_BudgetExpiry_CancelsSlowFallbackAndPreservesFirstResultOrRecoveredQuotas()
+    {
+        using var slowUsageClient = new HttpClient(new AsyncStubHandler(async (req, ct) =>
+        {
+            var path = req.RequestUri!.PathAndQuery;
+            if (path == "/api/organizations/team-org/usage")
+            {
+                await Task.Delay(TimeSpan.FromSeconds(5), ct);
+                return JsonResponse("""{ "five_hour": { "utilization": 99 } }""");
+            }
+
+            return path switch
+            {
+                "/api/account" => JsonResponse("""
+                    {
+                      "memberships": [
+                        { "organization": { "uuid": "free-org", "capabilities": ["chat"], "rate_limit_tier": "pro" } },
+                        { "organization": { "uuid": "team-org", "capabilities": ["chat", "claude_team"] } }
+                      ]
+                    }
+                    """),
+                _ => JsonResponse("{}"),
+            };
+        }));
+
+        var timedOutFallback = await ClaudeProvider.FetchWebUsageForTestingAsync(
+            "sessionKey=test",
+            slowUsageClient,
+            () => FixedNow,
+            fallbackBudget: TimeSpan.FromMilliseconds(50));
+
+        Assert.NotNull(timedOutFallback);
+        Assert.Equal("Pro", timedOutFallback.Usage.LoginMethod);
+        Assert.False(timedOutFallback.Usage.HasPrimaryWindow);
+
+        using var slowBillingClient = new HttpClient(new AsyncStubHandler(async (req, ct) =>
+        {
+            var path = req.RequestUri!.PathAndQuery;
+            if (path == "/api/organizations/team-org/overage_spend_limit")
+            {
+                await Task.Delay(TimeSpan.FromSeconds(5), ct);
+                return JsonResponse("{}");
+            }
+
+            return path switch
+            {
+                "/api/account" => JsonResponse("""
+                    {
+                      "memberships": [
+                        { "organization": { "uuid": "free-org", "capabilities": ["chat"] } },
+                        { "organization": { "uuid": "team-org", "capabilities": ["chat", "claude_team"] } }
+                      ]
+                    }
+                    """),
+                "/api/organizations/team-org/usage" => JsonResponse("""{ "five_hour": { "utilization": 42 } }"""),
+                _ => JsonResponse("{}"),
+            };
+        }));
+
+        var preservedQuotas = await ClaudeProvider.FetchWebUsageForTestingAsync(
+            "sessionKey=test",
+            slowBillingClient,
+            () => FixedNow,
+            fallbackBudget: TimeSpan.FromMilliseconds(50));
+
+        Assert.NotNull(preservedQuotas);
+        Assert.Equal("Team", preservedQuotas.Usage.LoginMethod);
+        Assert.Equal(42, preservedQuotas.Usage.Primary.UsedPercent);
+    }
+
     private sealed class StubHandler : HttpMessageHandler
     {
         private readonly Func<HttpRequestMessage, HttpResponseMessage> _handler;
@@ -438,5 +533,15 @@ public class ClaudeWebOrganizationTests
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
             => Task.FromResult(_handler(request));
+    }
+
+    private sealed class AsyncStubHandler : HttpMessageHandler
+    {
+        private readonly Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> _handler;
+
+        public AsyncStubHandler(Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> handler) => _handler = handler;
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => _handler(request, cancellationToken);
     }
 }
