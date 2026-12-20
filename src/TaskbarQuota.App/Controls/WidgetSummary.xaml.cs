@@ -753,7 +753,7 @@ namespace TaskbarQuota.Controls
             bool hasNonGeminiRows =
                 (usage.Secondary != null && WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowSecondary))
                 || (usage.Monthly != null && WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowMonthly));
-            // Only prefix Gemini rows with the Gemini glyph when Non-Gemini rows are also displayed.
+            // Only prefix Gemini rows with the Gemini glyph when Other rows are also displayed.
             string? geminiGlyph = hasNonGeminiRows ? ProviderGlyphs.Gemini : null;
 
             // Keep short-window (5h) above Weekly to match Codex and Gemini taskbar ordering.
@@ -1123,9 +1123,9 @@ namespace TaskbarQuota.Controls
             if (usage.HasPrimaryWindow)
                 lines.Add(FormatWindow("Gemini Weekly", usage.Primary));
             if (usage.Monthly is { } monthly)
-                lines.Add(FormatWindow("Non-Gemini 5h", monthly));
+                lines.Add(FormatWindow("Other 5h", monthly));
             if (usage.Secondary is { } secondary)
-                lines.Add(FormatWindow("Non-Gemini Weekly", secondary));
+                lines.Add(FormatWindow("Other Weekly", secondary));
             if (showExtras)
             {
                 foreach (var extra in usage.ExtraRateWindows)

@@ -67,8 +67,8 @@ public class CompactTaskbarLayoutTests : IDisposable
         var body = WidgetSummary.BuildAntigravityTooltipBody(usage);
         Assert.Contains("Gemini 5h:", body);
         Assert.Contains("Gemini Weekly:", body);
-        Assert.Contains("Non-Gemini 5h:", body);
-        Assert.Contains("Non-Gemini Weekly:", body);
+        Assert.Contains("Other 5h:", body);
+        Assert.Contains("Other Weekly:", body);
         Assert.Contains("(resets 3h 15m)", body);
         Assert.Contains("(resets 6d 4h)", body);
         Assert.Contains("(resets 2h 10m)", body);
