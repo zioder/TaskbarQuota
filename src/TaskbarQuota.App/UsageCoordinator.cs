@@ -695,7 +695,7 @@ namespace TaskbarQuota
             await _gate.WaitAsync().ConfigureAwait(false);
             try
             {
-                if (!ShouldReactToOpenCodeModelChange(_detector.Detect()))
+                if (_detector.Detect() != target)
                 {
                     ForgetOpenCodeProviderObservation(target);
                     return;
@@ -747,7 +747,7 @@ namespace TaskbarQuota
                 await _gate.WaitAsync().ConfigureAwait(false);
                 try
                 {
-                    if (!ShouldReactToOpenCodeModelChange(_detector.Detect()) || _lastActive != target)
+                    if (_detector.Detect() != target || _lastActive != target)
                     {
                         ForgetOpenCodeProviderObservation(target);
                         return;

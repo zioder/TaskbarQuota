@@ -926,6 +926,9 @@ namespace TaskbarQuota.ActiveApp
             Cli,
             ElectronDesktop,
             RuneDesktop,
+            RuneDesktopStable,
+            RuneDesktopBeta,
+            RuneDesktopDev,
         }
 
         internal static ProviderId? TryResolveGuiProcess(string? processName)
@@ -949,10 +952,12 @@ namespace TaskbarQuota.ActiveApp
 
         private static OpenCodeClientKind? TryResolveOpenCodeGuiClient(string processName)
         {
-            if (processName.Equals("opencode-desktop", StringComparison.OrdinalIgnoreCase)
-                || processName.Equals("opencode-desktop-beta", StringComparison.OrdinalIgnoreCase)
-                || processName.Equals("opencode-desktop-dev", StringComparison.OrdinalIgnoreCase))
-                return OpenCodeClientKind.RuneDesktop;
+            if (processName.Equals("opencode-desktop", StringComparison.OrdinalIgnoreCase))
+                return OpenCodeClientKind.RuneDesktopStable;
+            if (processName.Equals("opencode-desktop-beta", StringComparison.OrdinalIgnoreCase))
+                return OpenCodeClientKind.RuneDesktopBeta;
+            if (processName.Equals("opencode-desktop-dev", StringComparison.OrdinalIgnoreCase))
+                return OpenCodeClientKind.RuneDesktopDev;
 
             if (processName.Equals("opencode", StringComparison.OrdinalIgnoreCase)
                 || processName.Equals("opencode beta", StringComparison.OrdinalIgnoreCase)
@@ -1593,12 +1598,19 @@ namespace TaskbarQuota.ActiveApp
             }
         }
 
-        internal static IEnumerable<string> GetRuneDesktopDirs()
+        internal static IEnumerable<string> GetRuneDesktopDirs(OpenCodeClientKind client = OpenCodeClientKind.Any)
         {
             var appData = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
             if (string.IsNullOrWhiteSpace(appData))
                 appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            foreach (var name in new[] { "rune-opencode.stable", "rune-opencode.beta", "rune-opencode" })
+            var names = client switch
+            {
+                OpenCodeClientKind.RuneDesktopStable => new[] { "rune-opencode.stable" },
+                OpenCodeClientKind.RuneDesktopBeta => new[] { "rune-opencode.beta" },
+                OpenCodeClientKind.RuneDesktopDev => new[] { "rune-opencode" },
+                _ => new[] { "rune-opencode.stable", "rune-opencode.beta", "rune-opencode" },
+            };
+            foreach (var name in names)
             {
                 var dir = Path.Combine(appData, name);
                 if (Directory.Exists(dir)) yield return dir;
@@ -1623,11 +1635,13 @@ namespace TaskbarQuota.ActiveApp
         private static readonly object RuneSqliteCacheLock = new();
         private static readonly Dictionary<string, RuneSqliteCacheEntry> RuneSqliteCache
             = new(StringComparer.OrdinalIgnoreCase);
+        private static long _runeSqliteCacheGeneration;
 
         internal static void InvalidateRuneSqliteCache(string? dbPath = null)
         {
             lock (RuneSqliteCacheLock)
             {
+                _runeSqliteCacheGeneration++;
                 if (string.IsNullOrWhiteSpace(dbPath))
                     RuneSqliteCache.Clear();
                 else
@@ -1685,9 +1699,13 @@ namespace TaskbarQuota.ActiveApp
                 catch (Exception ex) { Diagnostics.Log.Warning(ex, "Failed workspace detection"); }
             }
 
-            if (client is OpenCodeClientKind.Any or OpenCodeClientKind.RuneDesktop)
+            if (client is OpenCodeClientKind.Any
+                or OpenCodeClientKind.RuneDesktop
+                or OpenCodeClientKind.RuneDesktopStable
+                or OpenCodeClientKind.RuneDesktopBeta
+                or OpenCodeClientKind.RuneDesktopDev)
             {
-                foreach (var runeDir in GetRuneDesktopDirs())
+                foreach (var runeDir in GetRuneDesktopDirs(client))
                 {
                     var sqlitePath = Path.Combine(runeDir, "opencode.sqlite");
                     if (!File.Exists(sqlitePath)) continue;
@@ -1779,8 +1797,10 @@ namespace TaskbarQuota.ActiveApp
                 walInfo.Exists ? walInfo.Length : 0);
 
             var nowUtc = UtcNowProviderForTesting();
+            long generation;
             lock (RuneSqliteCacheLock)
             {
+                generation = _runeSqliteCacheGeneration;
                 if (RuneSqliteCache.TryGetValue(dbPath, out var cached)
                     && cached.Key == key
                     && nowUtc - cached.CachedAtUtc < RuneSqliteCacheTtl)
@@ -1794,10 +1814,23 @@ namespace TaskbarQuota.ActiveApp
 
             lock (RuneSqliteCacheLock)
             {
-                RuneSqliteCache[dbPath] = new RuneSqliteCacheEntry(key, UtcNowProviderForTesting(), results);
+                if (_runeSqliteCacheGeneration == generation)
+                    RuneSqliteCache[dbPath] = new RuneSqliteCacheEntry(key, UtcNowProviderForTesting(), results);
             }
 
             return results;
+        }
+
+        private static RuneSqliteCacheKey ReadRuneFileStamp(string dbPath, string walPath)
+        {
+            var dbInfo = new FileInfo(dbPath);
+            var walInfo = new FileInfo(walPath);
+            return new RuneSqliteCacheKey(
+                dbInfo.Exists ? dbInfo.LastWriteTimeUtc : DateTime.MinValue,
+                dbInfo.Exists ? dbInfo.Length : 0,
+                walInfo.Exists,
+                walInfo.Exists ? walInfo.LastWriteTimeUtc : DateTime.MinValue,
+                walInfo.Exists ? walInfo.Length : 0);
         }
 
         private static (ProviderId Provider, DateTime Timestamp)[] ReadRuneSqliteModelCandidates(
@@ -1810,9 +1843,21 @@ namespace TaskbarQuota.ActiveApp
             try
             {
                 var tempDb = Path.Combine(tempDir, "opencode.sqlite");
-                CopyFileShared(dbPath, tempDb);
-                if (walPath != null)
-                    CopyFileShared(walPath, tempDb + "-wal");
+                var effectiveWalPath = walPath ?? (dbPath + "-wal");
+                for (int attempt = 0; attempt < 3; attempt++)
+                {
+                    var before = ReadRuneFileStamp(dbPath, effectiveWalPath);
+                    CopyFileShared(dbPath, tempDb);
+                    var tempWal = tempDb + "-wal";
+                    if (before.WalExists && before.WalLength > 0)
+                        CopyFileShared(effectiveWalPath, tempWal);
+                    else if (File.Exists(tempWal))
+                        File.Delete(tempWal);
+
+                    var after = ReadRuneFileStamp(dbPath, effectiveWalPath);
+                    if (after == before)
+                        break;
+                }
 
                 var candidates = new List<(ProviderId Provider, DateTime Timestamp)>();
                 var cs = new SqliteConnectionStringBuilder

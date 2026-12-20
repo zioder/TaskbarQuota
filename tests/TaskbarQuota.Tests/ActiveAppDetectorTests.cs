@@ -620,6 +620,23 @@ public class ActiveAppDetectorTests : IDisposable
     }
 
     [Fact]
+    public void OpenCodeRuneChannelScoping_StableBetaDevDoNotOverrideEachOther()
+    {
+        var olderMs = DateTimeOffset.UtcNow.AddMinutes(-5).ToUnixTimeMilliseconds();
+        var newerMs = DateTimeOffset.UtcNow.AddMinutes(1).ToUnixTimeMilliseconds();
+
+        WriteRuneSqlite(
+            "rune-opencode.stable",
+            ("model", """{"recent":[{"providerID":"opencode-go","modelID":"mimo-v2.5-pro"}]}""", olderMs));
+        WriteRuneSqlite(
+            "rune-opencode.beta",
+            ("model", """{"recent":[{"providerID":"opencode","modelID":"gpt-5"}]}""", newerMs));
+
+        Assert.Equal(ProviderId.OpenCodeGo, ActiveAppDetector.TryResolveGuiProcess("opencode-desktop"));
+        Assert.Equal(ProviderId.OpenCode, ActiveAppDetector.TryResolveGuiProcess("opencode-desktop-beta"));
+    }
+
+    [Fact]
     public void DetectFromRuneSqlite_WalReuseWithUnchangedMetadata_RecoversOnInvalidationAndTtl()
     {
         var dir = Path.Combine(_tempDir, "rune-opencode.stable");
