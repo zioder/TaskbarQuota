@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Text.Json;
 using System.Threading;
+using Microsoft.Data.Sqlite;
 using TaskbarQuota.ActiveApp;
 using TaskbarQuota.Usage;
 
@@ -174,9 +175,25 @@ public class ActiveAppDetectorTests : IDisposable
     [InlineData("opencode")]
     [InlineData("opencode beta")]
     [InlineData("opencode-beta")]
+    [InlineData("opencode dev")]
+    [InlineData("opencode-dev")]
+    [InlineData("opencode-desktop")]
+    [InlineData("opencode-desktop-beta")]
+    [InlineData("opencode-desktop-dev")]
     public void IsKnownGuiProcessName_KnownProcesses_ReturnsTrue(string processName)
     {
         Assert.True(ActiveAppDetector.IsKnownGuiProcessName(processName));
+    }
+
+    [Theory]
+    [InlineData("opencode-desktop")]
+    [InlineData("opencode-desktop-beta")]
+    [InlineData("opencode-desktop-dev")]
+    [InlineData("opencode dev")]
+    [InlineData("opencode-dev")]
+    public void TryResolveGuiProcess_RuneOpenCodeDesktop_ReturnsOpenCode(string processName)
+    {
+        Assert.Equal(ProviderId.OpenCode, ActiveAppDetector.TryResolveGuiProcess(processName));
     }
 
     [Theory]
@@ -398,10 +415,177 @@ public class ActiveAppDetectorTests : IDisposable
     [InlineData(@"C:\Users\me\.local\state\opencode\model.json", true)]
     [InlineData(@"C:\Users\me\AppData\Roaming\ai.opencode.desktop\opencode.global.dat", true)]
     [InlineData(@"C:\Users\me\AppData\Roaming\ai.opencode.desktop\opencode.workspace.abc.dat", true)]
+    [InlineData(@"C:\Users\me\AppData\Roaming\rune-opencode.stable\opencode.sqlite", true)]
+    [InlineData(@"C:\Users\me\AppData\Roaming\rune-opencode.stable\opencode.sqlite-wal", true)]
+    [InlineData(@"C:\Users\me\AppData\Roaming\rune-opencode.beta\opencode.sqlite", true)]
+    [InlineData(@"C:\Users\me\AppData\Roaming\rune-opencode\opencode.sqlite", true)]
+    [InlineData(@"C:\Users\me\AppData\Roaming\rune-opencode.stable\opencode.sqlite-shm", false)]
+    [InlineData(@"C:\Users\me\AppData\Roaming\other\opencode.sqlite", false)]
     [InlineData(@"C:\Users\me\AppData\Roaming\ai.opencode.desktop\other.dat", false)]
     [InlineData(@"C:\Users\me\.local\state\other\model.json", false)]
     public void IsOpenCodeModelStatePath_MatchesExpectedFiles(string path, bool expected)
         => Assert.Equal(expected, ActiveAppDetector.IsOpenCodeModelStatePath(path));
+
+    private string WriteRuneSqlite(
+        string folder,
+        params (string Key, string Value, long UpdatedAtMs)[] rows)
+    {
+        var dir = Path.Combine(_tempDir, folder);
+        Directory.CreateDirectory(dir);
+        var dbPath = Path.Combine(dir, "opencode.sqlite");
+        var cs = new SqliteConnectionStringBuilder
+        {
+            DataSource = dbPath,
+            Pooling = false,
+        }.ToString();
+
+        using var conn = new SqliteConnection(cs);
+        conn.Open();
+        using (var cmd = conn.CreateCommand())
+        {
+            cmd.CommandText = """
+                CREATE TABLE IF NOT EXISTS state (
+                    name TEXT NOT NULL,
+                    key TEXT NOT NULL,
+                    value TEXT NOT NULL,
+                    updated_at INTEGER NOT NULL,
+                    PRIMARY KEY (name, key)
+                ) WITHOUT ROWID
+                """;
+            cmd.ExecuteNonQuery();
+        }
+
+        foreach (var (key, value, updatedAtMs) in rows)
+        {
+            using var insert = conn.CreateCommand();
+            insert.CommandText = """
+                INSERT INTO state (name, key, value, updated_at)
+                VALUES ('opencode.global.dat', $k, $v, $t)
+                ON CONFLICT (name, key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+                """;
+            insert.Parameters.AddWithValue("$k", key);
+            insert.Parameters.AddWithValue("$v", value);
+            insert.Parameters.AddWithValue("$t", updatedAtMs);
+            insert.ExecuteNonQuery();
+        }
+
+        ActiveAppDetector.ClearRuneSqliteCacheForTesting();
+        return dbPath;
+    }
+
+    [Fact]
+    public void DetectOpenCodeProviderFromModelState_RuneSqliteModelRow_DetectsGoAndZen()
+    {
+        var nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var goModel = JsonSerializer.Serialize(new
+        {
+            recent = new[] { new { providerID = "opencode-go", modelID = "qwen3.6-plus" } }
+        });
+        WriteRuneSqlite("rune-opencode.stable", ("model", goModel, nowMs));
+
+        Assert.Equal(ProviderId.OpenCodeGo, ActiveAppDetector.DetectOpenCodeProviderFromModelState());
+        Assert.Equal(ProviderId.OpenCodeGo, ActiveAppDetector.TryResolveGuiProcess("opencode-desktop"));
+    }
+
+    [Fact]
+    public void DetectOpenCodeProviderFromModelState_RuneModelSelectionNewerThanModel_Wins()
+    {
+        var baseMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var modelJson = JsonSerializer.Serialize(new
+        {
+            recent = new[] { new { providerID = "opencode", modelID = "gpt-5" } }
+        });
+        var selectionJson = JsonSerializer.Serialize(new
+        {
+            ses_old = new
+            {
+                choices = new { build = new { providerID = "opencode", modelID = "gpt-5" } },
+                at = baseMs + 1_000,
+            },
+            ses_new = new
+            {
+                agent = "build",
+                choices = new
+                {
+                    plan = new { providerID = "opencode", modelID = "gpt-5" },
+                    build = new { providerID = "opencode-go", modelID = "kimi-k2.6" },
+                },
+                at = baseMs + 5_000,
+            }
+        });
+
+        WriteRuneSqlite(
+            "rune-opencode.stable",
+            ("model", modelJson, baseMs),
+            ("rune.model-selection", selectionJson, baseMs + 5_000));
+
+        Assert.Equal(ProviderId.OpenCodeGo, ActiveAppDetector.DetectOpenCodeProviderFromModelState());
+    }
+
+    [Fact]
+    public void DetectOpenCodeProviderFromModelState_RuneSqliteLockedExclusiveWal_StillReadsLatestWrite()
+    {
+        var dir = Path.Combine(_tempDir, "rune-opencode.stable");
+        Directory.CreateDirectory(dir);
+        var dbPath = Path.Combine(dir, "opencode.sqlite");
+        var cs = new SqliteConnectionStringBuilder
+        {
+            DataSource = dbPath,
+            Pooling = false,
+        }.ToString();
+
+        var nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        using var exclusiveConn = new SqliteConnection(cs);
+        exclusiveConn.Open();
+        using (var setup = exclusiveConn.CreateCommand())
+        {
+            setup.CommandText = """
+                PRAGMA journal_mode = WAL;
+                PRAGMA locking_mode = EXCLUSIVE;
+                CREATE TABLE state (
+                    name TEXT NOT NULL,
+                    key TEXT NOT NULL,
+                    value TEXT NOT NULL,
+                    updated_at INTEGER NOT NULL,
+                    PRIMARY KEY (name, key)
+                ) WITHOUT ROWID;
+                """;
+            setup.ExecuteNonQuery();
+        }
+
+        using (var insert = exclusiveConn.CreateCommand())
+        {
+            insert.CommandText = """
+                INSERT INTO state (name, key, value, updated_at)
+                VALUES ('opencode.global.dat', 'model', $v, $t)
+                """;
+            insert.Parameters.AddWithValue("$v", """{"recent":[{"providerID":"opencode-go","modelID":"mimo-v2.5-pro"}]}""");
+            insert.Parameters.AddWithValue("$t", nowMs);
+            insert.ExecuteNonQuery();
+        }
+
+        ActiveAppDetector.ClearRuneSqliteCacheForTesting();
+        Assert.Equal(ProviderId.OpenCodeGo, ActiveAppDetector.DetectOpenCodeProviderFromModelState());
+        Assert.NotEqual(DateTime.MinValue, ActiveAppDetector.GetOpenCodeModelStateWriteUtc());
+    }
+
+    [Fact]
+    public void DetectFromRuneModelSelection_DirectChoiceWithExternalProvider_DoesNotFallThroughToChoices()
+    {
+        var nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var json = JsonSerializer.Serialize(new
+        {
+            ses_1 = new
+            {
+                choice = new { providerID = "anthropic", modelID = "claude-sonnet-4" },
+                choices = new { build = new { providerID = "opencode-go", modelID = "kimi-k2.6" } },
+                at = nowMs,
+            }
+        });
+
+        var (provider, _) = ActiveAppDetector.DetectFromRuneModelSelection(json, DateTime.UtcNow);
+        Assert.Null(provider);
+    }
 
     [Fact]
     public void ExpandTerminalSessionPids_ConhostForeground_IncludesSiblingGrok()

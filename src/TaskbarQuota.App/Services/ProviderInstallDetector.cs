@@ -63,8 +63,11 @@ internal static class ProviderInstallDetector
             || !string.IsNullOrWhiteSpace(CredentialStore.Instance.For(ProviderId.Copilot).ApiKey),
         ProviderId.Cursor => IsCursorInstalled(),
         ProviderId.OpenCode => IsCliAvailable("opencode")
+            || IsOpenCodeInstalledWithoutCli()
             || !string.IsNullOrWhiteSpace(CredentialStore.Instance.For(ProviderId.OpenCode).CookieHeader),
-        ProviderId.OpenCodeGo => IsCliAvailable("opencode") || HasOpenCodeGoKey(),
+        ProviderId.OpenCodeGo => IsCliAvailable("opencode")
+            || IsOpenCodeInstalledWithoutCli()
+            || HasOpenCodeGoKey(),
         ProviderId.Cline or ProviderId.ClinePass => IsCliAvailable("cline") || File.Exists(ClineProvidersPath()),
         _ => true,
     };
@@ -85,8 +88,11 @@ internal static class ProviderInstallDetector
         ProviderId.Cursor => IsCursorInstalled(),
         ProviderId.OpenCode =>
             !string.IsNullOrWhiteSpace(CredentialStore.Instance.For(ProviderId.OpenCode).CookieHeader)
+            || IsOpenCodeInstalledWithoutCli()
             || HasCachedCli("opencode"),
-        ProviderId.OpenCodeGo => HasOpenCodeGoKey() || HasCachedCli("opencode"),
+        ProviderId.OpenCodeGo => HasOpenCodeGoKey()
+            || IsOpenCodeInstalledWithoutCli()
+            || HasCachedCli("opencode"),
         ProviderId.Cline or ProviderId.ClinePass => File.Exists(ClineProvidersPath()) || HasCachedCli("cline"),
         _ => true,
     };
@@ -157,6 +163,24 @@ internal static class ProviderInstallDetector
             || File.Exists(Path.Combine(appData, "Claude", "config.json"))
             || Directory.Exists(Path.Combine(localAppData, "AnthropicClaude"))
             || Directory.Exists(Path.Combine(localAppData, "Programs", "Claude"));
+
+    private static bool IsOpenCodeInstalledWithoutCli() => IsOpenCodeInstalledWithoutCli(
+        Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData));
+
+    internal static bool IsOpenCodeInstalledWithoutCli(string userProfile, string localAppData, string appData)
+        => File.Exists(Path.Combine(localAppData, "Programs", "OpenCode", "opencode-desktop.exe"))
+            || File.Exists(Path.Combine(localAppData, "Programs", "OpenCode", "OpenCode.exe"))
+            || File.Exists(Path.Combine(localAppData, "Programs", "OpenCode Rune", "opencode-desktop.exe"))
+            || File.Exists(Path.Combine(localAppData, "Programs", "ai.opencode.desktop", "opencode-desktop.exe"))
+            || File.Exists(Path.Combine(localAppData, "Programs", "ai.opencode.desktop.dev", "opencode-desktop.exe"))
+            || File.Exists(Path.Combine(localAppData, "Programs", "@opencode-aidesktop", "OpenCode Beta.exe"))
+            || File.Exists(Path.Combine(appData, "rune-opencode.stable", "opencode.sqlite"))
+            || File.Exists(Path.Combine(appData, "rune-opencode.beta", "opencode.sqlite"))
+            || File.Exists(Path.Combine(appData, "rune-opencode", "opencode.sqlite"))
+            || File.Exists(Path.Combine(userProfile, ".local", "share", "opencode", "auth.json"))
+            || File.Exists(Path.Combine(userProfile, ".local", "share", "opencode", "opencode.db"));
 
     internal static string DevinCredentialsPath()
     {

@@ -3520,7 +3520,12 @@ internal sealed class AgentActivityScanner
             case "antigravity": provider = ProviderId.Antigravity; return true;
             case "opencode":
             case "opencode beta":
-            case "opencode-beta": provider = ProviderId.OpenCode; return true;
+            case "opencode-beta":
+            case "opencode dev":
+            case "opencode-dev":
+            case "opencode-desktop":
+            case "opencode-desktop-beta":
+            case "opencode-desktop-dev": provider = ProviderId.OpenCode; return true;
             case "devin": provider = ProviderId.Devin; return true;
             case "cline": provider = ProviderId.Cline; return true;
             case "kimi": provider = ProviderId.Kimi; return true;
