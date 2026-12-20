@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
 using TaskbarQuota.Diagnostics;
 using TaskbarQuota.Interop;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Services;
 using TaskbarQuota.Taskbar;
 
@@ -52,9 +53,10 @@ namespace TaskbarQuota
             Dispatcher = DispatcherQueue.GetForCurrentThread();
             RegisterForWindowsRestart(IsWidgetStartup(args.Arguments, Environment.GetCommandLineArgs(), Program.InitialActivationKind));
             AppStorage.MigrateLegacyDataIfNeeded();
+            LocalizationService.Initialize();
             StartupSettingsService.MigrateLegacyStartupEntryIfNeeded();
 
-            Log.Information("TaskbarQuota launching");
+            Log.Information($"TaskbarQuota launching (language={LocalizationService.CurrentLanguage.Code}, preference={LocalizationService.SavedPreference})");
             Log.Information($"Launch arguments: activation='{args.Arguments}', commandLine='{string.Join(" ", Environment.GetCommandLineArgs())}'");
 
             UsageCoordinator.Instance.Start();

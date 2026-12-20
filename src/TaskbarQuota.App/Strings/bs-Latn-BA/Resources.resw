@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Trošak</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Dobavljači</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Postavke</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Osvježi</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Otkaži</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Poveži</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Nepoznato</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Nedostupno</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Učitavanje…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Osvježavanje…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>sada</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>upravo sada</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Slika kopirana u međuspremnik</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Kopiranje slike nije uspjelo</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Verzija {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Otvori TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Otvori aktivnost agenata</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Premjesti vidžet potrošnje</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Vrati položaje vidžeta</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Klik kroz plutajući vidžet (držite Ctrl za rad)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Daj zvjezdicu na GitHubu</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Izlaz</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Postavke</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Ovog dobavljača nije moguće zakačiti</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Izgled</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Jezik</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Odaberite jezik prikaza za TaskbarQuota. Zadano prati jezik sistema Windows.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Zadano sistemom ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Odaberite izgled aplikacije TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Koristi postavku sistema</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Svijetla</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tamna</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Raspored vidžeta</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Odaberite kompaktan raspored (trake, procenti ili oboje).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Samo trake</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Samo procenti</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Trake i procenti</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Gustoća vidžeta</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Odaberite kompaktnost svake pločice na traci zadataka (Normalna, Kompaktna ili Ultrakompaktna).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normalna</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompaktna</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultrakompaktna</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Prikaz procenata</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Odaberite prikazuju li procenti potrošenu ili preostalu kvotu.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Potrošeno</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Preostalo</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Boje traka potrošnje</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Oboji trake prema trenutnoj kvoti ili prognozi do resetovanja. Detalji ostaju u opisu.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Nivo kvote</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Prognoza potrošnje</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Sakrij vidžet kad nijedna AI aplikacija nije aktivna</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Skriva aktivnu pločicu pri prelasku u preglednik ili drugu aplikaciju i vraća je po povratku. Zakačeni dobavljači uvijek su vidljivi.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Ikone dobavljača u boji</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Boji svaku ikonu za lakše razlikovanje sličnih logotipa. Aktivnost agenata prikazuje se kao tačka statusa. Isključite za boju teme.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Boje ikona dobavljača</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Odaberite boju ikone vidžeta za svakog dobavljača.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Vrati zadano</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Vrati boju ikone za {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Boja ikone za {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Gdje prikazati potrošnju</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Traka zadataka postavlja vidžet uz obavijesti. Plutajući koristi Acrylic prozor uvijek na vrhu. Točkić podešava jačinu; desni klik vraća na traku.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Na traci zadataka</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Plutajući prozor uvijek na vrhu</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Ekrani trake zadataka</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Prikažite istu potrošnju na svim trakama, odaberite jedan ekran ili jednog aktivnog dobavljača po ekranu. Na više ekrana Prilagodljivo omogućava kačenje po ekranu.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Svi ekrani</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Prilagodljivo (prati svakog agenta)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Jačina plutajućeg Acrylic efekta</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Neprozirnost Acrylic nijanse (manje vrijednosti prikazuju više zamućene pozadine).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Neprozirnost plutajućeg prozora</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Blijedi cijeli plutajući prozor (tekst, ikone i trake) da se vidi aplikacija ispod. Radi i Ctrl + točkić.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Klik kroz plutajući prozor</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Propušta klikove u aplikaciju ispod. Držite Ctrl za klik, povlačenje ili pomicanje. Dostupno i u meniju trake.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Redoslijed na traci zadataka</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Povucite dobavljače za redoslijed slijeva nadesno. Ovdje su samo dobavljači uključeni za vidžet. Primjenjuje se odmah.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Uključite prekidač Vidžet za dobavljača ispod da biste ga dodali ovdje.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Pomjeri gore</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Pomjeri odabranog dobavljača ranije</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Pomjeri dolje</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Pomjeri odabranog dobavljača kasnije</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Dobavljači</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Sakrij nedostupne dobavljače</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Automatski skriva neinstalirane ili neprijavljene dobavljače. Uvijek ih možete vratiti.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Odaberite koji se dobavljači prikazuju na kontrolnoj tabli i u vidžetu.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Kontrolna tabla</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Vidžet</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Zakači</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Konfigurisano</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Čeka se aplikacija</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Nije podešeno</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Nije zakačeno</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Zakačeno</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Zakačeno — prati aplikaciju</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Zakačeno — svi ekrani</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Zakačeno — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Zakačeno — prethodni ekran (nedostupan)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Ponašanje</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Pokreni sa sistemom</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Pokreće TaskbarQuota uz Windows i prikazuje samo vidžet potrošnje.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows je onemogućio automatsko pokretanje. Ponovo omogućite TaskbarQuota u Postavke sistema Windows &gt; Aplikacije &gt; Pokretanje.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Starija instalacija TaskbarQuota također se pokreće sa Windowsom. Onemogućite je ili deinstalirajte kako biste izbjegli dva vidžeta.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Obavijesti</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Upozorenja o kvoti</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Prikazuje obavijesti sistema Windows kada potrošnja pređe postavljene pragove.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Obnova kvote</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Obavještava kad dostupna kvota znatno poraste ili se period obnovi.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Promjene od prošle sesije</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Obavijesti pri pokretanju ako je kvota porasla od zadnjeg očitanja. Zahtijeva obavijesti o obnovi.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Utišani dobavljači</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Ne prikazuj obavijesti o pragu ili obnovi za odabrane dobavljače.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Utišaj obavijesti za {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Prag upozorenja</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Obavijesti kad period potrošnje dostigne ovaj procenat.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritični prag</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Ponovo obavijesti pri dostizanju ovog višeg procenta.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Pauza obavijesti</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Najmanje minuta prije ponavljanja istog upozorenja.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Akreditivi</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Svi dobavljači automatski prepoznaju akreditive. Ako ne uspije, upotrijebite dugme „Popravi” na kartici kontrolne table.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>O aplikaciji</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Izvorni WinUI vidžet za praćenje AI alata za programiranje.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Sviđa vam se TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Zvjezdica na GitHubu pomaže drugima da ga otkriju.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Daj zvjezdicu na GitHubu</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Dodavanje zvjezdice…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Hvala na zvjezdici!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Dali ste zvjezdicu projektu TaskbarQuota na GitHubu.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Pogledaj na GitHubu</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Koristite AI kao i obično</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Otvorite Claude ili svoje aplikacije za programiranje kao inače. TaskbarQuota automatski prati aktivnu aplikaciju, karticu preglednika ili terminal.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Zatvori uvod</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Otvori postavke</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Kontrolna tabla potrošnje</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Otvori kontrolnu tablu potrošnje</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Osvježi potrošnju</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Prikaži u vidžetu potrošnje</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Prikaži {0} u vidžetu potrošnje</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Zakači {0} u vidžet potrošnje</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Zadrži ovog dobavljača u vidžetu čak i kad je aktivan drugi alat</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Zakači ovdje</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Zakačeno na {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Zakači {0} na {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Podijeli sažetak dobavljača</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Kopiraj ovaj sažetak kao sliku</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Saznaj više</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Popravi</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Popravi akreditive</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Cjenovnik kvota</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Krediti</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Krediti resetovanja</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Dodatna potrošnja</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Potrošnja</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Ažurirano u {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Vidžet</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Zanemareno</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Zakačeno</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Zakači</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Nije uključeno</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>resetuje se za {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>resetuje se sada</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Reset: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sesija</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Sedmično</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Mjesečno</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Potrošnja</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Stanje</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API potrošnja</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Dopunjavanja</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kredita</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kredita</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>preostalo {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Reset {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 dostupan</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} dostupnih</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (zadnje poznato)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} više</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>putem {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Otkriveno putem {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>preglednik</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>desktop aplikacija</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>glavna aplikacija</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Prijava uz Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Povežite Claude ili se prijavite putem Claude Code/Desktop. Otvorit će se preglednik za odobrenje pristupa.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Povežite račun za čitanje potrošnje. Otvorit će se preglednik za odobrenje pristupa.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Čeka se preglednik…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Zalijepi kôd…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Povezivanje…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Dovršite Claude prijavu</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Nakon odobrenja pristupa u Claudeu, zalijepite autorizacijski kôd iz preglednika.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Zalijepite Claude kôd ili povratni URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Sačuvaj i osvježi</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API ključ</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Zalijepite svoj API ključ…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Zaglavlje kolačića</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Vrijednost kolačića ili cijela kopirana cURL komanda</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Ostavite prazno za automatsko otkrivanje.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Zaglavlja kolačića su akreditivi sesije. Čuvajte ih u tajnosti.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — zakačeno u vidžetu potrošnje</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Čeka se kvota Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Čeka se otvaranje aplikacije Devin.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Čeka se otvaranje Claudea.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Čeka se otvaranje Cursora.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Čeka se otvaranje aplikacije.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instalirajte Grok CLI i pokrenite grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instalirajte Devin CLI ili aplikaciju i prijavite se.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instalirajte Codex CLI i pokrenite codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Otvorite Claude u pregledniku ili instalirajte Claude CLI/Desktop i prijavite se.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instalirajte GitHub CLI ili dodajte token u Postavkama.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalirajte Cursor i prijavite se.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Prijavite se na opencode.ai ili zalijepite kolačiće putem Popravi.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Prijavite se u OpenCode Go ili postavite OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instalirajte Cline CLI (npm i -g cline) i prijavite se.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Podesite ovog dobavljača da biste ovdje vidjeli potrošnju.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Podijeli sažetak troškova</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Podijeli sažetak troškova kao sliku</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Sažetak</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Sažetak i dnevni trošak</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Sve</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Period izvještaja</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 dan</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 dana</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 dana</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 dana</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Sažetak po dobavljačima</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Metrika sažetka</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokeni</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokena</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Osnovni trošak tokena</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Obrađeni tokeni</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API procjena</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Procjena po API cijenama; pretplata može odstupati</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Ulaz, čitanja iz keša i izlaz kroz {0} sesija.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Dnevni trošak</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Dnevno obrađeni tokeni</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Dnevna potrošnja po dobavljaču</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Keširani ulaz</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Nekeširani ulaz</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Izlaz</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Ušteda keša</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} po aktivnom danu</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} ukupnog ulaza</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} upisa u keš</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>uključuje {0} zaključivanja</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}× osnovni trošak tokena</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>naspram punih cijena ulaza</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Pregled</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Pregled potrošnje</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Dan</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Udio</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Bez cijene</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>trošak nedostupan</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Čitanje historije potrošnje…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Lokalna historija potrošnje nije pronađena</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Lokalna historija dobavljača nije pronađena</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Nema zabilježene aktivnosti u ovom periodu.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Danas · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} do {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Historija potrošnje</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Trend potrošnje</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Nema dnevnih podataka</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Nema podataka</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Danas</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Jučer</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Zadnjih 30 dana</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: nema lokalnih podataka</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-dnevni trend. Nema dnevnih podataka o tokenima.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-dnevni trend. Vrhunac {0} dana {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokena</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Aktivnost agenata</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Praćenje</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Prati lokalnu aktivnost agenata</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Vidžet aktivnosti</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Prikaži aktivnost agenata u vidžetu potrošnje</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Nema nedavne aktivnosti agenata</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Praćenje aktivnosti agenata je isključeno</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Lista aktivnosti agenata</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Plutajući</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Traka zadataka</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Prikaži potrošnju u plutajućem prozoru uvijek na vrhu umjesto na traci zadataka</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Prikaži potrošnju kao plutajući prozor</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>zakačeno — prati ekran aplikacije</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>zakačeno na {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Radi</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Čeka</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Mirovanje</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Završeno</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Neuspjelo</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Prethodni agent</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Sljedeći agent</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Dobavljač aktivnosti</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Otvori aktivnost agenata</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Zadatak završen</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Zadatak zahtijeva pažnju</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} podagenata</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} putem {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Besplatno i otvoreni kôd</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Zvjezdica na GitHubu pomaže drugim programerima pronaći TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Ne pitaj ponovo</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Daj zvjezdicu za TaskbarQuota na GitHubu</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Podsjeti me kasnije</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Podsjeti za dvije sedmice</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Kasnije</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Označeno zvjezdicom</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Dostupno je novo ažuriranje!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Dostupno je novo ažuriranje! v{0} je spremna.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Novo ažuriranje u Microsoft Storeu (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Novo ažuriranje (v{0}) — pogledaj GitHub izdanje.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Preuzmi ažuriranje</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Preuzimanje ažuriranja…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Preuzimanje v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Instaliraj ažuriranje</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Dostupno je novo ažuriranje! Instaliraj sada.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Dostupno je novo ažuriranje! Instaliraj v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Preuzimanje nije uspjelo — kliknite za ponovni pokušaj (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Otvori Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Pogledaj izdanje</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Provjeri ažuriranja</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Provjera ažuriranja…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Provjerite ažuriranja na GitHubu kad budete spremni.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Imate najnoviju verziju v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Provjera ažuriranja nije uspjela. Pokušajte ponovo.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>Preuzeto {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limit dostignut</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>U tempu</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% rezerve</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% rezerve</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% rezerve</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Ovim tempom ističe {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Ovim tempom ističe prije reseta</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limit {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% preostaje kod reseta</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% ispod ravnomjernog tempa</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% iznad ravnomjernog tempa</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% potrošeno kod reseta ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Trenutnim tempom ističe {0}, {1} (~{2}% kod reseta). Samo prognoza.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Trenutnim tempom ističe prije reseta (~{0}% kod reseta). Samo prognoza.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>uskoro</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>za {0}d {1}h</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>za {0}h {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>za {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>danas u {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>sutra u {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} u {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Ekran {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (glavni)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>svi ekrani</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>ovaj ekran</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>trenutna traka zadataka</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Zakačeni dobavljači trebaju više prostora na traci zadataka za prikaz {0} ({1}). {2}. Isključite redove ili otkačite dobavljača.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 red</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} redova</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>nepoznata širina</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>potrebno {0}px od {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} zakačenih pločica, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Potrebna je prijava — otvorite aplikaciju za povezivanje.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Prijava</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>obavezno</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>potrebno</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Kolačići</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Zadnje ažurirano {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Danas: ~${0}{1} proc. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Danas: {0} · trošak nedostupan</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>najstariji ističe sada</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>najstariji ističe za {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Krediti reseta: {0} dostupno</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nije moguće osvježiti kredite reseta. Zadnje potvrđeno {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: dodijeljeno {1}, ističe {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} više kredita reseta</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kvota {1} za {0} je na {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Prekoračen prag {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Reset za {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>UPOZORENJE</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITIČNO</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Kvota {1} za {0} je {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>obnovljena</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>dopunjena</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>povećana</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Dostupna kvota je sada 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Dostupna kvota povećana je sa {0}% na {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Kvote za {0} dopunjene</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% dostupno.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>I još {0} perioda.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Kredit reseta za {0} uskoro ističe</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Najstariji kredit ističe za {0} ({1}). Iskoristite ga prije isteka.</value></data>
+</root>

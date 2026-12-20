@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Kostua</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Hornitzaileak</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Ezarpenak</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Freskatu</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Utzi</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Konektatu</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Ezezaguna</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Ez dago erabilgarri</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Kargatzen…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Freskatzen…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>orain</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>oraintxe</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Irudia arbelean kopiatu da</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Ezin izan da irudia kopiatu</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>{0} bertsioa</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Ireki TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Ireki agenteen jarduera</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Mugitu erabilera-widgeta</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Berrezarri widgeten kokapenak</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Widget flotagarriaren klik-pasabidea (eutsi Ctrl elkarreragiteko)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Eman izarra GitHub-en</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Irten</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Ezarpenak</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Ezin da hornitzaile hau ainguratu</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Itxura</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Hizkuntza</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Aukeratu TaskbarQuotaren bistaratze-hizkuntza. Lehenespenez Windows-en hizkuntza erabiltzen du.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Sistemaren lehenetsia ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Gaia</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Aukeratu TaskbarQuotaren itxura.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Erabili sistemaren ezarpena</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Argia</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Iluna</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Widgetaren diseinua</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Aukeratu diseinu trinkoa (barrak, ehunekoak edo biak).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Barrak soilik</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Ehunekoak soilik</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Barrak eta ehunekoak</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Widgetaren dentsitatea</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Aukeratu ataza-barrako lauza bakoitzaren trinkotasuna (Normala, Trinkoa edo Oso trinkoa).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normala</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Trinkoa</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Oso trinkoa</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Ehunekoen bistaratzea</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Aukeratu ehunekoek kontsumitutako edo geratzen den kuota erakutsiko duten.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Kontsumitua</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Geratzen dena</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Erabilera-barren koloreak</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Koloreztatu barrak uneko kuota-mailaren edo berrezarpenerako aurreikuspenaren arabera. Xehetasunak argibideetan agertzen dira.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kuota-maila</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Erabilera-aurreikuspena</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Ezkutatu widgeta AA aplikaziorik fokuan ez dagoenean</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Nabigatzailera edo beste aplikazio batera aldatzean lauza aktiboa ezkutatzen du, eta itzultzean berreskuratzen du. Ainguratutakoak beti agertzen dira.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Hornitzaileen ikono koloredunak</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Ikono bakoitza tindatzen du antzeko logoak bereizteko. Agenteen jarduera egoera-puntu gisa agertzen da. Desaktibatu gaiaren kolorerako.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Ikonoen koloreak</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Aukeratu widgeteko ikonoaren kolorea hornitzaile bakoitzarentzat.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Berrezarri lehenetsia</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Berrezarri {0} ikono-kolorea</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} ikono-kolorea</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Non erakutsi erabilera</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Ataza-barrak erretiluaren ondoan jartzen du widgeta. Flotagarriak beti goian dagoen Acrylic leihoa darabil. Gurpilak indarra doitzen du; eskuin-klikak ataza-barrara itzultzen du.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Ataza-barran</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Beti goian dagoen leiho flotagarria</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Ataza-barraren pantailak</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Erakutsi erabilera bera barra guztietan, hautatu pantaila bat edo mantendu hornitzaile aktibo bat pantaila bakoitzean. Hainbat pantailarekin, modu Moldakorrak pantaila jakin batean ainguratzen uzten du.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Pantaila guztiak</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Moldakorra (jarraitu agente bakoitzari)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Acrylic flotagarriaren indarra</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic efektuaren opakutasuna (balio txikiagoek atzeko plano lauso gehiago erakusten dute).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Leiho flotagarriaren opakutasuna</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Leiho flotagarri osoa (testua, ikonoak eta barrak) argitzen du azpiko aplikazioa ikusteko. Ctrl + gurpilak ere doitzen du.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Leiho flotagarriaren klik-pasabidea</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Utzi klikak azpiko aplikaziora pasatzen. Eutsi Ctrl leiho gainean klik, arrastatu edo korritzeko. Erretiluko menuan ere badago.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Ataza-barraren ordena</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Arrastatu hornitzaileak ezkerretik eskuinera ordenatzeko. Widgetean gaitutakoak soilik agertzen dira. Aldaketak berehala aplikatzen dira.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Gaitu behean hornitzaile baten Widget aukera hemen gehitzeko.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Mugitu gora</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Mugitu hautatutako hornitzailea lehenago</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Mugitu behera</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Mugitu hautatutako hornitzailea geroago</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Hornitzaileak</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Ezkutatu erabilgarri ez dauden hornitzaileak</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Ezkutatu automatikoki instalatu gabe edo saioa hasi gabe dauden hornitzaileak. Edonoiz gehi ditzakezu berriro.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Aukeratu zein hornitzaile agertuko diren panelean eta widgetean.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Panela</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widgeta</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Ainguratu</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Konfiguratua</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Aplikazioaren zain</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Konfiguratu gabe</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Ainguratu gabe</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Ainguratuta</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Ainguratuta — jarraitu aplikazioa</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Ainguratuta — pantaila guztiak</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Ainguratuta — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Ainguratuta — aurreko pantaila (ez dago erabilgarri)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Portaera</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Ireki abioan</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Abiarazi TaskbarQuota Windowsekin eta erakutsi erabilera-widgeta soilik.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windowsek abio-aplikazio hau desgaitu du. Gaitu berriro Windows Ezarpenak &gt; Aplikazioak &gt; Abioa atalean.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>TaskbarQuotaren instalazio zaharrago bat ere abiarazten da Windowsekin. Desgaitu edo desinstalatu bi widget ez izateko.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Jakinarazpenak</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kuota-alertak</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Erakutsi Windows jakinarazpenak erabilerak zure atalaseak gainditzean.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Kuota berritzea</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Jakinarazi kuota erabilgarria nabarmen handitzean edo epea berritzean.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Azken saiotik izandako aldaketak</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Jakinarazi abioan kuota azken irakurketatik handitu bada. Kuota berritzeko jakinarazpenak behar ditu.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Isildutako hornitzaileak</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Ez erakutsi atalase edo berritze jakinarazpenik hautatutako hornitzaileentzat.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Isildu {0} jakinarazpenak</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Abisu-atalasea</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Jakinarazi erabilera-epea kontsumitutako ehuneko honetara iristean.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Atalase kritikoa</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Jakinarazi berriro ehuneko handiago honetara iristean.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Jakinarazpenen itxaronaldia</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Gutxieneko minutu kopurua TaskbarQuotak alerta bera errepikatu aurretik.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Kredentzialak</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Hornitzaile guztiek kredentzialak automatikoki detektatzen dituzte. Huts eginez gero, erabili paneleko txarteleko «Konpondu» botoia.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Honi buruz</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>AA programazio-tresnen erabilerarako jatorrizko WinUI widgeta.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>TaskbarQuota gustuko duzu?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHubeko izar batek besteei aurkitzen laguntzen die.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Eman izarra GitHub-en</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Izarra ematen…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Eskerrik asko izarragatik!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>TaskbarQuotari izarra eman diozu GitHub-en.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Ikusi GitHub-en</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Erabili AA beti bezala</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Ireki Claude edo zure kodeketa-aplikazioak ohi bezala. TaskbarQuotak automatikoki jarraitzen ditu aplikazio, fitxa edo terminal aktiboa.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Itxi ongietorria</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Ireki ezarpenak</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Erabilera-panela</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Ireki erabilera-panela</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Freskatu erabilera</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Erakutsi erabilera-widgetean</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Erakutsi {0} erabilera-widgetean</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Ainguratu {0} erabilera-widgetean</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Mantendu hornitzaile hau widgetean beste tresna bat aktibo egon arren</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Ainguratu hemen</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Hemen ainguratuta: {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Ainguratu {0} hemen: {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Partekatu hornitzailearen laburpena</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Kopiatu laburpen hau irudi gisa</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Informazio gehiago</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Konpondu</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Konpondu kredentzialak</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kuota-prezioak</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Kredituak</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Berrezarpen-kredituak</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Erabilera gehigarria</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Gastua</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Eguneratua: {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widgeta</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Baztertua</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Ainguratuta</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Ainguratu</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Ez dago barne</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>{0} barru berrezartzen da</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>orain berrezartzen</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Berrezarpena: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Saioa</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Astekoa</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Hilekoa</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Eredua</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Erabilera</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Saldoa</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API erabilera</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Osatzeak</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kreditu</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kreditu</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} falta</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Berrezarpena {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 erabilgarri</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} erabilgarri</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (azken ezaguna)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} gehiago</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0} bidez</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>{0} bidez detektatua</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>nabigatzailea</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>mahaigaineko aplikazioa</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminala</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>ostalari-aplikazioa</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Hasi saioa Clauderekin</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Konektatu Claude edo hasi saioa Claude Code/Desktop bidez. Nabigatzailea irekiko da sarbidea baimentzeko.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Konektatu zure kontua erabilera irakurtzeko. Nabigatzailea irekiko da sarbidea baimentzeko.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Nabigatzailearen zain…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Itsatsi kodea…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Konektatzen…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Osatu Claude saio-hasiera</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Clauden sarbidea baimendu ondoren, itsatsi nabigatzailean agertzen den baimen-kodea.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Itsatsi Claude kodea edo itzulera-URLa</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Gorde eta freskatu</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API gakoa</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Itsatsi zure API gakoa…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie goiburua</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie balioa edo kopiatutako cURL komando osoa</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Utzi hutsik detekzio automatikorako.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie goiburuak saio-kredentzialak dira. Mantendu pribatu.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — erabilera-widgetean ainguratuta</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI kuotaren zain.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin aplikazioa irekitzearen zain.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude irekitzearen zain.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor irekitzearen zain.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Aplikazioa irekitzearen zain.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instalatu Grok CLI eta exekutatu grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instalatu Devin CLI edo aplikazioa, eta hasi saioa.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instalatu Codex CLI eta exekutatu codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Ireki Claude nabigatzailean edo instalatu Claude CLI/Desktop eta hasi saioa.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instalatu GitHub CLI edo gehitu token bat Ezarpenetan.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalatu Cursor eta hasi saioa.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Hasi saioa opencode.ai webgunean edo itsatsi cookieak Konpondu bidez.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Hasi saioa OpenCode Go-n edo ezarri OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instalatu Cline CLI (npm i -g cline) eta hasi saioa.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Konfiguratu hornitzaile hau hemen erabilera ikusteko.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Partekatu kostu-laburpena</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Partekatu kostu-laburpena irudi gisa</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Laburpena</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Laburpena eta eguneko kostua</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Dena</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Txosten-epea</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>Egun 1</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 egun</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 egun</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 egun</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Hornitzaileen laburpena</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Laburpen-neurria</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokenak</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>token</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Token-kostu gordina</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Prozesatutako tokenak</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API estimazioa</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API tarifen baliokidea; harpidetza-faktura alda daiteke</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Sarrera, cache-irakurketak eta irteera {0} saiotan.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Eguneko kostua</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Eguneko prozesatutako tokenak</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Eguneko erabilera hornitzaileka</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Cacheko sarrera</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Cacherik gabeko sarrera</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Irteera</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Cache-aurrezpena</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} egun aktiboko</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>behatutako sarreraren {0}</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} cache-idazketa</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>{0} arrazoiketa barne</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>token-kostu gordinaren {0}x</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>sarrera-tarifa osoarekin alderatuta</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Banakapena</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Erabileraren banakapena</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Eguna</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Kuota</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Preziorik gabe</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>kostua ez dago erabilgarri</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Erabilera-historia irakurtzen…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Ez da erabilera-historia lokalik aurkitu</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Ez da hornitzailearen historia lokalik aurkitu</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Ez dago erregistratutako jarduerarik epe honetan.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Gaur · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Erabilera-historia</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Erabilera-joera</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Eguneko daturik ez</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Daturik ez</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Gaur</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Atzo</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Azken 30 egunak</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: datu lokalik ez</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 eguneko joera. Ez dago eguneko token daturik.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 eguneko joera. Gailurra {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} token</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Agenteen jarduera</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Jarraipena</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Jarraitu agenteen jarduera lokala</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Jarduera-widgeta</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Erakutsi agenteen jarduera erabilera-widgetean</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Ez dago azken jarduerarik</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Agenteen jarraipena desaktibatuta dago</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Agenteen jarduera-zerrenda</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Flotagarria</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Ataza-barra</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Erakutsi erabilera beti goian dagoen leiho flotagarrian ataza-barraren ordez</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Erakutsi erabilera leiho flotagarri gisa</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>ainguratuta — aplikazioaren pantailari jarraitzen dio</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>hemen ainguratuta: {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Lanean</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Zain</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Inaktibo</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Osatuta</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Huts egin du</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Aurreko agentea</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Hurrengo agentea</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Jarduera-hornitzailea</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Ireki agenteen jarduera</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Ataza osatuta</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Atazak arreta behar du</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} azpiagente</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} ({1} bidez)</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Doakoa eta kode irekikoa</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>GitHubeko izar batek beste garatzaileei TaskbarQuota aurkitzen laguntzen die.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Ez galdetu berriro</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Eman izarra TaskbarQuotari GitHub-en</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Gogorarazi geroago</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Gogorarazi bi aste barru</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Geroago</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Izarduna</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Eguneratze berria erabilgarri!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Eguneratze berria erabilgarri! v{0} prest dago.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Eguneratze berria Microsoft Store-n (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Eguneratze berria (v{0}) — ikusi GitHub bertsioa.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Deskargatu eguneratzea</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Eguneratzea deskargatzen…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} deskargatzen…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Instalatu eguneratzea</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Eguneratze berria erabilgarri! Instalatu orain.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Eguneratze berria erabilgarri! Instalatu v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Deskargak huts egin du — sakatu berriro saiatzeko (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Ireki Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Ikusi bertsioa</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Bilatu eguneratzeak</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Eguneratzeak bilatzen…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Bilatu eguneratzeak GitHub-en prest zaudenean.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Azken bertsioa duzu: v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Ezin izan dira eguneratzeak egiaztatu. Saiatu berriro.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} deskargatuta</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Muga iritsita</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Erritmo onean</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>%0 soberan</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;%1 soberan</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~%{0} soberan</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Erritmo honetan {0} agortuko da</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Erritmo honetan berrezarri aurretik agortuko da</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Muga {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~%{0} geratuko da berrezarpenean</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · erritmo idealetik %{0} azpitik</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · erritmo idealetik %{0} gainetik</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~%{0} erabilita berrezarpenean ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Uneko erritmoan {0}, {1} agortuko da (~%{2} berrezarpenerako). Aurreikuspena da.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Uneko erritmoan berrezarri aurretik agortuko da (~%{0} berrezarpenerako). Aurreikuspena da.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>laster</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}e {1}o barru</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}o {1}m barru</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}m barru</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>gaur {0}(e)tan</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>bihar {0}(e)tan</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>{0}. pantaila</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (nagusia)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>pantaila guztiak</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>pantaila hau</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>uneko ataza-barra</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Ainguratutako hornitzaileek ataza-barrako leku gehiago behar dute {0} ({1}) erakusteko. {2}. Desaktibatu errenkada batzuk edo deslotu hornitzaile bat.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>errenkada 1</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} errenkada</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>zabalera ezezaguna</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px behar dira ({1}px erabilgarri)</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} lauza ainguratuta, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Saioa hasi behar da — ireki aplikazioa konektatzeko.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Saioa hasi</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>beharrezkoa</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>beharrezkoa</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookieak</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Azken eguneratzea {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Gaur: ~${0}{1} est. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Gaur: {0} · kostua ez dago erabilgarri</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>zaharrena orain iraungitzen da</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>zaharrena {0} barru iraungiko da</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Berrezarpen-kredituak: {0} erabilgarri</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Ezin izan dira berrezarpen-kredituak freskatu. Azken berrespena: {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Berrezarpena {0}: emana {1}, iraungitzea {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} berrezarpen-kreditu gehiago</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kuota %{2}(e)an dago</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} atalasea gaindituta (%{1}).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} barru berrezarriko da.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ABISUA</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITIKOA</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} kuota {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>berritu da</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>bete da</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>handitu da</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Kuota erabilgarria %100 da orain.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Kuota erabilgarria %{0}(e)tik %{1}(e)ra handitu da.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} kuotak bete dira</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: %{1} → %{2} erabilgarri.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Eta {0} epe gehiago.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} berrezarpen-kreditua laster iraungiko da</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Berrezarpen-kreditu zaharrena {0} barru iraungiko da ({1}). Erabili iraungi aurretik.</value></data>
+</root>

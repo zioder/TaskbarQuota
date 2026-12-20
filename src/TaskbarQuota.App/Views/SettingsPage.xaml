@@ -7,6 +7,7 @@
     xmlns:tk="using:CommunityToolkit.WinUI.Controls"
     xmlns:vm="using:TaskbarQuota.ViewModels"
     xmlns:controls="using:TaskbarQuota.Controls"
+    xmlns:loc="using:TaskbarQuota.Localization"
     mc:Ignorable="d"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -18,134 +19,146 @@
                   HorizontalContentAlignment="Stretch">
         <StackPanel Spacing="6" HorizontalAlignment="Stretch">
 
-            <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}" Margin="0,0,0,8"/>
+            <TextBlock loc:Loc.Text="Settings_Title" Style="{StaticResource TitleTextBlockStyle}" Margin="0,0,0,8"/>
 
             <!-- Explains a refused pin, matching DashboardPage. A tooltip is no use here: the user has just
                  selected a destination and watched it revert, so the reason has to appear unprompted. -->
             <muxc:InfoBar x:Name="PinBlockedBar"
                           Severity="Warning"
-                          Title="Can't pin this provider"
+                          loc:Loc.Title="Settings_PinBlocked_Title"
                           IsOpen="False"
                           IsClosable="True"
                           Margin="0,0,0,4"/>
 
-            <TextBlock Text="Appearance" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,8,0,2"/>
+            <TextBlock loc:Loc.Text="Settings_Section_Appearance" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,8,0,2"/>
 
-            <tk:SettingsCard Header="Theme" Description="Choose how TaskbarQuota looks.">
+            <tk:SettingsCard loc:Loc.Header="Settings_Language_Header" loc:Loc.Description="Settings_Language_Description">
+                <tk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE774;"/>
+                </tk:SettingsCard.HeaderIcon>
+                <ComboBox x:Name="LanguageCombo"
+                          SelectionChanged="OnLanguageChanged"
+                          MinWidth="240"
+                          MaxDropDownHeight="360"
+                          loc:Loc.AutomationName="Settings_Language_Header"
+                          AutomationProperties.AutomationId="LanguageCombo"/>
+            </tk:SettingsCard>
+
+            <tk:SettingsCard loc:Loc.Header="Settings_Theme_Header" loc:Loc.Description="Settings_Theme_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE771;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ComboBox x:Name="ThemeCombo" SelectionChanged="OnThemeChanged" MinWidth="160">
-                    <ComboBoxItem Content="Use system setting" Tag="Default"/>
-                    <ComboBoxItem Content="Light" Tag="Light"/>
-                    <ComboBoxItem Content="Dark" Tag="Dark"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_Theme_System" Tag="Default"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_Theme_Light" Tag="Light"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_Theme_Dark" Tag="Dark"/>
                 </ComboBox>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Widget layout" Description="Choose the compact usage layout (bars, percentages, or both).">
+            <tk:SettingsCard loc:Loc.Header="Settings_WidgetLayout_Header" loc:Loc.Description="Settings_WidgetLayout_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE71D;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ComboBox x:Name="WidgetModeCombo" SelectionChanged="OnWidgetModeChanged" MinWidth="180">
-                    <ComboBoxItem Content="Bars only" Tag="BarsOnly"/>
-                    <ComboBoxItem Content="Percentages only" Tag="PercentagesOnly"/>
-                    <ComboBoxItem Content="Bars and percentages" Tag="BarsAndPercentages"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_WidgetLayout_BarsOnly" Tag="BarsOnly"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_WidgetLayout_PercentagesOnly" Tag="PercentagesOnly"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_WidgetLayout_BarsAndPercentages" Tag="BarsAndPercentages"/>
                 </ComboBox>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Widget density" Description="Choose how compact each taskbar usage tile is (Normal, Compact, or Ultra compact).">
+            <tk:SettingsCard loc:Loc.Header="Settings_WidgetDensity_Header" loc:Loc.Description="Settings_WidgetDensity_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE762;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ComboBox x:Name="WidgetDensityCombo" SelectionChanged="OnWidgetDensityChanged" MinWidth="180">
-                    <ComboBoxItem Content="Normal" Tag="Normal"/>
-                    <ComboBoxItem Content="Compact" Tag="Compact"/>
-                    <ComboBoxItem Content="Ultra compact" Tag="UltraCompact"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_WidgetDensity_Normal" Tag="Normal"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_WidgetDensity_Compact" Tag="Compact"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_WidgetDensity_UltraCompact" Tag="UltraCompact"/>
                 </ComboBox>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Percentage display" Description="Choose whether usage percentages show consumed or remaining quota.">
+            <tk:SettingsCard loc:Loc.Header="Settings_PercentageMode_Header" loc:Loc.Description="Settings_PercentageMode_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE9D2;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ComboBox x:Name="PercentageModeCombo" SelectionChanged="OnPercentageModeChanged" MinWidth="160">
-                    <ComboBoxItem Content="Consumed" Tag="Consumed"/>
-                    <ComboBoxItem Content="Remaining" Tag="Remaining"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_PercentageMode_Consumed" Tag="Consumed"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_PercentageMode_Remaining" Tag="Remaining"/>
                 </ComboBox>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Usage bar colors" Description="Color bars by the current quota level or the projected usage at reset. Forecast details remain available in tooltips.">
+            <tk:SettingsCard loc:Loc.Header="Settings_BarColors_Header" loc:Loc.Description="Settings_BarColors_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE790;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ComboBox x:Name="UsageBarColorModeCombo" SelectionChanged="OnUsageBarColorModeChanged" MinWidth="180"
-                          AutomationProperties.Name="Usage bar colors"
+                          loc:Loc.AutomationName="Settings_BarColors_Header"
                           AutomationProperties.AutomationId="UsageBarColorModeCombo">
-                    <ComboBoxItem Content="Quota level" Tag="QuotaLevel"/>
-                    <ComboBoxItem Content="Usage forecast" Tag="UsageForecast"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_BarColors_QuotaLevel" Tag="QuotaLevel"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_BarColors_UsageForecast" Tag="UsageForecast"/>
                 </ComboBox>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Hide widget when no AI app is focused"
-                             Description="Fade the active provider's tile out when you switch to a browser or any other app, and bring it back when you return. Pinned providers always stay visible.">
+            <tk:SettingsCard loc:Loc.Header="Settings_HideUnfocused_Header"
+                             loc:Loc.Description="Settings_HideUnfocused_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE890;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ToggleSwitch x:Name="HideWhenUnfocusedToggle"
-                              AutomationProperties.Name="Hide widget when no AI app is focused"
+                              loc:Loc.AutomationName="Settings_HideUnfocused_Header"
                               Toggled="OnHideWhenUnfocusedToggled"/>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Colored provider icons"
-                             Description="Tint each provider's icon in the usage widget so similar logos are easy to tell apart. Agent activity shows as a status dot on the icon. Turn off to use the plain theme color for every icon.">
+            <tk:SettingsCard loc:Loc.Header="Settings_ColoredIcons_Header"
+                             loc:Loc.Description="Settings_ColoredIcons_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE790;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ToggleSwitch x:Name="ColoredIconsToggle"
-                              AutomationProperties.Name="Colored provider icons"
+                              loc:Loc.AutomationName="Settings_ColoredIcons_Header"
                               AutomationProperties.AutomationId="ColoredIconsToggle"
                               Toggled="OnColoredIconsToggled"/>
             </tk:SettingsCard>
 
             <tk:SettingsExpander x:Name="IconColorsExpander"
-                                 Header="Provider icon colors"
-                                 Description="Choose the widget icon color for each provider.">
+                                 loc:Loc.Header="Settings_IconColors_Header"
+                                 loc:Loc.Description="Settings_IconColors_Description">
                 <tk:SettingsExpander.HeaderIcon>
                     <FontIcon Glyph="&#xE771;"/>
                 </tk:SettingsExpander.HeaderIcon>
             </tk:SettingsExpander>
 
-            <tk:SettingsCard Header="Where to show usage"
-                             Description="Taskbar places the compact widget next to the tray. Floating uses a native Acrylic always-on-top window with the same layout. Scroll wheel adjusts its strength; right-click returns to the taskbar.">
+            <tk:SettingsCard loc:Loc.Header="Settings_Surface_Header"
+                             loc:Loc.Description="Settings_Surface_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE8A7;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ComboBox x:Name="WidgetSurfaceCombo"
                           SelectionChanged="OnWidgetSurfaceChanged"
                           MinWidth="200"
-                          AutomationProperties.Name="Where to show usage"
+                          loc:Loc.AutomationName="Settings_Surface_Header"
                           AutomationProperties.AutomationId="WidgetSurfaceCombo">
-                    <ComboBoxItem Content="In the taskbar" Tag="Taskbar"/>
-                    <ComboBoxItem Content="Floating always-on-top window" Tag="Floating"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_Surface_Taskbar" Tag="Taskbar"/>
+                    <ComboBoxItem loc:Loc.Content="Settings_Surface_Floating" Tag="Floating"/>
                 </ComboBox>
             </tk:SettingsCard>
 
             <tk:SettingsCard x:Name="TaskbarPlacementCard"
-                             Header="Taskbar screens"
-                             Description="Show the same usage on every taskbar, choose one screen, or keep one active provider per screen. Screens are numbered from the current layout, primary first. With two or more screens, Adaptive mode also lets each pinned provider target a fixed screen.">
+                             loc:Loc.Header="Settings_TaskbarScreens_Header"
+                             loc:Loc.Description="Settings_TaskbarScreens_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE7F4;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ComboBox x:Name="TaskbarPlacementCombo"
                           SelectionChanged="OnTaskbarPlacementChanged"
                           MinWidth="200"
-                          AutomationProperties.Name="Taskbar screens"
+                          loc:Loc.AutomationName="Settings_TaskbarScreens_Header"
                           AutomationProperties.AutomationId="TaskbarPlacementCombo"/>
             </tk:SettingsCard>
 
             <tk:SettingsCard x:Name="FloatingOpacityCard"
-                             Header="Floating acrylic strength"
-                             Description="How opaque the native Acrylic tint is (lower values reveal more of the blurred desktop behind it).">
+                             loc:Loc.Header="Settings_FloatingOpacity_Header"
+                             loc:Loc.Description="Settings_FloatingOpacity_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE790;"/>
                 </tk:SettingsCard.HeaderIcon>
@@ -154,7 +167,7 @@
                     <Grid x:Name="FloatingOpacitySliderHost"
                           Width="180"
                           VerticalAlignment="Center"
-                          AutomationProperties.Name="Floating acrylic strength"/>
+                          loc:Loc.AutomationName="Settings_FloatingOpacity_Header"/>
                     <TextBlock x:Name="FloatingOpacityLabel"
                                VerticalAlignment="Center"
                                MinWidth="40"
@@ -163,8 +176,8 @@
             </tk:SettingsCard>
 
             <tk:SettingsCard x:Name="FloatingWindowOpacityCard"
-                             Header="Floating window opacity"
-                             Description="Fade the whole floating window, including text, icons and bars, so the app underneath stays visible. Ctrl + scroll over the window also adjusts it.">
+                             loc:Loc.Header="Settings_FloatingWindowOpacity_Header"
+                             loc:Loc.Description="Settings_FloatingWindowOpacity_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE7B3;"/>
                 </tk:SettingsCard.HeaderIcon>
@@ -172,7 +185,7 @@
                     <Grid x:Name="FloatingWindowOpacitySliderHost"
                           Width="180"
                           VerticalAlignment="Center"
-                          AutomationProperties.Name="Floating window opacity"/>
+                          loc:Loc.AutomationName="Settings_FloatingWindowOpacity_Header"/>
                     <TextBlock x:Name="FloatingWindowOpacityLabel"
                                VerticalAlignment="Center"
                                MinWidth="40"
@@ -181,19 +194,19 @@
             </tk:SettingsCard>
 
             <tk:SettingsCard x:Name="FloatingClickThroughCard"
-                             Header="Floating window click-through"
-                             Description="Let clicks pass through the floating window to the app underneath. Hold Ctrl over the window to click, drag or scroll it. Also available from the tray icon menu.">
+                             loc:Loc.Header="Settings_FloatingClickThrough_Header"
+                             loc:Loc.Description="Settings_FloatingClickThrough_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE8B0;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ToggleSwitch x:Name="FloatingClickThroughToggle"
-                              AutomationProperties.Name="Floating window click-through"
+                              loc:Loc.AutomationName="Settings_FloatingClickThrough_Header"
                               AutomationProperties.AutomationId="FloatingClickThroughToggle"
                               Toggled="OnFloatingClickThroughToggled"/>
             </tk:SettingsCard>
 
-            <TextBlock Text="Taskbar display order" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
-            <TextBlock Text="Drag providers to set their left-to-right order. Only providers enabled for the widget appear here. Changes apply immediately and stay in place when you switch apps."
+            <TextBlock loc:Loc.Text="Settings_Section_Order" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
+            <TextBlock loc:Loc.Text="Settings_Order_Description"
                        Style="{StaticResource CaptionTextBlockStyle}"
                        Opacity="0.7" TextWrapping="Wrap" Margin="0,0,0,4"/>
             <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
@@ -204,7 +217,7 @@
                               CanDragItems="True" CanReorderItems="True" AllowDrop="True"
                               SelectionMode="Single" MaxHeight="360"
                               HorizontalContentAlignment="Stretch"
-                              AutomationProperties.Name="Taskbar provider display order"
+                              loc:Loc.AutomationName="Settings_Section_Order"
                               AutomationProperties.AutomationId="ProviderOrderList"
                               DragItemsStarting="OnProviderOrderDragStarting"
                               DragItemsCompleted="OnProviderOrderDragCompleted"
@@ -220,31 +233,31 @@
                         </ListView.ItemTemplate>
                     </ListView>
                     <TextBlock x:Name="ProviderOrderEmptyText"
-                               Text="Enable a provider's Widget toggle below to add it here."
+                               loc:Loc.Text="Settings_Order_Empty"
                                TextWrapping="Wrap" Margin="8"/>
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button x:Name="ProviderOrderUpButton" Content="Move up"
-                                AutomationProperties.Name="Move selected provider earlier"
+                        <Button x:Name="ProviderOrderUpButton" loc:Loc.Content="Settings_Order_MoveUp"
+                                loc:Loc.AutomationName="Settings_Order_MoveUpAutomation"
                                 Click="OnProviderOrderMoveUp" IsEnabled="False"/>
-                        <Button x:Name="ProviderOrderDownButton" Content="Move down"
-                                AutomationProperties.Name="Move selected provider later"
+                        <Button x:Name="ProviderOrderDownButton" loc:Loc.Content="Settings_Order_MoveDown"
+                                loc:Loc.AutomationName="Settings_Order_MoveDownAutomation"
                                 Click="OnProviderOrderMoveDown" IsEnabled="False"/>
                     </StackPanel>
                 </StackPanel>
             </Border>
 
-            <TextBlock Text="Providers" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
-            <tk:SettingsCard Header="Hide unavailable providers"
-                             Description="Automatically hide providers that are not installed or signed in. You can still add them from the dashboard or below.">
+            <TextBlock loc:Loc.Text="Settings_Section_Providers" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
+            <tk:SettingsCard loc:Loc.Header="Settings_AutoHide_Header"
+                             loc:Loc.Description="Settings_AutoHide_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE7B8;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ToggleSwitch x:Name="AutoHideUnavailableToggle"
-                              AutomationProperties.Name="Hide unavailable providers"
+                              loc:Loc.AutomationName="Settings_AutoHide_Header"
                               Toggled="OnAutoHideUnavailableToggled"/>
             </tk:SettingsCard>
 
-            <TextBlock Text="Choose which providers appear in the dashboard and usage widget."
+            <TextBlock loc:Loc.Text="Settings_Providers_Caption"
                        Opacity="0.7"
                        Style="{StaticResource CaptionTextBlockStyle}"
                        TextWrapping="Wrap"
@@ -252,14 +265,14 @@
 
             <StackPanel x:Name="ProviderSettingsPanel" Spacing="4"/>
 
-            <TextBlock Text="Behavior" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
-            <tk:SettingsCard Header="Open at startup" Description="Start TaskbarQuota with Windows and show only the usage widget.">
+            <TextBlock loc:Loc.Text="Settings_Section_Behavior" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
+            <tk:SettingsCard loc:Loc.Header="Settings_Startup_Header" loc:Loc.Description="Settings_Startup_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE7F4;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <StackPanel Spacing="8">
                     <ToggleSwitch x:Name="StartupToggle"
-                                  AutomationProperties.Name="Open at startup"
+                                  loc:Loc.AutomationName="Settings_Startup_Header"
                                   Toggled="OnStartupToggled"/>
                     <TextBlock x:Name="StartupHelpText"
                                Visibility="Collapsed"
@@ -267,50 +280,50 @@
                 </StackPanel>
             </tk:SettingsCard>
 
-            <TextBlock Text="Notifications" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
-            <tk:SettingsCard Header="Quota alerts" Description="Show Windows notifications when usage crosses your configured thresholds.">
+            <TextBlock loc:Loc.Text="Settings_Section_Notifications" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
+            <tk:SettingsCard loc:Loc.Header="Settings_Alerts_Header" loc:Loc.Description="Settings_Alerts_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xEA8F;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ToggleSwitch x:Name="QuotaAlertsToggle"
-                              AutomationProperties.Name="Enable quota alerts"
+                              loc:Loc.AutomationName="Settings_Alerts_Header"
                               Toggled="OnQuotaAlertsToggled"/>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Quota replenishment"
-                             Description="Notify when available quota increases significantly or a usage window renews.">
+            <tk:SettingsCard loc:Loc.Header="Settings_Replenishment_Header"
+                             loc:Loc.Description="Settings_Replenishment_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE7E7;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ToggleSwitch x:Name="QuotaReplenishmentToggle"
-                              AutomationProperties.Name="Notify when quota is replenished"
+                              loc:Loc.AutomationName="Settings_Replenishment_Header"
                               Toggled="OnQuotaReplenishmentToggled"/>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Changes since last session"
-                             Description="Notify after startup when quota increased since TaskbarQuota's last live reading. Requires quota replenishment notifications.">
+            <tk:SettingsCard loc:Loc.Header="Settings_CrossSession_Header"
+                             loc:Loc.Description="Settings_CrossSession_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE823;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <ToggleSwitch x:Name="CrossSessionReplenishmentToggle"
-                              AutomationProperties.Name="Notify about quota increases since the last session"
+                              loc:Loc.AutomationName="Settings_CrossSession_Header"
                               Toggled="OnCrossSessionReplenishmentToggled"/>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Muted providers"
-                             Description="Do not show threshold or replenishment notifications for selected providers.">
+            <tk:SettingsCard loc:Loc.Header="Settings_Muted_Header"
+                             loc:Loc.Description="Settings_Muted_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE8D4;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <StackPanel x:Name="MutedProvidersPanel" Spacing="4"/>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Warning threshold" Description="Notify when a usage window reaches this consumed percentage.">
+            <tk:SettingsCard loc:Loc.Header="Settings_WarningThreshold_Header" loc:Loc.Description="Settings_WarningThreshold_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE7BA;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <NumberBox x:Name="WarningThresholdBox"
-                           AutomationProperties.Name="Warning threshold"
+                           loc:Loc.AutomationName="Settings_WarningThreshold_Header"
                            Minimum="1"
                            Maximum="99"
                            SmallChange="1"
@@ -320,12 +333,12 @@
                            Width="120"/>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Critical threshold" Description="Notify again when a usage window reaches this higher consumed percentage.">
+            <tk:SettingsCard loc:Loc.Header="Settings_CriticalThreshold_Header" loc:Loc.Description="Settings_CriticalThreshold_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE814;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <NumberBox x:Name="CriticalThresholdBox"
-                           AutomationProperties.Name="Critical threshold"
+                           loc:Loc.AutomationName="Settings_CriticalThreshold_Header"
                            Minimum="2"
                            Maximum="100"
                            SmallChange="1"
@@ -335,12 +348,12 @@
                            Width="120"/>
             </tk:SettingsCard>
 
-            <tk:SettingsCard Header="Notification cooldown" Description="Minimum minutes before TaskbarQuota repeats the same alert.">
+            <tk:SettingsCard loc:Loc.Header="Settings_Cooldown_Header" loc:Loc.Description="Settings_Cooldown_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE823;"/>
                 </tk:SettingsCard.HeaderIcon>
                 <NumberBox x:Name="AlertCooldownBox"
-                           AutomationProperties.Name="Notification cooldown"
+                           loc:Loc.AutomationName="Settings_Cooldown_Header"
                            Minimum="1"
                            Maximum="1440"
                            SmallChange="1"
@@ -350,12 +363,12 @@
                            Width="120"/>
             </tk:SettingsCard>
 
-            <TextBlock Text="Credentials" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
-            <TextBlock Text="All providers detect credentials automatically. If auto-detection fails for a provider, use the &quot;Fix&quot; button on its dashboard card."
+            <TextBlock loc:Loc.Text="Settings_Section_Credentials" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
+            <TextBlock loc:Loc.Text="Settings_Credentials_Description"
                        Opacity="0.7" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" Margin="0,0,0,4"/>
 
-            <TextBlock Text="About" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
-            <tk:SettingsCard Description="Native WinUI widget for AI coding-tool usage.">
+            <TextBlock loc:Loc.Text="Settings_Section_About" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,16,0,2"/>
+            <tk:SettingsCard loc:Loc.Description="Settings_About_Description">
                 <tk:SettingsCard.Header>
                     <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
                         <Border Width="40" Height="40"
@@ -373,8 +386,8 @@
             </tk:SettingsCard>
 
             <tk:SettingsCard x:Name="StarCard"
-                             Header="Enjoying TaskbarQuota?"
-                             Description="A GitHub star helps other people find it.">
+                             loc:Loc.Header="Settings_Star_Header"
+                             loc:Loc.Description="Settings_Star_Description">
                 <tk:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE734;"/>
                 </tk:SettingsCard.HeaderIcon>
@@ -384,7 +397,7 @@
                         AutomationProperties.AutomationId="StarOnGitHubButton">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon x:Name="StarButtonIcon" Glyph="&#xE734;" FontSize="14"/>
-                        <TextBlock x:Name="StarButtonText" Text="Star on GitHub"/>
+                        <TextBlock x:Name="StarButtonText" loc:Loc.Text="Settings_Star_Button"/>
                     </StackPanel>
                 </Button>
             </tk:SettingsCard>

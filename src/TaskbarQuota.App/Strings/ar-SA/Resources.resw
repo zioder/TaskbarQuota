@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>التكلفة</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>المزوّدون</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>اتصال</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>غير معروف</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>غير متاح</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>جارٍ التحديث…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>الآن</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>الآن</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>تم نسخ الصورة إلى الحافظة</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>تعذر نسخ الصورة</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>الإصدار {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>فتح TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>فتح نشاط الوكلاء</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>تحريك أداة الاستخدام</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>إعادة ضبط مواقع الأدوات</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>تمرير النقرات عبر النافذة العائمة (اضغط Ctrl للتفاعل)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>إضافة نجمة على GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>إنهاء</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>لا يمكن تثبيت هذا المزوّد</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>اختر لغة عرض TaskbarQuota. تعتمد افتراضياً على لغة عرض Windows لديك.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>لغة النظام ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>السمة</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>اختر مظهر TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>استخدام إعداد النظام</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>داكن</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>تخطيط الأداة</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>اختر شكل عرض الاستخدام المضغوط (أشرطة، نسب مئوية، أو كليهما).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>أشرطة فقط</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>نسب مئوية فقط</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>أشرطة ونسب مئوية</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>كثافة الأداة</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>اختر مدى صغر كل لوحة استخدام في شريط المهام (عادي، مضغوط، أو فائق الضغط).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>عادي</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>مضغوط</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>فائق الضغط</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>عرض النسبة المئوية</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>اختر ما إذا كانت النسب تعرض الحصة المستهلكة أم المتبقية.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>المستهلكة</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>المتبقية</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>ألوان أشرطة الاستخدام</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>تلوين الأشرطة حسب مستوى الحصة الحالي أو الاستهلاك المتوقع عند التصفير. تفاصيل التوقعات تبقى في التلميحات.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>مستوى الحصة</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>توقعات الاستخدام</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>إخفاء الأداة عند عدم التركيز على تطبيق ذكاء اصطناعي</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>يخفي لوحة المزوّد النشط عند التبديل إلى المتصفح أو أي تطبيق آخر، ويعيدها عند العودة. المزوّدون المثبّتون يبقون ظاهرين دائماً.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>أيقونات مزوّدين ملونة</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>تلوين أيقونة كل مزوّد لتمييز الشعارات المتشابهة بسهولة. يظهر نشاط الوكيل كنقطة حالة على الأيقونة. أوقفه لاستخدام لون السمة.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>ألوان أيقونات المزوّدين</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>اختر لون أيقونة الأداة لكل مزوّد.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>استعادة الافتراضي</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>إعادة ضبط لون أيقونة {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>لون أيقونة {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>مكان عرض الاستخدام</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>شريط المهام يضع الأداة بجانب منطقة الإشعارات. الوضع العائم يستخدم نافذة Acrylic علوية بنفس التخطيط. عجلة الفأرة تضبط الشفافية؛ النقر الأيمن يعيدها لشريط المهام.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>في شريط المهام</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>نافذة عائمة دائماً في المقدمة</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>شاشات شريط المهام</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>اعرض نفس الاستخدام على كل شريط مهام، أو اختر شاشة واحدة، أو احتفظ بمزوّد نشط لكل شاشة. مع شاشتين أو أكثر، يتيح الوضع التكيفي تثبيت كل مزوّد على شاشة محددة.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>جميع الشاشات</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>تكيفي (متابعة كل وكيل)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>قوة Acrylic للنافذة العائمة</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>مدى عتامة تأثير Acrylic الأصلي (القيم الأقل تُظهر المزيد من سطح المكتب المموه).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>عتامة النافذة العائمة</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>تخفيف النافذة العائمة بالكامل (النص والأيقونات والأشرطة) لإبقاء التطبيق أسفلها مرئياً. يمكن ضبطها أيضاً عبر Ctrl + عجلة التمرير.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>تمرير النقرات عبر النافذة العائمة</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>السماح للنقرات بالمرور عبر النافذة العائمة إلى التطبيق أسفلها. اضغط مطولاً على Ctrl للنقر أو السحب أو التمرير. متاح أيضاً في قائمة أيقونة النظام.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>ترتيب العرض في شريط المهام</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>اسحب المزوّدين لتحديد ترتيبهم. تظهر هنا المزوّدات المفعّلة للأداة فقط. تُطبق التغييرات فوراً.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>فعّل خيار الأداة لأي مزوّد أدناه لإضافته هنا.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>نقل لأعلى</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>تقديم المزوّد المحدد</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>نقل لأسفل</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>تأخير المزوّد المحدد</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>المزوّدون</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>إخفاء المزوّدين غير المتاحين</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>إخفاء المزوّدين غير المثبّتين أو غير المسجلين تلقائياً. يمكنك إضافتهم لاحقاً في أي وقت.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>اختر المزوّدين الذين يظهرون في لوحة التحكم وأداة الاستخدام.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>الأداة</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>تثبيت</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>مُعدّ</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>بانتظار التطبيق</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>غير مُعدّ</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>غير مثبّت</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>مثبّت</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>مثبّت — متابعة التطبيق</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>مثبّت — جميع الشاشات</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>مثبّت — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>مثبّت — الشاشة المختارة سابقاً (غير متاحة)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>السلوك</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>الفتح عند بدء التشغيل</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>تشغيل TaskbarQuota مع Windows وإظهار أداة الاستخدام فقط.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>قام Windows بتعطيل بدء التشغيل التلقائي. أعد تفعيل TaskbarQuota من إعدادات Windows &gt; التطبيقات &gt; بدء التشغيل.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>يبدأ تثبيت أقدم من TaskbarQuota أيضاً مع Windows. عطّله أو أزل تثبيته لتجنب ظهور أداتين.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>الإشعارات</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>تنبيهات الحصة</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>إظهار إشعارات Windows عندما يتجاوز الاستخدام الحدود التي ضبطتها.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>تجدد الحصة</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>الإشعار عند زيادة الحصة المتاحة بشكل ملحوظ أو تجدد فترة الاستخدام.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>التغييرات منذ الجلسة السابقة</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>الإشعار بعد التشغيل إذا زادت الحصة منذ آخر قراءة مباشرة. يتطلب إشعارات تجدد الحصة.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>المزوّدون المكتومون</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>عدم عرض إشعارات الحدود أو التجدد للمزوّدين المحددين.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>كتم إشعارات {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>حد التحذير</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>الإشعار عند بلوغ فترة الاستخدام هذه النسبة المستهلكة.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>الحد الحرج</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>الإشعار مجدداً عند بلوغ هذه النسبة المستهلكة الأعلى.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>فاصل الإشعارات</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>الحد الأدنى بالدقائق قبل تكرار نفس التنبيه.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>بيانات الاعتماد</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>يكتشف جميع المزوّدين بيانات الاعتماد تلقائياً. إذا فشل الاكتشاف، استخدم زر «إصلاح» على بطاقة المزوّد.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>حول</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>أداة WinUI أصلية لمتابعة استخدام أدوات البرمجة بالذكاء الاصطناعي.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>هل يعجبك TaskbarQuota؟</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>نجمة على GitHub تساعد الآخرين في العثور عليه.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>إضافة نجمة على GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>جارٍ إضافة النجمة…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>شكراً على النجمة!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>لقد أضفت نجمة لـ TaskbarQuota على GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>عرض على GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>استخدم الذكاء الاصطناعي بشكل طبيعي</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>افتح Claude أو تطبيقات البرمجة كالمعتاد. يتابع TaskbarQuota تلقائياً التطبيق أو علامة التبويب أو الطرفية النشطة.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>إغلاق الترحيب</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>فتح الإعدادات</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>لوحة الاستخدام</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>فتح لوحة الاستخدام</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>تحديث الاستخدام</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>إظهار في أداة الاستخدام</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>إظهار {0} في أداة الاستخدام</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>تثبيت {0} في أداة الاستخدام</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>إبقاء هذا المزوّد في أداة الاستخدام حتى عند تنشيط أداة أخرى</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>تثبيت هنا</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>مثبّت على {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>تثبيت {0} على {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>مشاركة ملخص المزوّد</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>نسخ ملخص المزوّد كصورة</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>معرفة المزيد</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>إصلاح</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>إصلاح بيانات الاعتماد</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>تسعير الحصة</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>الأرصدة</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>أرصدة التصفير</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>استخدام إضافي</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>الإنفاق</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>آخر تحديث {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>الأداة</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>متجاهَل</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>مثبّت</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>تثبيت</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>غير مشمول</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>يتجدد خلال {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>يتجدد الآن</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>التجدد: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>الجلسة</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>أسبوعي</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>شهري</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>النموذج</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>الاستخدام</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>الرصيد</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>استخدام API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>الإكمالات</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} رصيد</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} رصيد</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>متبقي {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>تصفير {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 متاح</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} متاح</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (آخر قراءة)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} إضافية</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>عبر {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>تم الاكتشاف عبر {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>المتصفح</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>تطبيق سطح المكتب</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>الطرفية</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>التطبيق المضيف</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>تسجيل الدخول عبر Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>اربط Claude أو سجّل الدخول باستخدام Claude Code/Desktop. ستفتح نافذة متصفح للموافقة على الوصول.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>اربط حسابك لقراءة الاستخدام. ستفتح نافذة متصفح للموافقة على الوصول.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>بانتظار المتصفح…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>لصق الرمز…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>جارٍ الاتصال…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>إكمال تسجيل الدخول إلى Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>بعد الموافقة على الوصول في Claude، الصق رمز التفويض الظاهر في المتصفح.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>الصق رمز Claude أو رابط الاستدعاء</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>حفظ وتحديث</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>مفتاح API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>الصق مفتاح API…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>ترويسة Cookie</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>قيمة Cookie أو أمر cURL المنسوخ بالكامل</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>اتركه فارغاً للإبقاء على الاكتشاف التلقائي.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>ترويسات Cookie هي بيانات جلسة خاصة. احتفظ بها بسرية.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — مثبّت في أداة الاستخدام</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>بانتظار حصة Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>بانتظار فتح تطبيق Devin.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>بانتظار فتح Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>بانتظار فتح Cursor.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>بانتظار فتح التطبيق.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>ثبّت Grok CLI وشغّل grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>ثبّت Devin CLI أو التطبيق ثم سجّل الدخول.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>ثبّت Codex CLI وشغّل codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>افتح Claude في المتصفح أو ثبّت Claude CLI/التطبيق وسجّل الدخول.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>ثبّت GitHub CLI أو أضف رمزاً في الإعدادات.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>ثبّت Cursor وسجّل الدخول.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>سجّل الدخول في opencode.ai أو الصق ملفات تعريف الارتباط عبر «إصلاح».</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>سجّل الدخول في OpenCode Go أو اضبط OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>ثبّت Cline CLI (npm i -g cline) وسجّل الدخول.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>قم بإعداد هذا المزوّد لعرض الاستخدام هنا.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>مشاركة ملخص التكلفة</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>مشاركة ملخص التكلفة كصورة</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>الملخص</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>الملخص والتكلفة اليومية</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>الكل</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>فترة التقرير</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>يوم واحد</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 أيام</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 يوماً</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 يوماً</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>ملخص المزوّدين</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>مقياس الملخص</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>الرموز</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>رمز</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>تكلفة الرموز الخام</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>الرموز المعالجة</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>تقدير API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>تقدير مكافئ لأسعار API؛ قد تختلف فواتير الاشتراك</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>الإدخال وقراءات الذاكرة المؤقتة والإخراج عبر {0} جلسة.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>التكلفة اليومية</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>الرموز المعالجة يومياً</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>الاستخدام اليومي حسب المزوّد</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>إدخال مخزّن مؤقتاً</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>إدخال غير مخزّن</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>الإخراج</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>وفورات التخزين المؤقت</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} لكل يوم نشط</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} من الإدخال المرصود</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} كتابة في الذاكرة المؤقتة</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>يشمل {0} استدلال</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x من تكلفة الرموز الخام</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>مقارنة بأسعار الإدخال الكاملة</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>تفاصيل الاستخدام</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>النسبة</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>غير مسعّر</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>التكلفة غير متاحة</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>جارٍ قراءة سجل الاستخدام…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>لم يتم العثور على سجل استخدام محلي</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>لم يتم العثور على سجل محلي للمزوّد</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>لا يوجد نشاط مسجّل في هذه الفترة.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>اليوم · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} إلى {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>سجل الاستخدام</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>اتجاه الاستخدام</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>لا توجد بيانات يومية</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>لا توجد بيانات</value></data>
+  <data name="History_Today" xml:space="preserve"><value>اليوم</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>أمس</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>آخر 30 يوماً</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: لا توجد بيانات محلية</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>اتجاه 30 يوماً. لا توجد بيانات يومية.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>اتجاه 30 يوماً. الذروة {0} في {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} رمز</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>نشاط الوكلاء</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>المراقبة</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>مراقبة نشاط الوكلاء المحلي</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>أداة النشاط</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>إظهار نشاط الوكلاء في أداة الاستخدام</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>لا يوجد نشاط حديث للوكلاء</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>مراقبة نشاط الوكلاء متوقفة</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>قائمة نشاط الوكلاء</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>عائم</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>شريط المهام</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>عرض الاستخدام في نافذة عائمة دائماً في المقدمة بدلاً من شريط المهام</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>عرض الاستخدام كنافذة عائمة</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>مثبّت — يتابع شاشة التطبيق</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>مثبّت على {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>قيد العمل</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>بانتظار الرد</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>خامل</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>مكتمل</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>فشل</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>الوكيل السابق</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>الوكيل التالي</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>مزوّد النشاط</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>فتح نشاط الوكلاء</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>اكتملت المهمة</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>المهمة تتطلب انتباهاً</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} وكلاء فرعيين</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} عبر {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>مجاني ومفتوح المصدر</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>نجمة على GitHub تساعد المطورين الآخرين على اكتشاف TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>عدم السؤال مرة أخرى</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>إضافة نجمة لـ TaskbarQuota على GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>التذكير لاحقاً</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>تذكيري بعد أسبوعين</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>لاحقاً</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>مميّز بنجمة</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>يتوفر تحديث جديد!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>يتوفر تحديث جديد! الإصدار v{0} جاهز.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>يتوفر تحديث جديد في Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>يتوفر تحديث جديد (v{0}) — راجع إصدار GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>تنزيل التحديث</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>جارٍ تنزيل التحديث…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>جارٍ تنزيل v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>تثبيت التحديث</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>يتوفر تحديث جديد! ثبّته الآن.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>يتوفر تحديث جديد! ثبّت v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>فشل التنزيل — انقر لإعادة المحاولة (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>فتح المتجر</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>عرض الإصدار</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>التحقق من التحديثات</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>جارٍ التحقق من التحديثات…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>تحقق من التحديثات على GitHub وقتما تشاء.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>أنت تستخدم أحدث إصدار v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>تعذر التحقق من التحديثات. حاول مجدداً.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>تم تنزيل {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>تم بلوغ الحد</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>وتيرة متوازنة</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% فائض</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% فائض</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% فائض</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>بهذه الوتيرة، ينفد {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>بهذه الوتيرة، ينفد قبل التجدد</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>الحد {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>سيتبقى ~{0}% عند التجدد</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · أقل بـ {0}% من الوتيرة المثالية</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · أعلى بـ {0}% من الوتيرة المثالية</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>سيُستهلك ~{0}% عند التجدد ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>بوتيرتك الحالية، سينفد {0}، {1} (~{2}% مستهلك قبل التجدد). هذا توقع وليس يقيناً.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>بوتيرتك الحالية، سينفد قبل التجدد (~{0}% مستهلك قبل التجدد). هذا توقع وليس يقيناً.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>قريباً</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>خلال {0}ي {1}س</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>خلال {0}س {1}د</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>خلال {0}د</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>اليوم الساعة {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>غداً الساعة {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} الساعة {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>الشاشة {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (الرئيسية)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>جميع الشاشات</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>هذه الشاشة</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>شريط المهام الحالي</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>يحتاج المزوّدون المثبّتون إلى مساحة أكبر في شريط المهام لعرض {0} ({1}). {2}. أوقف بعض الصفوف أو ألغِ تثبيت أحد المزوّدين.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>صف واحد</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} صفوف</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>العرض غير معروف</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>مطلوب {0}px مقابل {1}px متاح</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} لوحة مثبّتة، {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>تسجيل الدخول مطلوب — افتح التطبيق للاتصال.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>تسجيل</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>مطلوب</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>مطلوب</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>ملفات Cookie</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>آخر تحديث {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>اليوم: ${0}{1} تقديرياً · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>اليوم: {0} · التكلفة غير متاحة</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>الأقدم ينتهي الآن</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>الأقدم ينتهي خلال {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>أرصدة التصفير: {0} متاح</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>تعذر تحديث أرصدة التصفير. آخر تأكيد: {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>تصفير {0}: مُنح {1}، ينتهي {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} أرصدة تصفير إضافية</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>حصة {1} لدى {0} وصلت إلى {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>تم تجاوز حد {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> تتجدد خلال {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>تحذير</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>حرج</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>حصة {1} لدى {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>تجددت</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>امتلأت</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>زادت</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>الحصة المتاحة أصبحت الآن 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>زادت الحصة المتاحة من {0}% إلى {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>تجددت حصص {0}</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: متاح {1}% → {2}%.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>و{0} فترات أخرى.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>رصيد تصفير {0} على وشك الانتهاء</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>أقدم رصيد تصفير ينتهي خلال {0} ({1}). استخدمه قبل انتهائه.</value></data>
+</root>

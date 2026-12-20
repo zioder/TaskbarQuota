@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>費用</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>提供者</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>重新整理</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>連線</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>無法使用</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>正在載入…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>正在重新整理…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>現在</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>剛剛</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>圖片已複製到剪貼簿</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>無法複製圖片</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>版本 {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>開啟 TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>開啟代理程式活動</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>移動用量小工具</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>重設小工具位置</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>懸浮視窗滑鼠穿透（按住 Ctrl 互動）</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>在 GitHub 上加星號</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>結束</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>設定</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>無法釘選此提供者</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>外觀</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>語言</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>選擇 TaskbarQuota 的顯示語言。預設跟隨您的 Windows 顯示語言。</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>系統預設（{0}）</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>佈景主題</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>選擇 TaskbarQuota 的外觀樣式。</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>使用系統設定</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>淺色</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>深色</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>小工具版面</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>選擇精簡用量版面（進度列、百分比或兩者）。</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>僅進度列</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>僅百分比</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>進度列與百分比</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>小工具密度</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>選擇工作列用量磚的緊湊程度（標準、精簡或超精簡）。</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>標準</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>精簡</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>超精簡</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>百分比顯示</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>選擇用量百分比顯示已消耗或剩餘配額。</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>已用</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>剩餘</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>用量列色彩</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>依據目前配額水準或重設前預估用量著色。預測詳情仍會顯示在工具提示中。</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>配額水準</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>用量預測</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>未聚焦 AI 應用程式時隱藏小工具</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>當您切換至瀏覽器或其他應用程式時淡出目前活動提供者磚，返回時再顯示。已釘選的提供者始終可見。</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>彩色提供者圖示</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>為用量小工具中的每個提供者圖示著色，便於分辨相似標誌。代理程式活動會在圖示上顯示狀態點。關閉則全部使用單純主題色彩。</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>提供者圖示色彩</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>為每個提供者選擇小工具圖示色彩。</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>重設為預設值</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>重設 {0} 圖示色彩</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} 圖示色彩</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>用量顯示位置</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>工作列模式會將精簡小工具放在系統匣旁。懸浮模式則使用相同版面的原生 Acrylic 置頂視窗。滾輪可調整強度；按右鍵可回到工作列。</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>在工作列中</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>懸浮置頂視窗</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>工作列螢幕</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>在每個工作列顯示相同用量、選擇單一螢幕，或每個螢幕保留一個活動提供者。螢幕依目前配置編號，主螢幕優先。在雙螢幕以上時，自適應模式可讓每個已釘選提供者指定固定螢幕。</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>所有螢幕</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>自適應（跟隨各代理程式）</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>懸浮 Acrylic 強度</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>原生 Acrylic 材質的不透明度（數值越低，越能透出後方模糊桌面）。</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>懸浮視窗不透明度</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>淡化整個懸浮視窗（含文字、圖示與進度列），讓下方應用程式保持可見。在視窗上按住 Ctrl 捲動也可調整。</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>懸浮視窗滑鼠穿透</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>讓點擊穿透懸浮視窗至下方應用程式。游標停在視窗上時按住 Ctrl 可點擊、拖曳或捲動。也可從系統匣圖示選單切換。</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>工作列顯示順序</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>拖曳提供者以設定由左至右的順序。僅有在小工具中啟用的提供者會顯示於此。變更立即生效，切換應用程式時保持不變。</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>在下方啟用提供者的「小工具」開關即可加入此清單。</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>上移</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>將所選提供者前移</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>下移</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>將所選提供者後移</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>提供者</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>隱藏無法使用的提供者</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>自動隱藏尚未安裝或未登入的提供者。您仍可從儀表板或下方重新加入。</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>選擇要在儀表板與用量小工具中顯示的提供者。</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>儀表板</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>小工具</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>釘選</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>已設定</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>等待應用程式</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>尚未設定</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>未釘選</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>已釘選</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>已釘選 — 跟隨應用程式</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>已釘選 — 所有螢幕</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>已釘選 — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>已釘選 — 先前選擇的螢幕（無法使用）</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>行為</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>開機時啟動</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>隨 Windows 啟動 TaskbarQuota 且僅顯示用量小工具。</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows 已停用此啟動應用程式。請在 Windows 設定 &gt; 應用程式 &gt; 啟動中重新啟用 TaskbarQuota。</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>舊版 TaskbarQuota 安裝也會隨 Windows 啟動。請停用其啟動項目或解除安裝舊版，以免出現兩個小工具。</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>通知</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>配額警示</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>當用量超過您設定的門檻時顯示 Windows 通知。</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>配額補充通知</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>當可用配額大幅增加或用量週期更新時通知您。</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>自上次工作階段以來的變更</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>啟動後，若配額較 TaskbarQuota 上次即時讀數有所增加則發出通知。需要開啟配額補充通知。</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>已靜音的提供者</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>不顯示所選提供者的門檻或補充通知。</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>將 {0} 的通知靜音</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>警告門檻</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>當用量視窗達到此已消耗百分比時通知。</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>嚴重門檻</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>當用量視窗達到此更高的已消耗百分比時再次通知。</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>通知冷卻時間</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>TaskbarQuota 重複相同警示前至少間隔的分鐘數。</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>認證</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>所有提供者都會自動偵測認證。若某個提供者自動偵測失敗，請使用其儀表板卡片上的「修正」按鈕。</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>關於</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>專為 AI 程式開發工具用量打造的原生 WinUI 小工具。</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>喜歡 TaskbarQuota 嗎？</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>在 GitHub 上加星號能讓更多人發現它。</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>在 GitHub 上加星號</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>正在加星號…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>感謝您的星號！</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>您已在 GitHub 上為 TaskbarQuota 加上星號。</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>在 GitHub 上檢視</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>照常使用 AI</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>照常開啟 Claude 或您的開發應用程式。TaskbarQuota 會跟隨目前使用中的應用程式、瀏覽器分頁或終端機。</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>關閉導覽</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>開啟設定</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>用量儀表板</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>開啟用量儀表板</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>重新整理用量</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>在用量小工具中顯示</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>在用量小工具中顯示 {0}</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>將 {0} 釘選至用量小工具</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>即使其他工具在使用中，仍將此提供者保留在用量小工具中</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>釘選在此處</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>已釘選至 {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>將 {0} 釘選至 {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>分享提供者摘要</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>將此提供者摘要複製為圖片</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>深入了解</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>修正</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>修正認證</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>配額計費</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>點數</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>重設點數</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>額外用量</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>花費</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>更新於 {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>小工具</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>已忽略</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>已釘選</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>釘選</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>未包含</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>{0} 後重設</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>立即重設</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>重設於 {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>工作階段</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>每週</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>每月</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>模型</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>用量</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>餘額</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API 用量</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>自動完成</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} 點數</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} 點數</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>剩餘 {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>重設 {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 個可用</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} 個可用</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value>（上次記錄）</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>還有 {0} 個</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>透過 {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>透過 {0} 偵測</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>瀏覽器</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>桌面應用程式</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>終端機</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>主應用程式</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>登入 Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>連線 Claude 或透過 Claude Code/桌面版登入。系統將開啟瀏覽器視窗以核准存取。</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>連線您的帳號以讀取用量。系統將開啟瀏覽器視窗以核准存取。</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>正在等待瀏覽器…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>貼上授權碼…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>正在連線…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>完成 Claude 登入</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>在 Claude 中核准存取後，請貼上瀏覽器中顯示的授權碼。</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>貼上 Claude 授權碼或回呼 URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>儲存並重新整理</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API 金鑰</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>貼上您的 API 金鑰…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie 標頭</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie 值或完整複製的 cURL 指令</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>留空以維持自動偵測。</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie 標頭為工作階段認證，請妥善保密。</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — 已釘選於用量小工具</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>正在等待 Antigravity CLI 配額。</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>正在等待開啟 Devin 應用程式。</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>正在等待開啟 Claude。</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>正在等待開啟 Cursor。</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>正在等待開啟應用程式。</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>請安裝 Grok CLI 並執行 grok login。</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>請安裝 Devin CLI 或應用程式，然後登入。</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>請安裝 Codex CLI 並執行 codex login。</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>請在瀏覽器開啟 Claude，或安裝 Claude CLI/應用程式並登入。</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>請安裝 GitHub CLI 或於設定中新增權杖。</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>請安裝 Cursor 並登入。</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>請於 opencode.ai 登入或透過「修正」貼上 Cookie。</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>請登入 OpenCode Go 或設定 OPENCODE_API_KEY。</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>請安裝 Cline CLI（npm i -g cline）並登入。</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>設定此提供者以在此檢視用量。</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>分享費用摘要</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>將費用摘要分享為圖片</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>僅摘要</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>摘要與每日費用</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>全部內容</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>用量統計週期</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 天</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 天</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 天</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 天</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>提供者摘要</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>摘要指標</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Token</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>Token</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>原始 Token 費用</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>已處理 Token</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API 預估</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>依 API 等效費率估算；訂閱計費可能有所不同</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>跨 {0} 個工作階段的輸入、快取讀取與輸出。</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>每日費用</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>每日已處理 Token</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>各提供者每日用量</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>快取輸入</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>未快取輸入</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>輸出</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>快取節省</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>每個活躍日 {0}</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>佔觀測輸入的 {0}</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} 快取寫入</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>含 {0} 推理</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>原始 Token 費用的 {0} 倍</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>對比完整輸入費率</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>明細</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>用量明細</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>日期</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>佔比</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>未定價</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>費用無法使用</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>正在讀取用量歷史…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>找不到本機用量歷史</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>找不到本機提供者用量歷史</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>此時間範圍內沒有對話紀錄活動。</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>今天 · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} 至 {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>用量歷史</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>用量趨勢</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>無每日資料</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>無資料</value></data>
+  <data name="History_Today" xml:space="preserve"><value>今天</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>昨天</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>最近 30 天</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}：無本機用量資料</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 天用量趨勢。無每日 Token 資料。</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 天用量趨勢。於 {1} 達到高峰 {0}。</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} Token</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>代理程式活動</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>監控</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>監控本機代理程式活動</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>活動小工具</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>在用量小工具中顯示代理程式活動</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>近期無代理程式活動</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>代理程式活動監控已關閉</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>代理程式活動清單</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>懸浮視窗</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>工作列</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>以置頂懸浮視窗顯示用量，而非工作列小工具</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>以懸浮視窗顯示用量</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>已釘選 — 跟隨應用程式螢幕</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>已釘選至 {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>執行中</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>等待中</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>閒置</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>已完成</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>失敗</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>上一個代理程式</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>下一個代理程式</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>活動提供者</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>開啟代理程式活動</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>工作已完成</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>工作需要注意</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} 個子代理程式</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0}（透過 {1}）</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>免費且開源</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>在 GitHub 上加星號有助於更多開發者找到 TaskbarQuota。</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>不要再詢問</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>在 GitHub 上為 TaskbarQuota 加星號</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>稍後提醒</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>兩週後提醒</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>稍後</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>已加星號</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>有可用更新！</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>有可用更新！v{0} 已就緒。</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Microsoft Store 有可用更新（v{0}）。</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>有可用更新（v{0}）— 請檢視 GitHub 發行版。</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>下載更新</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>正在下載更新…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>正在下載 v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>安裝更新</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>有可用更新！立即安裝。</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>有可用更新！安裝 v{0}。</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>下載失敗 — 點一下重試（v{0}）。</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>開啟商店</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>檢視發行版</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>檢查更新</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>正在檢查更新…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>準備就緒時可在 GitHub 上檢查更新。</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>您目前已是最新版本 v{0}。</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>無法檢查更新，請再試一次。</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>已下載 {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>已達上限</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>進度正常</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% 餘裕</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% 餘裕</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>約 {0}% 餘裕</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>依此速度，將於 {0} 用罄</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>依此速度，將於重設前用罄</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>{0} 達上限</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>重設時預計剩餘約 {0}%</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · 低於理想節奏 {0}%</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · 超出理想節奏 {0}%</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>重設時預計使用約 {0}%（{1}）</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>依目前速度，預計將於 {0}（{1}）用罄（重設前預計消耗約 {2}%）。此為預測，並非必然。</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>依目前速度，預計將於重設前用罄（重設前預計消耗約 {0}%）。此為預測，並非必然。</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>很快</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0} 天 {1} 小時後</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0} 小時 {1} 分鐘後</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0} 分鐘後</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>今天 {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>明天 {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>螢幕 {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0}（主螢幕）</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>所有螢幕</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>此螢幕</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>目前工作列</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>已釘選的提供者需要更多工作列空間以顯示 {0}（{1}）。{2}。請關閉部分小工具列或取消釘選其他提供者。</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 列</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} 列</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>寬度未知</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>需要 {0}px，可用 {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}：{1} 個已釘選磚，{2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>需要登入 — 請開啟應用程式進行連線。</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>登入</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>必要</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>需要</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookie</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>上次更新 {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>今天：預估 ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>今天：{0} · 費用無法使用</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>最早項目即將到期</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>最早項目將於 {0} 後到期</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>重設點數：{0} 個可用</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>無法重新整理重設點數。上次確認時間：{0}。</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>重設 {0}：發放於 {1}，到期於 {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>還有 {0} 個重設點數</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} 配額已達 {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>已超過 {0} 門檻（{1}%）。{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value>將於 {0} 後重設。</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>警告</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>嚴重</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} 配額{2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>已更新</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>已補滿</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>已增加</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>可用配額現已達 100%。</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>可用配額已由 {0}% 增加至 {1}%。</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} 配額已補充</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}：{1}% → {2}% 可用。</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>以及另外 {0} 個視窗。</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} 重設點數即將到期</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>最早的重設點數將於 {0} 後到期（{1}）。請於到期前使用。</value></data>
+</root>

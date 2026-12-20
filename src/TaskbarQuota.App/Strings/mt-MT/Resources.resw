@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Spiża</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Fornituri</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Aġġorna</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Ikkanċella</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Qabbad</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Mhux magħruf</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Mhux disponibbli</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Qed jillowdja…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Qed jaġġorna…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>issa</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>eżatt issa</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>L-immaġni ġiet ikkopjata fil-clipboard</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>L-immaġni ma setgħetx tiġi kkopjata</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Verżjoni {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Iftaħ TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Iftaħ l-attività tal-aġenti</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Mexxi l-widget tal-użu</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Irrisettja l-pożizzjonijiet tal-widgets</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Ikklikkja minn ġol-widget li jżomm fil-wiċċ (żomm Ctrl)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Agħti stilla fuq GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Oħroġ</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Dan il-fornitur ma jistax jiġi ffissat</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Dehra</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Lingwa</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Agħżel il-lingwa tal-wiri għal TaskbarQuota. B'mod awtomatiku ssegwi l-lingwa ta' Windows.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Default tas-sistema ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Agħżel kif jidher TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Uża l-issettjar tas-sistema</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Ċara</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Skura</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Tqassim tal-widget</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Agħżel it-tqassim kompatt (bars, perċentwali jew it-tnejn).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Bars biss</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Perċentwali biss</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Bars u perċentwali</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Densità tal-widget</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Agħżel kemm hi kompatta kull kaxxa fuq it-taskbar (Normali, Kompatta jew Ultra-kompatta).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normali</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompatta</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultra-kompatta</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Wiri tal-perċentwali</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Agħżel jekk il-perċentwali jurux il-kwota użata jew li fadal.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Użata</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Li fadal</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Kuluri tal-bars tal-użu</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Agħti kulur lill-bars skont il-kwota attwali jew it-tbassir sal-reset. Id-dettalji jibqgħu fit-tooltip.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Livell tal-kwota</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Tbassir tal-użu</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Aħbi l-widget meta ebda app tal-AI ma tkun attiva</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Taħbi l-kaxxa attiva meta tmur fuq browser jew app oħra u terġa' turiha meta tirritorna. Dawk iffissati jibqgħu dejjem viżibbli.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Ikoni tal-fornituri bil-kulur</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Tagħti kulur lil kull ikona biex tiddistingwi logos simili. L-attività tal-aġenti tidher bħala tikka. Itfi għall-kulur tat-tema.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Kuluri tal-ikoni</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Agħżel il-kulur tal-ikona fil-widget għal kull fornitur.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Irrisettja għad-default</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Irrisettja l-kulur tal-ikona ta' {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Kulur tal-ikona ta' {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Fejn jintwera l-użu</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Taskbar tpoġġi l-widget ħdejn it-tray. Li jżomm fil-wiċċ juża tieqa Acrylic dejjem fuq nett. Ir-rota taġġusta s-saħħa; right-click jirritorna fit-taskbar.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Fit-taskbar</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Tieqa li żżomm fil-wiċċ dejjem fuq nett</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Skrins tat-taskbar</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Uri l-istess użu fuq kull taskbar, agħżel skrin wieħed jew fornitur attiv wieħed għal kull skrin. Fuq 2+ skrins, Adattiv jippermetti l-iffissar fuq skrin speċifiku.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>L-iskrins kollha</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adattiv (segwi kull aġent)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Saħħa tal-Acrylic li jżomm fil-wiċċ</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Opaċità tal-lewn Acrylic (valuri iżgħar juru aktar sfond imċajpar).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Opaċità tat-tieqa li żżomm fil-wiċċ</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Tbaxxi t-tieqa kollha (test, ikoni u bars) biex tara l-app taħtha. Ctrl + scroll jaħdem ukoll.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Ikklikkja minn ġot-tieqa li żżomm fil-wiċċ</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Tħalli l-klikks jgħaddu għall-app taħtha. Żomm Ctrl biex tikklikkja, tkaxkar jew tiskrollja. Disponibbli wkoll fil-menu tat-tray.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Ordni fit-taskbar</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Kaxkar il-fornituri għall-ordni mix-xellug għal-lemin. Jidhru biss il-fornituri attivati għall-widget. Japplika mill-ewwel.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Ixgħel is-swiċċ Widget ta' fornitur hawn taħt biex iżżidu hawn.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Mexxi 'l fuq</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Mexxi l-fornitur magħżul qabel</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Mexxi 'l isfel</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Mexxi l-fornitur magħżul wara</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Fornituri</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Aħbi fornituri mhux disponibbli</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Taħbi awtomatikament fornituri mhux installati jew mhux illoggjati. Tista' terġa' żżidhom meta trid.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Agħżel liema fornituri jidhru fid-dashboard u fil-widget tal-użu.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Fissa</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Konfigurat</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Qed jistenna l-app</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Mhux issettjat</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Mhux iffissat</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Iffissat</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Iffissat — segwi l-app</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Iffissat — l-iskrins kollha</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Iffissat — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Iffissat — skrin preċedenti (mhux disponibbli)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Imġiba</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Iftaħ mal-istartjar</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Ibda TaskbarQuota ma' Windows u uri l-widget tal-użu biss.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows iddiżattiva din l-app tal-istartjar. Erġa' attiva TaskbarQuota f'Windows Settings &gt; Apps &gt; Startup.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Installazzjoni eqdem ta' TaskbarQuota qed tibda wkoll ma' Windows. Iddiżattivaha jew neħħiha biex tevita żewġ widgets.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Notifiki</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Twissijiet tal-kwota</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Uri notifika ta' Windows meta l-użu jaqbeż il-limiti tiegħek.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Tiġdid tal-kwota</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Avża meta l-kwota disponibbli tiżdied sew jew jingħata perjodu ġdid.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Bidliet mill-aħħar sessjoni</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Avża mal-bidu jekk il-kwota żdiedet mill-aħħar qari. Teħtieġ notifiki tat-tiġdid.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Fornituri siekta</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Turix notifiki ta' limitu jew tiġdid għall-fornituri magħżula.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Issikket in-notifiki għal {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Limitu ta' twissija</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Avża meta perjodu jilħaq dan il-perċentwal użat.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Limitu kritiku</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Erġa' avża meta jintlaħaq dan il-perċentwal ogħla.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Intervall tan-notifiki</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Minuti minimi qabel ma TaskbarQuota tirrepeti l-istess twissija.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Kredenzjali</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Il-fornituri kollha jsibu l-kredenzjali awtomatikament. Jekk tfalli, uża l-buttuna "Irranġa" fuq il-kard.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Dwar</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Widget nattiv WinUI għall-użu ta' għodod ta' programmar tal-AI.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Tħobb TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Stilla fuq GitHub tgħin lil oħrajn isibuh.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Agħti stilla fuq GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Qed tagħti stilla…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Grazzi għall-istilla!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Tajt stilla lil TaskbarQuota fuq GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Ara fuq GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Uża l-AI bħas-soltu</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Iftaħ Claude jew l-apps tal-coding tiegħek bħas-soltu. TaskbarQuota awtomatikament issegwi l-app, it-tab jew it-terminal attiv.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Agħlaq l-introduzzjoni</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Iftaħ is-settings</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Dashboard tal-użu</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Iftaħ id-dashboard tal-użu</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Aġġorna l-użu</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Uri fil-widget tal-użu</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Uri {0} fil-widget tal-użu</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Fissa {0} fil-widget tal-użu</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Żomm dan il-fornitur fil-widget anke meta għodda oħra tkun attiva</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Fissa hawn</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Iffissat fuq {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Fissa {0} fuq {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Aqsam sommarju tal-fornitur</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Ikkopja dan is-sommarju bħala immaġni</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Sir af aktar</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Irranġa</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Irranġa l-kredenzjali</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Prezzijiet tal-kwota</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Krediti</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Krediti tar-reset</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Użu addizzjonali</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Infiq</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Aġġornat fi {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Injorat</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Iffissat</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Fissa</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Mhux inkluż</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>jirrisettja fi {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>jirrisettja issa</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Reset: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sessjoni</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Fil-ġimgħa</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Fix-xahar</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Mudell</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Użu</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Bilanċ</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Użu tal-API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Kompletamenti</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} krediti</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} krediti</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>fadal {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Reset {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 disponibbli</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} disponibbli</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (l-aħħar magħruf)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} oħra</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>permezz ta' {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Misjub permezz ta' {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>browser</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>app tad-desktop</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>app prinċipali</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Idħol b'Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Qabbad Claude jew idħol b'Claude Code/Desktop. Jinfetaħ browser biex tapprova l-aċċess.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Qabbad il-kont tiegħek biex taqra l-użu. Jinfetaħ browser biex tapprova l-aċċess.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Qed jistenna l-browser…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Waħħal il-kodiċi…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Qed jaqbad…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Lesti d-dħul f'Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Wara li tapprova l-aċċess f'Claude, waħħal il-kodiċi ta' awtorizzazzjoni mill-browser.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Waħħal il-kodiċi ta' Claude jew il-callback URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Issejvja u aġġorna</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>Ċavetta API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Waħħal iċ-ċavetta API tiegħek…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Header tal-Cookie</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Valur tal-cookie jew il-kmand kollu cURL ikkopjat</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Ħallih vojt għal skoperta awtomatika.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Il-headers tal-cookie huma kredenzjali tas-sessjoni. Żommhom privati.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — iffissat fil-widget tal-użu</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Qed jistenna l-kwota ta' Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Qed jistenna li tinfetaħ l-app Devin.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Qed jistenna li jinfetaħ Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Qed jistenna li jinfetaħ Cursor.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Qed jistenna li tinfetaħ l-app.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installa Grok CLI u mexxi grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installa Devin CLI jew l-app u idħol.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installa Codex CLI u mexxi codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Iftaħ Claude fil-browser jew installa Claude CLI/Desktop u idħol.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installa GitHub CLI jew żid token fis-Settings.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installa Cursor u idħol.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Idħol fuq opencode.ai jew waħħal cookies permezz ta' Irranġa.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Idħol f'OpenCode Go jew issettja OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installa Cline CLI (npm i -g cline) u idħol.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Issettja dan il-fornitur biex tara l-użu hawn.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Aqsam is-sommarju tal-ispejjeż</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Aqsam is-sommarju tal-ispejjeż bħala immaġni</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Sommarju</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Sommarju u spiża ta' kuljum</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Kollox</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Perjodu tar-rapport</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>Jum 1</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 ijiem</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 jum</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 jum</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Sommarju tal-fornituri</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Metrika tas-sommarju</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokens</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokens</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Spiża bażika tat-tokens</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Tokens ipproċessati</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Stima tal-API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Stima ekwivalenti għar-rati tal-API; l-abbonament jista' jvarja</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Input, qari mill-cache u output f'{0} sessjonijiet.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Spiża ta' kuljum</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Tokens ipproċessati kuljum</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Użu ta' kuljum skont il-fornitur</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Input mill-cache</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Input mingħajr cache</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Iffrankar mill-cache</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} kull jum attiv</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} mill-input osservat</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} kitbiet fil-cache</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>jinkludi {0} raġunament</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x l-ispiża bażika tat-tokens</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>meta mqabbel mar-rati sħaħ</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Tqassim</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Tqassim tal-użu</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Jum</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Sehem</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Mingħajr prezz</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>spiża mhux disponibbli</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Qed jaqra l-istorja tal-użu…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Ma nstabet ebda storja lokali tal-użu</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Ma nstabet ebda storja lokali tal-fornitur</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Ebda attività rreġistrata f'dan il-perjodu.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Illum · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} sa {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Storja tal-użu</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Xejra tal-użu</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Ebda dejta ta' kuljum</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Ebda dejta</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Illum</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Ilbieraħ</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>L-Aħħar 30 Jum</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: ebda dejta lokali</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>Xejra ta' 30 jum. Ebda dejta ta' tokens kuljum.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>Xejra ta' 30 jum. L-ogħla {0} nhar {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokens</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Attività tal-aġenti</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Monitoraġġ</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Immonitorja l-attività lokali tal-aġenti</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Widget tal-attività</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Uri l-attività tal-aġenti fil-widget tal-użu</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Ebda attività riċenti tal-aġenti</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Il-monitoraġġ tal-aġenti hu mitfi</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Lista tal-attività tal-aġenti</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Fil-wiċċ</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Taskbar</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Uri l-użu f'tieqa li żżomm fil-wiċċ dejjem fuq nett minflok it-taskbar</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Uri l-użu bħala tieqa li żżomm fil-wiċċ</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>iffissat — isegwi l-iskrin tal-app</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>iffissat fuq {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Qed jaħdem</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Qed jistenna</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Inattiv</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Lest</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Falla</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Aġent preċedenti</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Aġent li jmiss</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Fornitur tal-attività</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Iftaħ l-attività tal-aġenti</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Kompitu lest</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Il-kompitu jeħtieġ attenzjoni</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} sotto-aġenti</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} permezz ta' {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>B'xejn u open source</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Stilla fuq GitHub tgħin lil żviluppaturi oħra jsibu TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Tistaqsix aktar</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Agħti stilla lil TaskbarQuota fuq GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Fakkarni aktar tard</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Fakkarni fi ġimgħatejn</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Aktar tard</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>B'stilla</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Aġġornament ġdid disponibbli!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Aġġornament ġdid disponibbli! v{0} lesta.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Aġġornament ġdid fil-Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Aġġornament ġdid (v{0}) — ara r-rilaxx fuq GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Niżżel l-aġġornament</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Qed iniżżel l-aġġornament…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Qed iniżżel v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Installa l-aġġornament</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Aġġornament ġdid disponibbli! Installa issa.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Aġġornament ġdid disponibbli! Installa v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>It-tniżżil falla — agħfas biex terġa' tipprova (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Iftaħ Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Ara r-rilaxx</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Iċċekkja għal aġġornamenti</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Qed jiċċekkja għal aġġornamenti…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Iċċekkja GitHub għal aġġornamenti meta tkun lest.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Għandek l-aħħar verżjoni v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Ma setgħux jiġu ċċekkjati l-aġġornamenti. Erġa' pprova.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} imniżżla</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limitu milħuq</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Fil-pass</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% żejjed</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% żejjed</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% żejjed</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>B'dan il-pass jispiċċa {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>B'dan il-pass jispiċċa qabel ir-reset</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limitu {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% jibqa' fir-reset</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% taħt il-pass medju</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% fuq il-pass medju</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% użat fir-reset ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Bil-pass attwali jispiċċa {0}, {1} (~{2}% mar-reset). Tbassir biss.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Bil-pass attwali jispiċċa qabel ir-reset (~{0}% mar-reset). Tbassir biss.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>dalwaqt</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>fi {0}j {1}s</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>fi {0}s {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>fi {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>illum fi {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>għada fi {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} fi {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Skrin {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (prinċipali)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>l-iskrins kollha</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>dan l-iskrin</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>it-taskbar attwali</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Il-fornituri ffissati jeħtieġu aktar spazju fit-taskbar biex juru {0} ({1}). {2}. Itfi xi ringieli jew neħħi l-iffissar ta' fornitur.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>ringiela 1</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} ringieli</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>wisa' mhux magħruf</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>meħtieġa {0}px minn {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} kaxxi ffissati, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Dħul meħtieġ — iftaħ l-app biex taqbad.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Dħul</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>meħtieġ</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>meħtieġ</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>L-aħħar aġġornat {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Illum: ~${0}{1} stima · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Illum: {0} · spiża mhux disponibbli</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>l-eqdem jiskadi issa</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>l-eqdem jiskadi fi {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Krediti tar-reset: {0} disponibbli</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Il-krediti tar-reset ma setgħux jiġu aġġornati. L-aħħar konferma {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: mogħti {1}, jiskadi {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} krediti oħra tar-reset</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Il-kwota {1} ta' {0} waslet {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Limitu {0} maqbuż ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Jirrisettja fi {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>TWISSIJA</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITIKA</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Il-kwota {1} ta' {0} ġiet {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>imġedda</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>mimlija</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>miżjuda</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Il-kwota disponibbli issa hi 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Il-kwota disponibbli żdiedet minn {0}% għal {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Il-kwoti ta' {0} imtlew</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% disponibbli.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>U {0} perjodi oħra.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Il-kreditu tar-reset ta' {0} jiskadi dalwaqt</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>L-eqdem kreditu tar-reset jiskadi fi {0} ({1}). Użah qabel ma jiskadi.</value></data>
+</root>

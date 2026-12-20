@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 
 namespace TaskbarQuota.ViewModels
@@ -96,6 +97,11 @@ namespace TaskbarQuota.ViewModels
             return !hasSpendData;
         }
 
+        public void RefreshLocalization()
+        {
+            Recalculate();
+        }
+
         partial void OnSelectedPeriodChanged(string value) => Recalculate();
         partial void OnSelectedMetricChanged(string value) => Recalculate();
 
@@ -129,7 +135,9 @@ namespace TaskbarQuota.ViewModels
             var days = DaysInPeriod(SelectedPeriod);
             var until = DateTime.Today;
             var since = until.AddDays(-(days - 1));
-            PeriodSubtitle = days == 1 ? $"Today · {until:MMM d}" : $"{since:MMM d} to {until:MMM d}";
+            PeriodSubtitle = days == 1
+                ? Loc.Format("Cost_TodaySubtitle", $"{until:MMM d}")
+                : Loc.Format("Cost_RangeSubtitle", $"{since:MMM d}", $"{until:MMM d}");
 
             var providerPeriods = new List<(UsageResult Result, UsagePeriod Period)>();
             foreach (var item in histories)
@@ -151,31 +159,31 @@ namespace TaskbarQuota.ViewModels
             var observedInput = totalBreakdown.Input + totalBreakdown.CacheRead;
             var cachedShare = observedInput == 0 ? 0 : (double)totalBreakdown.CacheRead / observedInput;
 
-            HeadlineLabel = SelectedMetric == "tokens" ? "Processed tokens" : "Raw token cost";
+            HeadlineLabel = SelectedMetric == "tokens" ? Loc.Get("Cost_ProcessedTokens") : Loc.Get("Cost_RawTokenCost");
             FormattedCenterValue = SelectedMetric == "tokens" ? $"{totalTokens:N0}" : $"${totalCost:F2}";
             HeadlineDetail = SelectedMetric == "tokens"
-                ? $"Input, cache reads and output across {sessions:N0} sessions."
-                : "API-equivalent estimate; subscription billing may differ";
+                ? Loc.Format("Cost_ProcessedTokensDetail", $"{sessions:N0}")
+                : Loc.Get("Cost_ApiEquivalentDetail");
             RingCenterValue = SelectedMetric == "tokens"
                 ? FormatCompactValue(totalTokens)
                 : FormatCompactCost(totalCost);
-            RingCenterUnit = SelectedMetric == "tokens" ? "tokens" : "API estimate";
+            RingCenterUnit = SelectedMetric == "tokens" ? Loc.Get("Cost_TokensLower") : Loc.Get("Cost_ApiEstimate");
             RingTooltip = $"{HeadlineLabel}: {FormattedCenterValue}{Environment.NewLine}{HeadlineDetail}";
             RingAutomationName = $"{HeadlineLabel}, {FormattedCenterValue}. {PeriodSubtitle}.";
-            ChartTitle = SelectedMetric == "tokens" ? "Daily processed tokens" : "Daily cost";
+            ChartTitle = SelectedMetric == "tokens" ? Loc.Get("Cost_DailyProcessedTokens") : Loc.Get("Cost_DailyCost");
 
             TotalTokensText = $"{totalTokens:N0}";
-            TotalTokensDetail = $"{dailyAverage:N0} per active day";
+            TotalTokensDetail = Loc.Format("Cost_PerActiveDay", $"{dailyAverage:N0}");
             CachedInputText = $"{totalBreakdown.CacheRead:N0}";
-            CachedInputDetail = $"{cachedShare:P1} of observed input";
+            CachedInputDetail = Loc.Format("Cost_OfObservedInput", $"{cachedShare:P1}");
             UncachedInputText = $"{totalBreakdown.Input:N0}";
-            UncachedInputDetail = $"{totalBreakdown.CacheWrite:N0} cache writes";
+            UncachedInputDetail = Loc.Format("Cost_CacheWrites", $"{totalBreakdown.CacheWrite:N0}");
             OutputText = $"{totalBreakdown.Output:N0}";
-            OutputDetail = $"includes {totalBreakdown.Reasoning:N0} reasoning";
+            OutputDetail = Loc.Format("Cost_IncludesReasoning", $"{totalBreakdown.Reasoning:N0}");
             CacheSavingsText = $"${cacheSavings:F2}";
             CacheSavingsDetail = totalCost > 0
-                ? $"{cacheSavings / totalCost:F1}x raw token cost"
-                : "vs full input rates";
+                ? Loc.Format("Cost_MultiplierRawCost", $"{cacheSavings / totalCost:F1}")
+                : Loc.Get("Cost_VsFullInputRates");
 
             BuildProviderSlices(providerPeriods, totalCost, totalTokens);
             BuildChart(dayLookup, since, until);
@@ -348,13 +356,13 @@ namespace TaskbarQuota.ViewModels
 
         private void ResetEmpty()
         {
-            HeadlineLabel = "Raw token cost";
+            HeadlineLabel = Loc.Get("Cost_RawTokenCost");
             FormattedCenterValue = "$0.00";
-            HeadlineDetail = "No local provider usage history found";
+            HeadlineDetail = Loc.Get("Cost_NoLocalProviderHistory");
             RingCenterValue = "$0.00";
-            RingCenterUnit = "API estimate";
-            RingTooltip = "Raw token cost: $0.00";
-            RingAutomationName = "Raw token cost, $0.00. No local provider usage history found.";
+            RingCenterUnit = Loc.Get("Cost_ApiEstimate");
+            RingTooltip = $"{HeadlineLabel}: $0.00";
+            RingAutomationName = $"{HeadlineLabel}, $0.00. {HeadlineDetail}.";
             ChartDays = Array.Empty<UsageChartDayViewModel>();
         }
     }
@@ -399,7 +407,7 @@ namespace TaskbarQuota.ViewModels
         {
             ProviderName = provider;
             ModelName = model;
-            CostText = cost.HasValue ? $"${cost.Value:F2}" : "Not priced";
+            CostText = cost.HasValue ? $"${cost.Value:F2}" : Loc.Get("Cost_NotPriced");
             ShareText = cost.HasValue && totalCost > 0 ? $"{cost.Value / totalCost:P1}" : "—";
             TokensText = $"{tokens:N0}";
         }

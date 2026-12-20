@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Cost</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Darparwyr</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Gosodiadau</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Adnewyddu</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Canslo</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Cysylltu</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Anhysbys</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Ddim ar gael</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Yn llwytho…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Yn adnewyddu…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>nawr</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>munud yn ôl</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Delwedd wedi'i chopïo i'r clipfwrdd</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Methu copïo'r ddelwedd</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Fersiwn {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Agor TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Agor gweithgarwch asiantau</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Symud teclyn defnydd</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Ailosod safleoedd teclynnau</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Clicio drwy'r teclyn arnofiol (dal Ctrl i ryngweithio)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Serennu ar GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Gadael</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Gosodiadau</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Methu pinio'r darparwr hwn</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Ymddangosiad</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Iaith</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Dewiswch iaith arddangos TaskbarQuota. Yn dilyn iaith Windows yn ddiofyn.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Rhagosodiad system ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Thema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Dewiswch sut mae TaskbarQuota yn edrych.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Defnyddio gosodiad y system</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Golau</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tywyll</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Cynllun y teclyn</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Dewiswch y cynllun cryno (bariau, canrannau neu'r ddau).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Bariau yn unig</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Canrannau yn unig</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Bariau a chanrannau</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Dwysedd y teclyn</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Dewiswch ba mor gryno yw pob teilsen ar y bar tasgau (Arferol, Cryno neu Dra-chryno).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Arferol</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Cryno</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Dra-chryno</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Arddangos canrannau</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Dewiswch a yw canrannau'n dangos cwota wedi'i ddefnyddio neu sy'n weddill.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Wedi'i ddefnyddio</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Yn weddill</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Lliwiau bariau defnydd</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Lliwiwch fariau yn ôl lefel cwota bresennol neu ragolwg ar ailosod. Mae manylion yn aros yn y cyngor.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Lefel cwota</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Rhagolwg defnydd</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Cuddio teclyn pan nad oes ap AI mewn ffocws</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Yn cuddio'r deilsen weithredol wrth newid i borwr neu ap arall a'i dychwelyd wrth ddod yn ôl. Mae darparwyr wedi'u pinio yn aros yn weladwy.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Eiconau darparwyr lliwgar</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Yn lliwio pob eicon i wahaniaethu logos tebyg. Mae gweithgarwch yn ymddangos fel dotyn statws. Diffoddwch am liw thema.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Lliwiau eiconau darparwyr</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Dewiswch liw eicon y teclyn ar gyfer pob darparwr.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Ailosod i'r rhagosodiad</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Ailosod lliw eicon {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Lliw eicon {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Ble i ddangos defnydd</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Mae Bar tasgau yn rhoi'r teclyn wrth ymyl yr hambwrdd. Mae Arnofiol yn defnyddio ffenestr Acrylic bob amser ar y brig. Mae'r olwyn yn addasu cryfder; mae clic dde yn dychwelyd.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Yn y bar tasgau</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Ffenestr arnofiol bob amser ar y brig</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Sgriniau bar tasgau</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Dangoswch yr un defnydd ar bob bar, dewiswch un sgrin neu un darparwr gweithredol fesul sgrin. Ar 2+ sgrin, mae Addasol yn caniatáu pinio i sgrin.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Pob sgrin</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Addasol (dilyn pob asiant)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Cryfder Acrylic arnofiol</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Anhryloywder arlliw Acrylic (mae gwerthoedd is yn dangos mwy o gefndir aneglur).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Anhryloywder ffenestr arnofiol</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Yn pylu'r ffenestr arnofiol gyfan (testun, eiconau a bariau) i weld yr ap oddi tani. Mae Ctrl + sgrolio yn gweithio hefyd.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Clicio drwy'r ffenestr arnofiol</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Yn gadael i gliciau fynd drwodd i'r ap isod. Daliwch Ctrl i glicio, llusgo neu sgrolio. Ar gael yn newislen yr hambwrdd hefyd.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Trefn bar tasgau</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Llusgwch ddarparwyr i drefnu o'r chwith i'r dde. Dim ond darparwyr sy'n weithredol i'r teclyn a ddangosir yma. Yn berthnasol ar unwaith.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Trowch switsh Teclyn darparwr ymlaen isod i'w ychwanegu yma.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Symud i fyny</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Symud darparwr dethol yn gynharach</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Symud i lawr</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Symud darparwr dethol yn hwyrach</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Darparwyr</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Cuddio darparwyr nad ydynt ar gael</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Yn cuddio darparwyr nad ydynt wedi'u gosod na'u mewngofnodi yn awtomatig. Gallwch eu hychwanegu'n ôl unrhyw bryd.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Dewiswch pa ddarparwyr sy'n ymddangos ar y dangosfwrdd a'r teclyn.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Dangosfwrdd</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Teclyn</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Pinio</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Wedi'i ffurfweddu</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Yn disgwyl am ap</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Heb ei osod</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Heb ei binio</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Wedi'i binio</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Wedi'i binio — dilyn ap</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Wedi'i binio — pob sgrin</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Wedi'i binio — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Wedi'i binio — sgrin flaenorol (ddim ar gael)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Ymddygiad</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Agor wrth gychwyn</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Dechrau TaskbarQuota gyda Windows a dangos y teclyn defnydd yn unig.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Analluogodd Windows yr ap cychwyn hwn. Ail-alluogwch TaskbarQuota yn Gosodiadau Windows &gt; Apiau &gt; Cychwyn.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Mae gosodiad hŷn o TaskbarQuota hefyd yn cychwyn gyda Windows. Analluogwch neu ddadosodwch ef i osgoi dau declyn.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Hysbysiadau</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Rhybuddion cwota</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Dangos hysbysiad Windows pan fydd defnydd yn croesi eich trothwyon.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Ail-lenwi cwota</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Hysbysu pan fydd cwota ar gael yn cynyddu'n sylweddol neu gyfnod yn adnewyddu.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Newidiadau ers y sesiwn ddiwethaf</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Hysbysu wrth gychwyn os cynyddodd cwota ers y darlleniad diwethaf. Angen hysbysiadau ail-lenwi.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Darparwyr wedi'u tewi</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Peidio dangos hysbysiadau trothwy nac ail-lenwi i ddarparwyr dethol.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Tewi hysbysiadau ar gyfer {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Trothwy rhybudd</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Hysbysu pan fydd cyfnod defnydd yn cyrraedd y ganran hon.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Trothwy critigol</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Hysbysu eto pan gyrhaeddir y ganran uwch hon.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Oediad hysbysiadau</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Isafswm munudau cyn i TaskbarQuota ailadrodd yr un rhybudd.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Manylion mewngofnodi</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Mae pob darparwr yn canfod manylion yn awtomatig. Os metha, defnyddiwch y botwm "Trwsio" ar gerdyn y dangosfwrdd.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Ynghylch</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Teclyn WinUI brodorol ar gyfer defnydd offer codio AI.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Hoffi TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Mae seren ar GitHub yn helpu eraill i ddod o hyd iddo.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Serennu ar GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Yn serennu…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Diolch am y seren!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Rydych wedi serennu TaskbarQuota ar GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Gweld ar GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Defnyddiwch AI fel arfer</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Agorwch Claude neu eich apiau codio fel arfer. Mae TaskbarQuota yn dilyn yr ap, tab porwr neu derfynell weithredol yn awtomatig.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Cau'r cyflwyniad</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Agor gosodiadau</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Dangosfwrdd defnydd</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Agor dangosfwrdd defnydd</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Adnewyddu defnydd</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Dangos yn y teclyn defnydd</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Dangos {0} yn y teclyn defnydd</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Pinio {0} yn y teclyn defnydd</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Cadw'r darparwr hwn yn y teclyn hyd yn oed pan fo offeryn arall yn weithredol</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Pinio yma</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Wedi'i binio ar {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Pinio {0} ar {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Rhannu crynodeb darparwr</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Copïo'r crynodeb hwn fel delwedd</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Dysgu mwy</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Trwsio</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Trwsio manylion mewngofnodi</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Prisio cwota</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Credydau</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Credydau ailosod</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Defnydd ychwanegol</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Gwariant</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Diweddarwyd am {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Teclyn</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Anwybyddwyd</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Wedi'i binio</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Pinio</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Heb ei gynnwys</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>ailosod mewn {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>ailosod nawr</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Ailosod: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sesiwn</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Wythnosol</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Misol</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Defnydd</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Balans</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Defnydd API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Cwblhadau</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} credyd</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} credyd</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} ar ôl</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Ailosod {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 ar gael</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} ar gael</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (diwethaf hysbys)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} mwy</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>drwy {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Canfuwyd drwy {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>porwr</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>ap bwrdd gwaith</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terfynell</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>ap gwesteiwr</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Mewngofnodi gyda Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Cysylltwch Claude neu mewngofnodwch gyda Claude Code/Desktop. Bydd porwr yn agor i gymeradwyo mynediad.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Cysylltwch eich cyfrif i ddarllen defnydd. Bydd porwr yn agor i gymeradwyo mynediad.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Yn disgwyl am borwr…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Gludo cod…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Yn cysylltu…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Gorffen mewngofnodi i Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Ar ôl cymeradwyo mynediad yn Claude, gludwch y cod awdurdodi o'ch porwr.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Gludwch god Claude neu URL galw'n ôl</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Cadw ac adnewyddu</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>Allwedd API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Gludwch eich allwedd API…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Pennawd cwci</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Gwerth cwci neu'r gorchymyn cURL cyfan wedi'i gopïo</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Gadewch yn wag ar gyfer canfod awtomatig.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Manylion sesiwn yw penawdau cwci. Cadwch nhw'n breifat.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — wedi'i binio yn y teclyn defnydd</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Yn disgwyl am gwota Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Yn disgwyl i ap Devin agor.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Yn disgwyl i Claude agor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Yn disgwyl i Cursor agor.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Yn disgwyl i'r ap agor.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Gosodwch Grok CLI a rhedeg grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Gosodwch Devin CLI neu'r ap a mewngofnodwch.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Gosodwch Codex CLI a rhedeg codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Agorwch Claude yn y porwr neu gosodwch Claude CLI/Desktop a mewngofnodwch.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Gosodwch GitHub CLI neu ychwanegwch docyn yn Gosodiadau.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Gosodwch Cursor a mewngofnodwch.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Mewngofnodwch ar opencode.ai neu gludwch gwcis drwy Trwsio.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Mewngofnodwch i OpenCode Go neu gosodwch OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Gosodwch Cline CLI (npm i -g cline) a mewngofnodwch.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Gosodwch y darparwr hwn i weld defnydd yma.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Rhannu crynodeb cost</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Rhannu crynodeb cost fel delwedd</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Crynodeb</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Crynodeb a chost dyddiol</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Popeth</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Cyfnod yr adroddiad</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 diwrnod</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 diwrnod</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 diwrnod</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 diwrnod</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Crynodeb darparwyr</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Metrig crynodeb</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tocynnau</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tocynnau</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Cost tocyn amrwd</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Tocynnau wedi'u prosesu</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Amcangyfrif API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Cyfwerth â chyfraddau API; gall bil tanysgrifiad amrywio</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Mewnbwn, darlleniadau storfa ac allbwn dros {0} sesiwn.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Cost dyddiol</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Tocynnau a broseswyd bob dydd</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Defnydd dyddiol yn ôl darparwr</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Mewnbwn storfa</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Mewnbwn heb storfa</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Allbwn</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Arbedion storfa</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} y diwrnod gweithredol</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} o'r mewnbwn a welwyd</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} ysgrif storfa</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>yn cynnwys {0} rhesymu</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x cost tocyn amrwd</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>o gymharu â chyfraddau llawn</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Dadansoddiad</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Dadansoddiad defnydd</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Diwrnod</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Cyfran</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Heb bris</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>cost ddim ar gael</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Yn darllen hanes defnydd…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Dim hanes defnydd lleol wedi'i ganfod</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Dim hanes darparwr lleol wedi'i ganfod</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Dim gweithgarwch wedi'i gofnodi yn y cyfnod hwn.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Heddiw · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} i {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Hanes defnydd</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Tuedd defnydd</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Dim data dyddiol</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Dim data</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Heddiw</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Ddoe</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>30 Diwrnod Diwethaf</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: dim data lleol</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>Tuedd 30 diwrnod. Dim data tocynnau dyddiol.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>Tuedd 30 diwrnod. Uchafbwynt {0} ar {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tocyn</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Gweithgarwch asiantau</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Monitro</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Monitro gweithgarwch asiantau lleol</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Teclyn gweithgarwch</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Dangos gweithgarwch asiantau yn y teclyn defnydd</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Dim gweithgarwch asiantau diweddar</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Mae monitro asiantau wedi'i ddiffodd</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Rhestr gweithgarwch asiantau</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Arnofiol</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Bar tasgau</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Dangos defnydd mewn ffenestr arnofiol bob amser ar y brig yn lle'r bar tasgau</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Dangos defnydd fel ffenestr arnofiol</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>wedi'i binio — yn dilyn sgrin yr ap</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>wedi'i binio ar {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Yn gweithio</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Yn disgwyl</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Segur</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Wedi'i gwblhau</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Wedi methu</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Asiant blaenorol</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Asiant nesaf</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Darparwr gweithgarwch</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Agor gweithgarwch asiantau</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Tasg wedi'i chwblhau</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Angen sylw ar y dasg</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} is-asiant</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} drwy {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Am ddim a ffynhonnell agored</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Mae seren ar GitHub yn helpu datblygwyr eraill i ddod o hyd i TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Peidio gofyn eto</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Serennu TaskbarQuota ar GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Atgoffa fi wedyn</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Atgoffa mewn pythefnos</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Wedyn</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Wedi'i serennu</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Diweddariad newydd ar gael!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Diweddariad newydd ar gael! Mae v{0} yn barod.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Diweddariad newydd yn Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Diweddariad newydd (v{0}) — gweler rhyddhad GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Lawrlwytho diweddariad</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Yn lawrlwytho diweddariad…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Yn lawrlwytho v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Gosod diweddariad</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Diweddariad newydd ar gael! Gosod nawr.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Diweddariad newydd ar gael! Gosod v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Methodd y lawrlwythiad — cliciwch i geisio eto (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Agor Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Gweld rhyddhad</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Gwirio am ddiweddariadau</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Yn gwirio am ddiweddariadau…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Gwiriwch GitHub am ddiweddariadau pan fyddwch yn barod.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Mae gennych y fersiwn ddiweddaraf v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Methu gwirio am ddiweddariadau. Ceisiwch eto.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} wedi'i lawrlwytho</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Terfyn wedi'i gyrraedd</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Ar gyflymder</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% sbâr</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% sbâr</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% sbâr</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Ar y gyfradd hon yn dod i ben {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Ar y gyfradd hon yn dod i ben cyn ailosod</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Terfyn {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% ar ôl ar ailosod</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% o dan gyflymder cyson</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% dros gyflymder cyson</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% wedi'i ddefnyddio ar ailosod ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Ar y cyflymder presennol yn dod i ben {0}, {1} (~{2}% ar ailosod). Rhagolwg yn unig.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Ar y cyflymder presennol yn dod i ben cyn ailosod (~{0}% ar ailosod). Rhagolwg yn unig.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>yn fuan</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>mewn {0}d {1}a</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>mewn {0}a {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>mewn {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>heddiw am {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>yfory am {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} am {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Sgrin {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (prif)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>pob sgrin</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>y sgrin hon</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>bar tasgau presennol</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Mae darparwyr wedi'u pinio angen mwy o le ar y bar tasgau i ddangos {0} ({1}). {2}. Diffoddwch rai rhesi neu ddad-biniwch ddarparwr.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 rhes</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} rhes</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>lled anhysbys</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>angen {0}px o {1}px ar gael</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} teilsen wedi'i phinio, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Angen mewngofnodi — agorwch yr ap i gysylltu.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Mewngofnodi</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>gofynnol</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>angen</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cwcis</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Diweddarwyd ddiwethaf {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Heddiw: ~${0}{1} amc. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Heddiw: {0} · cost ddim ar gael</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>hynaf yn dod i ben nawr</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>hynaf yn dod i ben mewn {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Credydau ailosod: {0} ar gael</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Methu adnewyddu credydau ailosod. Cadarnhawyd ddiwethaf {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Ailosod {0}: rhoddwyd {1}, yn dod i ben {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} credyd ailosod arall</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Cwota {1} {0} ar {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Croeswyd trothwy {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Ailosod mewn {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>RHYBUDD</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>CRITIGOL</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Cwota {1} {0} wedi'i {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>adnewyddu</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>ail-lenwi</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>gynyddu</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Mae'r cwota sydd ar gael nawr yn 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Cynyddodd y cwota sydd ar gael o {0}% i {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Cwotâu {0} wedi'u hail-lenwi</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% ar gael.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>A {0} cyfnod arall.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Credyd ailosod {0} yn dod i ben yn fuan</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Mae'r credyd ailosod hynaf yn dod i ben mewn {0} ({1}). Defnyddiwch ef cyn iddo ddod i ben.</value></data>
+</root>

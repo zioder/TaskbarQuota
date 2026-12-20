@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Services;
 using Windows.System;
 
@@ -80,14 +81,14 @@ public sealed partial class StarPromptBar : UserControl
     _thanking = true;
     DismissButton.IsEnabled = false;
     SnoozeButton.IsEnabled = false;
-    StarButtonText.Text = "Starring…";
+    StarButtonText.Text = Loc.Get("Settings_Star_Starring");
 
     var result = await GitHubStarService.StarAsync();
     if (result == GitHubStarResult.Starred)
     {
-      StatusText.Text = "Thanks for the star!";
+      StatusText.Text = Loc.Get("Settings_Star_ThanksHeader");
       SubtitleText.Visibility = Visibility.Collapsed;
-      StarButtonText.Text = "Starred";
+      StarButtonText.Text = Loc.Get("Star_Starred");
       DismissButton.Visibility = Visibility.Collapsed;
       SnoozeButton.Visibility = Visibility.Collapsed;
       FillStarStoryboard.Begin();
@@ -104,7 +105,7 @@ public sealed partial class StarPromptBar : UserControl
     _thanking = false;
     DismissButton.IsEnabled = true;
     SnoozeButton.IsEnabled = true;
-    StarButtonText.Text = "Star on GitHub";
+    StarButtonText.Text = Loc.Get("Settings_Star_Button");
     _ = Launcher.LaunchUriAsync(GitHubStarService.RepoUri);
     GitHubStarService.SnoozePrompt();
   }

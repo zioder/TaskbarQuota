@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>ຄ່າໃຊ້ຈ່າຍ</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>ຜູ້ໃຫ້ບໍລິການ</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>ການຕັ້ງຄ່າ</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>ໂຫຼດໃໝ່</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>ຍົກເລີກ</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>ເຊື່ອມຕໍ່</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>ບໍ່ຮູ້ຈັກ</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>ບໍ່ສາມາດໃຊ້ໄດ້</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>ກຳລັງໂຫຼດ…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>ກຳລັງໂຫຼດໃໝ່…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>ດຽວນີ້</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>ຫາກໍ່</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>ສຳເນົາຮູບໄປຄລິບບອດແລ້ວ</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>ບໍ່ສາມາດສຳເນົາຮູບໄດ້</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>ເວີຊັນ {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>ເປີດ TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>ເປີດກິດຈະກຳເອເຈັນ</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>ຍ້າຍວິດເຈັດການໃຊ້ງານ</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>ຣີເຊັດຕຳແໜ່ງວິດເຈັດ</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>ຄລິກຜ່ານວິດເຈັດລອຍ (ກົດ Ctrl ຄ້າງໄວ້ເພື່ອໃຊ້)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>ໃຫ້ດາວໃນ GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>ອອກ</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>ການຕັ້ງຄ່າ</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>ບໍ່ສາມາດປັກໝຸດຜູ້ໃຫ້ບໍລິການນີ້ໄດ້</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>ຮູບລັກສະນະ</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>ພາສາ</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>ເລືອກພາສາສະແດງຜົນຂອງ TaskbarQuota. ຄ່າເລີ່ມຕົ້ນຕາມພາສາ Windows.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>ຄ່າເລີ່ມຕົ້ນລະບົບ ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>ທີມ</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>ເລືອກຮູບແບບຂອງ TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>ໃຊ້ການຕັ້ງຄ່າລະບົບ</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>ສະຫວ່າງ</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>ມືດ</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>ຮູບແບບວິດເຈັດ</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>ເລືອກຮູບແບບກະທັດຮັດ (ແຖບ, ເປີເຊັນ ຫຼື ທັງສອງ).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>ແຖບເທົ່ານັ້ນ</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>ເປີເຊັນເທົ່ານັ້ນ</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>ແຖບ ແລະ ເປີເຊັນ</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>ຄວາມໜາແໜ້ນວິດເຈັດ</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>ເລືອກຄວາມກະທັດຮັດຂອງແຕ່ລະຊ່ອງເທິງແຖບງານ (ປົກກະຕິ, ກະທັດຮັດ ຫຼື ກະທັດຮັດສຸດ).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>ປົກກະຕິ</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>ກະທັດຮັດ</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>ກະທັດຮັດສຸດ</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>ການສະແດງເປີເຊັນ</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>ເລືອກໃຫ້ເປີເຊັນສະແດງໂຄຕ້າທີ່ໃຊ້ແລ້ວ ຫຼື ຍັງເຫຼືອ.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>ໃຊ້ແລ້ວ</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>ຍັງເຫຼືອ</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>ສີແຖບການໃຊ້ງານ</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>ໃສ່ສີແຖບຕາມໂຄຕ້າປັດຈຸບັນ ຫຼື ການຄາດຄະເນຣີເຊັດ. ລາຍລະອຽດຢູ່ໃນຄຳແນະນຳ.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>ລະດັບໂຄຕ້າ</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>ການຄາດຄະເນການໃຊ້ງານ</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>ເຊື່ອງວິດເຈັດເມື່ອບໍ່ມີແອັບ AI ເປີດຢູ່</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>ເຊື່ອງຊ່ອງທີ່ໃຊ້ງານເມື່ອສະຫຼັບໄປບຣາວເຊີ ຫຼື ແອັບອື່ນ ແລະ ສະແດງຄືນເມື່ອກັບມາ. ທີ່ປັກໝຸດໄວ້ຈະສະແດງສະເໝີ.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>ໄອຄອນຜູ້ໃຫ້ບໍລິການມີສີ</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>ໃສ່ສີແຕ່ລະໄອຄອນເພື່ອແຍກໂລໂກ້ທີ່ຄ້າຍຄືກັນ. ກິດຈະກຳສະແດງເປັນຈຸດສະຖານະ. ປິດເພື່ອໃຊ້ສີທີມ.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>ສີໄອຄອນ</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>ເລືອກສີໄອຄອນວິດເຈັດສຳລັບແຕ່ລະຜູ້ໃຫ້ບໍລິການ.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>ຣີເຊັດຄ່າເລີ່ມຕົ້ນ</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>ຣີເຊັດສີໄອຄອນ {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>ສີໄອຄອນ {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>ບ່ອນສະແດງການໃຊ້ງານ</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>ແຖບງານວາງວິດເຈັດຂ້າງຖາດ. ແບບລອຍໃຊ້ໜ້າຕ່າງ Acrylic ຢູ່ເທິງສຸດສະເໝີ. ລໍ້ເມົາປັບຄວາມເຂັ້ມ; ຄລິກຂວາກັບໄປແຖບງານ.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>ເທິງແຖບງານ</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>ໜ້າຕ່າງລອຍເທິງສຸດສະເໝີ</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>ໜ້າຈໍແຖບງານ</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>ສະແດງຄືກັນທຸກແຖບງານ, ເລືອກໜ້າຈໍດຽວ ຫຼື ຜູ້ໃຫ້ບໍລິການທີ່ໃຊ້ງານໜຶ່ງຕໍ່ຈໍ. 2+ ຈໍ ໂໝດປັບຕົວຊ່ວຍປັກໝຸດຕາມຈໍ.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>ທຸກໜ້າຈໍ</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>ປັບຕົວ (ຕິດຕາມແຕ່ລະເອເຈັນ)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>ຄວາມເຂັ້ມ Acrylic ລອຍ</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>ຄວາມທຶບຂອງສີ Acrylic (ຄ່າຕ່ຳສະແດງພື້ນຫຼັງມົວຫຼາຍຂຶ້ນ).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>ຄວາມທຶບໜ້າຕ່າງລອຍ</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>ຫຼຸດຄວາມແຈ້ງໜ້າຕ່າງລອຍທັງໝົດເພື່ອເຫັນແອັບຂ້າງລຸ່ມ. Ctrl + ເລື່ອນກໍ່ໃຊ້ໄດ້.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>ຄລິກຜ່ານໜ້າຕ່າງລອຍ</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>ໃຫ້ຄລິກຜ່ານໄປແອັບຂ້າງລຸ່ມ. ກົດ Ctrl ຄ້າງໄວ້ເພື່ອຄລິກ, ລາກ ຫຼື ເລື່ອນ. ມີໃນເມນູຖາດເຊັ່ນກັນ.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>ລຳດັບແຖບງານ</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>ລາກຜູ້ໃຫ້ບໍລິການເພື່ອຈັດລຳດັບຊ້າຍໄປຂວາ. ສະເພາະທີ່ເປີດສຳລັບວິດເຈັດຈະສະແດງທີ່ນີ້. ມີຜົນທັນທີ.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>ເປີດສະວິດວິດເຈັດຂອງຜູ້ໃຫ້ບໍລິການຂ້າງລຸ່ມເພື່ອເພີ່ມທີ່ນີ້.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>ຍ້າຍຂຶ້ນ</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>ຍ້າຍຜູ້ໃຫ້ບໍລິການທີ່ເລືອກໄປຂ້າງໜ້າ</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>ຍ້າຍລົງ</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>ຍ້າຍຜູ້ໃຫ້ບໍລິການທີ່ເລືອກໄປຂ້າງຫຼັງ</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>ຜູ້ໃຫ້ບໍລິການ</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>ເຊື່ອງຜູ້ໃຫ້ບໍລິການທີ່ບໍ່ພ້ອມໃຊ້</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>ເຊື່ອງຜູ້ໃຫ້ບໍລິການທີ່ບໍ່ໄດ້ຕິດຕັ້ງ ຫຼື ບໍ່ໄດ້ເຂົ້າສູ່ລະບົບໂດຍອັດຕະໂນມັດ. ສາມາດເພີ່ມຄືນໄດ້ທຸກເວລາ.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>ເລືອກຜູ້ໃຫ້ບໍລິການທີ່ຈະສະແດງໃນແດຊບອດ ແລະ ວິດເຈັດ.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>ແດຊບອດ</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>ວິດເຈັດ</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>ປັກໝຸດ</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>ຕັ້ງຄ່າແລ້ວ</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>ລໍຖ້າແອັບ</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>ຍັງບໍ່ຕັ້ງຄ່າ</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>ບໍ່ໄດ້ປັກໝຸດ</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>ປັກໝຸດແລ້ວ</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>ປັກໝຸດ — ຕິດຕາມແອັບ</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>ປັກໝຸດ — ທຸກໜ້າຈໍ</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>ປັກໝຸດ — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>ປັກໝຸດ — ໜ້າຈໍກ່ອນ (ບໍ່ສາມາດໃຊ້ໄດ້)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>ພຶດຕິກຳ</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>ເປີດເມື່ອເລີ່ມເຄື່ອງ</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>ເລີ່ມ TaskbarQuota ພ້ອມ Windows ແລະ ສະແດງສະເພາະວິດເຈັດ.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows ປິດແອັບເລີ່ມເຄື່ອງນີ້. ເປີດຄືນໃນການຕັ້ງຄ່າ Windows &gt; ແອັບ &gt; ການເລີ່ມຕົ້ນ.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>TaskbarQuota ລຸ້ນເກົ່າກໍ່ເລີ່ມພ້ອມ Windows ຄືກັນ. ປິດ ຫຼື ຖອນການຕິດຕັ້ງເພື່ອຫຼີກລ່ຽງສອງວິດເຈັດ.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>ການແຈ້ງເຕືອນ</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>ແຈ້ງເຕືອນໂຄຕ້າ</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>ສະແດງການແຈ້ງເຕືອນ Windows ເມື່ອການໃຊ້ງານເກີນຂີດຈຳກັດ.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>ການເຕີມໂຄຕ້າ</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>ແຈ້ງເຕືອນເມື່ອໂຄຕ້າທີ່ໃຊ້ໄດ້ເພີ່ມຂຶ້ນຢ່າງຊັດເຈນ ຫຼື ໄລຍະເວລາຕໍ່ອາຍຸ.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>ການປ່ຽນແປງຕັ້ງແຕ່ຄັ້ງລ່າສຸດ</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>ແຈ້ງເຕືອນເມື່ອເປີດຫາກໂຄຕ້າເພີ່ມຂຶ້ນຕັ້ງແຕ່ອ່ານລ່າສຸດ. ຕ້ອງເປີດການແຈ້ງເຕືອນການເຕີມ.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>ຜູ້ໃຫ້ບໍລິການທີ່ປິດສຽງ</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>ບໍ່ສະແດງການແຈ້ງເຕືອນຂີດຈຳກັດ ຫຼື ການເຕີມສຳລັບຜູ້ໃຫ້ບໍລິການທີ່ເລືອກ.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>ປິດການແຈ້ງເຕືອນສຳລັບ {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>ຂີດຈຳກັດເຕືອນ</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>ແຈ້ງເຕືອນເມື່ອໄລຍະໃຊ້ງານຮອດເປີເຊັນນີ້.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>ຂີດຈຳກັດວິກິດ</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>ແຈ້ງເຕືອນອີກຄັ້ງເມື່ອຮອດເປີເຊັນສູງນີ້.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>ໄລຍະພັກການແຈ້ງເຕືອນ</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>ນາທີຂັ້ນຕ່ຳກ່ອນສະແດງຄຳເຕືອນເດີມຊ້ຳ.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>ຂໍ້ມູນຢືນຢັນ</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>ທຸກຜູ້ໃຫ້ບໍລິການກວດຈັບຂໍ້ມູນອັດຕະໂນມັດ. ຫາກບໍ່ສຳເລັດ ໃຊ້ປຸ່ມ "ແກ້ໄຂ" ເທິງກາດແດຊບອດ.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>ກ່ຽວກັບ</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>ວິດເຈັດ WinUI ແທ້ສຳລັບຕິດຕາມການໃຊ້ງານເຄື່ອງມືຂຽນໂຄ້ດ AI.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>ມັກ TaskbarQuota ບໍ?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>ການໃຫ້ດາວໃນ GitHub ຊ່ວຍໃຫ້ຄົນອື່ນຄົ້ນພົບມັນ.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>ໃຫ້ດາວໃນ GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>ກຳລັງໃຫ້ດາວ…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>ຂອບໃຈສຳລັບດາວ!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>ທ່ານໄດ້ໃຫ້ດາວ TaskbarQuota ໃນ GitHub ແລ້ວ.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>ເບິ່ງໃນ GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>ໃຊ້ AI ຕາມປົກກະຕິ</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>ເປີດ Claude ຫຼື ແອັບຂຽນໂຄ້ດຕາມປົກກະຕິ. TaskbarQuota ຕິດຕາມແອັບ, ແຖບ ຫຼື ເທີມິນໍທີ່ໃຊ້ງານໂດຍອັດຕະໂນມັດ.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>ປິດຄຳແນະນຳ</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>ເປີດການຕັ້ງຄ່າ</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>ແດຊບອດການໃຊ້ງານ</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>ເປີດແດຊບອດການໃຊ້ງານ</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>ໂຫຼດການໃຊ້ງານໃໝ່</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>ສະແດງໃນວິດເຈັດ</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>ສະແດງ {0} ໃນວິດເຈັດ</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>ປັກໝຸດ {0} ໃນວິດເຈັດ</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>ຮັກສາຜູ້ໃຫ້ບໍລິການນີ້ໄວ້ໃນວິດເຈັດເຖິງແມ່ນເຄື່ອງມືອື່ນໃຊ້ງານຢູ່</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>ປັກໝຸດທີ່ນີ້</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>ປັກໝຸດເທິງ {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>ປັກໝຸດ {0} ເທິງ {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>ແບ່ງປັນສະຫຼຸບຜູ້ໃຫ້ບໍລິການ</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>ສຳເນົາສະຫຼຸບນີ້ເປັນຮູບພາບ</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>ຮຽນຮູ້ເພີ່ມເຕີມ</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>ແກ້ໄຂ</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>ແກ້ໄຂຂໍ້ມູນຢືນຢັນ</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>ລາຄາໂຄຕ້າ</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>ເຄຣດິດ</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>ເຄຣດິດຣີເຊັດ</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>ການໃຊ້ງານເພີ່ມເຕີມ</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>ໃຊ້ຈ່າຍ</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>ອັບເດດເມື່ອ {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>ວິດເຈັດ</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>ລະເວັ້ນ</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>ປັກໝຸດແລ້ວ</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>ປັກໝຸດ</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>ບໍ່ລວມ</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>ຣີເຊັດໃນ {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>ກຳລັງຣີເຊັດດຽວນີ້</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>ຣີເຊັດ: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>ເຊດຊັນ</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>ປະຈຳອາທິດ</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>ປະຈຳເດືອນ</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>ໂມເດວ</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>ການໃຊ້ງານ</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>ຍອດຄົງເຫຼືອ</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>ການໃຊ້ງານ API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>ການເຕີມເຕັມ</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} ເຄຣດິດ</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} ເຄຣດິດ</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>ເຫຼືອ {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>ຣີເຊັດ {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>ມີ 1</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>ມີ {0}</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (ຮູ້ລ່າສຸດ)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} ເພີ່ມ</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>ຜ່ານ {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>ກວດພົບຜ່ານ {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>ບຣາວເຊີ</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>ແອັບຄອມພິວເຕີ</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>ເທີມິນໍ</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>ແອັບຫຼັກ</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>ເຂົ້າສູ່ລະບົບດ້ວຍ Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>ເຊື່ອມຕໍ່ Claude ຫຼື ເຂົ້າສູ່ລະບົບດ້ວຍ Claude Code/Desktop. ບຣາວເຊີຈະເປີດເພື່ອອະນຸຍາດ.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>ເຊື່ອມຕໍ່ບັນຊີເພື່ອອ່ານການໃຊ້ງານ. ບຣາວເຊີຈະເປີດເພື່ອອະນຸຍາດ.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>ລໍຖ້າບຣາວເຊີ…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>ວາງລະຫັດ…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>ກຳລັງເຊື່ອມຕໍ່…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>ສຳເລັດການເຂົ້າສູ່ລະບົບ Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>ຫຼັງອະນຸຍາດໃນ Claude ໃຫ້ວາງລະຫັດຢືນຢັນທີ່ສະແດງໃນບຣາວເຊີ.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>ວາງລະຫັດ Claude ຫຼື URL ກັບຄືນ</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>ບັນທຶກ ແລະ ໂຫຼດໃໝ່</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>ກະແຈ API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>ວາງກະແຈ API ຂອງທ່ານ…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>ຫົວຂໍ້ Cookie</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>ຄ່າ Cookie ຫຼື ຄຳສັ່ງ cURL ເຕັມທີ່ສຳເນົາ</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>ປ່ອຍວ່າງເພື່ອກວດຈັບອັດຕະໂນມັດ.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>ຫົວຂໍ້ Cookie ແມ່ນຂໍ້ມູນລັບຂອງເຊດຊັນ. ຮັກສາເປັນຄວາມລັບ.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — ປັກໝຸດໃນວິດເຈັດ</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>ລໍຖ້າໂຄຕ້າ Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>ລໍຖ້າແອັບ Devin ເປີດ.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>ລໍຖ້າ Claude ເປີດ.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>ລໍຖ້າ Cursor ເປີດ.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>ລໍຖ້າແອັບເປີດ.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>ຕິດຕັ້ງ Grok CLI ແລະ ລັນ grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>ຕິດຕັ້ງ Devin CLI ຫຼື ແອັບ ແລະ ເຂົ້າສູ່ລະບົບ.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>ຕິດຕັ້ງ Codex CLI ແລະ ລັນ codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ເປີດ Claude ໃນບຣາວເຊີ ຫຼື ຕິດຕັ້ງ Claude CLI/Desktop ແລ້ວເຂົ້າສູ່ລະບົບ.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>ຕິດຕັ້ງ GitHub CLI ຫຼື ເພີ່ມໂທເຄັນໃນການຕັ້ງຄ່າ.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>ຕິດຕັ້ງ Cursor ແລ້ວເຂົ້າສູ່ລະບົບ.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>ເຂົ້າສູ່ລະບົບ opencode.ai ຫຼື ວາງ cookie ຜ່ານແກ້ໄຂ.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>ເຂົ້າສູ່ລະບົບ OpenCode Go ຫຼື ຕັ້ງ OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>ຕິດຕັ້ງ Cline CLI (npm i -g cline) ແລ້ວເຂົ້າສູ່ລະບົບ.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>ຕັ້ງຄ່າຜູ້ໃຫ້ບໍລິການນີ້ເພື່ອເບິ່ງການໃຊ້ງານທີ່ນີ້.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>ແບ່ງປັນສະຫຼຸບຄ່າໃຊ້ຈ່າຍ</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>ແບ່ງປັນສະຫຼຸບຄ່າໃຊ້ຈ່າຍເປັນຮູບພາບ</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>ສະຫຼຸບ</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>ສະຫຼຸບ ແລະ ຄ່າໃຊ້ຈ່າຍລາຍວັນ</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>ທັງໝົດ</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>ໄລຍະລາຍງານ</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 ມື້</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 ມື້</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 ມື້</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 ມື້</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>ສະຫຼຸບຜູ້ໃຫ້ບໍລິການ</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>ຕົວວັດແທກສະຫຼຸບ</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>ໂທເຄັນ</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>ໂທເຄັນ</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>ຄ່າໂທເຄັນພື້ນຖານ</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>ໂທເຄັນທີ່ປະມວນຜົນ</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>ປະມານການ API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>ທຽບເທົ່າອັດຕາ API; ໃບບິນສະມາຊິກອາດແຕກຕ່າງ</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>ອິນພຸດ, ອ່ານແຄຊ ແລະ ເອົ້າພຸດໃນ {0} ເຊດຊັນ.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>ຄ່າໃຊ້ຈ່າຍລາຍວັນ</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>ໂທເຄັນປະມວນຜົນລາຍວັນ</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>ການໃຊ້ງານລາຍວັນຕາມຜູ້ໃຫ້ບໍລິການ</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>ອິນພຸດແຄຊ</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>ອິນພຸດບໍ່ແຄຊ</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>ເອົ້າພຸດ</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>ປະຢັດຈາກແຄຊ</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} ຕໍ່ມື້ທີ່ໃຊ້ງານ</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} ຂອງອິນພຸດທັງໝົດ</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>ຂຽນແຄຊ {0}</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>ລວມການໃຫ້ເຫດຜົນ {0}</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x ຄ່າໂທເຄັນພື້ນຖານ</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>ທຽບກັບອັດຕາເຕັມ</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>ລາຍລະອຽດ</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>ລາຍລະອຽດການໃຊ້ງານ</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>ມື້</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>ສ່ວນແບ່ງ</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>ບໍ່ມີລາຄາ</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>ຄ່າໃຊ້ຈ່າຍບໍ່ສາມາດໃຊ້ໄດ້</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>ກຳລັງອ່ານປະຫວັດການໃຊ້ງານ…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>ບໍ່ພົບປະຫວັດການໃຊ້ງານໃນເຄື່ອງ</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>ບໍ່ພົບປະຫວັດຜູ້ໃຫ້ບໍລິການໃນເຄື່ອງ</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>ບໍ່ມີກິດຈະກຳທີ່ບັນທຶກໃນໄລຍະນີ້.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>ມື້ນີ້ · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} ຫາ {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>ປະຫວັດການໃຊ້ງານ</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>ແນວໂນ້ມການໃຊ້ງານ</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>ບໍ່ມີຂໍ້ມູນລາຍວັນ</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>ບໍ່ມີຂໍ້ມູນ</value></data>
+  <data name="History_Today" xml:space="preserve"><value>ມື້ນີ້</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>ມື້ວານ</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>30 ມື້ຜ່ານມາ</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: ບໍ່ມີຂໍ້ມູນໃນເຄື່ອງ</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>ແນວໂນ້ມ 30 ມື້. ບໍ່ມີຂໍ້ມູນໂທເຄັນລາຍວັນ.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>ແນວໂນ້ມ 30 ມື້. ສູງສຸດ {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} ໂທເຄັນ</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>ກິດຈະກຳເອເຈັນ</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>ການຕິດຕາມ</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>ຕິດຕາມກິດຈະກຳເອເຈັນໃນເຄື່ອງ</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>ວິດເຈັດກິດຈະກຳ</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>ສະແດງກິດຈະກຳເອເຈັນໃນວິດເຈັດ</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>ບໍ່ມີກິດຈະກຳເອເຈັນຫຼ້າສຸດ</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>ປິດການຕິດຕາມເອເຈັນແລ້ວ</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>ລາຍການກິດຈະກຳເອເຈັນ</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>ລອຍ</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>ແຖບງານ</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>ສະແດງໃນໜ້າຕ່າງລອຍເທິງສຸດແທນແຖບງານ</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>ສະແດງການໃຊ້ງານເປັນໜ້າຕ່າງລອຍ</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>ປັກໝຸດ — ຕິດຕາມໜ້າຈໍແອັບ</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>ປັກໝຸດເທິງ {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>ກຳລັງເຮັດວຽກ</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>ກຳລັງລໍຖ້າ</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>ວ່າງ</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>ສຳເລັດ</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>ລົ້ມເຫຼວ</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>ເອເຈັນກ່ອນ</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>ເອເຈັນຕໍ່ໄປ</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>ຜູ້ໃຫ້ບໍລິການກິດຈະກຳ</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>ເປີດກິດຈະກຳເອເຈັນ</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>ວຽກສຳເລັດແລ້ວ</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>ວຽກຕ້ອງການຄວາມສົນໃຈ</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>ເອເຈັນຍ່ອຍ {0}</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} ຜ່ານ {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>ຟຣີ ແລະ ໂອເພັນຊອດ</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>ດາວໃນ GitHub ຊ່ວຍໃຫ້ນັກພັດທະນາອື່ນຄົ້ນພົບ TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>ບໍ່ຕ້ອງຖາມອີກ</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>ໃຫ້ດາວ TaskbarQuota ໃນ GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>ເຕືອນພາຍຫຼັງ</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>ເຕືອນໃນສອງອາທິດ</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>ພາຍຫຼັງ</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>ໃຫ້ດາວແລ້ວ</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>ມີອັບເດດໃໝ່!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>ມີອັບເດດໃໝ່! v{0} ພ້ອມແລ້ວ.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>ມີອັບເດດໃໝ່ໃນ Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>ອັບເດດໃໝ່ (v{0}) — ເບິ່ງການເຜີຍແຜ່ໃນ GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>ດາວໂຫຼດອັບເດດ</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>ກຳລັງດາວໂຫຼດອັບເດດ…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>ກຳລັງດາວໂຫຼດ v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>ຕິດຕັ້ງອັບເດດ</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>ມີອັບເດດໃໝ່! ຕິດຕັ້ງດຽວນີ້.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>ມີອັບເດດໃໝ່! ຕິດຕັ້ງ v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>ດາວໂຫຼດລົ້ມເຫຼວ — ຄລິກເພື່ອລອງໃໝ່ (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>ເປີດ Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>ເບິ່ງເວີຊັນ</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>ກວດສອບອັບເດດ</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>ກຳລັງກວດສອບອັບເດດ…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>ກວດສອບອັບເດດໃນ GitHub ເມື່ອພ້ອມ.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>ທ່ານໃຊ້ເວີຊັນລ່າສຸດ v{0} ແລ້ວ.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>ບໍ່ສາມາດກວດສອບອັບເດດໄດ້. ລອງໃໝ່.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>ດາວໂຫຼດແລ້ວ {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>ຮອດຂີດຈຳກັດ</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>ຕາມຈັງຫວະ</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>ເຫຼືອ 0%</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>ເຫຼືອ &lt;1%</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>ເຫຼືອ ~{0}%</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>ອັດຕານີ້ຈະໝົດ {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>ອັດຕານີ້ຈະໝົດກ່ອນຣີເຊັດ</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>ຂີດຈຳກັດ {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>ຈະເຫຼືອ ~{0}% ເມື່ອຣີເຊັດ</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · ຕ່ຳກວ່າຈັງຫວະສະເໝີ {0}%</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · ສູງກວ່າຈັງຫວະສະເໝີ {0}%</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>ໃຊ້ ~{0}% ເມື່ອຣີເຊັດ ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>ຕາມຈັງຫວະປັດຈຸບັນ ໝົດ {0}, {1} (~{2}% ຮອດຣີເຊັດ). ພຽງແຕ່ຄາດຄະເນ.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>ຕາມຈັງຫວະປັດຈຸບັນ ໝົດກ່ອນຣີເຊັດ (~{0}% ຮອດຣີເຊັດ). ພຽງແຕ່ຄາດຄະເນ.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>ໄວໆນີ້</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>ໃນ {0}ມື້ {1}ຊມ</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>ໃນ {0}ຊມ {1}ນທ</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>ໃນ {0}ນທ</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>ມື້ນີ້ເວລາ {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>ມື້ອື່ນເວລາ {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} ເວລາ {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>ໜ້າຈໍ {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (ຫຼັກ)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>ທຸກໜ້າຈໍ</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>ໜ້າຈໍນີ້</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>ແຖບງານປັດຈຸບັນ</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>ຜູ້ໃຫ້ບໍລິການທີ່ປັກໝຸດຕ້ອງການພື້ນທີ່ເພີ່ມເພື່ອສະແດງ {0} ({1}). {2}. ປິດບາງແຖວ ຫຼື ຖອນປັກໝຸດ.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 ແຖວ</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} ແຖວ</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>ບໍ່ຮູ້ຄວາມກວ້າງ</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>ຕ້ອງການ {0}px, ມີ {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: ຊ່ອງປັກໝຸດ {1}, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>ຕ້ອງເຂົ້າສູ່ລະບົບ — ເປີດແອັບເພື່ອເຊື່ອມຕໍ່.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>ເຂົ້າສູ່ລະບົບ</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>ຈຳເປັນ</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>ຕ້ອງການ</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>ອັບເດດລ່າສຸດ {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>ມື້ນີ້: ~${0}{1} ປະມ. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>ມື້ນີ້: {0} · ຄ່າໃຊ້ຈ່າຍບໍ່ສາມາດໃຊ້ໄດ້</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>ເກົ່າສຸດໝົດອາຍຸດຽວນີ້</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>ເກົ່າສຸດໝົດອາຍຸໃນ {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>ເຄຣດິດຣີເຊັດ: ມີ {0}</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>ບໍ່ສາມາດໂຫຼດເຄຣດິດຣີເຊັດໃໝ່ໄດ້. ຢືນຢັນລ່າສຸດ {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>ຣີເຊັດ {0}: ໃຫ້ {1}, ໝົດອາຍຸ {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} ເຄຣດິດຣີເຊັດເພີ່ມ</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>ໂຄຕ້າ {0} {1} ຮອດ {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>ເກີນຂີດຈຳກັດ {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> ຣີເຊັດໃນ {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ເຕືອນ</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>ວິກິດ</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>ໂຄຕ້າ {0} {1} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>ຕໍ່ອາຍຸແລ້ວ</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>ເຕີມເຕັມແລ້ວ</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>ເພີ່ມຂຶ້ນ</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>ໂຄຕ້າທີ່ໃຊ້ໄດ້ຕອນນີ້ 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>ໂຄຕ້າທີ່ໃຊ້ໄດ້ເພີ່ມຈາກ {0}% ເປັນ {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>ໂຄຕ້າ {0} ເຕີມເຕັມແລ້ວ</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: ມີ {1}% → {2}%.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>ແລະ ອີກ {0} ໄລຍະ.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>ເຄຣດິດຣີເຊັດ {0} ໃກ້ໝົດອາຍຸ</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>ເຄຣດິດເກົ່າສຸດໝົດອາຍຸໃນ {0} ({1}). ໃຊ້ກ່ອນໝົດອາຍຸ.</value></data>
+</root>

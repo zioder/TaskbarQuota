@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 
 namespace TaskbarQuota.AgentActivity;
@@ -37,12 +38,12 @@ public sealed record AgentActivityItem(
     public bool IsLive => Status is AgentActivityStatus.Working or AgentActivityStatus.Waiting or AgentActivityStatus.Idle;
     public string StatusText => Status switch
     {
-        AgentActivityStatus.Working => "Working",
-        AgentActivityStatus.Waiting => "Waiting",
-        AgentActivityStatus.Idle => "Idle",
-        AgentActivityStatus.Completed => "Completed",
-        AgentActivityStatus.Failed => "Failed",
-        _ => "Unknown",
+        AgentActivityStatus.Working => Loc.Get("Activity_Working"),
+        AgentActivityStatus.Waiting => Loc.Get("Activity_Waiting"),
+        AgentActivityStatus.Idle => Loc.Get("Activity_Idle"),
+        AgentActivityStatus.Completed => Loc.Get("Activity_Completed"),
+        AgentActivityStatus.Failed => Loc.Get("Activity_Failed"),
+        _ => Loc.Get("Common_Unknown"),
     };
 
     /// <summary>Time spent in the current status, e.g. "12m" or "1h 5m"; null when unknown.</summary>
@@ -52,7 +53,7 @@ public sealed record AgentActivityItem(
     public static string FormatElapsed(TimeSpan elapsed)
     {
         if (elapsed < TimeSpan.FromMinutes(1))
-            return "just now";
+            return Loc.Get("Common_JustNow");
         if (elapsed < TimeSpan.FromHours(1))
             return $"{(int)elapsed.TotalMinutes}m";
         if (elapsed < TimeSpan.FromDays(1))

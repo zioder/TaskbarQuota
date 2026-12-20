@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:loc="using:TaskbarQuota.Localization"
     mc:Ignorable="d"
     HorizontalAlignment="Stretch">
 
@@ -28,7 +29,7 @@
 
                 <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
                     <TextBlock x:Name="StatusText"
-                               Text="New update available!"
+                               loc:Loc.Text="Update_Available"
                                Style="{StaticResource BodyStrongTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                TextWrapping="Wrap"/>
@@ -53,7 +54,7 @@
                         VerticalAlignment="Center"
                         Click="ActionButton_Click"
                         AutomationProperties.AutomationId="UpdateActionButton"
-                        Content="Install update"
+                        loc:Loc.Content="Update_Install"
                         Style="{StaticResource AccentButtonStyle}"/>
             </Grid>
 

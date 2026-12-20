@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>පිරිවැය</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>සැපයුම්කරුවන්</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>සැකසුම්</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>නැවුම් කරන්න</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>අවලංගු කරන්න</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>සම්බන්ධ කරන්න</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>නොදන්නා</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>ලබාගත නොහැක</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>පූරණය වෙමින්…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>නැවුම් වෙමින්…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>දැන්</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>මොහොතකට පෙර</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>රූපය ක්ලිප්බෝඩයට පිටපත් විය</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>රූපය පිටපත් කළ නොහැකි විය</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>අනුවාදය {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota විවෘත කරන්න</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>නියෝජිත ක්‍රියාකාරකම් විවෘත කරන්න</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>භාවිත විජටය ගෙනයන්න</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>විජට් ස්ථාන යළි පිහිටුවන්න</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>පාවෙන විජටය හරහා ක්ලික් (භාවිතයට Ctrl ඔබාගන්න)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>GitHub හි තරුවක් දෙන්න</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>පිටවන්න</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>සැකසුම්</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>මෙම සැපයුම්කරු අමුණාගත නොහැක</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>පෙනුම</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>භාෂාව</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>TaskbarQuota දර්ශන භාෂාව තෝරන්න. පෙරනිමියෙන් Windows භාෂාව අනුගමනය කරයි.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>පද්ධති පෙරනිමිය ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>තේමාව</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>TaskbarQuota දිස්වන ආකාරය තෝරන්න.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>පද්ධති සැකසුම භාවිත කරන්න</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>ආලෝක</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>අඳුරු</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>විජට් පිරිසැලසුම</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>සංයුක්ත පිරිසැලසුම තෝරන්න (තීරු, ප්‍රතිශත හෝ දෙකම).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>තීරු පමණි</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>ප්‍රතිශත පමණි</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>තීරු සහ ප්‍රතිශත</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>විජට් ඝනත්වය</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>කාර්ය තීරුවේ සෑම ටයිලයකම ඝනත්වය තෝරන්න (සාමාන්‍ය, සංයුක්ත හෝ අති-සංයුක්ත).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>සාමාන්‍ය</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>සංයුක්ත</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>අති-සංයුක්ත</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>ප්‍රතිශත දර්ශනය</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>ප්‍රතිශත භාවිත කළ හෝ ඉතිරි කෝටාව පෙන්විය යුතුද තෝරන්න.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>භාවිත කළ</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>ඉතිරි</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>තීරු වර්ණ</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>වත්මන් කෝටාව හෝ යළි පිහිටුවීමේ පුරෝකථනය අනුව තීරු වර්ණ කරන්න. විස්තර ඉඟියේ රැඳේ.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>කෝටා මට්ටම</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>භාවිත පුරෝකථනය</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>AI යෙදුමක් සක්‍රිය නැති විට විජටය සඟවන්න</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>බ්‍රවුසරයකට හෝ වෙනත් යෙදුමකට මාරු වූ විට සක්‍රිය ටයිලය සඟවා ආපසු පැමිණි විට පෙන්වයි. අමුණා ඇති ඒවා සැමවිටම පෙනේ.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>වර්ණවත් සැපයුම්කරු අයිකන</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>සමාන ලාංඡන වෙන්කර ගැනීමට එක් එක් අයිකනය වර්ණ ගන්වයි. ක්‍රියාකාරකම් තිතක් ලෙස පෙනේ. තේමා වර්ණය සඳහා නිවන්න.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>අයිකන වර්ණ</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>එක් එක් සැපයුම්කරු සඳහා විජට් අයිකන වර්ණය තෝරන්න.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>පෙරනිමියට යළි පිහිටුවන්න</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>{0} අයිකන වර්ණය යළි පිහිටුවන්න</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} අයිකන වර්ණය</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>භාවිතය පෙන්වන ස්ථානය</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>කාර්ය තීරුව විජටය තැටිය අසල තබයි. පාවෙන ක්‍රමය සැමවිටම ඉහළ Acrylic කවුළුවක් භාවිත කරයි. රෝදය ශක්තිය වෙනස් කරයි; දකුණු ක්ලික් ආපසු යවයි.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>කාර්ය තීරුවේ</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>සැමවිටම ඉහළ පාවෙන කවුළුව</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>කාර්ය තීරු තිර</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>සියලුම තීරුවල එකම භාවිතය පෙන්වන්න, එක් තිරයක් තෝරන්න හෝ තිරයකට එක් සක්‍රිය සැපයුම්කරුවෙක්. තිර 2+ හි අනුවර්තන ක්‍රමය ඇමිණීම ලබාදෙයි.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>සියලුම තිර</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>අනුවර්තන (සෑම නියෝජිතයෙකුම අනුගමනය)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>පාවෙන Acrylic ශක්තිය</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic පැහැයේ පාරාන්ධතාව (අඩු අගයන් වැඩි බොඳ පසුබිමක් පෙන්වයි).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>පාවෙන කවුළුවේ පාරාන්ධතාව</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>යට ඇති යෙදුම දැකීමට මුළු පාවෙන කවුළුවම අඳුරු කරයි. Ctrl + ස්ක්‍රෝල් ද ක්‍රියා කරයි.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>පාවෙන කවුළුව හරහා ක්ලික්</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>ක්ලික් යට ඇති යෙදුමට යවයි. ක්ලික්, ඇදගෙන යාම හෝ ස්ක්‍රෝල් සඳහා Ctrl ඔබාගන්න. තැටි මෙනුවේද ඇත.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>කාර්ය තීරු අනුපිළිවෙළ</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>වමේ සිට දකුණට පිළිවෙළ සැකසීමට සැපයුම්කරුවන් අදින්න. විජටය සඳහා සක්‍රිය ඒවා පමණක් මෙහි පෙනේ. වහාම යෙදේ.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>මෙහි එක් කිරීමට පහත සැපයුම්කරුගේ විජට් ස්විචය සක්‍රිය කරන්න.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>ඉහළට ගෙනයන්න</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>තෝරාගත් සැපයුම්කරු ඉදිරියට ගෙනයන්න</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>පහළට ගෙනයන්න</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>තෝරාගත් සැපයුම්කරු පසුපසට ගෙනයන්න</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>සැපයුම්කරුවන්</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>ලබාගත නොහැකි සැපයුම්කරුවන් සඟවන්න</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>ස්ථාපනය නොකළ හෝ පිවිසී නැති සැපයුම්කරුවන් ස්වයංක්‍රීයව සඟවයි. ඕනෑම වේලාවක ආපසු එක් කළ හැක.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>උපකරණ පුවරුවේ සහ විජටයේ දිස්වන සැපයුම්කරුවන් තෝරන්න.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>උපකරණ පුවරුව</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>විජටය</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>අමුණන්න</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>සැකසූ</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>යෙදුම බලාපොරොත්තුවෙන්</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>සකසා නැත</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>අමුණා නැත</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>අමුණා ඇත</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>අමුණා — යෙදුම අනුගමනය</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>අමුණා — සියලුම තිර</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>අමුණා — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>අමුණා — පෙර තිරය (ලබාගත නොහැක)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>හැසිරීම</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>ආරම්භයේදී විවෘත කරන්න</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Windows සමඟ TaskbarQuota අරඹා භාවිත විජටය පමණක් පෙන්වන්න.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows මෙම ආරම්භක යෙදුම අක්‍රිය කර ඇත. Windows සැකසුම් &gt; යෙදුම් &gt; ආරම්භය හි නැවත සක්‍රිය කරන්න.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>TaskbarQuota පැරණි ස්ථාපනයක්ද Windows සමඟ ආරම්භ වේ. විජට් දෙකක් වැළැක්වීමට එය අක්‍රිය හෝ ඉවත් කරන්න.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>දැනුම්දීම්</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>කෝටා ඇඟවීම්</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>භාවිතය ඔබේ සීමාවන් ඉක්මවන විට Windows දැනුම්දීමක් පෙන්වන්න.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>කෝටා නැවත පිරවීම</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>ලබාගත හැකි කෝටාව සැලකිය යුතු ලෙස වැඩි වූ විට හෝ කාලසීමාව අලුත් වූ විට දැනුම් දෙන්න.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>අවසන් සැසියෙන් පසු වෙනස්කම්</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>අවසන් කියවීමෙන් පසු කෝටාව වැඩි වී ඇත්නම් ආරම්භයේදී දැනුම් දෙන්න. පිරවීමේ දැනුම්දීම් අවශ්‍ය වේ.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>නිහඬ සැපයුම්කරුවන්</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>තෝරාගත් සැපයුම්කරුවන් සඳහා සීමා හෝ පිරවීමේ දැනුම්දීම් නොපෙන්වන්න.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>{0} දැනුම්දීම් නිහඬ කරන්න</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>අවවාද සීමාව</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>භාවිත කාලය මෙම ප්‍රතිශතයට ළඟා වූ විට දැනුම් දෙන්න.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>තීරණාත්මක සීමාව</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>මෙම ඉහළ ප්‍රතිශතයට ළඟා වූ විට නැවත දැනුම් දෙන්න.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>දැනුම්දීම් විරාමය</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>එකම ඇඟවීම නැවත පෙන්වීමට පෙර අවම මිනිත්තු ගණන.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>අක්තපත්‍ර</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>සියලුම සැපයුම්කරුවන් අක්තපත්‍ර ස්වයංක්‍රීයව හඳුනාගනී. අසාර්ථක නම් උපකරණ පුවරුවේ "සකසන්න" බොත්තම භාවිත කරන්න.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>පිළිබඳව</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>AI කේතීකරණ මෙවලම් භාවිතය නිරීක්ෂණය කරන ස්වදේශීය WinUI විජටය.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>TaskbarQuota කැමතිද?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHub හි තරුවක් අනෙක් අයට මෙය සොයාගැනීමට උදවු වේ.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>GitHub හි තරුවක් දෙන්න</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>තරුව දෙමින්…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>තරුවට ස්තුතියි!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>ඔබ GitHub හි TaskbarQuota වෙත තරුවක් ලබා දී ඇත.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>GitHub හි බලන්න</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>සාමාන්‍ය ලෙස AI භාවිත කරන්න</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Claude හෝ ඔබේ කේතීකරණ යෙදුම් සාමාන්‍ය ලෙස විවෘත කරන්න. TaskbarQuota සක්‍රිය යෙදුම, ටැබය හෝ ටර්මිනලය ස්වයංක්‍රීයව අනුගමනය කරයි.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>හඳුන්වාදීම වසන්න</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>සැකසුම් විවෘත කරන්න</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>භාවිත උපකරණ පුවරුව</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>භාවිත උපකරණ පුවරුව විවෘත කරන්න</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>භාවිතය නැවුම් කරන්න</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>විජටයේ පෙන්වන්න</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0} විජටයේ පෙන්වන්න</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0} විජටයේ අමුණන්න</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>වෙනත් මෙවලමක් සක්‍රිය වුවද මෙම සැපයුම්කරු විජටයේ තබාගන්න</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>මෙහි අමුණන්න</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>{0} හි අමුණා ඇත</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0} {1} හි අමුණන්න</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>සැපයුම්කරු සාරාංශය බෙදාගන්න</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>මෙම සාරාංශය රූපයක් ලෙස පිටපත් කරන්න</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>තව දැනගන්න</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>සකසන්න</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>අක්තපත්‍ර සකසන්න</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>කෝටා මිල ගණන්</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>ණය</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>යළි පිහිටුවීමේ ණය</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>අමතර භාවිතය</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>වියදම</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>{0} ට යාවත්කාලීන විය</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>විජටය</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>නොසලකා හරින ලද</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>අමුණා ඇත</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>අමුණන්න</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>ඇතුළත් නොවේ</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>{0} කින් යළි පිහිටුවේ</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>දැන් යළි පිහිටුවේ</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>යළි පිහිටුවීම: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>සැසිය</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>සතිපතා</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>මාසික</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>ආකෘතිය</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>භාවිතය</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>ශේෂය</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API භාවිතය</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>සම්පූර්ණ කිරීම්</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>ණය {0}/{1}</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>ණය {0}</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} ඉතිරි</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>යළි {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 ලබාගත හැක</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} ලබාගත හැක</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (අවසන් දැනගත්)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} තව</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0} හරහා</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>{0} හරහා හඳුනාගත්</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>බ්‍රවුසරය</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>ඩෙස්ක්ටොප් යෙදුම</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>ටර්මිනලය</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>සත්කාරක යෙදුම</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Claude සමඟ පිවිසෙන්න</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Claude සම්බන්ධ කරන්න හෝ Claude Code/Desktop සමඟ පිවිසෙන්න. අනුමැතිය සඳහා බ්‍රවුසරය විවෘත වේ.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>භාවිතය කියවීමට ගිණුම සම්බන්ධ කරන්න. අනුමැතිය සඳහා බ්‍රවුසරය විවෘත වේ.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>බ්‍රවුසරය බලාපොරොත්තුවෙන්…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>කේතය අලවන්න…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>සම්බන්ධ වෙමින්…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude පිවිසීම අවසන් කරන්න</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Claude හි ප්‍රවේශය අනුමත කළ පසු බ්‍රවුසරයේ පෙන්වන කේතය අලවන්න.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Claude කේතය හෝ callback URL අලවන්න</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>සුරැක නැවුම් කරන්න</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API යතුර</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>ඔබේ API යතුර අලවන්න…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>කුකී ශීර්ෂය</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>කුකී අගය හෝ පිටපත් කළ සම්පූර්ණ cURL විධානය</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>ස්වයං හඳුනාගැනීමට හිස්ව තබන්න.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>කුකී ශීර්ෂ සැසි අක්තපත්‍ර වේ. ඒවා රහසිගතව තබාගන්න.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — විජටයේ අමුණා ඇත</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI කෝටාව බලාපොරොත්තුවෙන්.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin යෙදුම විවෘත වන තෙක් රැඳී සිටී.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude විවෘත වන තෙක් රැඳී සිටී.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor විවෘත වන තෙක් රැඳී සිටී.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>යෙදුම විවෘත වන තෙක් රැඳී සිටී.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ස්ථාපනය කර grok login ධාවනය කරන්න.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI හෝ යෙදුම ස්ථාපනය කර පිවිසෙන්න.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ස්ථාපනය කර codex login ධාවනය කරන්න.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>බ්‍රවුසරයේ Claude විවෘත කරන්න හෝ Claude CLI/Desktop ස්ථාපනය කර පිවිසෙන්න.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ස්ථාපනය කරන්න හෝ සැකසුම්වල ටෝකනයක් එක් කරන්න.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor ස්ථාපනය කර පිවිසෙන්න.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai හි පිවිසෙන්න හෝ සකසන්න හරහා කුකී අලවන්න.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go හි පිවිසෙන්න හෝ OPENCODE_API_KEY සකසන්න.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ස්ථාපනය කර පිවිසෙන්න.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>මෙහි භාවිතය බැලීමට මෙම සැපයුම්කරු සකසන්න.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>පිරිවැය සාරාංශය බෙදාගන්න</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>පිරිවැය සාරාංශය රූපයක් ලෙස බෙදාගන්න</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>සාරාංශය</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>සාරාංශය සහ දෛනික පිරිවැය</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>සියල්ල</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>වාර්තා කාලය</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>දින 1</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>දින 7</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>දින 30</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>දින 90</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>සැපයුම්කරු සාරාංශය</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>සාරාංශ මිනුම</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>ටෝකන</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>ටෝකන</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>මූලික ටෝකන් පිරිවැය</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>සැකසූ ටෝකන</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API ඇස්තමේන්තුව</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API අනුපාත සමානය; දායකත්ව බිල වෙනස් විය හැක</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>සැසි {0} ක ආදාන, කෑෂ් කියවීම් සහ ප්‍රතිදාන.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>දෛනික පිරිවැය</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>දෛනික සැකසූ ටෝකන</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>සැපයුම්කරු අනුව දෛනික භාවිතය</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>කෑෂ් ආදානය</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>කෑෂ් නොකළ ආදානය</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>ප්‍රතිදානය</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>කෑෂ් ඉතිරිය</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>සක්‍රිය දිනකට {0}</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>මුළු ආදානයෙන් {0}</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>කෑෂ් ලිවීම් {0}</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>{0} තර්කනය ඇතුළුව</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x මූලික ටෝකන් පිරිවැය</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>සම්පූර්ණ ගාස්තුවලට සාපේක්ෂව</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>විස්තරය</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>භාවිත විස්තරය</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>දිනය</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>කොටස</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>මිල නැත</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>පිරිවැය ලබාගත නොහැක</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>භාවිත ඉතිහාසය කියවමින්…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>දේශීය භාවිත ඉතිහාසයක් නැත</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>දේශීය සැපයුම්කරු ඉතිහාසයක් නැත</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>මෙම කාලය තුළ වාර්තා වූ ක්‍රියාකාරකමක් නැත.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>අද · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} සිට {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>භාවිත ඉතිහාසය</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>භාවිත ප්‍රවණතාව</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>දෛනික දත්ත නැත</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>දත්ත නැත</value></data>
+  <data name="History_Today" xml:space="preserve"><value>අද</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>ඊයේ</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>පසුගිය දින 30</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: දේශීය දත්ත නැත</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>දින 30 ප්‍රවණතාව. දෛනික ටෝකන් දත්ත නැත.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>දින 30 ප්‍රවණතාව. උපරිමය {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>ටෝකන {0}</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>නියෝජිත ක්‍රියාකාරකම්</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>නිරීක්ෂණය</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>දේශීය නියෝජිත ක්‍රියාකාරකම් නිරීක්ෂණය කරන්න</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>ක්‍රියාකාරකම් විජටය</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>භාවිත විජටයේ නියෝජිත ක්‍රියාකාරකම් පෙන්වන්න</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>මෑත නියෝජිත ක්‍රියාකාරකම් නැත</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>නියෝජිත නිරීක්ෂණය අක්‍රියයි</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>නියෝජිත ක්‍රියාකාරකම් ලැයිස්තුව</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>පාවෙන</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>කාර්ය තීරුව</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>කාර්ය තීරුව වෙනුවට සැමවිටම ඉහළ පාවෙන කවුළුවක පෙන්වන්න</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>භාවිතය පාවෙන කවුළුවක් ලෙස පෙන්වන්න</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>අමුණා — යෙදුම් තිරය අනුගමනය කරයි</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>{0} හි අමුණා ඇත</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>ක්‍රියාත්මකයි</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>රැඳී සිටී</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>නිෂ්ක්‍රිය</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>සම්පූර්ණයි</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>අසාර්ථකයි</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>පෙර නියෝජිතයා</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>ඊළඟ නියෝජිතයා</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>ක්‍රියාකාරකම් සැපයුම්කරු</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>නියෝජිත ක්‍රියාකාරකම් විවෘත කරන්න</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>කාර්යය සම්පූර්ණයි</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>කාර්යයට අවධානය අවශ්‍යයි</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>උප-නියෝජිතයන් {0}</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{1} හරහා {0}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>නොමිලේ සහ විවෘත මූලාශ්‍ර</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>GitHub හි තරුවක් අනෙක් සංවර්ධකයන්ට TaskbarQuota සොයාගැනීමට උදවු වේ.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>නැවත නොඅසන්න</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>GitHub හි TaskbarQuota වෙත තරුවක් දෙන්න</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>පසුව මතක් කරන්න</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>සති දෙකකින් මතක් කරන්න</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>පසුව</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>තරුව දෙන ලදී</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>නව යාවත්කාලීනයක් ඇත!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>නව යාවත්කාලීනයක් ඇත! v{0} සූදානම්.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Microsoft Store හි නව යාවත්කාලීනයක් (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>නව යාවත්කාලීනයක් (v{0}) — GitHub නිකුතුව බලන්න.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>යාවත්කාලීනය බාගන්න</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>යාවත්කාලීනය බාගනිමින්…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} බාගනිමින්…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>යාවත්කාලීනය ස්ථාපනය කරන්න</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>නව යාවත්කාලීනයක් ඇත! දැන් ස්ථාපනය කරන්න.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>නව යාවත්කාලීනයක් ඇත! v{0} ස්ථාපනය කරන්න.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>බාගැනීම අසාර්ථකයි — නැවත උත්සාහ කිරීමට ක්ලික් කරන්න (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store විවෘත කරන්න</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>නිකුතුව බලන්න</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>යාවත්කාලීන පරීක්ෂා කරන්න</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>යාවත්කාලීන පරීක්ෂා කරමින්…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>සූදානම් වූ විට GitHub හි යාවත්කාලීන පරීක්ෂා කරන්න.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>ඔබ සතුව නවතම අනුවාදය v{0} ඇත.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>යාවත්කාලීන පරීක්ෂා කළ නොහැකි විය. නැවත උත්සාහ කරන්න.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} බාගෙන ඇත</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>සීමාවට ළඟා විය</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>නියමිත වේගයෙන්</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% අමතර</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% අමතර</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% අමතර</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>මෙම වේගයෙන් අවසන් වේ: {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>මෙම වේගයෙන් යළි පිහිටුවීමට පෙර අවසන් වේ</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>සීමාව {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>යළි පිහිටුවන විට ~{0}% ඉතිරි වේ</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · සම වේගයට වඩා {0}% අඩුයි</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · සම වේගයට වඩා {0}% වැඩියි</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>යළි පිහිටුවන විට ~{0}% භාවිත ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>වත්මන් වේගයෙන් {0}, {1} අවසන් වේ (යළි පිහිටුවන තෙක් ~{2}%). පුරෝකථනයක් පමණි.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>වත්මන් වේගයෙන් යළි පිහිටුවීමට පෙර අවසන් වේ (යළි පිහිටුවන තෙක් ~{0}%). පුරෝකථනයක් පමණි.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>ඉක්මනින්</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>දින {0} පැය {1} කින්</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>පැය {0} මි {1} කින්</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>මි {0} කින්</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>අද {0} ට</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>හෙට {0} ට</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1} ට</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>තිරය {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (ප්‍රධාන)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>සියලුම තිර</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>මෙම තිරය</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>වත්මන් කාර්ය තීරුව</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>අමුණා ඇති සැපයුම්කරුවන්ට {0} ({1}) පෙන්වීමට කාර්ය තීරුවේ තව ඉඩ අවශ්‍යයි. {2}. පේළි කිහිපයක් නිවන්න හෝ ඇමිණුම ඉවත් කරන්න.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>පේළි 1</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>පේළි {0}</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>පළල නොදනී</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px අවශ්‍යයි, ඇත්තේ {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: අමුණා ඇති ටයිල {1}, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>පිවිසීම අවශ්‍යයි — සම්බන්ධ වීමට යෙදුම විවෘත කරන්න.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>පිවිසෙන්න</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>අවශ්‍යයි</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>උවමනායි</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>කුකී</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>අවසන් යාවත්කාලීනය {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>අද: ~${0}{1} ඇස්ත. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>අද: {0} · පිරිවැය ලබාගත නොහැක</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>පැරණිතම දැන් කල් ඉකුත් වේ</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>පැරණිතම {0} කින් කල් ඉකුත් වේ</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>යළි පිහිටුවීමේ ණය: {0} ලබාගත හැක</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>යළි පිහිටුවීමේ ණය නැවුම් කළ නොහැකි විය. අවසන් තහවුරුව {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>යළි {0}: ලැබුණු {1}, කල් ඉකුත් {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} තව යළි පිහිටුවීමේ ණය</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} කෝටාව {2}% ට ළඟා විය</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} සීමාව ඉක්මවීය ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} කින් යළි පිහිටුවේ.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>අවවාදයයි</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>තීරණාත්මක</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} කෝටාව {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>අලුත් විය</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>පිරවුණි</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>වැඩි විය</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>ලබාගත හැකි කෝටාව දැන් 100% කි.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>ලබාගත හැකි කෝටාව {0}% සිට {1}% දක්වා වැඩි විය.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} කෝටා පිරවුණි</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% ලබාගත හැක.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>සහ තව කාලසීමා {0}.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} යළි පිහිටුවීමේ ණය ඉක්මනින් කල් ඉකුත් වේ</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>පැරණිතම ණය {0} කින් කල් ඉකුත් වේ ({1}). කල් ඉකුත් වීමට පෙර භාවිත කරන්න.</value></data>
+</root>

@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using TaskbarQuota.Diagnostics;
 using TaskbarQuota.Interop;
+using TaskbarQuota.Localization;
 
 namespace TaskbarQuota.Taskbar
 {
@@ -148,8 +149,8 @@ namespace TaskbarQuota.Taskbar
 
         internal static string FormatScreenLabel(int ordinal, bool isPrimary, bool includePrimarySuffix = true)
         {
-            string label = $"Screen {Math.Max(1, ordinal)}";
-            return includePrimarySuffix && isPrimary ? $"{label} (primary)" : label;
+            string label = Loc.Format("Screen_Number", Math.Max(1, ordinal));
+            return includePrimarySuffix && isPrimary ? Loc.Format("Screen_Primary", label) : label;
         }
 
         internal static string GetDisplayLabel(string displayKey)
@@ -158,7 +159,7 @@ namespace TaskbarQuota.Taskbar
         internal static string GetDisplayLabel(string displayKey, IReadOnlyList<TaskbarWindowTarget>? liveTargets)
         {
             if (displayKey == WidgetSettingsService.AllDisplaysPinDestination)
-                return "all screens";
+                return Loc.Get("Screen_All");
 
             if (liveTargets is { Count: > 0 })
             {
@@ -171,7 +172,7 @@ namespace TaskbarQuota.Taskbar
             }
 
             int number = TryGetDisplayNumber(displayKey);
-            return number > 0 ? $"Screen {number}" : "this screen";
+            return number > 0 ? Loc.Format("Screen_Number", number) : Loc.Get("Screen_This");
         }
 
         internal static IReadOnlyList<TaskbarWindowTarget> OrderForDisplay(

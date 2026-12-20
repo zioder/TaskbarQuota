@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Kosten</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Providers</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Vernieuwen</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Verbinden</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Onbekend</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Niet beschikbaar</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Laden…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Vernieuwen…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>nu</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>zojuist</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Afbeelding gekopieerd naar klembord</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Kan afbeelding niet kopiëren</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versie {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota openen</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Agentactiviteit openen</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Gebruikswidget verplaatsen</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Widgetposities herstellen</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Doorklikken bij zwevende widget (houd Ctrl ingedrukt om te bedienen)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Ster geven op GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Afsluiten</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Kan deze provider niet vastmaken</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Weergave</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Taal</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Kies de weergavetaal voor TaskbarQuota. Gebruikt standaard je Windows-taal.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Systeemstandaard ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Thema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Kies hoe TaskbarQuota eruitziet.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Systeeminstelling gebruiken</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Licht</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Donker</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Widgetindeling</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Kies de compacte weergave (balken, percentages of beide).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Alleen balken</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Alleen percentages</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Balken en percentages</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Widgetdichtheid</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Kies hoe compact elke taakbalktegel is (Normaal, Compact of Ultracompact).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normaal</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Compact</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultracompact</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Percentageweergave</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Kies of percentages het verbruikte of resterende quotum tonen.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Verbruikt</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Resterend</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Kleuren van gebruiksbalken</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Kleur balken op huidig quotumniveau of verwacht verbruik bij reset. Prognoses blijven zichtbaar in tooltips.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Quotumniveau</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Verbruiksprognose</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Widget verbergen als geen AI-app actief is</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Vervaagt de actieve tegel zodra je naar een browser of andere app schakelt, en toont hem weer bij terugkeer. Vastgezette providers blijven altijd zichtbaar.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Gekleurde providerpictogrammen</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Geeft elk pictogram een kleur zodat vergelijkbare logo's herkenbaar zijn. Agentactiviteit verschijnt als statusstip. Zet uit voor themakleur.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Pictogramkleuren van providers</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Kies de widget-pictogramkleur voor elke provider.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Standaard herstellen</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Pictogramkleur van {0} herstellen</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Pictogramkleur van {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Waar gebruik weergeven</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Taakbalk plaatst de widget naast het systeemvak. Zwevend gebruikt een Acrylic-venster altijd op de voorgrond. Scrollwiel past intensiteit aan; rechtermuisknop gaat terug naar de taakbalk.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>In de taakbalk</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Zwevend venster altijd op voorgrond</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Taakbalkschermen</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Toon hetzelfde gebruik op elke taakbalk, kies één scherm of houd één actieve provider per scherm. Met twee of meer schermen laat Adaptief elke vastgezette provider een vast scherm kiezen.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Alle schermen</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptief (volg elke agent)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Zwevende Acrylic-sterkte</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Dekking van de Acrylic-tint (lagere waarden laten meer vervaagde achtergrond zien).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Dekking van zwevend venster</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Maakt het hele zwevende venster (tekst, pictogrammen en balken) transparanter zodat de app eronder zichtbaar blijft. Ook aan te passen met Ctrl + scrollen.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Doorklikken bij zwevend venster</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Laat klikken door het zwevende venster heen naar de app eronder gaan. Houd Ctrl ingedrukt om te klikken, slepen of scrollen. Ook via het systeemvakmenu.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Weergavevolgorde op taakbalk</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Sleep providers om hun volgorde van links naar rechts te bepalen. Alleen providers die voor de widget zijn ingeschakeld staan hier. Wijzigingen gelden direct.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Schakel hieronder de Widget-optie van een provider in om deze toe te voegen.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Omhoog</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Geselecteerde provider eerder plaatsen</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Omlaag</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Geselecteerde provider later plaatsen</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Providers</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Niet-beschikbare providers verbergen</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Verbergt providers die niet zijn geïnstalleerd of aangemeld automatisch. Je kunt ze altijd weer toevoegen.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Kies welke providers in het dashboard en de gebruikswidget verschijnen.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Vastmaken</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Geconfigureerd</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Wacht op app</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Niet ingesteld</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Niet vastgemaakt</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Vastgemaakt</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Vastgemaakt — volg app</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Vastgemaakt — alle schermen</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Vastgemaakt — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Vastgemaakt — eerder gekozen scherm (niet beschikbaar)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Gedrag</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Openen bij opstarten</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Start TaskbarQuota met Windows en toon alleen de gebruikswidget.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows heeft deze opstart-app uitgeschakeld. Schakel TaskbarQuota weer in via Windows-instellingen &gt; Apps &gt; Opstarten.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Een oudere installatie van TaskbarQuota start ook met Windows. Schakel die uit of verwijder hem om twee widgets te voorkomen.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Meldingen</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Quotummeldingen</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Toon Windows-meldingen wanneer verbruik je ingestelde drempels overschrijdt.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Quotumaanvulling</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Meld wanneer beschikbaar quotum flink stijgt of een gebruiksperiode wordt vernieuwd.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Wijzigingen sinds vorige sessie</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Meld na opstarten als het quotum is gestegen sinds de laatste livemeting. Vereist meldingen voor quotumaanvulling.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Gedempte providers</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Toon geen drempel- of aanvullingsmeldingen voor geselecteerde providers.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Meldingen voor {0} dempen</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Waarschuwingsdrempel</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Meld wanneer een periode dit verbruikte percentage bereikt.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritieke drempel</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Meld opnieuw wanneer dit hogere verbruikte percentage wordt bereikt.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Meldingsinterval</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Minimumaantal minuten voordat TaskbarQuota dezelfde melding herhaalt.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Referenties</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Alle providers detecteren referenties automatisch. Als dat mislukt, gebruik je de knop "Herstellen" op de dashboardkaart.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Over</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Native WinUI-widget voor het gebruik van AI-codeertools.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Blij met TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Een ster op GitHub helpt anderen om het te vinden.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Ster geven op GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Ster geven…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Bedankt voor de ster!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Je hebt TaskbarQuota een ster gegeven op GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Bekijken op GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Gebruik AI zoals gewoonlijk</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Open Claude of je codeerapps zoals altijd. TaskbarQuota volgt automatisch de actieve app, browsertab of terminal.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Introductie sluiten</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Instellingen openen</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Gebruiksdashboard</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Gebruiksdashboard openen</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Gebruik vernieuwen</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Tonen in gebruikswidget</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0} tonen in gebruikswidget</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0} vastmaken in gebruikswidget</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Houd deze provider in de gebruikswidget, ook als een andere tool actief is</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Hier vastmaken</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Vastgemaakt op {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0} vastmaken op {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Provideroverzicht delen</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Dit provideroverzicht als afbeelding kopiëren</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Meer informatie</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Herstellen</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Referenties herstellen</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Quotumtarief</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Tegoed</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Reset-tegoed</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Extra gebruik</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Uitgaven</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Bijgewerkt om {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Genegeerd</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Vastgemaakt</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Vastmaken</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Niet inbegrepen</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>reset over {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>reset nu</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Reset: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sessie</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Wekelijks</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Maandelijks</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Gebruik</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API-gebruik</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Aanvullingen</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} credits</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} credits</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} resterend</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Reset {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 beschikbaar</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} beschikbaar</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (laatst bekend)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} meer</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>via {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Gedetecteerd via {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>browser</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>desktop-app</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>host-app</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Inloggen met Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Verbind Claude of meld je aan met Claude Code/Desktop. Er opent een browservenster om toegang goed te keuren.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Verbind je account om gebruik te lezen. Er opent een browservenster om toegang goed te keuren.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Wachten op browser…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Code plakken…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Verbinden…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude-aanmelding voltooien</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Plak na goedkeuring in Claude de autorisatiecode die in de browser wordt weergegeven.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Plak Claude-code of callback-URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Opslaan &amp; vernieuwen</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API-sleutel</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Plak je API-sleutel…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie-header</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie-waarde of volledige gekopieerde cURL-opdracht</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Laat leeg om automatische detectie te behouden.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie-headers zijn sessiegegevens. Houd ze privé.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — vastgemaakt in gebruikswidget</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Wachten op Antigravity CLI-quotum.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Wachten tot de Devin-app wordt geopend.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Wachten tot Claude wordt geopend.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Wachten tot Cursor wordt geopend.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Wachten tot de app wordt geopend.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installeer Grok CLI en voer grok login uit.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installeer Devin CLI of de app en meld je aan.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installeer Codex CLI en voer codex login uit.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Open Claude in je browser of installeer Claude CLI/Desktop en meld je aan.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installeer GitHub CLI of voeg een token toe in Instellingen.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installeer Cursor en meld je aan.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Meld je aan op opencode.ai of plak cookies via Herstellen.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Meld je aan bij OpenCode Go of stel OPENCODE_API_KEY in.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installeer Cline CLI (npm i -g cline) en meld je aan.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Stel deze provider in om het gebruik hier te zien.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Kostenoverzicht delen</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Kostenoverzicht als afbeelding delen</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Overzicht</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Overzicht en dagelijkse kosten</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Alles</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Rapportageperiode</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 dag</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 dagen</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 dagen</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 dagen</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Overzicht per provider</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Overzichtsmetriek</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokens</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokens</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Ruwe tokenkosten</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Verwerkte tokens</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API-schatting</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API-equivalente schatting; abonnementskosten kunnen afwijken</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Invoer, cache-leesacties en uitvoer over {0} sessies.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Dagelijkse kosten</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Dagelijks verwerkte tokens</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Dagelijks gebruik per provider</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Gecachete invoer</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Ongecachete invoer</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Uitvoer</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Cachebesparing</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} per actieve dag</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} van waargenomen invoer</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} cache-schrijfacties</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>incl. {0} redenering</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x ruwe tokenkosten</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>t.o.v. volledige invoertarieven</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Uitsplitsing</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Uitsplitsing gebruik</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Dag</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Aandeel</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Geen prijs</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>kosten niet beschikbaar</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Gebruiksgeschiedenis lezen…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Geen lokale gebruiksgeschiedenis gevonden</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Geen lokale providergeschiedenis gevonden</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Geen geregistreerde activiteit in deze periode.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Vandaag · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} t/m {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Gebruiksgeschiedenis</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Gebruikstrend</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Geen dagelijkse gegevens</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Geen gegevens</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Vandaag</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Gisteren</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Laatste 30 dagen</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: geen lokale gegevens</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-daagse trend. Geen dagelijkse tokengegevens.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-daagse trend. Piek van {0} op {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokens</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Agentactiviteit</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Monitoring</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Lokale agentactiviteit volgen</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Activiteitswidget</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Agentactiviteit tonen in gebruikswidget</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Geen recente agentactiviteit</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Monitoring van agentactiviteit staat uit</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Lijst met agentactiviteit</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Zwevend</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Taakbalk</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Gebruik tonen in een zwevend venster op de voorgrond in plaats van de taakbalk</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Gebruik tonen als zwevend venster</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>vastgemaakt — volgt app-scherm</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>vastgemaakt op {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Bezig</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Wachtend</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Inactief</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Voltooid</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Mislukt</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Vorige agent</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Volgende agent</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Activiteitsprovider</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Agentactiviteit openen</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Taak voltooid</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Taak vereist aandacht</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} subagents</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} via {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Gratis &amp; open source</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Een ster op GitHub helpt andere ontwikkelaars TaskbarQuota te vinden.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Niet meer vragen</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Geef TaskbarQuota een ster op GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Later herinneren</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Over twee weken herinneren</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Ster gegeven</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Nieuwe update beschikbaar!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Nieuwe update beschikbaar! v{0} is klaar.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Nieuwe update beschikbaar in Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Nieuwe update beschikbaar (v{0}) — bekijk GitHub-release.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Update downloaden</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Update downloaden…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} downloaden…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Update installeren</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Nieuwe update beschikbaar! Nu installeren.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Nieuwe update beschikbaar! Installeer v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Download mislukt — tik om opnieuw te proberen (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store openen</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Release bekijken</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Controleren op updates</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Controleren op updates…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Controleer op GitHub op updates wanneer je wilt.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Je gebruikt v{0} (nieuwste).</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Kan niet op updates controleren. Probeer opnieuw.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} gedownload</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limiet bereikt</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Op schema</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% marge</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% marge</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% marge</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>In dit tempo op {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>In dit tempo op vóór reset</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limiet {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% over bij reset</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% onder ideaal tempo</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% boven ideaal tempo</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% verbruikt bij reset ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Bij dit tempo op {0}, {1} (~{2}% verbruikt voor reset). Prognose, geen zekerheid.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Bij dit tempo op vóór reset (~{0}% verbruikt voor reset). Prognose, geen zekerheid.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>binnenkort</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>over {0}d {1}u</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>over {0}u {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>over {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>vandaag om {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>morgen om {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} om {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Scherm {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (primair)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>alle schermen</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>dit scherm</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>huidige taakbalk</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Vastgezette providers hebben meer taakbalkruimte nodig voor {0} ({1}). {2}. Schakel rijen uit of maak een provider los.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 rij</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} rijen</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>breedte onbekend</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px nodig vs. {1}px beschikbaar</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} vastgezette tegel(s), {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Aanmelding vereist — open de app om te verbinden.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Inloggen</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>vereist</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>nodig</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Laatst bijgewerkt {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Vandaag: geschat ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Vandaag: {0} · kosten niet beschikbaar</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>oudste verloopt nu</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>oudste verloopt over {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Reset-tegoed: {0} beschikbaar</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Kan reset-tegoed niet vernieuwen. Laatst bevestigd om {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: toegekend {1}, verloopt {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} meer reset-tegoeden</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1}-quotum staat op {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-drempel overschreden ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Reset over {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>WAARSCHUWING</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITIEK</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1}-quotum {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>vernieuwd</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>aangevuld</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>gestegen</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Het beschikbare quotum is nu 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Het beschikbare quotum steeg van {0}% naar {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0}-quota aangevuld</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% beschikbaar.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>En nog {0} perioden.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Reset-tegoed van {0} verloopt binnenkort</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Het oudste reset-tegoed verloopt over {0} ({1}). Gebruik het op tijd.</value></data>
+</root>

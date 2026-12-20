@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media;
 using TaskbarQuota.AgentActivity;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 using Windows.UI;
 
@@ -56,11 +57,22 @@ public sealed partial class AgentActivitySummary : UserControl
             _wheelGestureEndTimer.Stop();
             _wheelGestureActive = false;
         };
-        Loaded += (_, _) => ApplyForeground();
+        Loaded += (_, _) =>
+        {
+            ApplyForeground();
+            LocalizationService.LanguageChanged += OnLanguageChanged;
+        };
         ActualThemeChanged += (_, _) => ApplyForeground();
         PointerWheelChanged += AgentActivitySummary_PointerWheelChanged;
-        Unloaded += (_, _) => StopAnimations();
+        Unloaded += (_, _) =>
+        {
+            LocalizationService.LanguageChanged -= OnLanguageChanged;
+            StopAnimations();
+        };
     }
+
+    private void OnLanguageChanged(object? sender, EventArgs e)
+        => DispatcherQueue.TryEnqueue(() => Apply(_snapshot, _activeProvider));
 
     internal void StopAnimations()
     {
@@ -119,7 +131,7 @@ public sealed partial class AgentActivitySummary : UserControl
         TitleText.Text = ActivityTitle(item);
         StepText.Text = $"{item.StatusText} · {SummaryText(item)}";
         var accessibleSummary = $"{ActivityTitle(item)}, {providerName}, {item.StatusText}. {SummaryText(item)}";
-        AutomationProperties.SetName(OpenActivityButton, $"Open agent activity. {accessibleSummary}");
+        AutomationProperties.SetName(OpenActivityButton, $"{Loc.Get("Activity_Open")}. {accessibleSummary}");
         AutomationProperties.SetName(ProviderIcon, $"{providerName}, {item.StatusText}");
         ApplyForeground();
         if (shouldReveal)
@@ -262,9 +274,9 @@ public sealed partial class AgentActivitySummary : UserControl
     private static string SummaryText(AgentActivityItem item) => item.Status switch
     {
         AgentActivityStatus.Completed => string.IsNullOrWhiteSpace(item.Step) || item.Step == "Completed"
-            ? "Task completed"
+            ? Loc.Get("Activity_TaskCompleted")
             : Condense(item.Step),
-        AgentActivityStatus.Failed => "Task needs attention",
+        AgentActivityStatus.Failed => Loc.Get("Activity_TaskNeedsAttention"),
         _ => Condense(item.Step),
     };
 
@@ -318,7 +330,7 @@ public sealed partial class AgentActivitySummary : UserControl
     private static string ActivityTitle(AgentActivityItem item)
         => !string.IsNullOrWhiteSpace(item.Host)
             && string.Equals(item.Title, ProviderDisplayName(item.Provider), StringComparison.OrdinalIgnoreCase)
-            ? $"{ProviderDisplayName(item.Provider)} through {item.Host}"
+            ? Loc.Format("Activity_ProviderThroughHost", ProviderDisplayName(item.Provider), item.Host)
             : item.Title;
 
     private void ApplyForeground()

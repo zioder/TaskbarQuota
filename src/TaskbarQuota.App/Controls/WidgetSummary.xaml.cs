@@ -12,6 +12,7 @@ using Windows.Foundation;
 using Windows.UI;
 using TaskbarQuota.ActiveApp;
 using TaskbarQuota.AgentActivity;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Services;
 using TaskbarQuota.Usage;
 using TaskbarQuota.Usage.Providers;
@@ -183,6 +184,7 @@ namespace TaskbarQuota.Controls
             ApplyTaskbarForeground();
             RenderRows();
             WidgetSettingsService.Changed += OnWidgetSettingsChanged;
+            LocalizationService.LanguageChanged += OnWidgetSettingsChanged;
             // App light/dark on the floating HUD changes ActualTheme; re-color so text never stays
             // white-on-light or dark-on-dark after a theme switch.
             ActualThemeChanged += (_, _) =>
@@ -207,6 +209,7 @@ namespace TaskbarQuota.Controls
             Unloaded += (_, _) =>
             {
                 WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
+                LocalizationService.LanguageChanged -= OnWidgetSettingsChanged;
                 StopAnimations();
             };
         }
@@ -303,7 +306,7 @@ namespace TaskbarQuota.Controls
                 };
                 RenderRows();
                 AnimateRender(isFirstReveal, providerSwitch: providerChanged);
-                ToolTipService.SetToolTip(this, $"{widgetName}: {result.Error ?? "Loading..."}");
+                ToolTipService.SetToolTip(this, $"{widgetName}: {result.Error ?? Loc.Get("Common_Loading")}");
                 return;
             }
 
@@ -312,11 +315,11 @@ namespace TaskbarQuota.Controls
                 // Claude needs an interactive OAuth login — say so instead of a red blank bar.
                 if (result.Id is ProviderId.Claude && result.ErrorKind == ProviderErrorKind.AuthRequired)
                 {
-                    _rows = new() { new WidgetUsageRow("Login", 0, "required", HasBar: false) };
+                    _rows = new() { new WidgetUsageRow(Loc.Get("Widget_Login"), 0, Loc.Get("Widget_Required"), HasBar: false) };
                     RenderRows();
                     AnimateRender(isFirstReveal, providerSwitch: providerChanged);
                     var loginSourceText = result.Source.IsKnown ? $" {result.Source.ShortViaText}" : "";
-                    ToolTipService.SetToolTip(this, $"{widgetName}{loginSourceText}: Login required — open the app to connect.");
+                    ToolTipService.SetToolTip(this, $"{widgetName}{loginSourceText}: {Loc.Get("Widget_LoginRequired")}");
                     return;
                 }
 
@@ -326,24 +329,24 @@ namespace TaskbarQuota.Controls
                     && result.ErrorKind == ProviderErrorKind.AuthRequired)
                 {
                     bool isGo = result.Id == ProviderId.OpenCodeGo;
-                    _rows = new() { new WidgetUsageRow(isGo ? "API key" : "Cookies", 0, "needed", HasBar: false) };
+                    _rows = new() { new WidgetUsageRow(isGo ? Loc.Get("Card_ApiKey") : Loc.Get("Widget_Cookies"), 0, Loc.Get("Widget_Needed"), HasBar: false) };
                     RenderRows();
                     AnimateRender(isFirstReveal, providerSwitch: providerChanged);
                     var opencodeSourceText = result.Source.IsKnown ? $" {result.Source.ShortViaText}" : "";
                     ToolTipService.SetToolTip(this,
-                        $"{widgetName}{opencodeSourceText}: {result.Error ?? (isGo ? "OpenCode Go API key not found." : "No cookies detected. Manual cookie insertion is needed.")}");
+                        $"{widgetName}{opencodeSourceText}: {result.Error ?? (isGo ? Loc.Get("Setup_NotInstalledOpenCodeGo") : Loc.Get("Setup_NotInstalledOpenCode"))}");
                     return;
                 }
 
                 _rows = new()
                 {
-                    new WidgetUsageRow(CompactLabel(result.Provider?.SessionLabel ?? "Usage"), 0, "--"),
-                    new WidgetUsageRow(CompactLabel(result.Provider?.WeeklyLabel ?? "Usage"), 100, "!"),
+                    new WidgetUsageRow(CompactLabel(result.Provider?.SessionLabel ?? Loc.Get("Card_Usage")), 0, "--"),
+                    new WidgetUsageRow(CompactLabel(result.Provider?.WeeklyLabel ?? Loc.Get("Card_Usage")), 100, "!"),
                 };
                 RenderRows();
                 AnimateRender(isFirstReveal, providerSwitch: providerChanged);
                 var sourceText = result.Source.IsKnown ? $" {result.Source.ShortViaText}" : "";
-                ToolTipService.SetToolTip(this, $"{widgetName}{sourceText}: {result.Error ?? "Unavailable"}" +
+                ToolTipService.SetToolTip(this, $"{widgetName}{sourceText}: {result.Error ?? Loc.Get("Common_Unavailable")}" +
                     WidgetUsageHistoryTooltipLine(result.History));
                 return;
             }
@@ -697,7 +700,7 @@ namespace TaskbarQuota.Controls
             return new WidgetUsageRow(
                 CompactLabel(label),
                 included ? WidgetSettingsService.DisplayPercent(window.UsedPercent) : 0,
-                included ? WidgetSettingsService.FormatDisplayPercent(window.UsedPercent) : "Not included",
+                included ? WidgetSettingsService.FormatDisplayPercent(window.UsedPercent) : Loc.Get("Card_NotIncluded"),
                 included ? window.ResetDescription : null,
                 HasBar: included,
                 GlyphData: glyphData,
@@ -710,7 +713,7 @@ namespace TaskbarQuota.Controls
         private static string WindowDisplayValue(RateWindow window)
             => window.IsIncluded
                 ? WidgetSettingsService.FormatDisplayPercent(window.UsedPercent)
-                : "Not included";
+                : Loc.Get("Card_NotIncluded");
 
         /// <summary>Rows assumed for a provider whose usage has not been fetched yet.</summary>
         public const int AssumedRowCount = 2;
@@ -976,13 +979,14 @@ namespace TaskbarQuota.Controls
             AnimateRender(!_hasRevealed, providerSwitch: providerChanged);
 
             var plan = FormatPlanLabel(result.Id, widgetName, usage.LoginMethod);
+            var creditsLine = $"{Loc.Get("Dashboard_Credits")}: {value} ({Loc.Format("Card_CreditsRemaining", FormatCreditCount(remaining))})";
             var tooltip = string.IsNullOrEmpty(plan)
-                ? $"{WidgetTooltipTitle(widgetName, result.Source)}\nCredits: {value} ({FormatCreditCount(remaining)} remaining)"
-                : $"{WidgetTooltipTitle(widgetName, result.Source)} · {plan}\nCredits: {value} ({FormatCreditCount(remaining)} remaining)";
+                ? $"{WidgetTooltipTitle(widgetName, result.Source)}\n{creditsLine}"
+                : $"{WidgetTooltipTitle(widgetName, result.Source)} · {plan}\n{creditsLine}";
             if (usage.AdditionalUsage is { Enabled: true } addl)
-                tooltip += $"\nAdditional usage: {addl.StatusText} ({addl.SpendText})";
+                tooltip += $"\n{Loc.Get("Dashboard_AdditionalUsage")}: {addl.StatusText} ({addl.SpendText})";
             if (usage.Primary.ResetDescription is { } resetDesc)
-                tooltip += $"\nresets in {resetDesc}";
+                tooltip += $"\n{Loc.Format("Card_ResetsIn", resetDesc)}";
             if (usage.Pricing is { } pricingState)
                 tooltip += $"\n{pricingState.Display}";
             tooltip += WidgetUsageHistoryTooltipLine(usage.UsageHistory);
@@ -1032,7 +1036,7 @@ namespace TaskbarQuota.Controls
                 if (cost.Amount <= 0)
                     return string.Empty;
 
-                return $"\nCredits: {FormatCreditCount(cost.Amount)} remaining";
+                return $"\n{Loc.Get("Dashboard_Credits")}: {Loc.Format("Card_CreditsRemaining", FormatCreditCount(cost.Amount))}";
             }
 
             return $"\n{cost.Label}: {cost.Display}";
@@ -1045,18 +1049,18 @@ namespace TaskbarQuota.Controls
 
             var tokens = FormatHistoryTokens(today.Tokens);
             if (today.EstimatedCostUsd is not { } cost)
-                return $"\nToday: {tokens} · cost unavailable";
+                return "\n" + Loc.Format("Widget_TodayNoCost", tokens);
 
             var estimateMarker = today.EstimateComplete ? string.Empty : "*";
-            return $"\nToday: ${cost:F2}{estimateMarker} estimated · {tokens}";
+            return "\n" + Loc.Format("Widget_TodayEstimated", $"{cost:F2}", estimateMarker, tokens);
         }
 
         private static string FormatHistoryTokens(ulong tokens)
         {
-            if (tokens >= 1_000_000_000) return $"{tokens / 1_000_000_000d:0.#}B tokens";
-            if (tokens >= 1_000_000) return $"{tokens / 1_000_000d:0.#}M tokens";
-            if (tokens >= 1_000) return $"{tokens / 1_000d:0.#}K tokens";
-            return $"{tokens:N0} tokens";
+            if (tokens >= 1_000_000_000) return Loc.Format("History_TokensFormatted", $"{tokens / 1_000_000_000d:0.#}B");
+            if (tokens >= 1_000_000) return Loc.Format("History_TokensFormatted", $"{tokens / 1_000_000d:0.#}M");
+            if (tokens >= 1_000) return Loc.Format("History_TokensFormatted", $"{tokens / 1_000d:0.#}K");
+            return Loc.Format("History_TokensFormatted", $"{tokens:N0}");
         }
 
         private static string WidgetResetCreditsTooltipLine(ResetCreditsSnapshot? resetCredits)
@@ -1066,10 +1070,10 @@ namespace TaskbarQuota.Controls
 
             var lines = new List<string>
             {
-                $"Reset Credits: {resetCredits.AvailableCount.ToString("N0", CultureInfo.InvariantCulture)} available",
+                Loc.Format("Widget_ResetCreditsHeader", resetCredits.AvailableCount.ToString("N0", CultureInfo.InvariantCulture)),
             };
             if (resetCredits.CachedAt is { } cachedAt)
-                lines.Add($"Couldn't refresh reset credits. Last confirmed at {cachedAt.ToLocalTime():g}.");
+                lines.Add(Loc.Format("Widget_ResetCreditsCached", $"{cachedAt.ToLocalTime():g}"));
 
             int shown = 0;
             for (int i = 0; i < resetCredits.Credits.Count && shown < 3; i++)
@@ -1077,12 +1081,12 @@ namespace TaskbarQuota.Controls
                 var credit = resetCredits.Credits[i];
                 string granted = FormatLocalDateTime(credit.GrantedAt);
                 string expires = FormatLocalDateTime(credit.ExpiresAt);
-                lines.Add($"Reset {shown + 1}: granted {granted}, expires {expires}");
+                lines.Add(Loc.Format("Widget_ResetCreditLine", shown + 1, granted, expires));
                 shown++;
             }
 
             if (resetCredits.Credits.Count > shown)
-                lines.Add($"+{resetCredits.Credits.Count - shown} more reset credits");
+                lines.Add(Loc.Format("Widget_MoreResetCredits", resetCredits.Credits.Count - shown));
 
             return "\n" + string.Join("\n", lines);
         }

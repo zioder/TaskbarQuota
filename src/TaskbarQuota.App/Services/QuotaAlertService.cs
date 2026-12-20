@@ -7,6 +7,7 @@ using System.Threading;
 using Microsoft.Windows.AppNotifications;
 using Microsoft.Windows.AppNotifications.Builder;
 using TaskbarQuota.Diagnostics;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 
 namespace TaskbarQuota.Services;
@@ -275,16 +276,16 @@ internal static class QuotaAlertEvaluator
     private static IEnumerable<QuotaAlertWindow> EnumerateWindows(UsageSnapshot usage)
     {
         if (usage.HasPrimaryWindow && usage.Primary.IsIncluded)
-            yield return new QuotaAlertWindow("primary", "Session", usage.Primary);
+            yield return new QuotaAlertWindow("primary", Loc.Get("Card_Session"), usage.Primary);
 
         if (usage.Secondary is { IsIncluded: true } secondary)
-            yield return new QuotaAlertWindow("secondary", "Weekly", secondary);
+            yield return new QuotaAlertWindow("secondary", Loc.Get("Card_Weekly"), secondary);
 
         if (usage.ModelSpecific is { IsIncluded: true } model)
-            yield return new QuotaAlertWindow("model", "Model", model);
+            yield return new QuotaAlertWindow("model", Loc.Get("Card_Model"), model);
 
         if (usage.Monthly is { IsIncluded: true } monthly)
-            yield return new QuotaAlertWindow("monthly", "Monthly", monthly);
+            yield return new QuotaAlertWindow("monthly", Loc.Get("Card_Monthly"), monthly);
 
         foreach (var extra in usage.ExtraRateWindows)
         {
@@ -371,31 +372,29 @@ internal sealed record QuotaAlertNotification(string Title, string Body)
             var window = replenishment.Current.Title.ToLowerInvariant();
             var verb = replenishment.Kind switch
             {
-                QuotaReplenishmentKind.ConfirmedCycleRenewal => "renewed",
-                QuotaReplenishmentKind.FullReplenishment => "replenished",
-                _ => "increased",
+                QuotaReplenishmentKind.ConfirmedCycleRenewal => Loc.Get("Alert_VerbRenewed"),
+                QuotaReplenishmentKind.FullReplenishment => Loc.Get("Alert_VerbReplenished"),
+                _ => Loc.Get("Alert_VerbIncreased"),
             };
             var body = replenishment.Kind == QuotaReplenishmentKind.FullReplenishment
-                ? "Available quota is now 100%."
-                : $"Available quota increased from {FormatPercent(replenishment.Previous.AvailablePercent)}% " +
-                  $"to {FormatPercent(replenishment.Current.AvailablePercent)}%.";
+                ? Loc.Get("Alert_FullBody")
+                : Loc.Format("Alert_IncreasedBody", FormatPercent(replenishment.Previous.AvailablePercent), FormatPercent(replenishment.Current.AvailablePercent));
 
             return new QuotaAlertNotification(
-                $"{providerName} {window} quota {verb}",
+                Loc.Format("Alert_ReplenishedSingleTitle", providerName, window, verb),
                 body);
         }
 
         var lines = replenishments
             .Take(3)
             .Select(item =>
-                $"{item.Current.Title}: {FormatPercent(item.Previous.AvailablePercent)}% " +
-                $"→ {FormatPercent(item.Current.AvailablePercent)}% available.")
+                Loc.Format("Alert_ReplenishedMultiLine", item.Current.Title, FormatPercent(item.Previous.AvailablePercent), FormatPercent(item.Current.AvailablePercent)))
             .ToList();
         if (replenishments.Count > 3)
-            lines.Add($"And {replenishments.Count - 3} more windows.");
+            lines.Add(Loc.Format("Alert_ReplenishedMoreWindows", replenishments.Count - 3));
 
         return new QuotaAlertNotification(
-            $"{providerName} quotas replenished",
+            Loc.Format("Alert_ReplenishedMultiTitle", providerName),
             string.Join(Environment.NewLine, lines));
     }
 
@@ -407,11 +406,15 @@ internal sealed record QuotaAlertNotification(string Title, string Body)
         var used = window.Window.UsedPercent;
         var reset = string.IsNullOrWhiteSpace(window.Window.ResetDescription)
             ? string.Empty
-            : $" Resets in {window.Window.ResetDescription}.";
+            : Loc.Format("Alert_ResetSuffix", window.Window.ResetDescription);
+
+        var severityLabel = string.Equals(threshold.Severity, "critical", StringComparison.OrdinalIgnoreCase)
+            ? Loc.Get("Alert_SeverityCritical")
+            : Loc.Get("Alert_SeverityWarning");
 
         return new QuotaAlertNotification(
-            $"{providerName} {window.Title.ToLowerInvariant()} quota is at {used:0}%",
-            $"{threshold.Severity.ToUpperInvariant()} threshold crossed ({threshold.Value:0}%).{reset}");
+            Loc.Format("Alert_ThresholdTitle", providerName, window.Title.ToLowerInvariant(), $"{used:0}"),
+            Loc.Format("Alert_ThresholdBody", severityLabel, $"{threshold.Value:0}", reset));
     }
 
     public static QuotaAlertNotification FromResetCreditExpiry(
@@ -420,16 +423,17 @@ internal sealed record QuotaAlertNotification(string Title, string Body)
         DateTimeOffset now)
     {
         var local = expiresAt.ToLocalTime();
+        var when = Loc.Format("Pace_DateAt", $"{local:MMM d}", $"{local:h:mm tt}");
         return new QuotaAlertNotification(
-            $"{providerName} reset credit expires soon",
-            $"Oldest reset credit expires in {FormatTimeUntil(expiresAt, now)} ({local:MMM d 'at' h:mm tt}). Use it before it expires.");
+            Loc.Format("Alert_ResetCreditExpiryTitle", providerName),
+            Loc.Format("Alert_ResetCreditExpiryBody", FormatTimeUntil(expiresAt, now), when));
     }
 
     private static string FormatTimeUntil(DateTimeOffset target, DateTimeOffset now)
     {
         var diff = target - now;
         if (diff <= TimeSpan.Zero)
-            return "now";
+            return Loc.Get("Common_Now");
 
         int hours = (int)diff.TotalHours;
         int minutes = diff.Minutes;

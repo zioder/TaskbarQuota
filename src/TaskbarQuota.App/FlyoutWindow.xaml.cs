@@ -18,6 +18,7 @@ using TaskbarQuota.Controls;
 using TaskbarQuota.AgentActivity;
 using TaskbarQuota.Diagnostics;
 using TaskbarQuota.Interop;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Services;
 using TaskbarQuota.Taskbar;
 using TaskbarQuota.Usage;
@@ -78,6 +79,8 @@ namespace TaskbarQuota
 
             SystemBackdrop = new DesktopAcrylicBackdrop();
             ThemeService.Register(Root);
+            LocalizationService.RegisterFlowDirection(Root);
+            LocalizationService.LanguageChanged += OnLanguageChanged;
             Root.Loaded += (_, _) => RegisterWindowSizeHooks();
             _boundsUpdateTimer = DispatcherQueue.CreateTimer();
             _boundsUpdateTimer.Interval = BoundsCoalesceDelay;
@@ -117,6 +120,8 @@ namespace TaskbarQuota
             Closed -= OnClosed;
             Activated -= OnActivated;
             ThemeService.Unregister(Root);
+            LocalizationService.UnregisterFlowDirection(Root);
+            LocalizationService.LanguageChanged -= OnLanguageChanged;
             WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
             AgentActivityService.Instance.Changed -= OnActivityChanged;
             _dashboardViewModel.Cards.CollectionChanged -= DashboardCards_CollectionChanged;
@@ -133,6 +138,15 @@ namespace TaskbarQuota
                 SyncProviderStripPins();
                 UpdateActivityControls();
                 UpdateSurfaceControls();
+            });
+
+        private void OnLanguageChanged(object? sender, EventArgs e)
+            => DispatcherQueue.TryEnqueue(() =>
+            {
+                SyncProviderStripPins();
+                UpdateActivityControls();
+                UpdateSurfaceControls();
+                RenderActivity(AgentActivityService.Instance.Snapshot);
             });
 
         private void OnActivated(object sender, WindowActivatedEventArgs args)
@@ -356,9 +370,9 @@ namespace TaskbarQuota
                 Math.Round(WidgetSettingsService.FloatingOpacity * 100),
                 35,
                 100);
-            AutomationProperties.SetName(slider, "Floating acrylic strength");
+            AutomationProperties.SetName(slider, Loc.Get("Settings_FloatingOpacity_Header"));
             AutomationProperties.SetAutomationId(slider, "FlyoutFloatingOpacitySlider");
-            ToolTipService.SetToolTip(slider, "Floating Acrylic strength (or scroll the floating window). Lower reveals more of the blurred desktop.");
+            ToolTipService.SetToolTip(slider, Loc.Get("Settings_FloatingOpacity_Description"));
             slider.ValueChanged += FloatingOpacitySlider_ValueChanged;
 
             FloatingOpacitySliderHost.Children.Clear();
@@ -373,25 +387,17 @@ namespace TaskbarQuota
             {
                 bool floating = WidgetSettingsService.CurrentSurface == WidgetSurfaceMode.Floating;
                 FloatingSurfaceButton.IsChecked = floating;
-                FloatingSurfaceButtonLabel.Text = floating ? "Floating" : "Taskbar";
-                ToolTipService.SetToolTip(FloatingSurfaceButton,
-                    floating
-                        ? "Switch back to the taskbar widget"
-                        : "Show usage as a floating always-on-top window");
-                AutomationProperties.SetName(FloatingSurfaceButton,
-                    floating
-                        ? "Show usage in the taskbar"
-                        : "Show usage as floating window");
+                FloatingSurfaceButtonLabel.Text = floating ? Loc.Get("Flyout_Floating") : Loc.Get("Flyout_Taskbar");
+                ToolTipService.SetToolTip(FloatingSurfaceButton, Loc.Get("Flyout_FloatingTooltip"));
+                AutomationProperties.SetName(FloatingSurfaceButton, Loc.Get("Flyout_FloatingAutomation"));
 
                 int percent = (int)Math.Round(WidgetSettingsService.FloatingOpacity * 100);
                 if (_floatingOpacitySlider is { } slider)
                 {
                     slider.Value = percent;
                     slider.IsEnabled = floating;
-                    ToolTipService.SetToolTip(slider,
-                        floating
-                            ? "Floating acrylic strength"
-                            : "Acrylic strength applies when floating window mode is on");
+                    AutomationProperties.SetName(slider, Loc.Get("Settings_FloatingOpacity_Header"));
+                    ToolTipService.SetToolTip(slider, Loc.Get("Settings_FloatingOpacity_Header"));
                 }
                 FloatingOpacityLabel.Text = $"{percent}%";
                 FloatingOpacityLabel.Opacity = floating ? 0.9 : 0.45;
@@ -433,7 +439,7 @@ namespace TaskbarQuota
             var now = DateTimeOffset.Now;
             var items = snapshot.ItemsForDisplay(_selectedActivityId);
             bool monitoringEnabled = WidgetSettingsService.EnableAgentActivityMonitoring;
-            ActivityEmptyState.Text = monitoringEnabled ? "No recent agent activity" : "Agent activity monitoring is off";
+            ActivityEmptyState.Text = monitoringEnabled ? Loc.Get("Flyout_NoRecentActivity") : Loc.Get("Flyout_MonitoringOff");
             ActivityEmptyState.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             ActivityScrollViewer.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             FrameworkElement? selectedCard = null;
@@ -477,7 +483,7 @@ namespace TaskbarQuota
                 text.Children.Add(metadataBlock);
                 text.Children.Add(new TextBlock { Text = item.Step, Foreground = mutedTextBrush, TextTrimming = TextTrimming.CharacterEllipsis, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] });
                 if (item.SubagentCount > 0)
-                    text.Children.Add(new TextBlock { Text = $"▸ {item.SubagentCount} subagents", Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] });
+                    text.Children.Add(new TextBlock { Text = $"▸ {Loc.Format("Activity_Subagents", item.SubagentCount)}", Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] });
                 Grid.SetColumn(text, 1);
                 row.Children.Add(text);
                 if (CanDismissActivity(item))
@@ -575,7 +581,7 @@ namespace TaskbarQuota
         private static string ActivityProviderLabel(AgentActivityItem item)
         {
             var provider = ActivityProviderDisplayName(item.Provider);
-            return string.IsNullOrWhiteSpace(item.Host) ? provider : $"{provider} through {item.Host}";
+            return string.IsNullOrWhiteSpace(item.Host) ? provider : Loc.Format("Activity_ProviderThroughHost", provider, item.Host);
         }
 
         private static string ActivityTitle(AgentActivityItem item)
@@ -936,8 +942,8 @@ namespace TaskbarQuota
             string? fixedDisplay = WidgetSettingsService.GetPinnedProviderDisplay(id);
             TaskbarWindowTarget.TryFindAll(out var pinDisplays);
             string pinDescription = fixedDisplay is null
-                ? "pinned — follows app screen"
-                : $"pinned to {TaskbarWindowTarget.GetDisplayLabel(fixedDisplay, pinDisplays)}";
+                ? Loc.Get("Flyout_PinnedFollowsApp")
+                : Loc.Format("Flyout_PinnedToDisplay", TaskbarWindowTarget.GetDisplayLabel(fixedDisplay, pinDisplays));
             ToolTipService.SetToolTip(button, pinned ? $"{displayName} — {pinDescription}" : displayName);
         }
 

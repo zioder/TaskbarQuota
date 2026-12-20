@@ -12,6 +12,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Shapes;
 using System.Windows.Input;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Services;
 using TaskbarQuota.ViewModels;
 using Windows.UI.ViewManagement;
@@ -143,9 +144,9 @@ namespace TaskbarQuota.Controls
                 return;
 
             var flyout = new MenuFlyout();
-            flyout.Items.Add(CreateShareItem("Summary", 1));
-            flyout.Items.Add(CreateShareItem("Summary and daily cost", 2));
-            flyout.Items.Add(CreateShareItem("Everything", 3));
+            flyout.Items.Add(CreateShareItem(Loc.Get("Cost_ShareOptionSummary"), 1));
+            flyout.Items.Add(CreateShareItem(Loc.Get("Cost_ShareOptionSummaryAndDaily"), 2));
+            flyout.Items.Add(CreateShareItem(Loc.Get("Cost_ShareOptionEverything"), 3));
             flyout.ShowAt(button);
         }
 
@@ -204,7 +205,7 @@ namespace TaskbarQuota.Controls
 
             ShareCardHelper.ShowTransientTip(
                 ShareTip,
-                copied ? "Image copied to clipboard" : "Couldn't copy the image",
+                copied ? Loc.Get("Common_ImageCopied") : Loc.Get("Common_ImageCopyFailed"),
                 CostShareButton);
         }
 
@@ -390,7 +391,7 @@ namespace TaskbarQuota.Controls
             {
                 var empty = new TextBlock
                 {
-                    Text = "No transcript activity in this window.",
+                    Text = Loc.Get("Cost_NoTranscriptActivity"),
                     Foreground = ResolveBrush("TextFillColorSecondaryBrush", Colors.Gray),
                     Style = Application.Current.Resources["BodyTextBlockStyle"] as Style,
                 };
@@ -499,9 +500,9 @@ namespace TaskbarQuota.Controls
         private static string BuildDayTooltip(UsageChartDayViewModel point)
         {
             var providers = string.Join(Environment.NewLine, point.Providers.Select(provider =>
-                $"{provider.ProviderName}: {provider.Tokens:N0} tokens · {(provider.CostUsd.HasValue ? $"${provider.CostUsd.Value:F2}" : "cost unavailable")}"));
+                $"{provider.ProviderName}: {Loc.Format("History_TokensFormatted", $"{provider.Tokens:N0}")} · {(provider.CostUsd.HasValue ? $"${provider.CostUsd.Value:F2}" : Loc.Get("Cost_Unavailable"))}"));
             var totalCost = $"${point.CostUsd:F2}{(point.CostComplete ? string.Empty : "*")}";
-            return $"{point.Date:dddd, MMM d}{Environment.NewLine}{point.TotalTokens:N0} tokens · {totalCost}{(providers.Length > 0 ? Environment.NewLine + providers : string.Empty)}";
+            return $"{point.Date:dddd, MMM d}{Environment.NewLine}{Loc.Format("History_TokensFormatted", $"{point.TotalTokens:N0}")} · {totalCost}{(providers.Length > 0 ? Environment.NewLine + providers : string.Empty)}";
         }
 
     }

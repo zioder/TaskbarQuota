@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Services;
 using Windows.System;
 
@@ -47,15 +48,20 @@ public sealed partial class UpdateActionBar : UserControl
   private void OnLoaded(object sender, RoutedEventArgs e)
   {
     _updates.Changed += OnAvailabilityChanged;
+    LocalizationService.LanguageChanged += OnLanguageChanged;
     ApplyAvailability();
   }
 
   private void OnUnloaded(object sender, RoutedEventArgs e)
   {
     _updates.Changed -= OnAvailabilityChanged;
+    LocalizationService.LanguageChanged -= OnLanguageChanged;
   }
 
   private void OnAvailabilityChanged() =>
+      _ = DispatcherQueue.TryEnqueue(ApplyAvailability);
+
+  private void OnLanguageChanged(object? sender, EventArgs e) =>
       _ = DispatcherQueue.TryEnqueue(ApplyAvailability);
 
   private bool IsSettingsMode => Placement == UpdateActionBarPlacement.Settings;
@@ -91,7 +97,7 @@ public sealed partial class UpdateActionBar : UserControl
     switch (_updates.UiState)
     {
       case UpdateAvailabilityUiState.UpdateAvailable:
-        StatusText.Text = _updates.StatusMessage ?? "New update available!";
+        StatusText.Text = _updates.StatusMessage ?? Loc.Get("Update_Available");
         DetailText.Visibility = Visibility.Collapsed;
         BusyRing.Visibility = Visibility.Collapsed;
         BusyRing.IsActive = false;
@@ -99,14 +105,14 @@ public sealed partial class UpdateActionBar : UserControl
         ActionButton.Visibility = Visibility.Visible;
         ActionButton.IsEnabled = true;
         ActionButton.Content = _updates.AvailableUpdate?.DeliveryChannel == UpdateDeliveryChannel.MicrosoftStore
-            ? "Open Store"
+            ? Loc.Get("Update_OpenStore")
             : _updates.AvailableUpdate?.DownloadUrl is null
-                ? "View release"
-                : "Download update";
+                ? Loc.Get("Update_ViewRelease")
+                : Loc.Get("Update_Download");
         break;
 
       case UpdateAvailabilityUiState.Downloading:
-        StatusText.Text = _updates.StatusMessage ?? "Downloading update…";
+        StatusText.Text = _updates.StatusMessage ?? Loc.Get("Update_Downloading");
         BusyRing.Visibility = Visibility.Collapsed;
         ActionButton.Visibility = Visibility.Collapsed;
         DownloadProgress.Visibility = Visibility.Visible;
@@ -114,13 +120,13 @@ public sealed partial class UpdateActionBar : UserControl
         break;
 
       case UpdateAvailabilityUiState.ReadyToInstall:
-        StatusText.Text = _updates.StatusMessage ?? "New update available! Install now.";
+        StatusText.Text = _updates.StatusMessage ?? Loc.Get("Update_InstallNow");
         DetailText.Visibility = Visibility.Collapsed;
         BusyRing.Visibility = Visibility.Collapsed;
         DownloadProgress.Visibility = Visibility.Collapsed;
         ActionButton.Visibility = Visibility.Visible;
         ActionButton.IsEnabled = true;
-        ActionButton.Content = "Install update";
+        ActionButton.Content = Loc.Get("Update_Install");
         break;
 
       default:
@@ -137,21 +143,21 @@ public sealed partial class UpdateActionBar : UserControl
   {
     Visibility = Visibility.Visible;
     StatusText.Text = _updates.UpToDateSummary
-        ?? "Check for updates on GitHub when you are ready.";
+        ?? Loc.Get("Update_CheckReady");
     DetailText.Visibility = Visibility.Collapsed;
     BusyRing.Visibility = Visibility.Collapsed;
     BusyRing.IsActive = false;
     DownloadProgress.Visibility = Visibility.Collapsed;
     ActionButton.Visibility = Visibility.Visible;
     ActionButton.IsEnabled = true;
-    ActionButton.Content = "Check for updates";
+    ActionButton.Content = Loc.Get("Update_Check");
     ActionButton.ClearValue(StyleProperty);
   }
 
   private void ApplySettingsChecking()
   {
     Visibility = Visibility.Visible;
-    StatusText.Text = "Checking for updates…";
+    StatusText.Text = Loc.Get("Update_Checking");
     DetailText.Visibility = Visibility.Collapsed;
     BusyRing.Visibility = Visibility.Visible;
     BusyRing.IsActive = true;
@@ -216,7 +222,7 @@ public sealed partial class UpdateActionBar : UserControl
     else
     {
       DownloadProgress.IsIndeterminate = true;
-      DetailText.Text = $"{FormatByteSize(progress.BytesReceived)} downloaded";
+      DetailText.Text = Loc.Format("Update_DownloadedBytes", FormatByteSize(progress.BytesReceived));
       DetailText.Visibility = Visibility.Visible;
     }
   }

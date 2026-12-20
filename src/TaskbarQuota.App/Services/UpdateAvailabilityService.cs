@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using TaskbarQuota.Diagnostics;
 using TaskbarQuota.Helpers;
+using TaskbarQuota.Localization;
 
 namespace TaskbarQuota.Services;
 
@@ -67,7 +68,7 @@ public sealed class UpdateAvailabilityService
 
             if (result.Kind == UpdateCheckResultKind.UpToDate)
             {
-                UpToDateSummary = $"You are on v{current} (latest).";
+                UpToDateSummary = Loc.Format("Update_UpToDate", current);
                 SetHidden();
                 return;
             }
@@ -77,17 +78,17 @@ public sealed class UpdateAvailabilityService
 
             if (result.DeliveryChannel == UpdateDeliveryChannel.MicrosoftStore)
             {
-                StatusMessage = $"New update available in Microsoft Store (v{result.Version}).";
+                StatusMessage = Loc.Format("Update_AvailableStore", result.Version);
                 UiState = UpdateAvailabilityUiState.UpdateAvailable;
             }
             else if (result.DownloadUrl is null)
             {
-                StatusMessage = $"New update available (v{result.Version}) — see GitHub release.";
+                StatusMessage = Loc.Format("Update_AvailableGitHub", result.Version);
                 UiState = UpdateAvailabilityUiState.UpdateAvailable;
             }
             else
             {
-                StatusMessage = $"New update available! v{result.Version} is ready.";
+                StatusMessage = Loc.Format("Update_AvailableReady", result.Version);
                 UiState = UpdateAvailabilityUiState.UpdateAvailable;
             }
 
@@ -99,7 +100,7 @@ public sealed class UpdateAvailabilityService
         catch (Exception ex)
         {
             Log.Warning(ex, "Silent update check failed");
-            UpToDateSummary = "Could not check for updates. Try again.";
+            UpToDateSummary = Loc.Get("Update_CheckFailed");
             SetHidden();
         }
         finally
@@ -126,12 +127,12 @@ public sealed class UpdateAvailabilityService
             var ct = _operationCts.Token;
 
             UiState = UpdateAvailabilityUiState.Downloading;
-            StatusMessage = $"Downloading v{result.Version}…";
+            StatusMessage = Loc.Format("Update_DownloadingVersion", result.Version);
             NotifyChanged();
 
             DownloadedUpdate = await _checker.DownloadAsync(result, progress, ct).ConfigureAwait(false);
             UiState = UpdateAvailabilityUiState.ReadyToInstall;
-            StatusMessage = $"New update available! Install v{DownloadedUpdate.Version}.";
+            StatusMessage = Loc.Format("Update_InstallVersion", DownloadedUpdate.Version);
             NotifyChanged();
         }
         catch (OperationCanceledException)
@@ -139,7 +140,7 @@ public sealed class UpdateAvailabilityService
             if (AvailableUpdate is not null)
             {
                 UiState = UpdateAvailabilityUiState.UpdateAvailable;
-                StatusMessage = $"New update available! v{AvailableUpdate.Version} is ready.";
+                StatusMessage = Loc.Format("Update_AvailableReady", AvailableUpdate.Version);
                 NotifyChanged();
             }
         }
@@ -149,7 +150,7 @@ public sealed class UpdateAvailabilityService
             if (AvailableUpdate is not null)
             {
                 UiState = UpdateAvailabilityUiState.UpdateAvailable;
-                StatusMessage = $"Download failed — tap to retry (v{AvailableUpdate.Version}).";
+                StatusMessage = Loc.Format("Update_DownloadFailed", AvailableUpdate.Version);
                 NotifyChanged();
             }
         }

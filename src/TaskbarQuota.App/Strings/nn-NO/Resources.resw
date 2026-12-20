@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Kostnad</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Leverandørar</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Innstillingar</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Oppdater</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Kople til</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Ukjend</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Ikkje tilgjengeleg</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Lastar…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Oppdaterer…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>no</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>akkurat no</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Biletet er kopiert til utklippstavla</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Kunne ikkje kopiere biletet</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versjon {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Opne TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Opne agentaktivitet</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Flytt bruksmodul</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Nullstill modulposisjonar</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Klikk gjennom flytande modul (hald Ctrl for å samhandle)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Gje stjerne på GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Avslutt</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Innstillingar</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Kan ikkje feste denne leverandøren</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Utsjånad</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Språk</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Vel visingsspråk for TaskbarQuota. Følgjer Windows-språket som standard.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Systemstandard ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Vel korleis TaskbarQuota ser ut.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Bruk systeminnstilling</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Lyst</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Mørkt</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Moduloppsett</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Vel kompakt oppsett (søyler, prosentar eller begge).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Berre søyler</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Berre prosentar</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Søyler og prosentar</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Modultettleik</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Vel kor kompakt kvar flis på oppgåvelinja er (Normal, Kompakt eller Ultrakompakt).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompakt</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultrakompakt</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Prosentvising</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Vel om prosentane viser brukt eller attverande kvote.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Brukt</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Attverande</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Fargar på brukssøyler</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Farg søyler etter gjeldande kvotenivå eller prognose ved nullstilling. Detaljar ligg i verktøytips.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kvotenivå</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Bruksprognose</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Skjul modul når ingen KI-app er i fokus</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Skjuler aktiv flis når du byter til nettlesar eller annan app og viser ho når du kjem attende. Feste leverandørar er alltid synlege.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Farga leverandørikon</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Fargar kvart ikon for å skilje like logoar. Agentaktivitet visest som ein statusprikk. Slå av for temafarge.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Ikonfargar for leverandørar</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Vel modulikonfarge for kvar leverandør.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Nullstill til standard</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Nullstill ikonfarge for {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Ikonfarge for {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Kor bruken skal visast</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Oppgåvelinja plasserer modulen ved systemfeltet. Flytande bruker eit Acrylic-vindauge alltid øvst. Rullehjul justerer styrke; høgreklikk går attende til linja.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>På oppgåvelinja</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Flytande vindauge alltid øvst</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Oppgåvelinjeskjermar</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Vis same bruk på alle linjer, vel ein skjerm eller ein aktiv leverandør per skjerm. Med 2+ skjermar lèt Tilpassande deg feste til ein bestemt skjerm.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Alle skjermar</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Tilpassande (følg kvar agent)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Styrke på flytande Acrylic</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Dekkevne for Acrylic-farging (lågare verdiar viser meir uskarp bakgrunn).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Gjennomsikt for flytande vindauge</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Dempar heile det flytande vindauget (tekst, ikon og søyler) så du ser appen under. Ctrl + rull fungerer òg.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Klikk gjennom flytande vindauge</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Lèt klikk gå gjennom til appen under. Hald Ctrl for å klikke, dra eller rulle. Finst òg i systemfeltmenyen.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Rekkefølgje på oppgåvelinja</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Dra leverandørar for å setje rekkefølgje frå venstre til høgre. Berre leverandørar slått på for modulen visest her. Gjeld straks.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Slå på Modul for ein leverandør nedanfor for å leggje han til her.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Flytt opp</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Flytt vald leverandør tidlegare</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Flytt ned</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Flytt vald leverandør seinare</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Leverandørar</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Skjul utilgjengelege leverandørar</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Skjuler automatisk leverandørar som ikkje er installerte eller innlogga. Du kan alltid leggje dei attende.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Vel kva leverandørar som skal visast i oversikta og bruksmodulen.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Oversikt</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Modul</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Fest</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Konfigurert</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Ventar på app</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Ikkje sett opp</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Ikkje festa</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Festa</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Festa — følg app</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Festa — alle skjermar</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Festa — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Festa — førre skjerm (ikkje tilgjengeleg)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Åtferd</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Opne ved oppstart</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Start TaskbarQuota med Windows og vis berre bruksmodulen.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows har slått av denne oppstartsappen. Slå på TaskbarQuota att i Windows-innstillingar &gt; Appar &gt; Oppstart.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Ein eldre installasjon av TaskbarQuota startar òg med Windows. Slå av eller avinstaller han for å unngå to modular.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Varsel</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kvotevarsel</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Vis Windows-varsel når bruken kryssar grensene dine.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Påfyll av kvote</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Varsle når tilgjengeleg kvote aukar merkbart eller ein periode blir fornya.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Endringar sidan førre økt</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Varsle ved oppstart om kvoten har auka sidan siste avlesing. Krev påfyllsvarsel.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Dempa leverandørar</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Ikkje vis grense- eller påfyllsvarsel for valde leverandørar.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Demp varsel for {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Åtvaringsgrense</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Varsle når ein periode når denne brukte prosenten.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritisk grense</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Varsle på nytt når denne høgare prosenten blir nådd.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Pause mellom varsel</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Minste tal minutt før TaskbarQuota gjentek same varsel.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Innloggingsdata</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Alle leverandørar finn innloggingsdata automatisk. Om det feilar, bruk knappen «Fiks» på kortet.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Om</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Innebygd WinUI-modul for bruk av KI-kodeverktøy.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Liker du TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Ei stjerne på GitHub hjelper andre å finne prosjektet.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Gje stjerne på GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Gjev stjerne…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Takk for stjerna!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Du har gjeve TaskbarQuota ei stjerne på GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Vis på GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Bruk KI som vanleg</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Opne Claude eller kodeappane dine som vanleg. TaskbarQuota følgjer automatisk aktiv app, nettlesarfane eller terminal.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Lukk innleiing</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Opne innstillingar</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Bruksoversikt</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Opne bruksoversikt</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Oppdater bruk</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Vis i bruksmodul</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Vis {0} i bruksmodul</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Fest {0} i bruksmodul</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Hald denne leverandøren i modulen sjølv når eit anna verktøy er aktivt</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Fest her</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Festa på {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Fest {0} på {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Del leverandørsamandrag</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Kopier dette samandraget som bilete</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Les meir</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Fiks</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Fiks innloggingsdata</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kvoteprisar</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Kredittar</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Nullstillingskredittar</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Tilleggsbruk</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Forbruk</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Oppdatert kl. {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Modul</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Ignorert</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Festa</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Fest</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Ikkje inkludert</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>nullstiller om {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>nullstiller no</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Nullstilling: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Økt</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Vekesvis</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Månadleg</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Bruk</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API-bruk</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Fullføringar</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} kredittar</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} kredittar</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} att</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Nullstilling {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 tilgjengeleg</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} tilgjengelege</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (sist kjend)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} fleire</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>via {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Funne via {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>nettlesar</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>skrivebordsapp</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>vertsapp</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Logg inn med Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Kople til Claude eller logg inn med Claude Code/Desktop. Ein nettlesar opnar for å godkjenne tilgang.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Kople til kontoen din for å lese bruk. Ein nettlesar opnar for å godkjenne tilgang.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Ventar på nettlesar…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Lim inn kode…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Koplar til…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Fullfør Claude-innlogging</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Når tilgang er godkjend i Claude, lim inn godkjenningskoden frå nettlesaren.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Lim inn Claude-kode eller tilbakekallings-URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Lagre og oppdater</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API-nøkkel</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Lim inn API-nøkkelen din…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Infokapselhovud</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Infokapselverdi eller heile kopierte cURL-kommandoen</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>La stå tomt for automatisk oppdaging.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Infokapselhovud er øktdata. Hald dei private.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — festa i bruksmodulen</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Ventar på Antigravity CLI-kvote.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Ventar på at Devin-appen opnar.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Ventar på at Claude opnar.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Ventar på at Cursor opnar.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Ventar på at appen opnar.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installer Grok CLI og køyr grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installer Devin CLI eller appen, og logg inn.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installer Codex CLI og køyr codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Opne Claude i nettlesaren eller installer Claude CLI/Desktop og logg inn.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installer GitHub CLI eller legg til token i Innstillingar.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installer Cursor og logg inn.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Logg inn på opencode.ai eller lim inn infokapslar via Fiks.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Logg inn på OpenCode Go eller set OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installer Cline CLI (npm i -g cline) og logg inn.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Set opp denne leverandøren for å sjå bruk her.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Del kostnadssamandrag</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Del kostnadssamandrag som bilete</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Samandrag</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Samandrag og dagleg kostnad</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Alt</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Rapportperiode</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 dag</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 dagar</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 dagar</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 dagar</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Leverandørsamandrag</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Samandragsmåling</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Token</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>token</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Rå tokenkostnad</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Handsama token</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API-estimat</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Estimat etter API-prisar; abonnementet kan avvike</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Inndata, mellomlagerlesingar og utdata over {0} økter.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Dagleg kostnad</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Dagleg handsama token</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Dagleg bruk per leverandør</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Mellomlagra inndata</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Ikkje-mellomlagra inndata</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Utdata</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Mellomlagersparing</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} per aktiv dag</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} av observert inndata</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} mellomlagerskrivingar</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>inkluderer {0} resonnering</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}× rå tokenkostnad</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>mot full inndatapris</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Fordeling</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Bruksfordeling</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Dag</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Del</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Utan pris</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>kostnad ikkje tilgjengeleg</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Les brukshistorikk…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Ingen lokal brukshistorikk funnen</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Ingen lokal historikk funnen for leverandøren</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Ingen registrert aktivitet i denne perioden.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>I dag · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} til {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Brukshistorikk</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Brukstrend</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Ingen daglege data</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Ingen data</value></data>
+  <data name="History_Today" xml:space="preserve"><value>I dag</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>I går</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Siste 30 dagar</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: ingen lokale data</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-dagars trend. Ingen daglege tokendata.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-dagars trend. Topp {0} den {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} token</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Agentaktivitet</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Overvaking</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Overvak lokal agentaktivitet</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Aktivitetsmodul</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Vis agentaktivitet i bruksmodulen</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Ingen nyleg agentaktivitet</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Agentovervaking er av</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Agentaktivitetsliste</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Flytande</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Oppgåvelinje</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Vis bruk i eit flytande vindauge alltid øvst i staden for oppgåvelinja</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Vis bruk som flytande vindauge</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>festa — følgjer appskjerm</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>festa på {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Arbeider</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Ventar</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Inaktiv</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Fullført</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Feila</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Førre agent</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Neste agent</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Aktivitetsleverandør</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Opne agentaktivitet</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Oppgåve fullført</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Oppgåva treng merksemd</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} underagentar</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} via {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Gratis og open kjeldekode</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Ei stjerne på GitHub hjelper andre utviklarar å finne TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Ikkje spør att</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Gje TaskbarQuota ei stjerne på GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Minn meg på seinare</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Minn på om to veker</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Seinare</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Stjernemerkt</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Ny oppdatering tilgjengeleg!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Ny oppdatering tilgjengeleg! v{0} er klar.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Ny oppdatering i Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Ny oppdatering (v{0}) — sjå GitHub-utgjevinga.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Last ned oppdatering</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Lastar ned oppdatering…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Lastar ned v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Installer oppdatering</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Ny oppdatering tilgjengeleg! Installer no.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Ny oppdatering tilgjengeleg! Installer v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Nedlasting feila — trykk for å prøve att (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Opne Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Vis utgjeving</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Sjå etter oppdateringar</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Ser etter oppdateringar…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Sjekk GitHub for oppdateringar når du er klar.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Du har nyaste versjon v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Kunne ikkje sjå etter oppdateringar. Prøv att.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} lasta ned</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Grense nådd</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>I rute</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0 % margin</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1 % margin</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0} % margin</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>I dette tempoet tomt {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>I dette tempoet tomt før nullstilling</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Grense {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0} % att ved nullstilling</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0} % under jamnt tempo</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0} % over jamnt tempo</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0} % brukt ved nullstilling ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Med noverande tempo tomt {0}, {1} (~{2} % ved nullstilling). Berre ein prognose.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Med noverande tempo tomt før nullstilling (~{0} % ved nullstilling). Berre ein prognose.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>snart</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>om {0}d {1}t</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>om {0}t {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>om {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>i dag kl. {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>i morgon kl. {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} kl. {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Skjerm {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (hovudskjerm)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>alle skjermar</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>denne skjermen</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>gjeldande oppgåvelinje</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Feste leverandørar treng meir plass på oppgåvelinja for å vise {0} ({1}). {2}. Slå av rader eller løys ein leverandør.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 rad</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} rader</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>ukjend breidd</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>treng {0}px mot {1}px ledig</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} feste fliser, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Innlogging krevst — opne appen for å kople til.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Innlogging</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>påkrevd</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>trengst</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Infokapslar</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Sist oppdatert {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>I dag: ~${0}{1} est. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>I dag: {0} · kostnad ikkje tilgjengeleg</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>eldste går ut no</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>eldste går ut om {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Nullstillingskredittar: {0} tilgjengelege</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Kunne ikkje oppdatere nullstillingskredittar. Sist stadfesta {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Nullstilling {0}: gjeve {1}, går ut {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} fleire nullstillingskredittar</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{1}-kvoten til {0} er på {2} %</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-grense kryssa ({1} %).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Nullstiller om {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ÅTVARING</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITISK</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{1}-kvoten til {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>fornya</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>fylt på</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>auka</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Tilgjengeleg kvote er no 100 %.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Tilgjengeleg kvote auka frå {0} % til {1} %.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Kvotar for {0} fylte på</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1} % → {2} % tilgjengeleg.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Og {0} fleire periodar.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Nullstillingskreditt for {0} går snart ut</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Eldste kreditt går ut om {0} ({1}). Bruk han før han går ut.</value></data>
+</root>

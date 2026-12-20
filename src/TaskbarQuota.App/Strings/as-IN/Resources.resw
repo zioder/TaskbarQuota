@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>খৰচ</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>প্ৰদানকাৰী</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>ছেটিংছ</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>ৰিফ্ৰেছ</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>বাতিল</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>সংযোগ কৰক</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>অজ্ঞাত</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>উপলব্ধ নহয়</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>ল'ড হৈ আছে…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>ৰিফ্ৰেছ হৈ আছে…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>এতিয়া</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>এইমাত্ৰ</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>ছবি ক্লিপব'ৰ্ডত কপি কৰা হ'ল</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>ছবি কপি কৰিব পৰা নগ'ল</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>সংস্কৰণ {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota খোলক</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>এজেণ্ট কাৰ্য্যকলাপ খোলক</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>ব্যৱহাৰ উইজেট সলনি কৰক</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>উইজেট অৱস্থান ৰিছেট কৰক</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>ভাসমান উইজেট ক্লিক-থ্ৰু (ব্যৱহাৰলৈ Ctrl ধৰি ৰাখক)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>GitHub-ত ষ্টাৰ দিয়ক</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>প্ৰস্থান</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>ছেটিংছ</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>এই প্ৰদানকাৰীক পিন কৰিব নোৱাৰি</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>ৰূপ</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>ভাষা</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>TaskbarQuota-ৰ ভাষা নিৰ্বাচন কৰক। ডিফল্টভাৱে Windows ভাষা অনুসৰণ কৰে।</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>ছিষ্টেম ডিফল্ট ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>থীম</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>TaskbarQuota কেনেকুৱা দেখিব বাছনি কৰক।</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>ছিষ্টেম ছেটিং ব্যৱহাৰ কৰক</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>পোহৰ</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>আন্ধাৰ</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>উইজেট লেআউট</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>কম্পেক্ট লেআউট বাছক (বাৰ, শতাংশ বা দুয়োটা)।</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>কেৱল বাৰ</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>কেৱল শতাংশ</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>বাৰ আৰু শতাংশ</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>উইজেট ঘনত্ব</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>টাস্কবাৰৰ প্ৰতিটো টাইলৰ ঘনত্ব বাছক (সাধাৰণ, কম্পেক্ট বা অতি-কম্পেক্ট)।</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>সাধাৰণ</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>কম্পেক্ট</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>অতি-কম্পেক্ট</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>শতাংশ প্ৰদৰ্শন</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>শতাংশই ব্যৱহৃত নে বাকী কোটা দেখুৱাব বাছক।</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>ব্যৱহৃত</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>বাকী</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>বাৰৰ ৰং</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>বৰ্তমান কোটা বা ৰিছেট পূৰ্বানুমান অনুসৰি বাৰ ৰং কৰক। বিৱৰণ টুলটিপত থাকিব।</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>কোটা স্তৰ</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>ব্যৱহাৰ পূৰ্বানুমান</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>AI এপ্ সক্ৰিয় নহ'লে উইজেট লুকুৱাওক</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>ব্ৰাউজাৰ বা অন্য এপ্‌লৈ গ'লে সক্ৰিয় টাইল লুকুৱাই ৰাখে আৰু ঘূৰি আহিলে দেখুৱায়। পিন কৰা সদায় দৃশ্যমান।</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>ৰঙীন প্ৰদানকাৰী আইকন</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>একেই ল'গ' পৃথক কৰিবলৈ প্ৰতিটো আইকন ৰং কৰে। এজেণ্ট কাৰ্য্যকলাপ বিন্দু ৰূপে দেখা যায়। থীম ৰঙৰ বাবে বন্ধ কৰক।</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>আইকনৰ ৰং</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>প্ৰতিটো প্ৰদানকাৰীৰ বাবে উইজেট আইকনৰ ৰং বাছক।</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>ডিফল্ট ৰিছেট</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>{0} আইকন ৰং ৰিছেট কৰক</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} আইকন ৰং</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>ব্যৱহাৰ ক'ত দেখুৱাব</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>টাস্কবাৰে উইজেট ট্ৰেৰ কাষত ৰাখে। ভাসমানে সদায় ওপৰত Acrylic উইণ্ড' ব্যৱহাৰ কৰে। হুইলে শক্তি সলায়; ৰাইট-ক্লিকে টাস্কবাৰলৈ ঘূৰায়।</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>টাস্কবাৰত</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>সদায় ওপৰত ভাসমান উইণ্ড'</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>টাস্কবাৰ স্ক্ৰীণ</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>সকলো টাস্কবাৰত একে ব্যৱহাৰ দেখুৱাওক, এখন স্ক্ৰীণ বাছক বা প্ৰতি স্ক্ৰীণত এজন সক্ৰিয় প্ৰদানকাৰী। ২+ স্ক্ৰীণত এডাপ্টিভ ম'ডে স্ক্ৰীণ পিনিং দিয়ে।</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>সকলো স্ক্ৰীণ</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>এডাপ্টিভ (প্ৰতিটো এজেণ্ট অনুসৰণ)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>ভাসমান Acrylic শক্তি</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic ৰঙৰ অস্বচ্ছতা (কম মানে অধিক অস্পষ্ট পৃষ্ঠভূমি দেখুৱায়)।</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>ভাসমান উইণ্ড' অস্বচ্ছতা</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>তলৰ এপ্ চাবলৈ গোটেই ভাসমান উইণ্ড' ম্লান কৰে। Ctrl + স্ক্ৰ'লো কাম কৰে।</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>ভাসমান উইণ্ড' ক্লিক-থ্ৰু</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>ক্লিক তলৰ এপ্‌লৈ যাবলৈ দিয়ে। ক্লিক, টনা বা স্ক্ৰ'ল কৰিবলৈ Ctrl ধৰি ৰাখক। ট্ৰে মেনুতো উপলব্ধ।</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>টাস্কবাৰ প্ৰদৰ্শন ক্ৰম</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>বাঁওফালৰ পৰা সোঁফাললৈ ক্ৰম সাজিবলৈ প্ৰদানকাৰীক টানি আনক। ইয়াত কেৱল উইজেটৰ বাবে চালু প্ৰদানকাৰী দেখুৱায়। লগে লগে কাৰ্য্যকৰী হয়।</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>ইয়াত যোগ কৰিবলৈ তলত প্ৰদানকাৰীৰ উইজেট ছুইচ অন্ কৰক।</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>ওপৰলৈ নিওক</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>নিৰ্বাচিত প্ৰদানকাৰীক আগলৈ নিওক</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>তললৈ নিওক</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>নিৰ্বাচিত প্ৰদানকাৰীক পিছলৈ নিওক</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>প্ৰদানকাৰী</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>অনুপলব্ধ প্ৰদানকাৰী লুকুৱাওক</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>ইনষ্টল বা ছাইন ইন নকৰা প্ৰদানকাৰীক স্বয়ংক্ৰিয়ভাৱে লুকুৱায়। যিকোনো সময়তে ঘূৰাই আনিব পাৰি।</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>ডেশ্বব'ৰ্ড আৰু উইজেটত কোনবোৰ প্ৰদানকাৰী দেখাব বাছক।</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>ডেশ্বব'ৰ্ড</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>উইজেট</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>পিন</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>ছেট আপ কৰা</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>এপ্‌ৰ অপেক্ষাত</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>ছেট আপ কৰা নাই</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>পিন কৰা নাই</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>পিন কৰা</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>পিন — এপ্ অনুসৰণ</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>পিন — সকলো স্ক্ৰীণ</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>পিন — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>পিন — পূৰ্বৰ স্ক্ৰীণ (উপলব্ধ নহয়)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>আচৰণ</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>ষ্টাৰ্টআপত খোলক</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Windows-ৰ সৈতে TaskbarQuota আৰম্ভ কৰক আৰু কেৱল ব্যৱহাৰ উইজেট দেখুৱাওক।</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows-এ এই ষ্টাৰ্টআপ এপ্ বন্ধ কৰিছে। Windows ছেটিংছ &gt; এপ্‌ছ &gt; ষ্টাৰ্টআপত পুনৰ অন্ কৰক।</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>TaskbarQuota-ৰ পুৰণি সংস্কৰণো Windows-ৰ সৈতে চলিছে। দুটা উইজেট এৰাবলৈ সেয়া বন্ধ বা আনইনষ্টল কৰক।</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>জাননী</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>কোটা সতৰ্কবাণী</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>ব্যৱহাৰ আপোনাৰ সীমা অতিক্ৰম কৰিলে Windows জাননী দেখুৱাওক।</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>কোটা পুনৰ পূৰণ</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>উপলব্ধ কোটা যথেষ্ট বাঢ়িলে বা সময়সীমা নবীকৰণ হ'লে জনাওক।</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>শেষ ছেছনৰ পিছৰ পৰিৱৰ্তন</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>শেষ পঠনৰ পিছত কোটা বাঢ়িলে আৰম্ভণিতে জনাওক। পুনৰ পূৰণ জাননী আৱশ্যক।</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>নীৰৱ প্ৰদানকাৰী</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>নিৰ্বাচিত প্ৰদানকাৰীৰ বাবে সীমা বা পূৰণ জাননী নেদেখুৱাব।</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>{0}-ৰ জাননী নীৰৱ কৰক</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>সতৰ্কবাণী সীমা</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>ব্যৱহাৰ কাল এই শতাংশত উপনীত হ'লে জনাওক।</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>গুৰুতৰ সীমা</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>এই উচ্চ শতাংশত উপনীত হ'লে পুনৰ জনাওক।</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>জাননী বিৰতি</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>একেই সতৰ্কবাণী পুনৰাবৃত্তিৰ আগতে ন্যূনতম মিনিট।</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>প্ৰমাণপত্ৰ</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>সকলো প্ৰদানকাৰীয়ে স্বয়ংক্ৰিয়ভাৱে প্ৰমাণপত্ৰ বিচাৰি উলিয়ায়। বিফল হ'লে ডেশ্বব'ৰ্ড কাৰ্ডৰ "ঠিক কৰক" বুটাম ব্যৱহাৰ কৰক।</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>বিষয়ে</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>AI ক'ডিং সঁজুলিৰ ব্যৱহাৰ চোৱাৰ বাবে নেটিভ WinUI উইজেট।</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>TaskbarQuota ভাল লাগিল নে?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHub-ত ষ্টাৰে আনক ইয়াক বিচাৰি পোৱাত সহায় কৰে।</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>GitHub-ত ষ্টাৰ দিয়ক</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>ষ্টাৰ দিয়া হৈছে…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>ষ্টাৰৰ বাবে ধন্যবাদ!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>আপুনি GitHub-ত TaskbarQuota-ক ষ্টাৰ দিছে।</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>GitHub-ত চাওক</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>স্বাভাৱিকভাৱে AI ব্যৱহাৰ কৰক</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Claude বা আপোনাৰ ক'ডিং এপ্ স্বাভাৱিকভাৱে খোলক। TaskbarQuota-এ সক্ৰিয় এপ্, টেব বা টাৰ্মিনেল স্বয়ংক্ৰিয়ভাৱে অনুসৰণ কৰে।</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>পৰিচয় বন্ধ কৰক</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>ছেটিংছ খোলক</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>ব্যৱহাৰ ডেশ্বব'ৰ্ড</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>ব্যৱহাৰ ডেশ্বব'ৰ্ড খোলক</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>ব্যৱহাৰ ৰিফ্ৰেছ কৰক</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>উইজেটত দেখুৱাওক</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0}-ক উইজেটত দেখুৱাওক</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0}-ক উইজেটত পিন কৰক</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>অন্য সঁজুলি সক্ৰিয় থাকিলেও এই প্ৰদানকাৰীক উইজেটত ৰাখক</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>ইয়াত পিন কৰক</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>{0}-ত পিন কৰা</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0}-ক {1}-ত পিন কৰক</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>প্ৰদানকাৰী সাৰাংশ শ্বেয়াৰ কৰক</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>এই সাৰাংশ ছবি হিচাপে কপি কৰক</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>অধিক জানক</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>ঠিক কৰক</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>প্ৰমাণপত্ৰ ঠিক কৰক</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>কোটা মূল্য</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>ক্ৰেডিট</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>ৰিছেট ক্ৰেডিট</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>অতিৰিক্ত ব্যৱহাৰ</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>খৰচ</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>{0}-ত আপডেট</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>উইজেট</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>উপেক্ষিত</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>পিন কৰা</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>পিন</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>অন্তৰ্ভুক্ত নহয়</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>{0}-ত ৰিছেট হ'ব</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>এতিয়া ৰিছেট হৈ আছে</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>ৰিছেট: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>ছেছন</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>সাপ্তাহিক</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>মাহেকীয়া</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>মডেল</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>ব্যৱহাৰ</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>বেলেন্স</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API ব্যৱহাৰ</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>সম্পূৰ্ণতা</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} ক্ৰেডিট</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} ক্ৰেডিট</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} বাকী</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>ৰিছেট {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 উপলব্ধ</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} উপলব্ধ</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (শেহতীয়া জনা)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} অধিক</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0}-ৰ জৰিয়তে</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>{0}-ৰ জৰিয়তে চিনাক্ত</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>ব্ৰাউজাৰ</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>ডেস্কটপ এপ্</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>টাৰ্মিনেল</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>হ'ষ্ট এপ্</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Claude-ৰে লগইন কৰক</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Claude সংযোগ কৰক বা Claude Code/Desktop-ৰে ছাইন ইন কৰক। অনুমোদনৰ বাবে ব্ৰাউজাৰ খোল খাব।</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>ব্যৱহাৰ পঢ়িবলৈ একাউণ্ট সংযোগ কৰক। অনুমোদনৰ বাবে ব্ৰাউজাৰ খোল খাব।</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>ব্ৰাউজাৰৰ অপেক্ষাত…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>ক'ড পেষ্ট কৰক…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>সংযোগ হৈ আছে…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude লগইন সম্পূৰ্ণ কৰক</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Claude-ত অনুমতি দিয়াৰ পিছত ব্ৰাউজাৰত দেখুওৱা ক'ডটো পেষ্ট কৰক।</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Claude ক'ড বা কলবেক URL পেষ্ট কৰক</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>ছেভ ও ৰিফ্ৰেছ</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API কী</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>আপোনাৰ API কী পেষ্ট কৰক…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>কুকি হেডাৰ</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>কুকি মান বা কপি কৰা সম্পূৰ্ণ cURL কমাণ্ড</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>স্বয়ংক্ৰিয় চিনাক্তকৰণৰ বাবে খালী ৰাখক।</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>কুকি হেডাৰবোৰ ছেছন প্ৰমাণপত্ৰ। এইবোৰ গোপন ৰাখক।</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — উইজেটত পিন কৰা</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI কোটাৰ অপেক্ষাত।</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin এপ্ খোলাৰ অপেক্ষাত।</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude খোলাৰ অপেক্ষাত।</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor খোলাৰ অপেক্ষাত।</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>এপ্ খোলাৰ অপেক্ষাত।</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ইনষ্টল কৰি grok login চলাওক।</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI বা এপ্ ইনষ্টল কৰি ছাইন ইন কৰক।</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ইনষ্টল কৰি codex login চলাওক।</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ব্ৰাউজাৰত Claude খোলক বা Claude CLI/Desktop ইনষ্টল কৰি ছাইন ইন কৰক।</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ইনষ্টল কৰক বা ছেটিংছত টোকেন যোগ কৰক।</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor ইনষ্টল কৰি ছাইন ইন কৰক।</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai-ত ছাইন ইন কৰক বা ঠিক কৰক জৰিয়তে কুকি পেষ্ট কৰক।</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go-ত ছাইন ইন কৰক বা OPENCODE_API_KEY ছেট কৰক।</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ইনষ্টল কৰি ছাইন ইন কৰক।</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>ইয়াত ব্যৱহাৰ চাবলৈ এই প্ৰদানকাৰী ছেট আপ কৰক।</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>খৰচ সাৰাংশ শ্বেয়াৰ কৰক</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>খৰচ সাৰাংশ ছবি হিচাপে শ্বেয়াৰ কৰক</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>সাৰাংশ</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>সাৰাংশ ও দৈনিক খৰচ</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>সকলো</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>প্ৰতিবেদন কাল</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 দিন</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 দিন</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 দিন</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 দিন</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>প্ৰদানকাৰী সাৰাংশ</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>সাৰাংশ মাপ</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>টোকেন</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>টোকেন</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>মূল টোকেন খৰচ</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>প্ৰক্ৰিয়াকৃত টোকেন</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API অনুমান</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API হাৰৰ সমতুল্য; ছাবস্ক্ৰিপশ্বন বিল বেলেগ হ'ব পাৰে</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>{0} ছেছনত ইনপুট, কেশ্ব পঠন আৰু আউটপুট।</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>দৈনিক খৰচ</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>দৈনিক প্ৰক্ৰিয়াকৃত টোকেন</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>প্ৰদানকাৰী অনুসৰি দৈনিক ব্যৱহাৰ</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>কেশ্ব ইনপুট</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>কেশ্ববিহীন ইনপুট</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>আউটপুট</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>কেশ্ব সঞ্চয়</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>প্ৰতি সক্ৰিয় দিনত {0}</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>মুঠ ইনপুটৰ {0}</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} কেশ্ব লিখন</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>{0} যুক্তি সহ</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x মূল টোকেন খৰচ</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>সম্পূৰ্ণ হাৰৰ তুলনাত</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>বিৱৰণ</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>ব্যৱহাৰ বিৱৰণ</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>দিন</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>অংশ</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>মূল্যহীন</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>খৰচ উপলব্ধ নহয়</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>ব্যৱহাৰ ইতিহাস পঢ়া হৈছে…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>স্থানীয় ব্যৱহাৰ ইতিহাস পোৱা নগ'ল</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>স্থানীয় প্ৰদানকাৰী ইতিহাস পোৱা নগ'ল</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>এই সময়ত কোনো নথিভুক্ত কাৰ্য্যকলাপ নাই।</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>আজি · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} ৰ পৰা {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>ব্যৱহাৰ ইতিহাস</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>ব্যৱহাৰ ধাৰা</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>দৈনিক তথ্য নাই</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>তথ্য নাই</value></data>
+  <data name="History_Today" xml:space="preserve"><value>আজি</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>কালি</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>যোৱা 30 দিন</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: স্থানীয় তথ্য নাই</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 দিনৰ ধাৰা। দৈনিক টোকেন তথ্য নাই।</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 দিনৰ ধাৰা। সৰ্বোচ্চ {0} ({1})।</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} টোকেন</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>এজেণ্ট কাৰ্য্যকলাপ</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>পৰ্য্যবেক্ষণ</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>স্থানীয় এজেণ্ট কাৰ্য্যকলাপ পৰ্য্যবেক্ষণ কৰক</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>কাৰ্য্যকলাপ উইজেট</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>উইজেটত এজেণ্ট কাৰ্য্যকলাপ দেখুৱাওক</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>শেহতীয়া কোনো এজেণ্ট কাৰ্য্যকলাপ নাই</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>এজেণ্ট পৰ্য্যবেক্ষণ বন্ধ আছে</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>এজেণ্ট কাৰ্য্যকলাপ তালিকা</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>ভাসমান</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>টাস্কবাৰ</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>টাস্কবাৰৰ সলনি সদায় ওপৰত ভাসমান উইণ্ড'ত দেখুৱাওক</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>ব্যৱহাৰ ভাসমান উইণ্ড' হিচাপে দেখুৱাওক</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>পিন — এপ্ স্ক্ৰীণ অনুসৰণ কৰে</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>{0}-ত পিন কৰা</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>কাম কৰি আছে</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>অপেক্ষাৰত</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>নিষ্ক্ৰিয়</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>সম্পূৰ্ণ</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>বিফল</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>পূৰ্বৰ এজেণ্ট</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>পৰৱৰ্তী এজেণ্ট</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>কাৰ্য্যকলাপ প্ৰদানকাৰী</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>এজেণ্ট কাৰ্য্যকলাপ খোলক</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>কাম সম্পূৰ্ণ হ'ল</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>কামত মনোযোগ আৱশ্যক</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} উপ-এজেণ্ট</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{1}-ৰ জৰিয়তে {0}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>বিনামূলীয়া ও মুক্ত উৎস</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>GitHub-ত ষ্টাৰে আন বিকাশকাৰীক TaskbarQuota বিচাৰি পোৱাত সহায় কৰে।</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>আকৌ নুসুধিব</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>GitHub-ত TaskbarQuota-ক ষ্টাৰ দিয়ক</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>পিছত মনত পেলাই দিয়ক</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>দুই সপ্তাহত মনত পেলাই দিয়ক</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>পিছত</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>ষ্টাৰ দিয়া হৈছে</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>নতুন আপডেট উপলব্ধ!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>নতুন আপডেট উপলব্ধ! v{0} সাজু।</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Microsoft Store-ত নতুন আপডেট (v{0})।</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>নতুন আপডেট (v{0}) — GitHub ৰিলিজ চাওক।</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>আপডেট ডাউনল'ড কৰক</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>আপডেট ডাউনল'ড হৈ আছে…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} ডাউনল'ড হৈ আছে…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>আপডেট ইনষ্টল কৰক</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>নতুন আপডেট উপলব্ধ! এতিয়াই ইনষ্টল কৰক।</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>নতুন আপডেট উপলব্ধ! v{0} ইনষ্টল কৰক।</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>ডাউনল'ড বিফল — পুনৰ চেষ্টা কৰিবলৈ ক্লিক কৰক (v{0})।</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store খোলক</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>ৰিলিজ চাওক</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>আপডেট পৰীক্ষা কৰক</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>আপডেট পৰীক্ষা কৰা হৈছে…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>সাজু হ'লে GitHub-ত আপডেট পৰীক্ষা কৰক।</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>আপোনাৰ ওচৰত শেহতীয়া সংস্কৰণ v{0} আছে।</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>আপডেট পৰীক্ষা কৰিব পৰা নগ'ল। পুনৰ চেষ্টা কৰক।</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} ডাউনল'ড হ'ল</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>সীমা পূৰ্ণ</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>সঠিক গতিত</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% অতিৰিক্ত</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% অতিৰিক্ত</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% অতিৰিক্ত</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>এই হাৰত শেষ হ'ব: {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>এই হাৰত ৰিছেটৰ আগতে শেষ হ'ব</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>সীমা {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>ৰিছেটত ~{0}% বাকী থাকিব</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · সমান গতিতকৈ {0}% কম</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · সমান গতিতকৈ {0}% বেছি</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>ৰিছেটত ~{0}% ব্যৱহৃত ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>বৰ্তমান গতিত {0}, {1} শেষ হ'ব (ৰিছেটলৈ ~{2}%)। কেৱল পূৰ্বানুমান।</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>বৰ্তমান গতিত ৰিছেটৰ আগতে শেষ হ'ব (ৰিছেটলৈ ~{0}%)। কেৱল পূৰ্বানুমান।</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>শীঘ্ৰে</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}দি {1}ঘ ত</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}ঘ {1}মি ত</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}মি ত</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>আজি {0}-ত</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>কাইলৈ {0}-ত</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1}-ত</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>স্ক্ৰীণ {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (প্ৰাথমিক)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>সকলো স্ক্ৰীণ</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>এই স্ক্ৰীণ</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>বৰ্তমান টাস্কবাৰ</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>পিন কৰা প্ৰদানকাৰীক {0} ({1}) দেখুৱাবলৈ টাস্কবাৰত অধিক ঠাই লাগে। {2}। কিছু শাৰী বন্ধ কৰক বা আনপিন কৰক।</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 শাৰী</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} শাৰী</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>প্ৰস্থ অজ্ঞাত</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px লাগে, খালী {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} পিন টাইল, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>লগইন আৱশ্যক — সংযোগলৈ এপ্ খোলক।</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>লগইন</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>আৱশ্যক</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>দৰকাৰ</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>কুকি</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>শেষ আপডেট {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>আজি: ~${0}{1} অনু. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>আজি: {0} · খৰচ উপলব্ধ নহয়</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>আটাইতকৈ পুৰণি এতিয়া শেষ হৈছে</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>আটাইতকৈ পুৰণি {0}-ত শেষ হ'ব</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>ৰিছেট ক্ৰেডিট: {0} উপলব্ধ</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>ৰিছেট ক্ৰেডিট ৰিফ্ৰেছ কৰিব পৰা নগ'ল। শেষ নিশ্চিতি {0}।</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>ৰিছেট {0}: প্ৰদত্ত {1}, ম্যাদ {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} অধিক ৰিছেট ক্ৰেডিট</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} কোটা {2}% হ'ল</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} সীমা অতিক্ৰম ({1}%)।{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0}-ত ৰিছেট হ'ব।</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>সতৰ্কবাণী</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>গুৰুতৰ</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} কোটা {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>নবীকৰণ হ'ল</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>পূৰণ হ'ল</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>বাঢ়িল</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>উপলব্ধ কোটা এতিয়া 100%।</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>উপলব্ধ কোটা {0}% ৰ পৰা {1}% লৈ বাঢ়িল।</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} কোটা পূৰণ হ'ল</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% উপলব্ধ।</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>আৰু {0} সময়কাল।</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} ৰিছেট ক্ৰেডিট শীঘ্ৰে শেষ হ'ব</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>আটাইতকৈ পুৰণি ক্ৰেডিট {0}-ত শেষ হ'ব ({1})। ম্যাদ শেষ হোৱাৰ আগতে ব্যৱহাৰ কৰক।</value></data>
+</root>

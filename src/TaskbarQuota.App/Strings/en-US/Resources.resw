@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Navigation & Common -->
+  <data name="Nav_Cost" xml:space="preserve"><value>Cost</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Providers</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Connect</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Loading...</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Refreshing...</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>now</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>just now</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Image copied to clipboard</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Couldn't copy the image</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Version {0}</value></data>
+
+  <!-- Tray Menu -->
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Open TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Open agent activity</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Move usage widget</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Reset widget positions</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Floating widget click-through (hold Ctrl to interact)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Star on GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Quit</value></data>
+
+  <!-- Settings Page -->
+  <data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Can't pin this provider</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Choose the display language for TaskbarQuota. Defaults to your Windows display language.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>System default ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Theme</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Choose how TaskbarQuota looks.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Use system setting</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Widget layout</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Choose the compact usage layout (bars, percentages, or both).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Bars only</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Percentages only</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Bars and percentages</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Widget density</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Choose how compact each taskbar usage tile is (Normal, Compact, or Ultra compact).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Compact</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultra compact</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Percentage display</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Choose whether usage percentages show consumed or remaining quota.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Consumed</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Remaining</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Usage bar colors</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Color bars by the current quota level or the projected usage at reset. Forecast details remain available in tooltips.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Quota level</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Usage forecast</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Hide widget when no AI app is focused</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Fade the active provider's tile out when you switch to a browser or any other app, and bring it back when you return. Pinned providers always stay visible.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Colored provider icons</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Tint each provider's icon in the usage widget so similar logos are easy to tell apart. Agent activity shows as a status dot on the icon. Turn off to use the plain theme color for every icon.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Provider icon colors</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Choose the widget icon color for each provider.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Reset to default</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Reset {0} icon color</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} icon color</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Where to show usage</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Taskbar places the compact widget next to the tray. Floating uses a native Acrylic always-on-top window with the same layout. Scroll wheel adjusts its strength; right-click returns to the taskbar.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>In the taskbar</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Floating always-on-top window</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Taskbar screens</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Show the same usage on every taskbar, choose one screen, or keep one active provider per screen. Screens are numbered from the current layout, primary first. With two or more screens, Adaptive mode also lets each pinned provider target a fixed screen.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>All screens</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptive (follow each agent)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Floating acrylic strength</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>How opaque the native Acrylic tint is (lower values reveal more of the blurred desktop behind it).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Floating window opacity</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Fade the whole floating window, including text, icons and bars, so the app underneath stays visible. Ctrl + scroll over the window also adjusts it.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Floating window click-through</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Let clicks pass through the floating window to the app underneath. Hold Ctrl over the window to click, drag or scroll it. Also available from the tray icon menu.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Taskbar display order</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Drag providers to set their left-to-right order. Only providers enabled for the widget appear here. Changes apply immediately and stay in place when you switch apps.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Enable a provider's Widget toggle below to add it here.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Move selected provider earlier</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Move selected provider later</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Providers</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Hide unavailable providers</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Automatically hide providers that are not installed or signed in. You can still add them from the dashboard or below.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Choose which providers appear in the dashboard and usage widget.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Pin</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Configured</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Waiting for app</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Not set up</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Not pinned</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Pinned</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Pinned — follow app</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Pinned — all screens</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Pinned — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Pinned — previously chosen screen (unavailable)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Behavior</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Open at startup</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Start TaskbarQuota with Windows and show only the usage widget.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows disabled this startup app. Re-enable TaskbarQuota in Windows Settings &gt; Apps &gt; Startup.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>An older TaskbarQuota installation also starts with Windows. Disable its startup entry or uninstall the older installation to avoid two widgets.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Quota alerts</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Show Windows notifications when usage crosses your configured thresholds.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Quota replenishment</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Notify when available quota increases significantly or a usage window renews.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Changes since last session</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Notify after startup when quota increased since TaskbarQuota's last live reading. Requires quota replenishment notifications.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Muted providers</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Do not show threshold or replenishment notifications for selected providers.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Mute notifications for {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Warning threshold</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Notify when a usage window reaches this consumed percentage.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Critical threshold</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Notify again when a usage window reaches this higher consumed percentage.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Notification cooldown</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Minimum minutes before TaskbarQuota repeats the same alert.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Credentials</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>All providers detect credentials automatically. If auto-detection fails for a provider, use the "Fix" button on its dashboard card.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>About</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Native WinUI widget for AI coding-tool usage.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Enjoying TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>A GitHub star helps other people find it.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Star on GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Starring…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Thanks for the star!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>You starred TaskbarQuota on GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>View on GitHub</value></data>
+
+  <!-- Dashboard & Provider Cards -->
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Use AI normally</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Open Claude or your coding apps normally. TaskbarQuota follows the active app, browser tab, or terminal.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Dismiss onboarding</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Open settings</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Usage dashboard</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Open usage dashboard</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Refresh usage</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Show in usage widget</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Show {0} in usage widget</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Pin {0} in the usage widget</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Keep this provider in the usage widget even when another tool is active</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Pin here</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Pinned to {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Pin {0} to {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Share provider summary</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Copy this provider summary as an image</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Learn more</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Fix</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Fix credentials</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Quota pricing</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Credits</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Reset Credits</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Additional usage</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Spend</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Updated at {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Ignored</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Pinned</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Pin</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Not included</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>resets in {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>resets now</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Resets {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Session</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Weekly</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Monthly</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Usage</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Balance</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API Usage</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Completions</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} Credits</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} Credits</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} remaining</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Reset {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 available</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} available</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (last known)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} more</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>via {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Detected via {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>browser</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>desktop app</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>host app</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Login with Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Connect Claude or sign in with Claude Code/Desktop. A browser window opens for you to approve access.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Connect your account to read usage. A browser window opens for you to approve access.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Waiting for browser…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Paste code…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Connecting…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Complete Claude login</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>After approving access in Claude, paste the authorization code shown in the browser.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Paste Claude code or callback URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Save &amp; Refresh</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API key</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Paste your API key...</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie header</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie value or full copied cURL command</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Leave blank to keep auto-detection.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie headers are session credentials. Keep them private.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — pinned in the usage widget</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Waiting for Antigravity CLI quota.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Waiting for the Devin app to be open.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Waiting for Claude to be open.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Waiting for Cursor to be open.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Waiting for the app to be open.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Install the Grok CLI and run grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Install the Devin CLI or app, then sign in.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Install the Codex CLI and run codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Open Claude in your browser, or install the Claude CLI/app and sign in.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Install the GitHub CLI or add a token in Settings.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Install Cursor and sign in.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Sign in at opencode.ai or paste cookies via Fix.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Sign in to OpenCode Go or set OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Install the Cline CLI (npm i -g cline) and sign in.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Set up this provider to see usage here.</value></data>
+
+  <!-- Cost & Usage History -->
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Share cost summary</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Share cost summary as an image</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Summary</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Summary and daily cost</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Everything</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Usage reporting period</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 day</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 days</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 days</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 days</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Provider summary</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Summary metric</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokens</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokens</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Raw token cost</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Processed tokens</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API estimate</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API-equivalent estimate; subscription billing may differ</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Input, cache reads and output across {0} sessions.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Daily cost</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Daily processed tokens</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Daily usage by provider</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Cached input</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Uncached input</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Cache savings</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} per active day</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} of observed input</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} cache writes</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>includes {0} reasoning</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x raw token cost</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>vs full input rates</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Breakdown</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Usage breakdown</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Share</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Not priced</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>cost unavailable</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Reading usage history…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>No local usage history found</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>No local provider usage history found</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>No transcript activity in this window.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Today · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} to {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Usage history</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Usage trend</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>No daily data</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>No data</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Yesterday</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Last 30 Days</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: no local usage data</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-day usage trend. No daily token data.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-day usage trend. Peak {0} on {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokens</value></data>
+
+  <!-- Flyout & Agent Activity -->
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Agent activity</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Monitoring</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Monitor local agent activity</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Activity Widget</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Show agent activity in usage widget</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>No recent agent activity</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Agent activity monitoring is off</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Agent activity list</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Floating</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Taskbar</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Show usage as a floating always-on-top window instead of the taskbar</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Show usage as floating window</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>pinned — follows app screen</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>pinned to {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Working</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Idle</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Previous agent</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Next agent</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Activity provider</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Open agent activity</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Task completed</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Task needs attention</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} subagents</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} through {1}</value></data>
+
+  <!-- Star Prompt & Updates -->
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Free &amp; open source</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>A GitHub star helps other developers find TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Don't ask again</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Star TaskbarQuota on GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Remind me later</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Remind me in two weeks</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Starred</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>New update available!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>New update available! v{0} is ready.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>New update available in Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>New update available (v{0}) — see GitHub release.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Download update</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Downloading update…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Downloading v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Install update</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>New update available! Install now.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>New update available! Install v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Download failed — tap to retry (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Open Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>View release</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Checking for updates…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Check for updates on GitHub when you are ready.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>You are on v{0} (latest).</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Could not check for updates. Try again.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} downloaded</value></data>
+
+  <!-- Pacing, Alerts, Pin Budget, Screens & Widget Tooltips -->
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limit reached</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>On pace</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% spare</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% spare</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% spare</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>At this rate, runs out {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>At this rate, runs out before reset</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limit {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% left at reset</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% ahead ideal pace</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% behind ideal pace</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% used at reset ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>At your current rate, runs out {0}, {1} (~{2}% used by reset). A forecast, not a certainty.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>At your current rate, runs out before reset (~{0}% used by reset). A forecast, not a certainty.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>soon</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>in {0}d {1}h</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>in {0}h {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>in {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>today at {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>tomorrow at {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} at {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Screen {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (primary)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>all screens</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>this screen</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>current taskbar</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>The pinned providers need more taskbar space to show {0} ({1}). {2}. Turn off some widget rows or unpin a provider.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 row</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} rows</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>width unknown</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px needed vs {1}px available</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} routed pinned tile(s), {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Login required — open the app to connect.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>required</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>needed</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Last updated {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Today: ${0}{1} estimated · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Today: {0} · cost unavailable</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>oldest expires now</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>oldest expires in {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Reset Credits: {0} available</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Couldn't refresh reset credits. Last confirmed at {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: granted {1}, expires {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} more reset credits</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} quota is at {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} threshold crossed ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Resets in {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>WARNING</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>CRITICAL</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} quota {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>renewed</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>replenished</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>increased</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Available quota is now 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Available quota increased from {0}% to {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} quotas replenished</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% available.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>And {0} more windows.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} reset credit expires soon</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Oldest reset credit expires in {0} ({1}). Use it before it expires.</value></data>
+</root>

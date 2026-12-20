@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>ወጪ</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>አቅራቢዎች</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>ቅንብሮች</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>አድስ</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>ሰርዝ</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>አገናኝ</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>ያልታወቀ</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>አይገኝም</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>በመጫን ላይ…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>በማደስ ላይ…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>አሁን</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>አሁን ብቻ</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>ምስሉ ወደ ቅንጥብ ሰሌዳ ተቀድቷል</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>ምስሉን መቅዳት አልተቻለም</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>ስሪት {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota ክፈት</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>የወኪሎች እንቅስቃሴ ክፈት</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>የአጠቃቀም መግብር አንቀሳቅስ</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>የመግብር ቦታዎችን ዳግም አስጀምር</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>በተንሳፋፊ መግብር ውስጥ ጠቅታ አሳልፍ (ለመጠቀም Ctrl ይያዙ)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>በGitHub ላይ ኮከብ ስጥ</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>ውጣ</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>ቅንብሮች</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>ይህን አቅራቢ መሰካት አልተቻለም</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>መልክ</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>ቋንቋ</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>የTaskbarQuota ማሳያ ቋንቋ ይምረጡ። በነባሪ የWindows ቋንቋን ይከተላል።</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>የስርዓት ነባሪ ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>ገጽታ</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>TaskbarQuota እንዴት እንደሚታይ ይምረጡ።</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>የስርዓት ቅንብር ተጠቀም</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>ብሩህ</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>ጨለማ</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>የመግብር አቀማመጥ</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>የታመቀ አቀማመጥ ይምረጡ (አሞሌዎች፣ መቶኛዎች ወይም ሁለቱም)።</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>አሞሌዎች ብቻ</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>መቶኛዎች ብቻ</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>አሞሌዎች እና መቶኛዎች</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>የመግብር ጥግግት</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>በተግባር አሞሌው ላይ ያለው እያንዳንዱ ሰድር ምን ያህል የታመቀ እንደሆነ ይምረጡ (መደበኛ፣ የታመቀ ወይም እጅግ የታመቀ)።</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>መደበኛ</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>የታመቀ</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>እጅግ የታመቀ</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>የመቶኛ ማሳያ</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>መቶኛዎች የተጠቀመውን ወይም የቀረውን ኮታ እንዲያሳዩ ይምረጡ።</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>የተጠቀመ</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>የቀረ</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>የአሞሌ ቀለሞች</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>አሞሌዎችን በአሁኑ ኮታ ወይም እስከ ዳግም ማስጀመሪያ ባለው ትንበያ ይቀቡ። ዝርዝሮች በመሳሪያ ምክር ውስጥ ይቀራሉ።</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>የኮታ ደረጃ</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>የአጠቃቀም ትንበያ</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>AI መተግበሪያ ንቁ ካልሆነ መግብሩን ደብቅ</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>ወደ አሳሽ ወይም ሌላ መተግበሪያ ሲቀይሩ ንቁውን ሰድር ይደብቃል ሲመለሱ ያመጣዋል። የተሰኩ አቅራቢዎች ሁልጊዜ ይታያሉ።</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>ባለቀለም የአቅራቢ አዶዎች</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>ተመሳሳይ አርማዎችን ለመለየት እያንዳንዱን አዶ ይቀባል። የወኪል እንቅስቃሴ እንደ ነጥብ ይታያል። ለገጽታ ቀለም ያጥፉ።</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>የአዶ ቀለሞች</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>ለእያንዳንዱ አቅራቢ የመግብር አዶ ቀለም ይምረጡ።</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>ወደ ነባሪ መልስ</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>የ{0} አዶ ቀለም ዳግም አስጀምር</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>የ{0} አዶ ቀለም</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>አጠቃቀም የት ይታይ</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>የተግባር አሞሌ መግብሩን ከማሳወቂያ ጎን ያስቀምጣል። ተንሳፋፊ ሁልጊዜ ከላይ የሚሆን Acrylic መስኮት ይጠቀማል። ዊል ጥንካሬ ያስተካክላል፤ ቀኝ ጠቅታ ወደ አሞሌ ይመልሳል።</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>በተግባር አሞሌ ላይ</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>ሁልጊዜ ከላይ ተንሳፋፊ መስኮት</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>የተግባር አሞሌ ማያ ገጾች</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>በሁሉም አሞሌዎች ተመሳሳይ ያሳዩ፣ አንድ ማያ ገጽ ይምረጡ ወይም በየማያ ገጹ አንድ ንቁ አቅራቢ ያሳዩ። በ2+ ማያ ገጾች አመቻች ሁነታ በማያ ገጽ መሰካት ያስችላል።</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>ሁሉም ማያ ገጾች</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>አመቻች (እያንዳንዱን ወኪል ተከተል)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>የተንሳፋፊ Acrylic ጥንካሬ</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>የAcrylic ቀለም ግልጽነት (ዝቅተኛ እሴቶች የበለጠ ደብዛዛ ዳራ ያሳያሉ)።</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>የተንሳፋፊ መስኮት ግልጽነት</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>ከታች ያለውን መተግበሪያ ለማየት መላውን ተንሳፋፊ መስኮት ያደበዝዛል። Ctrl + ማሸብለልም ይሰራል።</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>በተንሳፋፊ መስኮት ውስጥ ጠቅታ አሳልፍ</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>ጠቅታዎችን ከታች ላለው መተግበሪያ ያሳልፋል። ለመጫን፣ ለመጎተት ወይም ለማሸብለል Ctrl ይያዙ። በትሬይ ምናሌም ይገኛል።</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>የተግባር አሞሌ ቅደም ተከተል</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>ከግራ ወደ ቀኝ ቅደም ተከተል ለመወሰን አቅራቢዎችን ይጎትቱ። ለመግብር የነቁ አቅራቢዎች ብቻ እዚህ ይታያሉ። ወዲያው ይተገበራል።</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>እዚህ ለማከል ከታች የአቅራቢውን መግብር ማብሪያ ያብሩ።</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>ወደ ላይ</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>የተመረጠውን አቅራቢ ወደ ፊት አንቀሳቅስ</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>ወደ ታች</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>የተመረጠውን አቅራቢ ወደ ኋላ አንቀሳቅስ</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>አቅራቢዎች</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>የማይገኙ አቅራቢዎችን ደብቅ</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>ያልተጫኑ ወይም ያልገቡ አቅራቢዎችን በራስ-ሰር ይደብቃል። በማንኛውም ጊዜ መልሰው ማከል ይችላሉ።</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>በዳሽቦርድ እና በመግብሩ ላይ የትኞቹ አቅራቢዎች እንደሚታዩ ይምረጡ።</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>ዳሽቦርድ</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>መግብር</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>ሰካ</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>ተዋቅሯል</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>መተግበሪያ በመጠበቅ ላይ</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>አልተዋቀረም</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>አልተሰካም</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>ተሰክቷል</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>ተሰክቷል — መተግበሪያን ተከተል</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>ተሰክቷል — ሁሉም ማያ ገጾች</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>ተሰክቷል — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>ተሰክቷል — ያለፈው ማያ ገጽ (አይገኝም)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>ባህሪ</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>ሲነሳ ክፈት</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>TaskbarQuota ን ከWindows ጋር አስጀምርና የአጠቃቀም መግብሩን ብቻ አሳይ።</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows ይህን ጅምር መተግበሪያ አሰናክሏል። በWindows ቅንብሮች &gt; መተግበሪያዎች &gt; ጅምር ላይ መልሰው ያንቁት።</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>የቆየ የTaskbarQuota ጭነትም ከWindows ጋር ይነሳል። ሁለት መግብሮችን ለማስወገድ ያሰናክሉት ወይም ያራግፉት።</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>ማሳወቂያዎች</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>የኮታ ማስጠንቀቂያዎች</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>አጠቃቀም ከገደብዎ ሲያልፍ የWindows ማሳወቂያ አሳይ።</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>የኮታ መሙላት</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>ያለው ኮታ በጉልህ ሲጨምር ወይም ጊዜው ሲታደስ አሳውቅ።</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>ካለፈው ክፍለ ጊዜ በኋላ ለውጦች</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>ከመጨረሻው ንባብ በኋላ ኮታ ከጨመረ ሲጀመር አሳውቅ። የመሙላት ማሳወቂያዎችን ይፈልጋል።</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>ድምፅ የጠፋባቸው አቅራቢዎች</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>ለተመረጡ አቅራቢዎች የገደብ ወይም የመሙላት ማሳወቂያዎችን አታሳይ።</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>ለ{0} ማሳወቂያዎችን ዝም አድርግ</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>የማስጠንቀቂያ ገደብ</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>የአጠቃቀም ጊዜ ይህን መቶኛ ሲደርስ አሳውቅ።</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>ወሳኝ ገደብ</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>ይህ ከፍተኛ መቶኛ ሲደረስ እንደገና አሳውቅ።</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>የማሳወቂያ ቆይታ</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>ተመሳሳይ ማስጠንቀቂያ ከመድገም በፊት ዝቅተኛ ደቂቃዎች።</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>ማረጋገጫዎች</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>ሁሉም አቅራቢዎች ማረጋገጫዎችን በራስ-ሰር ያገኛሉ። ካልተሳካ በዳሽቦርድ ካርዱ ላይ ያለውን "አስተካክል" ቁልፍ ይጠቀሙ።</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>ስለ</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>ለAI ኮዲንግ መሳሪያዎች አጠቃቀም ቤተኛ WinUI መግብር።</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>TaskbarQuota ን ወደዱት?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>በGitHub ላይ ኮከብ ሌሎች እንዲያገኙት ይረዳል።</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>በGitHub ላይ ኮከብ ስጥ</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>ኮከብ በመስጠት ላይ…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>ለኮከቡ እናመሰግናለን!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>በGitHub ላይ ለTaskbarQuota ኮከብ ሰጥተዋል።</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>በGitHub ላይ ይመልከቱ</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>AI ን እንደተለመደው ይጠቀሙ</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Claude ወይም የኮዲንግ መተግበሪያዎችዎን እንደተለመደው ይክፈቱ። TaskbarQuota ንቁውን መተግበሪያ፣ ትር ወይም ተርሚናል በራስ-ሰር ይከታተላል።</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>መግቢያውን ዝጋ</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>ቅንብሮችን ክፈት</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>የአጠቃቀም ዳሽቦርድ</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>የአጠቃቀም ዳሽቦርድ ክፈት</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>አጠቃቀምን አድስ</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>በመግብር ውስጥ አሳይ</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0} ን በመግብር ውስጥ አሳይ</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0} ን በመግብር ላይ ሰካ</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>ሌላ መሳሪያ ንቁ ቢሆንም ይህን አቅራቢ በመግብሩ ውስጥ አቆይ</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>እዚህ ሰካ</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>በ{0} ላይ ተሰክቷል</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0} ን በ{1} ላይ ሰካ</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>የአቅራቢ ማጠቃለያ አጋራ</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>ይህን ማጠቃለያ እንደ ምስል ቅዳ</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>ተጨማሪ እወቅ</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>አስተካክል</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>ማረጋገጫዎችን አስተካክል</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>የኮታ ዋጋ</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>ክሬዲቶች</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>ዳግም ማስጀመሪያ ክሬዲቶች</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>ተጨማሪ አጠቃቀም</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>ወጪ</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>በ{0} ተዘምኗል</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>መግብር</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>ችላ የተባለ</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>ተሰክቷል</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>ሰካ</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>አልተካተተም</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>በ{0} ውስጥ ዳግም ይጀምራል</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>አሁን ዳግም ይጀምራል</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>ዳግም ማስጀመር: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>ክፍለ ጊዜ</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>ሳምንታዊ</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>ወርሃዊ</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>ሞዴል</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>አጠቃቀም</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>ቀሪ ሂሳብ</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>የAPI አጠቃቀም</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>ማጠናቀቂያዎች</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} ክሬዲቶች</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} ክሬዲቶች</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} ቀርቷል</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>ዳግም {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 ይገኛል</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} ይገኛሉ</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (መጨረሻ የታወቀ)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} ተጨማሪ</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>በ{0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>በ{0} ተገኝቷል</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>አሳሽ</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>የዴስክቶፕ መተግበሪያ</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>ተርሚናል</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>ዋና መተግበሪያ</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>በClaude ይግቡ</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Claude ን ያገናኙ ወይም በClaude Code/Desktop ይግቡ። መዳረሻ ለማጽደቅ አሳሽ ይከፈታል።</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>አጠቃቀምን ለማንበብ መለያዎን ያገናኙ። መዳረሻ ለማጽደቅ አሳሽ ይከፈታል።</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>አሳሽ በመጠበቅ ላይ…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>ኮድ ለጥፍ…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>በመገናኘት ላይ…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>የClaude መግቢያን ያጠናቅቁ</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>በClaude ውስጥ መዳረሻ ካጸደቁ በኋላ በአሳሽዎ ላይ የሚታየውን የፍቃድ ኮድ ይለጥፉ።</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>የClaude ኮድ ወይም መልሶ መጥሪያ URL ይለጥፉ</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>አስቀምጥ እና አድስ</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>የAPI ቁልፍ</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>የAPI ቁልፍዎን ይለጥፉ…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>የCookie ራስጌ</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>የCookie ዋጋ ወይም ሙሉ የተቀዳ cURL ትዕዛዝ</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>ለራስ-ሰር ማወቂያ ባዶ ይተውት።</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>የCookie ራስጌዎች የክፍለ ጊዜ ማረጋገጫ ናቸው። በሚስጥር ይያዙ።</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — በመግብር ላይ ተሰክቷል</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>የAntigravity CLI ኮታ በመጠበቅ ላይ።</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>የDevin መተግበሪያ እስኪከፈት በመጠበቅ ላይ።</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude እስኪከፈት በመጠበቅ ላይ።</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor እስኪከፈት በመጠበቅ ላይ።</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>መተግበሪያው እስኪከፈት በመጠበቅ ላይ።</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ይጫኑ እና grok login ያሂዱ።</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI ወይም መተግበሪያውን ይጫኑና ይግቡ።</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ይጫኑ እና codex login ያሂዱ።</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Claude ን በአሳሽ ይክፈቱ ወይም Claude CLI/Desktop ጫኑና ይግቡ።</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ይጫኑ ወይም በቅንብሮች ውስጥ ቶከን ያክሉ።</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor ን ይጫኑና ይግቡ።</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>በopencode.ai ይግቡ ወይም በአስተካክል ኩኪዎችን ይለጥፉ።</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>በOpenCode Go ይግቡ ወይም OPENCODE_API_KEY ያዘጋጁ።</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ይጫኑና ይግቡ።</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>አጠቃቀምን እዚህ ለማየት ይህን አቅራቢ ያዋቅሩ።</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>የወጪ ማጠቃለያ አጋራ</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>የወጪ ማጠቃለያን እንደ ምስል አጋራ</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>ማጠቃለያ</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>ማጠቃለያ እና ዕለታዊ ወጪ</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>ሁሉም</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>የሪፖርት ጊዜ</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 ቀን</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 ቀናት</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 ቀናት</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 ቀናት</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>የአቅራቢዎች ማጠቃለያ</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>የማጠቃለያ መለኪያ</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>ቶከኖች</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>ቶከኖች</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>መሠረታዊ የቶከን ዋጋ</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>የተሰሩ ቶከኖች</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>የAPI ግምት</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>የAPI ተመን አቻ፤ የደንበኝነት ሂሳብ ሊለያይ ይችላል</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>በ{0} ክፍለ ጊዜዎች ግብዓት፣ የመሸጎጫ ንባቦች እና ውጤት።</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>ዕለታዊ ወጪ</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>ዕለታዊ የተሰሩ ቶከኖች</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>ዕለታዊ አጠቃቀም በአቅራቢ</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>የተሸጎጠ ግብዓት</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>ያልተሸጎጠ ግብዓት</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>ውጤት</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>የመሸጎጫ ቁጠባ</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>በንቁ ቀን {0}</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>ከጠቅላላ ግብዓት {0}</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} የመሸጎጫ ጽሑፎች</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>{0} ምክንያታዊነትን ጨምሮ</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x መሠረታዊ የቶከን ዋጋ</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>ከሙሉ ተመኖች ጋር ሲነጻጸር</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>ዝርዝር</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>የአጠቃቀም ዝርዝር</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>ቀን</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>ድርሻ</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>ዋጋ የለውም</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>ወጪ አይገኝም</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>የአጠቃቀም ታሪክ በማንበብ ላይ…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>አካባቢያዊ የአጠቃቀም ታሪክ አልተገኘም</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>የአቅራቢ አካባቢያዊ ታሪክ አልተገኘም</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>በዚህ ጊዜ ውስጥ የተመዘገበ እንቅስቃሴ የለም።</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>ዛሬ · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} እስከ {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>የአጠቃቀም ታሪክ</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>የአጠቃቀም አዝማሚያ</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>ዕለታዊ ውሂብ የለም</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>ውሂብ የለም</value></data>
+  <data name="History_Today" xml:space="preserve"><value>ዛሬ</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>ትናንት</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>ያለፉት 30 ቀናት</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: አካባቢያዊ ውሂብ የለም</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>የ30 ቀን አዝማሚያ። ዕለታዊ የቶከን ውሂብ የለም።</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>የ30 ቀን አዝማሚያ። ከፍተኛው {0} በ{1}።</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} ቶከኖች</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>የወኪሎች እንቅስቃሴ</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>ክትትል</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>አካባቢያዊ የወኪሎች እንቅስቃሴን ተከታተል</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>የእንቅስቃሴ መግብር</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>በመግብር ውስጥ የወኪሎች እንቅስቃሴን አሳይ</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>የቅርብ ጊዜ የወኪል እንቅስቃሴ የለም</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>የወኪል ክትትል ጠፍቷል</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>የወኪል እንቅስቃሴ ዝርዝር</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>ተንሳፋፊ</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>የተግባር አሞሌ</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>ከተግባር አሞሌው ይልቅ ሁልጊዜ ከላይ በሚሆን ተንሳፋፊ መስኮት አሳይ</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>አጠቃቀምን እንደ ተንሳፋፊ መስኮት አሳይ</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>ተሰክቷል — የመተግበሪያ ማያ ገጽን ይከተላል</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>በ{0} ላይ ተሰክቷል</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>በመስራት ላይ</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>በመጠበቅ ላይ</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>ቦዝኗል</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>ተጠናቅቋል</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>አልተሳካም</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>ቀዳሚ ወኪል</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>ቀጣይ ወኪል</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>የእንቅስቃሴ አቅራቢ</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>የወኪሎች እንቅስቃሴ ክፈት</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>ተግባር ተጠናቅቋል</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>ተግባር ትኩረት ይፈልጋል</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} ንዑስ ወኪሎች</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} በ{1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>ነፃ እና ክፍት ምንጭ</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>በGitHub ላይ ኮከብ ሌሎች ገንቢዎች TaskbarQuota ን እንዲያገኙ ይረዳል።</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>እንደገና አትጠይቅ</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>በGitHub ላይ ለTaskbarQuota ኮከብ ስጥ</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>በኋላ አስታውሰኝ</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>በሁለት ሳምንታት ውስጥ አስታውስ</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>በኋላ</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>ኮከብ ተሰጥቷል</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>አዲስ ዝማኔ ይገኛል!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>አዲስ ዝማኔ ይገኛል! v{0} ዝግጁ ነው።</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>በMicrosoft Store ላይ አዲስ ዝማኔ (v{0})።</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>አዲስ ዝማኔ (v{0}) — የGitHub ልቀትን ይመልከቱ።</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>ዝማኔን አውርድ</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>ዝማኔ በማውረድ ላይ…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} በማውረድ ላይ…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>ዝማኔን ጫን</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>አዲስ ዝማኔ ይገኛል! አሁን ጫን።</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>አዲስ ዝማኔ ይገኛል! v{0} ጫን።</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>ማውረድ አልተሳካም — እንደገና ለመሞከር ጠቅ ያድርጉ (v{0})።</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store ክፈት</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>ልቀትን ይመልከቱ</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>ዝማኔዎችን ፈትሽ</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>ዝማኔዎችን በመፈተሽ ላይ…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>ዝግጁ ሲሆኑ GitHub ላይ ዝማኔዎችን ይፈትሹ።</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>የቅርብ ጊዜውን ስሪት v{0} ይዘዋል።</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>ዝማኔዎችን መፈተሽ አልተቻለም። እንደገና ይሞክሩ።</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} ወርዷል</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>ገደብ ተደርሷል</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>በመደበኛ ፍጥነት</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% ተጨማሪ</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% ተጨማሪ</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% ተጨማሪ</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>በዚህ ፍጥነት ያልቃል: {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>በዚህ ፍጥነት ከዳግም ማስጀመር በፊት ያልቃል</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>ገደብ {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>በዳግም ማስጀመር ~{0}% ይቀራል</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · ከመደበኛ ፍጥነት {0}% በታች</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · ከመደበኛ ፍጥነት {0}% በላይ</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>በዳግም ማስጀመር ~{0}% ጥቅም ላይ ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>በአሁኑ ፍጥነት {0}፣ {1} ያልቃል (እስከ ዳግም ~{2}%)። ትንበያ ብቻ።</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>በአሁኑ ፍጥነት ከዳግም ማስጀመር በፊት ያልቃል (እስከ ዳግም ~{0}%)። ትንበያ ብቻ።</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>በቅርቡ</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>በ{0}ቀ {1}ሰ</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>በ{0}ሰ {1}ደ</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>በ{0}ደ</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>ዛሬ በ{0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>ነገ በ{0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} በ{1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>ማያ ገጽ {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (ዋና)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>ሁሉም ማያ ገጾች</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>ይህ ማያ ገጽ</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>የአሁኑ የተግባር አሞሌ</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>የተሰኩ አቅራቢዎች {0} ({1}) ን ለማሳየት በተግባር አሞሌው ላይ ተጨማሪ ቦታ ይፈልጋሉ። {2}። አንዳንድ ረድፎችን ያጥፉ ወይም አቅራቢ ይንቀሉ።</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 ረድፍ</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} ረድፎች</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>ስፋት አይታወቅም</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px ያስፈልጋል ከ{1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} የተሰኩ ሰድሮች፣ {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>መግባት ያስፈልጋል — ለመገናኘት መተግበሪያውን ይክፈቱ።</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>መግባት</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>አስፈላጊ</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>ያስፈልጋል</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>ኩኪዎች</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>መጨረሻ የተዘመነው {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>ዛሬ: ~${0}{1} ግም. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>ዛሬ: {0} · ወጪ አይገኝም</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>የቆየው አሁን ያበቃል</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>የቆየው በ{0} ውስጥ ያበቃል</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>ዳግም ማስጀመሪያ ክሬዲቶች: {0} ይገኛሉ</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>ዳግም ማስጀመሪያ ክሬዲቶችን ማደስ አልተቻለም። መጨረሻ የተረጋገጠው {0}።</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>ዳግም {0}: የተሰጠ {1}፣ ያበቃል {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} ተጨማሪ ዳግም ማስጀመሪያ ክሬዲቶች</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>የ{0} {1} ኮታ {2}% ደርሷል</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>የ{0} ገደብ ታልፏል ({1}%)።{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> በ{0} ውስጥ ዳግም ይጀምራል።</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ማስጠንቀቂያ</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>ወሳኝ</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>የ{0} {1} ኮታ {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>ታድሷል</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>ተሞልቷል</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>ጨምሯል</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>ያለው ኮታ አሁን 100% ነው።</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>ያለው ኮታ ከ{0}% ወደ {1}% ጨምሯል።</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>የ{0} ኮታዎች ተሞልተዋል</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% ይገኛል።</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>እና {0} ተጨማሪ ጊዜያት።</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>የ{0} ዳግም ማስጀመሪያ ክሬዲት በቅርቡ ያበቃል</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>የቆየው ክሬዲት በ{0} ውስጥ ያበቃል ({1})። ከማብቃቱ በፊት ይጠቀሙበት።</value></data>
+</root>

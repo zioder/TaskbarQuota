@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Kustannukset</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Palveluntarjoajat</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Asetukset</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Päivitä</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Peruuta</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Yhdistä</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Tuntematon</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Ei saatavilla</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Ladataan…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Päivitetään…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>nyt</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>juuri nyt</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Kuva kopioitu leikepöydälle</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Kuvaa ei voitu kopioida</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versio {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Avaa TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Avaa agenttitoiminta</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Siirrä käyttöwidgetiä</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Palauta widgetien sijainnit</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Kelluvan widgetin läpiklikkaus (pidä Ctrl pohjassa)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Anna tähti GitHubissa</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Lopeta</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Asetukset</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Palveluntarjoajaa ei voi kiinnittää</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Ulkoasu</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Kieli</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Valitse TaskbarQuotan näyttökieli. Oletuksena käytetään Windowsin näyttökieltä.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Järjestelmän oletus ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Teema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Valitse TaskbarQuotan ulkoasu.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Käytä järjestelmäasetusta</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Vaalea</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tumma</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Widgetin asettelu</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Valitse tiivis käyttöasettelu (palkit, prosentit tai molemmat).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Vain palkit</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Vain prosentit</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Palkit ja prosentit</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Widgetin tiheys</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Valitse kuinka tiivis kukin tehtäväpalkin ruutu on (Normaali, Tiivis tai Erittäin tiivis).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normaali</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Tiivis</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Erittäin tiivis</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Prosenttinäyttö</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Valitse näyttävätkö prosentit käytetyn vai jäljellä olevan kiintiön.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Käytetty</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Jäljellä</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Käyttöpalkkien värit</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Väritä palkit nykyisen kiintiötason tai nollausennusteen mukaan. Ennusteen tiedot näkyvät aina vihjeissä.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kiintiötaso</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Käyttöennuste</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Piilota widget kun mikään AI-sovellus ei ole aktiivinen</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Häivyttää aktiivisen ruudun, kun siirryt selaimeen tai muuhun sovellukseen, ja tuo sen takaisin palatessasi. Kiinnitetyt pysyvät näkyvissä.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Värilliset palveluntarjoajakuvakkeet</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Sävyttää kuvakkeet widgetissä, jotta samankaltaiset logot erottuvat. Agenttitoiminta näkyy tilapisteenä. Poista käytöstä teemaväriä varten.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Kuvakkeiden värit</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Valitse widgetin kuvakeväri kullekin palveluntarjoajalle.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Palauta oletus</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Palauta kohteen {0} kuvakeväri</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Kohteen {0} kuvakeväri</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Missä käyttö näytetään</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Tehtäväpalkki sijoittaa widgetin ilmoitusalueen viereen. Kelluva käyttää aina päällimmäistä Acrylic-ikkunaa. Rulla säätää vahvuutta; hiiren oikea palauttaa tehtäväpalkkiin.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Tehtäväpalkissa</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Kelluva ikkuna aina päällimmäisenä</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Tehtäväpalkin näytöt</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Näytä sama käyttö jokaisella tehtäväpalkilla, valitse yksi näyttö tai pidä yksi aktiivinen palveluntarjoaja per näyttö. Usealla näytöllä Mukautuva tila antaa kiinnittää tiettyyn näyttöön.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Kaikki näytöt</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Mukautuva (seuraa jokaista agenttia)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Kelluvan Acrylicin vahvuus</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Acrylic-sävyn peittävyys (pienemmät arvot näyttävät enemmän sumennettua taustaa).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Kelluvan ikkunan peittävyys</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Häivyttää koko kelluvan ikkunan (teksti, kuvakkeet ja palkit), jotta alla oleva sovellus näkyy. Myös Ctrl + rulla säätää sitä.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Kelluvan ikkunan läpiklikkaus</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Päästää napsautukset kelluvan ikkunan läpi alla olevaan sovellukseen. Pidä Ctrl painettuna napsauttaaksesi, vetääksesi tai vierittääksesi. Saatavilla myös ilmoitusalueen valikossa.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Tehtäväpalkin järjestys</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Vedä palveluntarjoajia asettaaksesi järjestyksen vasemmalta oikealle. Vain widgetissä käytössä olevat näkyvät täällä. Muutokset tulevat voimaan heti.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Ota alla käyttöön palveluntarjoajan Widget-valinta lisätäksesi sen tähän.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Siirrä ylös</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Siirrä valittu palveluntarjoaja aiemmaksi</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Siirrä alas</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Siirrä valittu palveluntarjoaja myöhemmäksi</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Palveluntarjoajat</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Piilota puuttuvat palveluntarjoajat</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Piilota automaattisesti palveluntarjoajat, joita ei ole asennettu tai joihin ei ole kirjauduttu. Voit lisätä ne takaisin milloin tahansa.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Valitse, mitkä palveluntarjoajat näkyvät koontinäytössä ja käyttöwidgetissä.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Koontinäyttö</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Kiinnitä</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Määritetty</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Odottaa sovellusta</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Ei määritetty</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Ei kiinnitetty</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Kiinnitetty</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Kiinnitetty — seuraa sovellusta</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Kiinnitetty — kaikki näytöt</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Kiinnitetty — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Kiinnitetty — aiemmin valittu näyttö (ei saatavilla)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Toiminta</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Avaa käynnistyksessä</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Käynnistä TaskbarQuota Windowsin mukana ja näytä vain käyttöwidget.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows poisti käynnistyssovelluksen käytöstä. Ota TaskbarQuota käyttöön kohdassa Windowsin asetukset &gt; Sovellukset &gt; Käynnistys.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Myös vanhempi TaskbarQuota-asennus käynnistyy Windowsin mukana. Poista se käytöstä tai poista asennus välttääksesi kaksi widgetiä.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Ilmoitukset</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kiintiöilmoitukset</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Näytä Windows-ilmoituksia, kun käyttö ylittää asettamasi rajat.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Kiintiön täydentyminen</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Ilmoita, kun käytettävissä oleva kiintiö kasvaa merkittävästi tai jakso uusiutuu.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Muutokset edellisestä istunnosta</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Ilmoita käynnistyksen jälkeen, jos kiintiö on kasvanut edellisestä mittauksesta. Vaatii täydennysilmoitukset.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Mykistetyt palveluntarjoajat</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Älä näytä raja- tai täydennysilmoituksia valituille palveluntarjoajille.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Mykistä kohteen {0} ilmoitukset</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Varoitusraja</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Ilmoita, kun käyttöjakso saavuttaa tämän käytetyn prosentin.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kriittinen raja</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Ilmoita uudelleen, kun tämä korkeampi käytetty prosentti saavutetaan.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Ilmoitusten viive</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Vähimmäisminuutit ennen kuin TaskbarQuota toistaa saman ilmoituksen.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Tunnistetiedot</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Kaikki palveluntarjoajat tunnistavat kirjautumistiedot automaattisesti. Jos tunnistus epäonnistuu, käytä kortin "Korjaa"-painiketta.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Tietoja</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Natiivi WinUI-widget AI-koodaustyökalujen käytön seurantaan.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Pidätkö TaskbarQuotasta?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Tähti GitHubissa auttaa muita löytämään sen.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Anna tähti GitHubissa</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Lisätään tähteä…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Kiitos tähdestä!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Annoit TaskbarQuotalle tähden GitHubissa.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Näytä GitHubissa</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Käytä tekoälyä normaalisti</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Avaa Claude tai koodaussovelluksesi normaalisti. TaskbarQuota seuraa automaattisesti aktiivista sovellusta, välilehteä tai päätettä.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Sulje esittely</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Avaa asetukset</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Käytön koontinäyttö</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Avaa käytön koontinäyttö</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Päivitä käyttö</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Näytä käyttöwidgetissä</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Näytä {0} käyttöwidgetissä</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Kiinnitä {0} käyttöwidgetiin</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Pidä tämä palveluntarjoaja widgetissä, vaikka toinen työkalu on aktiivinen</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Kiinnitä tähän</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Kiinnitetty näytölle {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Kiinnitä {0} näytölle {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Jaa palveluntarjoajan yhteenveto</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Kopioi tämä yhteenveto kuvana</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Lue lisää</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Korjaa</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Korjaa tunnistetiedot</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kiintiöhinnoittelu</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Krediitit</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Nollauskrediitit</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Lisäkäyttö</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Kulutus</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Päivitetty klo {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Ohitettu</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Kiinnitetty</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Kiinnitä</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Ei sisälly</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>nollautuu {0} kuluttua</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>nollautuu nyt</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Nollaus: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Istunto</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Viikoittainen</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Kuukausittainen</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Malli</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Käyttö</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API-käyttö</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Täydennykset</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} krediittiä</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} krediittiä</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} jäljellä</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Nollaus {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 käytettävissä</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} käytettävissä</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (viimeisin tieto)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} lisää</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>lähde: {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Tunnistettu: {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>selain</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>työpöytäsovellus</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>pääte</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>isäntäsovellus</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Kirjaudu Claudella</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Yhdistä Claude tai kirjaudu Claude Code/Desktopilla. Selainikkuna avautuu käyttöoikeuden hyväksymiseksi.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Yhdistä tilisi käytön lukemiseksi. Selainikkuna avautuu käyttöoikeuden hyväksymiseksi.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Odotetaan selainta…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Liitä koodi…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Yhdistetään…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Viimeistele Claude-kirjautuminen</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Hyväksyttyäsi käytön Claudessa liitä selaimessa näkyvä valtuutuskoodi.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Liitä Claude-koodi tai paluuosoite</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Tallenna &amp; päivitä</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API-avain</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Liitä API-avain…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Evästeotsikko</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Evästearvo tai kopioitu cURL-komento</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Jätä tyhjäksi säilyttääksesi automaattisen tunnistuksen.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Evästeotsikot ovat istuntotietoja. Pidä ne yksityisinä.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — kiinnitetty käyttöwidgetiin</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Odotetaan Antigravity CLI -kiintiötä.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Odotetaan Devin-sovelluksen avaamista.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Odotetaan Clauden avaamista.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Odotetaan Cursorin avaamista.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Odotetaan sovelluksen avaamista.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Asenna Grok CLI ja suorita grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Asenna Devin CLI tai sovellus ja kirjaudu sisään.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Asenna Codex CLI ja suorita codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Avaa Claude selaimessa tai asenna Claude CLI/sovellus ja kirjaudu sisään.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Asenna GitHub CLI tai lisää tunnus Asetuksissa.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Asenna Cursor ja kirjaudu sisään.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Kirjaudu osoitteessa opencode.ai tai liitä evästeet Korjaa-painikkeella.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Kirjaudu OpenCode Go -palveluun tai aseta OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Asenna Cline CLI (npm i -g cline) ja kirjaudu sisään.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Määritä tämä palveluntarjoaja nähdäksesi käytön tässä.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Jaa kustannusyhteenveto</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Jaa kustannusyhteenveto kuvana</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Yhteenveto</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Yhteenveto ja päiväkustannus</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Kaikki</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Raportointijakso</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 päivä</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 päivää</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 päivää</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 päivää</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Palveluntarjoajien yhteenveto</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Yhteenvetomittari</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokenit</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokenia</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Raaka tokenkustannus</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Käsitellyt tokenit</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API-arvio</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API-hintojen mukainen arvio; tilauslaskutus voi poiketa</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Syöte, välimuistiluvut ja tuloste {0} istunnossa.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Päiväkustannus</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Päivittäin käsitellyt tokenit</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Päivittäinen käyttö palveluntarjoajittain</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Välimuistisyöte</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Suora syöte</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Tuloste</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Välimuistisäästö</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} per aktiivinen päivä</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} havaitusta syötteestä</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} välimuistikirjoitusta</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>sis. {0} päättelyä</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x raaka tokenkustannus</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>verrattuna täyteen syötehintaan</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Erittely</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Käytön erittely</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Päivä</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Osuus</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Ei hinnoiteltu</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>kustannus ei saatavilla</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Luetaan käyttöhistoriaa…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Paikallista käyttöhistoriaa ei löytynyt</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Paikallista palveluntarjoajahistoriaa ei löytynyt</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Ei kirjattua toimintaa tällä jaksolla.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Tänään · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} – {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Käyttöhistoria</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Käyttötrendi</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Ei päiväkohtaisia tietoja</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Ei tietoja</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Tänään</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Eilen</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Viimeiset 30 päivää</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: ei paikallisia tietoja</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 päivän trendi. Ei päivittäisiä tokentietoja.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 päivän trendi. Huippu {0} ({1}).</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokenia</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Agenttitoiminta</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Seuranta</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Seuraa paikallista agenttitoimintaa</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Toimintawidget</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Näytä agenttitoiminta käyttöwidgetissä</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Ei viimeaikaista agenttitoimintaa</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Agenttitoiminnan seuranta ei ole käytössä</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Agenttitoimintaluettelo</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Kelluva</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Tehtäväpalkki</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Näytä käyttö aina päällimmäisessä kelluvassa ikkunassa tehtäväpalkin sijaan</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Näytä käyttö kelluvana ikkunana</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>kiinnitetty — seuraa sovelluksen näyttöä</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>kiinnitetty näytölle {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Käynnissä</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Odottaa</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Joutilaana</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Valmis</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Epäonnistui</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Edellinen agentti</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Seuraava agentti</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Toiminnan tarjoaja</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Avaa agenttitoiminta</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Tehtävä valmis</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Tehtävä vaatii huomiota</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} aliagenttia</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} ({1} kautta)</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Ilmainen &amp; avoin lähdekoodi</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Tähti GitHubissa auttaa muita kehittäjiä löytämään TaskbarQuotan.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Älä kysy uudelleen</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Anna TaskbarQuotalle tähti GitHubissa</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Muistuta myöhemmin</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Muistuta kahden viikon kuluttua</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Myöhemmin</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Tähditetty</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Uusi päivitys saatavilla!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Uusi päivitys saatavilla! v{0} on valmis.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Uusi päivitys saatavilla Microsoft Storessa (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Uusi päivitys saatavilla (v{0}) — katso GitHub-julkaisu.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Lataa päivitys</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Ladataan päivitystä…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Ladataan v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Asenna päivitys</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Uusi päivitys saatavilla! Asenna nyt.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Uusi päivitys saatavilla! Asenna v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Lataus epäonnistui — yritä uudelleen (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Avaa Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Näytä julkaisu</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Tarkista päivitykset</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Tarkistetaan päivityksiä…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Tarkista päivitykset GitHubista halutessasi.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Käytössäsi on uusin versio v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Päivitysten tarkistus epäonnistui. Yritä uudelleen.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} ladattu</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Raja saavutettu</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Tasapainossa</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0 % varaa</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1 % varaa</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0} % varaa</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Tällä tahdilla loppuu {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Tällä tahdilla loppuu ennen nollausta</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Raja {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0} % jäljellä nollauksessa</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0} % ihannetahtia säästeliäämpi</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0} % ihannetahtia nopeampi</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0} % käytetty nollauksessa ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Nykyisellä tahdilla loppuu {0}, {1} (~{2} % käytetty nollaukseen mennessä). Ennuste, ei varmuus.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Nykyisellä tahdilla loppuu ennen nollausta (~{0} % käytetty nollaukseen mennessä). Ennuste, ei varmuus.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>pian</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}pv {1}t kuluttua</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}t {1}min kuluttua</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}min kuluttua</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>tänään klo {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>huomenna klo {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} klo {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Näyttö {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (ensisijainen)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>kaikki näytöt</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>tämä näyttö</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>nykyinen tehtäväpalkki</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Kiinnitetyt palveluntarjoajat tarvitsevat enemmän tilaa tehtäväpalkissa kohteen {0} ({1}) näyttämiseen. {2}. Poista rivejä käytöstä tai irrota palveluntarjoaja.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 rivi</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} riviä</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>leveys tuntematon</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>tarvitaan {0}px / {1}px vapaana</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} kiinnitettyä ruutua, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Kirjautuminen vaaditaan — avaa sovellus yhdistääksesi.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Kirjaudu</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>vaaditaan</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>tarvitaan</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Evästeet</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Päivitetty {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Tänään: arvio ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Tänään: {0} · kustannus ei saatavilla</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>vanhin vanhenee nyt</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>vanhin vanhenee {0} kuluttua</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Nollauskrediitit: {0} käytettävissä</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nollauskrediittejä ei voitu päivittää. Viimeksi vahvistettu klo {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Nollaus {0}: myönnetty {1}, vanhenee {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} lisää nollauskrediittiä</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} -kiintiö on {2} %</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-raja ylitetty ({1} %).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Nollautuu {0} kuluttua.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>VAROITUS</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRIITTINEN</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1} -kiintiö {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>uusiutui</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>täydentyi</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>kasvoi</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Käytettävissä oleva kiintiö on nyt 100 %.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Käytettävissä oleva kiintiö nousi {0} % → {1} %.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} -kiintiöt täydentyivät</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1} % → {2} % käytettävissä.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Ja {0} muuta jaksoa.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} nollauskrediitti vanhenee pian</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Vanhin nollauskrediitti vanhenee {0} kuluttua ({1}). Käytä se ennen vanhenemista.</value></data>
+</root>

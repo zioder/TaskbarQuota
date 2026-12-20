@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Κόστος</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Πάροχοι</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Ρυθμίσεις</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Ανανέωση</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Ακύρωση</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Σύνδεση</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Άγνωστο</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Μη διαθέσιμο</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Φόρτωση…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Ανανέωση…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>τώρα</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>μόλις τώρα</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Η εικόνα αντιγράφηκε στο πρόχειρο</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Αδυναμία αντιγραφής εικόνας</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Έκδοση {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Άνοιγμα TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Άνοιγμα δραστηριότητας πρακτόρων</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Μετακίνηση widget χρήσης</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Επαναφορά θέσεων widget</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Διαπερατό κλικ αιωρούμενου widget (κρατήστε Ctrl για χειρισμό)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Αστέρι στο GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Έξοδος</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Ρυθμίσεις</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Αδυναμία καρφιτσώματος αυτού του παρόχου</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Εμφάνιση</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Γλώσσα</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Επιλέξτε τη γλώσσα εμφάνισης του TaskbarQuota. Προεπιλογή είναι η γλώσσα των Windows.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Προεπιλογή συστήματος ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Θέμα</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Επιλέξτε την εμφάνιση του TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Χρήση ρύθμισης συστήματος</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Ανοιχτό</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Σκούρο</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Διάταξη widget</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Επιλέξτε τη συμπαγή διάταξη χρήσης (γραμμές, ποσοστά ή και τα δύο).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Μόνο γραμμές</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Μόνο ποσοστά</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Γραμμές και ποσοστά</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Πυκνότητα widget</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Επιλέξτε πόσο συμπαγές θα είναι κάθε πλακίδιο στη γραμμή εργασιών (Κανονικό, Συμπαγές ή Υπερσυμπαγές).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Κανονική</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Συμπαγής</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Υπερσυμπαγής</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Εμφάνιση ποσοστών</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Επιλέξτε αν τα ποσοστά δείχνουν το καταναλωμένο ή το υπολειπόμενο όριο.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Καταναλωμένο</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Υπολειπόμενο</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Χρώματα γραμμών χρήσης</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Χρωματισμός γραμμών βάσει τρέχοντος ορίου ή πρόβλεψης έως την επαναφορά. Οι λεπτομέρειες παραμένουν στις συμβουλές εργαλείων.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Επίπεδο ορίου</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Πρόβλεψη χρήσης</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Απόκρυψη widget όταν δεν είναι ενεργή εφαρμογή AI</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Αποκρύπτει το ενεργό πλακίδιο όταν μεταβαίνετε σε πρόγραμμα περιήγησης ή άλλη εφαρμογή και το επαναφέρει μόλις επιστρέψετε. Οι καρφιτσωμένοι πάροχοι παραμένουν ορατοί.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Έγχρωμα εικονίδια παρόχων</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Χρωματίζει κάθε εικονίδιο για εύκολη διάκριση παρόμοιων λογοτύπων. Η δραστηριότητα πρακτόρων εμφανίζεται ως κουκκίδα κατάστασης. Απενεργοποιήστε για χρώμα θέματος.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Χρώματα εικονιδίων</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Επιλέξτε το χρώμα εικονιδίου widget για κάθε πάροχο.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Επαναφορά προεπιλογής</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Επαναφορά χρώματος εικονιδίου {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Χρώμα εικονιδίου {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Πού να εμφανίζεται η χρήση</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Η γραμμή εργασιών τοποθετεί το widget δίπλα στην περιοχή ειδοποιήσεων. Το αιωρούμενο χρησιμοποιεί παράθυρο Acrylic πάντα στην κορυφή. Ο τροχός ρυθμίζει την ένταση· δεξί κλικ επιστρέφει στη γραμμή εργασιών.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Στη γραμμή εργασιών</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Αιωρούμενο παράθυρο πάντα στην κορυφή</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Οθόνες γραμμής εργασιών</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Εμφανίστε την ίδια χρήση σε κάθε γραμμή εργασιών, επιλέξτε μία οθόνη ή διατηρήστε έναν ενεργό πάροχο ανά οθόνη. Με πολλές οθόνες, η Προσαρμοστική λειτουργία επιτρέπει καρφίτσωμα σε συγκεκριμένη οθόνη.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Όλες οι οθόνες</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Προσαρμοστική (παρακολούθηση κάθε πράκτορα)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Ένταση αιωρούμενου Acrylic</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Αδιαφάνεια του εφέ Acrylic (μικρότερες τιμές αποκαλύπτουν περισσότερο το θολωμένο φόντο).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Αδιαφάνεια αιωρούμενου παραθύρου</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Μειώνει την ένταση όλου του αιωρούμενου παραθύρου (κείμενο, εικονίδια και γραμμές) ώστε να φαίνεται η εφαρμογή από κάτω. Ρυθμίζεται και με Ctrl + κύλιση.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Διαπερατό κλικ αιωρούμενου παραθύρου</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Επιτρέπει στα κλικ να περνούν στην εφαρμογή από κάτω. Κρατήστε πατημένο το Ctrl για κλικ, σύρσιμο ή κύλιση. Διαθέσιμο και από το μενού περιοχής ειδοποιήσεων.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Σειρά εμφάνισης στη γραμμή εργασιών</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Σύρετε τους παρόχους για τη σειρά από αριστερά προς τα δεξιά. Εμφανίζονται μόνο οι πάροχοι που είναι ενεργοί για το widget. Οι αλλαγές ισχύουν άμεσα.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Ενεργοποιήστε τον διακόπτη Widget ενός παρόχου παρακάτω για να τον προσθέσετε εδώ.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Μετακίνηση πάνω</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Μετακίνηση επιλεγμένου παρόχου νωρίτερα</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Μετακίνηση κάτω</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Μετακίνηση επιλεγμένου παρόχου αργότερα</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Πάροχοι</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Απόκρυψη μη διαθέσιμων παρόχων</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Αυτόματη απόκρυψη παρόχων που δεν είναι εγκατεστημένοι ή συνδεδεμένοι. Μπορείτε πάντα να τους προσθέσετε ξανά.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Επιλέξτε ποιοι πάροχοι εμφανίζονται στον πίνακα και στο widget χρήσης.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Πίνακας</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Καρφίτσωμα</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Ρυθμισμένο</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Αναμονή εφαρμογής</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Μη ρυθμισμένο</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Μη καρφιτσωμένο</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Καρφιτσωμένο</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Καρφιτσωμένο — ακολουθεί εφαρμογή</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Καρφιτσωμένο — όλες οι οθόνες</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Καρφιτσωμένο — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Καρφιτσωμένο — προηγούμενη οθόνη (μη διαθέσιμη)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Συμπεριφορά</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Άνοιγμα κατά την εκκίνηση</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Εκκίνηση του TaskbarQuota με τα Windows εμφανίζοντας μόνο το widget χρήσης.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Τα Windows απενεργοποίησαν την αυτόματη εκκίνηση. Ενεργοποιήστε ξανά το TaskbarQuota στις Ρυθμίσεις Windows &gt; Εφαρμογές &gt; Εκκίνηση.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Μια παλαιότερη εγκατάσταση του TaskbarQuota εκκινεί επίσης με τα Windows. Απενεργοποιήστε ή απεγκαταστήστε την για να αποφύγετε δύο widget.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Ειδοποιήσεις</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Ειδοποιήσεις ορίου</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Εμφάνιση ειδοποιήσεων Windows όταν η χρήση υπερβαίνει τα όριά σας.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Αναπλήρωση ορίου</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Ειδοποίηση όταν το διαθέσιμο όριο αυξάνεται σημαντικά ή ανανεώνεται η περίοδος.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Αλλαγές από την προηγούμενη συνεδρία</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Ειδοποίηση κατά την εκκίνηση αν το όριο αυξήθηκε από την τελευταία μέτρηση. Απαιτεί ειδοποιήσεις αναπλήρωσης.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Πάροχοι σε σίγαση</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Να μην εμφανίζονται ειδοποιήσεις ορίου ή αναπλήρωσης για τους επιλεγμένους παρόχους.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Σίγαση ειδοποιήσεων για {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Όριο προειδοποίησης</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Ειδοποίηση όταν ένα παράθυρο χρήσης φτάσει αυτό το ποσοστό κατανάλωσης.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Κρίσιμο όριο</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Ειδοποίηση ξανά όταν φτάσει αυτό το υψηλότερο ποσοστό κατανάλωσης.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Διάστημα ειδοποιήσεων</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Ελάχιστα λεπτά πριν το TaskbarQuota επαναλάβει την ίδια ειδοποίηση.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Διαπιστευτήρια</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Όλοι οι πάροχοι εντοπίζουν διαπιστευτήρια αυτόματα. Αν αποτύχει, χρησιμοποιήστε το κουμπί «Διόρθωση» στην κάρτα του παρόχου.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Σχετικά</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Εγγενές WinUI widget για τη χρήση εργαλείων προγραμματισμού AI.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Σας αρέσει το TaskbarQuota;</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Ένα αστέρι στο GitHub βοηθά κι άλλους να το ανακαλύψουν.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Αστέρι στο GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Προσθήκη αστεριού…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Ευχαριστούμε για το αστέρι!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Δώσατε αστέρι στο TaskbarQuota στο GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Προβολή στο GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Χρησιμοποιήστε το AI κανονικά</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Ανοίξτε το Claude ή τις εφαρμογές προγραμματισμού σας κανονικά. Το TaskbarQuota ακολουθεί αυτόματα την ενεργή εφαρμογή, καρτέλα ή τερματικό.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Κλείσιμο καλωσορίσματος</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Άνοιγμα ρυθμίσεων</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Πίνακας χρήσης</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Άνοιγμα πίνακα χρήσης</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Ανανέωση χρήσης</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Εμφάνιση στο widget χρήσης</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Εμφάνιση {0} στο widget χρήσης</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Καρφίτσωμα {0} στο widget χρήσης</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Διατήρηση αυτού του παρόχου στο widget ακόμα κι όταν είναι ενεργό άλλο εργαλείο</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Καρφίτσωμα εδώ</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Καρφιτσωμένο σε {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Καρφίτσωμα {0} σε {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Κοινοποίηση σύνοψης παρόχου</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Αντιγραφή αυτής της σύνοψης ως εικόνα</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Μάθετε περισσότερα</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Διόρθωση</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Διόρθωση διαπιστευτηρίων</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Τιμολόγηση ορίου</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Μονάδες</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Μονάδες επαναφοράς</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Επιπλέον χρήση</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Δαπάνη</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Ενημερώθηκε στις {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Αγνοημένο</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Καρφιτσωμένο</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Καρφίτσωμα</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Δεν περιλαμβάνεται</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>επαναφορά σε {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>επαναφορά τώρα</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Επαναφορά: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Συνεδρία</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Εβδομαδιαίο</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Μηνιαίο</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Μοντέλο</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Χρήση</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Υπόλοιπο</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Χρήση API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Συμπληρώσεις</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} μονάδες</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} μονάδες</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>απομένουν {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Επαναφορά {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 διαθέσιμη</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} διαθέσιμες</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (τελευταία γνωστή)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} ακόμα</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>μέσω {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Εντοπίστηκε μέσω {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>προγράμματος περιήγησης</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>εφαρμογής υπολογιστή</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>τερματικού</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>εφαρμογής φιλοξενίας</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Σύνδεση με Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Συνδέστε το Claude ή συνδεθείτε με Claude Code/Desktop. Θα ανοίξει παράθυρο περιήγησης για έγκριση πρόσβασης.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Συνδέστε τον λογαριασμό σας για ανάγνωση χρήσης. Θα ανοίξει παράθυρο περιήγησης για έγκριση πρόσβασης.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Αναμονή προγράμματος περιήγησης…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Επικόλληση κωδικού…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Σύνδεση…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Ολοκλήρωση σύνδεσης Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Αφού εγκρίνετε την πρόσβαση στο Claude, επικολλήστε τον κωδικό εξουσιοδότησης που εμφανίζεται στο πρόγραμμα περιήγησης.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Επικολλήστε κωδικό Claude ή URL επιστροφής</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Αποθήκευση &amp; ανανέωση</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>Κλειδί API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Επικολλήστε το κλειδί API…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Κεφαλίδα Cookie</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Τιμή cookie ή πλήρης εντολή cURL</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Αφήστε κενό για αυτόματο εντοπισμό.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Οι κεφαλίδες Cookie είναι διαπιστευτήρια συνεδρίας. Κρατήστε τες ιδιωτικές.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — καρφιτσωμένο στο widget χρήσης</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Αναμονή ορίου Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Αναμονή ανοίγματος της εφαρμογής Devin.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Αναμονή ανοίγματος του Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Αναμονή ανοίγματος του Cursor.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Αναμονή ανοίγματος της εφαρμογής.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Εγκαταστήστε το Grok CLI και εκτελέστε grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Εγκαταστήστε το Devin CLI ή την εφαρμογή και συνδεθείτε.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Εγκαταστήστε το Codex CLI και εκτελέστε codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Ανοίξτε το Claude στον browser ή εγκαταστήστε το Claude CLI/Desktop και συνδεθείτε.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Εγκαταστήστε το GitHub CLI ή προσθέστε token στις Ρυθμίσεις.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Εγκαταστήστε το Cursor και συνδεθείτε.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Συνδεθείτε στο opencode.ai ή επικολλήστε cookies μέσω Διόρθωσης.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Συνδεθείτε στο OpenCode Go ή ορίστε OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Εγκαταστήστε το Cline CLI (npm i -g cline) και συνδεθείτε.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Ρυθμίστε αυτόν τον πάροχο για να βλέπετε τη χρήση εδώ.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Κοινοποίηση σύνοψης κόστους</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Κοινοποίηση σύνοψης κόστους ως εικόνα</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Σύνοψη</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Σύνοψη και ημερήσιο κόστος</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Όλα</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Περίοδος αναφοράς</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 ημέρα</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 ημέρες</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 ημέρες</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 ημέρες</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Σύνοψη παρόχων</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Μέτρηση σύνοψης</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Tokens</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>tokens</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Καθαρό κόστος tokens</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Επεξεργασμένα tokens</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Εκτίμηση API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Εκτίμηση ισοδύναμη API· η χρέωση συνδρομής μπορεί να διαφέρει</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Είσοδος, αναγνώσεις cache και έξοδος σε {0} συνεδρίες.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Ημερήσιο κόστος</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Ημερήσια επεξεργασμένα tokens</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Ημερήσια χρήση ανά πάροχο</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Είσοδος από cache</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Είσοδος χωρίς cache</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Έξοδος</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Εξοικονόμηση cache</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} ανά ενεργή ημέρα</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} της παρατηρημένης εισόδου</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} εγγραφές cache</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>περιλ. {0} συλλογισμό</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x του καθαρού κόστους tokens</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>έναντι πλήρων τιμών εισόδου</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Ανάλυση</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Ανάλυση χρήσης</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Ημέρα</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Μερίδιο</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Χωρίς τιμή</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>κόστος μη διαθέσιμο</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Ανάγνωση ιστορικού χρήσης…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Δεν βρέθηκε τοπικό ιστορικό χρήσης</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Δεν βρέθηκε τοπικό ιστορικό παρόχου</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Καμία καταγεγραμμένη δραστηριότητα σε αυτή την περίοδο.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Σήμερα · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} έως {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Ιστορικό χρήσης</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Τάση χρήσης</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Χωρίς ημερήσια δεδομένα</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Χωρίς δεδομένα</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Σήμερα</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Χθες</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Τελευταίες 30 ημέρες</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: χωρίς τοπικά δεδομένα</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>Τάση 30 ημερών. Χωρίς ημερήσια δεδομένα tokens.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>Τάση 30 ημερών. Κορύφωση {0} στις {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} tokens</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Δραστηριότητα πρακτόρων</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Παρακολούθηση</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Παρακολούθηση τοπικής δραστηριότητας πρακτόρων</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Widget δραστηριότητας</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Εμφάνιση δραστηριότητας πρακτόρων στο widget χρήσης</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Καμία πρόσφατη δραστηριότητα πρακτόρων</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Η παρακολούθηση δραστηριότητας είναι ανενεργή</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Λίστα δραστηριότητας πρακτόρων</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Αιωρούμενο</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Γραμμή εργασιών</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Εμφάνιση χρήσης σε αιωρούμενο παράθυρο στην κορυφή αντί της γραμμής εργασιών</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Εμφάνιση χρήσης ως αιωρούμενο παράθυρο</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>καρφιτσωμένο — ακολουθεί την οθόνη της εφαρμογής</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>καρφιτσωμένο σε {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Σε εξέλιξη</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Αναμονή</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Αδρανής</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Ολοκληρώθηκε</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Απέτυχε</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Προηγούμενος πράκτορας</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Επόμενος πράκτορας</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Πάροχος δραστηριότητας</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Άνοιγμα δραστηριότητας πρακτόρων</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Η εργασία ολοκληρώθηκε</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Η εργασία απαιτεί προσοχή</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} υποπράκτορες</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} μέσω {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Δωρεάν &amp; ανοιχτού κώδικα</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Ένα αστέρι στο GitHub βοηθά άλλους προγραμματιστές να βρουν το TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Να μην ερωτηθώ ξανά</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Δώστε αστέρι στο TaskbarQuota στο GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Υπενθύμιση αργότερα</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Υπενθύμιση σε δύο εβδομάδες</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Αργότερα</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Με αστέρι</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Διαθέσιμη νέα ενημέρωση!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Διαθέσιμη νέα ενημέρωση! Η v{0} είναι έτοιμη.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Διαθέσιμη νέα ενημέρωση στο Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Διαθέσιμη νέα ενημέρωση (v{0}) — δείτε την έκδοση GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Λήψη ενημέρωσης</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Λήψη ενημέρωσης…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Λήψη v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Εγκατάσταση ενημέρωσης</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Διαθέσιμη νέα ενημέρωση! Εγκατάσταση τώρα.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Διαθέσιμη νέα ενημέρωση! Εγκατάσταση v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Αποτυχία λήψης — πατήστε για επανάληψη (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Άνοιγμα Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Προβολή έκδοσης</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Έλεγχος για ενημερώσεις</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Έλεγχος για ενημερώσεις…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Ελέγξτε για ενημερώσεις στο GitHub όποτε θέλετε.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Έχετε την πιο πρόσφατη έκδοση v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Αδυναμία ελέγχου ενημερώσεων. Δοκιμάστε ξανά.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>Λήφθηκαν {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Συμπληρώθηκε το όριο</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Σε ρυθμό</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% περιθώριο</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% περιθώριο</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% περιθώριο</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Με αυτό τον ρυθμό, τελειώνει {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Με αυτό τον ρυθμό, τελειώνει πριν την επαναφορά</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Όριο {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% διαθέσιμο κατά την επαναφορά</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% κάτω από τον ιδανικό ρυθμό</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% πάνω από τον ιδανικό ρυθμό</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% χρήση κατά την επαναφορά ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Με τον τρέχοντα ρυθμό τελειώνει {0}, {1} (~{2}% χρήση έως επαναφορά). Πρόβλεψη, όχι βεβαιότητα.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Με τον τρέχοντα ρυθμό τελειώνει πριν την επαναφορά (~{0}% χρήση έως επαναφορά). Πρόβλεψη, όχι βεβαιότητα.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>σύντομα</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>σε {0}η {1}ω</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>σε {0}ω {1}λ</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>σε {0}λ</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>σήμερα στις {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>αύριο στις {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} στις {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Οθόνη {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (κύρια)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>όλες οι οθόνες</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>αυτή η οθόνη</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>τρέχουσα γραμμή εργασιών</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Οι καρφιτσωμένοι πάροχοι χρειάζονται περισσότερο χώρο στη γραμμή εργασιών για εμφάνιση του {0} ({1}). {2}. Απενεργοποιήστε γραμμές ή ξεκαρφιτσώστε έναν πάροχο.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 γραμμή</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} γραμμές</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>άγνωστο πλάτος</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>απαιτούνται {0}px έναντι {1}px διαθέσιμων</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} καρφιτσωμένα πλακίδια, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Απαιτείται σύνδεση — ανοίξτε την εφαρμογή για σύνδεση.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Σύνδεση</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>απαιτείται</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>απαιτείται</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Τελευταία ενημέρωση {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Σήμερα: εκτίμ. ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Σήμερα: {0} · κόστος μη διαθέσιμο</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>το παλαιότερο λήγει τώρα</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>το παλαιότερο λήγει σε {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Μονάδες επαναφοράς: {0} διαθέσιμες</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Αδυναμία ανανέωσης μονάδων επαναφοράς. Τελευταία επιβεβαίωση: {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Επαναφορά {0}: χορηγήθηκε {1}, λήγει {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} ακόμα μονάδες επαναφοράς</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Το όριο {1} του {0} είναι στο {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Ξεπεράστηκε το όριο {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Επαναφορά σε {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ΠΡΟΕΙΔΟΠΟΙΗΣΗ</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>ΚΡΙΣΙΜΟ</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Το όριο {1} του {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>ανανεώθηκε</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>αναπληρώθηκε</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>αυξήθηκε</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Το διαθέσιμο όριο είναι πλέον 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Το διαθέσιμο όριο αυξήθηκε από {0}% σε {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Τα όρια {0} αναπληρώθηκαν</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% διαθέσιμο.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Και {0} ακόμα περίοδοι.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Μια μονάδα επαναφοράς {0} λήγει σύντομα</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Η παλαιότερη μονάδα επαναφοράς λήγει σε {0} ({1}). Χρησιμοποιήστε την πριν λήξει.</value></data>
+</root>

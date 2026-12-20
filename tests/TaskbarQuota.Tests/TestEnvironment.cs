@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 
 namespace TaskbarQuota.Tests;
@@ -14,6 +15,7 @@ internal static class TestEnvironment
     {
         // Establish storage before any service captures an eager path or loads persisted settings.
         _storageOverride = AppStorage.OverrideAppDataDirectoryForTesting(AppDataDirectory);
+        LocalizationService.SetLanguageForTesting(SupportedLanguages.DefaultCode);
         PricingEngine.UseBundledCatalogForTesting();
         UsageHistoryService.DiscoverFilesOverrideForTesting = static _ => Array.Empty<string>();
         AppDomain.CurrentDomain.ProcessExit += (_, _) => Cleanup();

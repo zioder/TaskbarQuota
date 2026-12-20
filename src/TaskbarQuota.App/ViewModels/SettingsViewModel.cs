@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 using TaskbarQuota.Usage.Providers;
 
@@ -123,10 +124,10 @@ namespace TaskbarQuota.ViewModels
 
         internal static string GetProviderStatus(ProviderId id)
             => ProviderDiscoveryService.IsConfigured(id)
-                ? "Configured"
+                ? Loc.Get("Settings_Provider_StatusConfigured")
                 : ProviderDiscoveryService.IsProbed(id)
-                    ? ProviderInstallDetector.IsInstalled(id) ? "Waiting for app" : "Not set up"
-                    : "Unknown";
+                    ? ProviderInstallDetector.IsInstalled(id) ? Loc.Get("Settings_Provider_StatusWaiting") : Loc.Get("Settings_Provider_StatusNotSetUp")
+                    : Loc.Get("Common_Unknown");
 
         public string RefreshProviderStatus(ProviderId id)
         {

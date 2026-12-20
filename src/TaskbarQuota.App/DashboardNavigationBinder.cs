@@ -5,6 +5,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 using TaskbarQuota.ViewModels;
 
@@ -43,6 +44,7 @@ namespace TaskbarQuota
             _viewModel.AvailableCards.CollectionChanged += Cards_CollectionChanged;
             _viewModel.SelectedCardChanged += ViewModel_SelectedCardChanged;
             WidgetSettingsService.Changed += OnWidgetSettingsChanged;
+            LocalizationService.LanguageChanged += OnWidgetSettingsChanged;
             Rebuild();
         }
 
@@ -62,6 +64,7 @@ namespace TaskbarQuota
 
             _disposed = true;
             WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
+            LocalizationService.LanguageChanged -= OnWidgetSettingsChanged;
             _viewModel.Cards.CollectionChanged -= Cards_CollectionChanged;
             _viewModel.AvailableCards.CollectionChanged -= Cards_CollectionChanged;
             _viewModel.SelectedCardChanged -= ViewModel_SelectedCardChanged;
@@ -238,7 +241,7 @@ namespace TaskbarQuota
                 }
                 : null;
 
-            ToolTipService.SetToolTip(item, pinned ? $"{displayName} — pinned in the usage widget" : displayName);
+            ToolTipService.SetToolTip(item, pinned ? Loc.Format("Card_NavPinnedTooltip", displayName) : displayName);
         }
 
         /// <summary>

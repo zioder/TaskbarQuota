@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>هزینه</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>ارائه‌دهندگان</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>تنظیمات</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>بازآوری</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>لغو</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>اتصال</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>نامشخص</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>در دسترس نیست</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>در حال بارگذاری…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>در حال بازآوری…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>اکنون</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>هم‌اکنون</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>تصویر در کلیپ‌بورد کپی شد</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>کپی کردن تصویر ممکن نشد</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>نسخه {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>باز کردن TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>باز کردن فعالیت عامل‌ها</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>جابه‌جایی ویجت مصرف</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>بازنشانی موقعیت ویجت‌ها</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>عبور کلیک از ویجت شناور (Ctrl را نگه دارید)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>ستاره دادن در GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>خروج</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>تنظیمات</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>امکان سنجاق کردن این ارائه‌دهنده نیست</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>ظاهر</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>زبان</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>زبان نمایش TaskbarQuota را انتخاب کنید. به‌طور پیش‌فرض از زبان Windows پیروی می‌کند.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>پیش‌فرض سیستم ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>پوسته</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>نحوه نمایش TaskbarQuota را انتخاب کنید.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>استفاده از تنظیمات سیستم</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>روشن</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>تیره</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>چیدمان ویجت</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>چیدمان فشرده مصرف را انتخاب کنید (نوارها، درصدها یا هر دو).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>فقط نوارها</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>فقط درصدها</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>نوارها و درصدها</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>تراکم ویجت</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>فشردگی هر کاشی در نوار وظیفه را انتخاب کنید (عادی، فشرده یا بسیار فشرده).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>عادی</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>فشرده</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>بسیار فشرده</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>نمایش درصد</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>انتخاب کنید درصدها سهمیه مصرف‌شده را نشان دهند یا باقی‌مانده را.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>مصرف‌شده</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>باقی‌مانده</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>رنگ نوارهای مصرف</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>رنگ‌آمیزی نوارها بر اساس سطح سهمیه فعلی یا پیش‌بینی تا بازنشانی. جزئیات در راهنمای ابزار نمایش داده می‌شود.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>سطح سهمیه</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>پیش‌بینی مصرف</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>پنهان کردن ویجت وقتی برنامه هوش مصنوعی فعال نیست</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>با رفتن به مرورگر یا برنامه دیگر کاشی فعال را محو می‌کند و با بازگشت دوباره نشان می‌دهد. ارائه‌دهندگان سنجاق‌شده همیشه نمایش داده می‌شوند.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>آیکون‌های رنگی ارائه‌دهندگان</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>هر آیکون را برای تشخیص آسان لوگوهای مشابه رنگ‌آمیزی می‌کند. فعالیت عامل به‌صورت نقطه وضعیت نمایش داده می‌شود. برای رنگ پوسته خاموش کنید.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>رنگ آیکون‌های ارائه‌دهندگان</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>رنگ آیکون ویجت هر ارائه‌دهنده را انتخاب کنید.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>بازنشانی به پیش‌فرض</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>بازنشانی رنگ آیکون {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>رنگ آیکون {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>محل نمایش مصرف</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>نوار وظیفه ویجت را کنار سینی سیستم قرار می‌دهد. حالت شناور از پنجره Acrylic همیشه در بالا استفاده می‌کند. چرخ ماوس شدت را تنظیم می‌کند و کلیک راست به نوار وظیفه برمی‌گرداند.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>در نوار وظیفه</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>پنجره شناور همیشه در بالا</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>صفحه‌نمایش‌های نوار وظیفه</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>نمایش مصرف یکسان روی همه نوارها، انتخاب یک صفحه یا یک ارائه‌دهنده فعال برای هر صفحه. در چند نمایشگر، حالت تطبیقی امکان سنجاق کردن روی صفحه خاص را می‌دهد.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>همه صفحه‌ها</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>تطبیقی (دنبال کردن هر عامل)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>شدت Acrylic پنجره شناور</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>میزان کدری افکت Acrylic (مقادیر کمتر پس‌زمینه محو را بیشتر نشان می‌دهند).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>کدری پنجره شناور</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>کل پنجره شناور (متن، آیکون‌ها و نوارها) را کم‌رنگ‌تر می‌کند تا برنامه زیرین دیده شود. با Ctrl + اسکرول نیز تنظیم می‌شود.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>عبور کلیک از پنجره شناور</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>اجازه می‌دهد کلیک‌ها از پنجره شناور به برنامه زیرین برسند. برای کلیک، کشیدن یا اسکرول کلید Ctrl را نگه دارید. در منوی سینی نیز موجود است.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>ترتیب نمایش در نوار وظیفه</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>ارائه‌دهندگان را بکشید تا ترتیب نمایش تنظیم شود. فقط ارائه‌دهندگان فعال در ویجت اینجا دیده می‌شوند. تغییرات بلافاصله اعمال می‌شود.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>برای افزودن، کلید ویجت یک ارائه‌دهنده را در پایین روشن کنید.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>انتقال به بالا</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>جلو آوردن ارائه‌دهنده انتخاب‌شده</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>انتقال به پایین</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>عقب بردن ارائه‌دهنده انتخاب‌شده</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>ارائه‌دهندگان</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>پنهان کردن ارائه‌دهندگان ناموجود</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>ارائه‌دهندگان نصب‌نشده یا خارج‌شده از حساب را خودکار پنهان می‌کند. هر زمان می‌توانید آن‌ها را برگردانید.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>انتخاب کنید کدام ارائه‌دهندگان در داشبورد و ویجت نمایش داده شوند.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>داشبورد</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>ویجت</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>سنجاق</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>پیکربندی شده</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>در انتظار برنامه</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>تنظیم نشده</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>سنجاق‌نشده</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>سنجاق‌شده</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>سنجاق‌شده — دنبال کردن برنامه</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>سنجاق‌شده — همه صفحه‌ها</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>سنجاق‌شده — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>سنجاق‌شده — صفحه قبلی (در دسترس نیست)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>رفتار</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>اجرا هنگام راه‌اندازی</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>اجرای TaskbarQuota همراه با Windows و نمایش فقط ویجت مصرف.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows اجرای خودکار را غیرفعال کرده است. TaskbarQuota را در تنظیمات Windows &gt; برنامه‌ها &gt; راه‌اندازی فعال کنید.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>نسخه قدیمی‌تری از TaskbarQuota نیز با Windows اجرا می‌شود. آن را غیرفعال یا حذف کنید تا دو ویجت نمایش داده نشود.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>اعلان‌ها</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>هشدارهای سهمیه</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>نمایش اعلان Windows هنگام عبور مصرف از آستانه‌های تنظیم‌شده.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>شارژ مجدد سهمیه</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>اعلان هنگام افزایش قابل توجه سهمیه یا تجدید بازه مصرف.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>تغییرات از نشست قبل</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>اعلان پس از اجرا در صورت افزایش سهمیه از آخرین خوانش زنده. نیازمند فعال بودن اعلان شارژ مجدد است.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>ارائه‌دهندگان بی‌صدا</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>عدم نمایش اعلان آستانه یا شارژ مجدد برای ارائه‌دهندگان انتخابی.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>بی‌صدا کردن اعلان‌های {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>آستانه هشدار</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>اعلان هنگام رسیدن بازه مصرف به این درصد مصرف‌شده.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>آستانه بحرانی</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>اعلان مجدد هنگام رسیدن به این درصد بالاتر.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>فاصله اعلان‌ها</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>حداقل دقیقه پیش از تکرار هشدار مشابه توسط TaskbarQuota.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>اطلاعات احراز هویت</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>همه ارائه‌دهندگان اطلاعات ورود را خودکار تشخیص می‌دهند. در صورت خطا از دکمه «اصلاح» روی کارت داشبورد استفاده کنید.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>درباره</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>ویجت بومی WinUI برای پیگیری مصرف ابزارهای برنامه‌نویسی هوش مصنوعی.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>از TaskbarQuota رضایت دارید؟</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>ستاره در GitHub به دیگران کمک می‌کند آن را پیدا کنند.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>ستاره دادن در GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>در حال ستاره دادن…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>ممنون از ستاره شما!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>به TaskbarQuota در GitHub ستاره دادید.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>مشاهده در GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>مثل همیشه از هوش مصنوعی استفاده کنید</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Claude یا برنامه‌های کدنویسی خود را عادی باز کنید. TaskbarQuota خودکار برنامه، تب مرورگر یا ترمینال فعال را دنبال می‌کند.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>بستن معرفی</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>باز کردن تنظیمات</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>داشبورد مصرف</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>باز کردن داشبورد مصرف</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>بازآوری مصرف</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>نمایش در ویجت مصرف</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>نمایش {0} در ویجت مصرف</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>سنجاق کردن {0} در ویجت مصرف</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>نگه‌داشتن این ارائه‌دهنده در ویجت حتی هنگام فعال بودن ابزار دیگر</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>سنجاق در اینجا</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>سنجاق‌شده در {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>سنجاق کردن {0} در {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>اشتراک خلاصه ارائه‌دهنده</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>کپی این خلاصه به‌صورت تصویر</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>بیشتر بدانید</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>اصلاح</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>اصلاح اطلاعات ورود</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>تعرفه سهمیه</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>اعتبار</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>اعتبار بازنشانی</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>مصرف اضافی</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>هزینه</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>به‌روزرسانی در {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>ویجت</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>نادیده‌گرفته</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>سنجاق‌شده</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>سنجاق</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>شامل نمی‌شود</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>بازنشانی در {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>بازنشانی هم‌اکنون</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>بازنشانی: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>نشست</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>هفتگی</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>ماهانه</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>مدل</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>مصرف</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>موجودی</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>مصرف API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>تکمیل‌ها</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} اعتبار</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} اعتبار</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} باقی‌مانده</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>بازنشانی {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>۱ موجود</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} موجود</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (آخرین داده)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} مورد دیگر</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>از طریق {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>تشخیص از طریق {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>مرورگر</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>برنامه دسکتاپ</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>ترمینال</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>برنامه میزبان</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>ورود با Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Claude را متصل کنید یا با Claude Code/Desktop وارد شوید. مرورگر برای تایید دسترسی باز می‌شود.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>حساب خود را برای خواندن مصرف متصل کنید. مرورگر برای تایید دسترسی باز می‌شود.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>در انتظار مرورگر…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>چسباندن کد…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>در حال اتصال…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>تکمیل ورود به Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>پس از تایید دسترسی در Claude، کد مجوز نمایش‌داده‌شده در مرورگر را اینجا بچسبانید.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>کد Claude یا نشانی بازگشت را بچسبانید</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>ذخیره و بازآوری</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>کلید API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>کلید API خود را بچسبانید…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>سرآیند کوکی</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>مقدار کوکی یا دستور کامل cURL کپی‌شده</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>برای تشخیص خودکار خالی بگذارید.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>سرآیندهای کوکی اطلاعات نشست هستند. آن‌ها را محرمانه نگه دارید.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — سنجاق‌شده در ویجت مصرف</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>در انتظار سهمیه Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>در انتظار باز شدن برنامه Devin.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>در انتظار باز شدن Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>در انتظار باز شدن Cursor.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>در انتظار باز شدن برنامه.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI را نصب و grok login را اجرا کنید.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI یا برنامه را نصب کرده و وارد شوید.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI را نصب و codex login را اجرا کنید.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Claude را در مرورگر باز کنید یا Claude CLI/Desktop را نصب کرده و وارد شوید.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI را نصب کنید یا در تنظیمات توکن بیفزایید.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor را نصب کرده و وارد شوید.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>در opencode.ai وارد شوید یا از طریق «اصلاح» کوکی را بچسبانید.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>وارد OpenCode Go شوید یا OPENCODE_API_KEY را تنظیم کنید.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) را نصب کرده و وارد شوید.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>این ارائه‌دهنده را تنظیم کنید تا مصرف اینجا نمایش داده شود.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>اشتراک خلاصه هزینه</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>اشتراک خلاصه هزینه به‌صورت تصویر</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>خلاصه</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>خلاصه و هزینه روزانه</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>همه چیز</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>بازه گزارش</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>۱ روز</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>۷ روز</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>۳۰ روز</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>۹۰ روز</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>خلاصه ارائه‌دهندگان</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>معیار خلاصه</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>توکن‌ها</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>توکن</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>هزینه خام توکن</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>توکن‌های پردازش‌شده</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>برآورد API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>برآورد معادل نرخ API؛ صورتحساب اشتراک ممکن است متفاوت باشد</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>ورودی، خواندن کش و خروجی در {0} نشست.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>هزینه روزانه</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>توکن‌های پردازش‌شده روزانه</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>مصرف روزانه به تفکیک ارائه‌دهنده</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>ورودی کش‌شده</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>ورودی بدون کش</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>خروجی</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>صرفه‌جویی کش</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} به ازای هر روز فعال</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} از ورودی مشاهده‌شده</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} نوشتن کش</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>شامل {0} استدلال</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0} برابر هزینه خام توکن</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>در مقایسه با نرخ کامل ورودی</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>جزئیات</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>جزئیات مصرف</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>روز</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>سهم</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>بدون قیمت</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>هزینه در دسترس نیست</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>در حال خواندن تاریخچه مصرف…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>تاریخچه مصرف محلی یافت نشد</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>تاریخچه محلی ارائه‌دهنده یافت نشد</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>فعالیتی در این بازه ثبت نشده است.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>امروز · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} تا {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>تاریخچه مصرف</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>روند مصرف</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>داده روزانه‌ای نیست</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>بدون داده</value></data>
+  <data name="History_Today" xml:space="preserve"><value>امروز</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>دیروز</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>۳۰ روز گذشته</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: داده محلی موجود نیست</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>روند ۳۰ روزه. داده روزانه توکن موجود نیست.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>روند ۳۰ روزه. اوج {0} در {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} توکن</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>فعالیت عامل‌ها</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>پایش</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>پایش فعالیت محلی عامل‌ها</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>ویجت فعالیت</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>نمایش فعالیت عامل‌ها در ویجت مصرف</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>فعالیت جدیدی از عامل‌ها نیست</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>پایش فعالیت عامل‌ها خاموش است</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>فهرست فعالیت عامل‌ها</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>شناور</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>نوار وظیفه</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>نمایش مصرف در پنجره شناور همیشه در بالا به جای نوار وظیفه</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>نمایش مصرف به‌صورت پنجره شناور</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>سنجاق‌شده — دنبال‌کننده صفحه برنامه</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>سنجاق‌شده در {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>در حال کار</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>در انتظار</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>بیکار</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>تکمیل شد</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>ناموفق</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>عامل قبلی</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>عامل بعدی</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>ارائه‌دهنده فعالیت</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>باز کردن فعالیت عامل‌ها</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>کار انجام شد</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>کار نیاز به توجه دارد</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} زیرعامل</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} از طریق {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>رایگان و متن‌باز</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>ستاره در GitHub به توسعه‌دهندگان دیگر کمک می‌کند TaskbarQuota را پیدا کنند.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>دیگر نپرس</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>ستاره دادن به TaskbarQuota در GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>بعداً یادآوری کن</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>دو هفته دیگر یادآوری کن</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>بعداً</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>ستاره‌دار شد</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>به‌روزرسانی جدید موجود است!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>به‌روزرسانی جدید موجود است! v{0} آماده است.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>به‌روزرسانی جدید در Microsoft Store موجود است (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>به‌روزرسانی جدید موجود است (v{0}) — انتشار GitHub را ببینید.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>دانلود به‌روزرسانی</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>در حال دانلود به‌روزرسانی…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>در حال دانلود v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>نصب به‌روزرسانی</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>به‌روزرسانی جدید موجود است! اکنون نصب کنید.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>به‌روزرسانی جدید موجود است! v{0} را نصب کنید.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>دانلود ناموفق بود — برای تلاش مجدد کلیک کنید (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>باز کردن Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>مشاهده انتشار</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>بررسی به‌روزرسانی</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>در حال بررسی به‌روزرسانی…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>هر زمان آماده بودید به‌روزرسانی‌ها را در GitHub بررسی کنید.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>شما جدیدترین نسخه v{0} را دارید.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>بررسی به‌روزرسانی ممکن نشد. دوباره تلاش کنید.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} دانلود شد</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>محدودیت پر شد</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>روی ریتم</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>۰٪ ذخیره</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;۱٪ ذخیره</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}٪ ذخیره</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>با این روند، {0} تمام می‌شود</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>با این روند، پیش از بازنشانی تمام می‌شود</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>سقف {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}٪ هنگام بازنشانی باقی می‌ماند</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}٪ کمتر از ریتم متعادل</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}٪ بیشتر از ریتم متعادل</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}٪ مصرف هنگام بازنشانی ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>با سرعت فعلی در {0}، {1} تمام می‌شود (~{2}٪ مصرف تا بازنشانی). این یک پیش‌بینی است، نه قطعیت.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>با سرعت فعلی پیش از بازنشانی تمام می‌شود (~{0}٪ مصرف تا بازنشانی). این یک پیش‌بینی است، نه قطعیت.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>به‌زودی</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>در {0}ر {1}س</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>در {0}س {1}د</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>در {0}د</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>امروز ساعت {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>فردا ساعت {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} ساعت {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>صفحه {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (اصلی)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>همه صفحه‌ها</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>این صفحه</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>نوار وظیفه فعلی</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>ارائه‌دهندگان سنجاق‌شده برای نمایش {0} ({1}) به فضای بیشتری در نوار وظیفه نیاز دارند. {2}. برخی ردیف‌ها را خاموش یا ارائه‌دهنده‌ای را از سنجاق خارج کنید.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>۱ ردیف</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} ردیف</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>عرض نامشخص</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px لازم در برابر {1}px موجود</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} کاشی سنجاق‌شده، {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>ورود لازم است — برنامه را برای اتصال باز کنید.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>ورود</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>الزامی</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>نیاز است</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>کوکی‌ها</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>آخرین به‌روزرسانی {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>امروز: حدود ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>امروز: {0} · هزینه در دسترس نیست</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>قدیمی‌ترین اکنون منقضی می‌شود</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>قدیمی‌ترین در {0} منقضی می‌شود</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>اعتبار بازنشانی: {0} موجود</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>بازآوری اعتبار بازنشانی ممکن نشد. آخرین تایید: {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>بازنشانی {0}: اعطا {1}، انقضا {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} اعتبار بازنشانی دیگر</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>سهمیه {1} در {0} به {2}٪ رسید</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>عبور از آستانه {0} ({1}٪).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> بازنشانی در {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>هشدار</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>بحرانی</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>سهمیه {1} در {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>تجدید شد</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>شارژ شد</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>افزایش یافت</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>سهمیه در دسترس اکنون ۱۰۰٪ است.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>سهمیه در دسترس از {0}٪ به {1}٪ افزایش یافت.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>سهمیه‌های {0} شارژ شدند</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}٪ ← {2}٪ موجود.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>و {0} بازه دیگر.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>اعتبار بازنشانی {0} به‌زودی منقضی می‌شود</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>قدیمی‌ترین اعتبار بازنشانی در {0} منقضی می‌شود ({1}). پیش از انقضا استفاده کنید.</value></data>
+</root>

@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Gastos</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Mga Provider</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Mga Setting</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>I-refresh</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Kanselahin</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Ikonekta</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Hindi alam</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Hindi magagamit</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Naglo-load…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Nagre-refresh…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>ngayon</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>ngayon lang</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Nakopya ang larawan sa clipboard</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Hindi makopya ang larawan</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Bersyon {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Buksan ang TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Buksan ang aktibidad ng ahente</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Ilipat ang usage widget</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>I-reset ang posisyon ng mga widget</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Click-through sa lumulutang na widget (pindutin ang Ctrl)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Lagyan ng bituin sa GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Lumabas</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Mga Setting</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Hindi ma-pin ang provider na ito</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Hitsura</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Wika</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Piliin ang wika ng TaskbarQuota. Bilang default, sinusundan nito ang wika ng Windows mo.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Default ng system ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Piliin ang hitsura ng TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Gamitin ang setting ng system</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Maliwanag</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Madilim</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Layout ng widget</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Piliin ang compact na layout (mga bar, porsyento, o pareho).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Mga bar lang</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Mga porsyento lang</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Mga bar at porsyento</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Siksik ng widget</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Piliin kung gaano kasiksik ang bawat tile sa taskbar (Normal, Compact, o Ultra compact).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Compact</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultra compact</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Pagpapakita ng porsyento</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Piliin kung nagamit o natitirang quota ang ipapakita sa porsyento.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Nagamit</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Natitira</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Kulay ng mga usage bar</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Kulayan ang mga bar batay sa kasalukuyang quota o forecast bago mag-reset. Nasa tooltip pa rin ang detalye ng forecast.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Antas ng quota</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Forecast ng paggamit</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Itago ang widget kapag walang aktibong AI app</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Tinatanggal ang aktibong tile kapag lumipat sa browser o ibang app at ibinabalik kapag bumalik ka. Laging kita ang naka-pin na provider.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>May kulay na icon ng provider</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Kinukulayan ang bawat icon para madaling makilala ang magkahawig na logo. Makikita ang aktibidad ng ahente bilang tuldok. I-off para sa kulay ng tema.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Kulay ng icon ng mga provider</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Pumili ng kulay ng icon sa widget para sa bawat provider.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>I-reset sa default</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>I-reset ang kulay ng icon ng {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Kulay ng icon ng {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Saan ipapakita ang paggamit</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Taskbar ang naglalagay sa tabi ng tray. Floating ang Acrylic window na laging nasa ibabaw. Scroll wheel para sa lakas; right-click para bumalik sa taskbar.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Sa taskbar</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Lumulutang na window sa ibabaw</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Mga screen ng taskbar</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Ipakita ang parehong paggamit sa bawat taskbar, pumili ng isang screen, o isang aktibong provider bawat screen. Sa 2+ screen, pinapayagan ng Adaptive ang pag-pin sa partikular na screen.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Lahat ng screen</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptive (sundan ang bawat ahente)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Lakas ng lumulutang na Acrylic</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Opacity ng Acrylic tint (mas mababang halaga ang mas nagpapakita ng malabong desktop).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Opacity ng lumulutang na window</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Pinapalabo ang buong lumulutang na window (teksto, icon, at bar) para makita ang app sa ilalim. Gumagana rin ang Ctrl + scroll.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Click-through sa lumulutang na window</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Pinapadaan ang mga click sa app sa ilalim. Pindutin nang matagal ang Ctrl para mag-click, mag-drag, o mag-scroll. Nasa tray menu rin ito.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Ayos sa taskbar</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>I-drag ang mga provider para sa ayos mula kaliwa pakanan. Ang naka-enable lang sa widget ang makikita rito. Agad na umiiral ang pagbabago.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>I-on ang Widget toggle ng provider sa ibaba para maidagdag ito rito.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Itaas</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Ilipat nang mas maaga ang napiling provider</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Ibaba</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Ilipat nang mas huli ang napiling provider</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Mga Provider</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Itago ang hindi magagamit na provider</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Awtomatikong itago ang mga hindi naka-install o hindi naka-sign in. Maaari mo silang ibalik anumang oras.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Piliin kung aling mga provider ang lalabas sa dashboard at usage widget.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>I-pin</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Naka-configure</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Naghihintay ng app</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Hindi naka-set up</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Hindi naka-pin</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Naka-pin</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Naka-pin — sundan ang app</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Naka-pin — lahat ng screen</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Naka-pin — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Naka-pin — dating napiling screen (hindi magagamit)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Pag-uugali</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Buksan sa startup</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Simulan ang TaskbarQuota kasabay ng Windows at ipakita lang ang usage widget.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Pinatay ng Windows ang startup app na ito. I-enable muli sa Mga Setting ng Windows &gt; Mga App &gt; Startup.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>May mas lumang TaskbarQuota na nagsisimula rin sa Windows. I-disable o i-uninstall iyon para iwas sa dalawang widget.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Mga Abiso</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Mga alerto sa quota</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Magpakita ng abiso sa Windows kapag lumampas ang paggamit sa itinakdang limitasyon.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Pagpuno muli ng quota</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Mag-abiso kapag tumaas nang malaki ang natitirang quota o na-renew ang window.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Mga pagbabago mula sa huling session</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Mag-abiso sa pagbukas kung tumaas ang quota mula sa huling live reading. Kailangan ng abiso sa pagpuno muli.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Mga naka-mute na provider</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Huwag magpakita ng abiso para sa mga napiling provider.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>I-mute ang abiso para sa {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Antas ng babala</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Mag-abiso kapag naabot ng window ang nagamit na porsyentong ito.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritikal na antas</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Mag-abiso ulit kapag naabot ang mas mataas na porsyentong ito.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Cooldown ng abiso</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Pinakamababang minuto bago ulitin ng TaskbarQuota ang parehong alerto.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Mga Kredensyal</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Awtomatikong nakikita ng lahat ng provider ang kredensyal. Kung pumalya, gamitin ang button na "Ayusin" sa card.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Tungkol sa</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Katutubong WinUI widget para sa paggamit ng mga AI coding tool.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Nagugustuhan mo ba ang TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Ang isang bituin sa GitHub ay tumutulong sa iba na makita ito.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Lagyan ng bituin sa GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Nilalagyan ng bituin…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Salamat sa bituin!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Nilagyan mo ng bituin ang TaskbarQuota sa GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Tingnan sa GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Gamitin ang AI gaya ng dati</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Buksan lang ang Claude o ang mga coding app mo gaya ng dati. Awtomatikong sinusundan ng TaskbarQuota ang aktibong app, browser tab, o terminal.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Isara ang pagbati</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Buksan ang mga setting</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Dashboard ng paggamit</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Buksan ang dashboard ng paggamit</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>I-refresh ang paggamit</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Ipakita sa usage widget</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Ipakita ang {0} sa usage widget</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>I-pin ang {0} sa usage widget</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Panatilihin ang provider na ito sa widget kahit ibang tool ang aktibo</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>I-pin dito</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Naka-pin sa {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>I-pin ang {0} sa {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Ibahagi ang buod ng provider</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Kopyahin ang buod na ito bilang larawan</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Matuto pa</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Ayusin</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Ayusin ang kredensyal</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Presyo ng quota</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Mga Credit</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Reset Credits</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Dagdag na paggamit</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Gastos</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Na-update noong {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Binalewala</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Naka-pin</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>I-pin</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Hindi kasama</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>mare-reset sa {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>nagre-reset ngayon</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Reset: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Session</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Lingguhan</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Buwanan</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Modelo</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Paggamit</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Balanse</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Paggamit ng API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Mga Completion</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} credit</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} credit</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} natitira</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Reset {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 magagamit</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} magagamit</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (huling alam)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} pa</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>sa pamamagitan ng {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Nakita sa {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>browser</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>desktop app</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>host app</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Mag-log in gamit ang Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Ikonekta ang Claude o mag-sign in gamit ang Claude Code/Desktop. Magbubukas ang browser para aprubahan ang access.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Ikonekta ang account para mabasa ang paggamit. Magbubukas ang browser para aprubahan ang access.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Naghihintay ng browser…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>I-paste ang code…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Kumokonekta…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Tapusin ang pag-login sa Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Pagkatapos aprubahan ang access sa Claude, i-paste ang authorization code na lumabas sa browser.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>I-paste ang Claude code o callback URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>I-save at I-refresh</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API key</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>I-paste ang iyong API key…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Header ng cookie</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Halaga ng cookie o buong kinopyang cURL command</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Iwang blangko para sa auto-detection.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Mga kredensyal ng session ang cookie header. Panatilihing pribado.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — naka-pin sa usage widget</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Naghihintay ng quota ng Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Naghihintay na mabuksan ang Devin app.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Naghihintay na mabuksan ang Claude.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Naghihintay na mabuksan ang Cursor.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Naghihintay na mabuksan ang app.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>I-install ang Grok CLI at patakbuhin ang grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>I-install ang Devin CLI o app, saka mag-sign in.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>I-install ang Codex CLI at patakbuhin ang codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Buksan ang Claude sa browser, o i-install ang Claude CLI/Desktop at mag-sign in.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>I-install ang GitHub CLI o magdagdag ng token sa Mga Setting.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>I-install ang Cursor at mag-sign in.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Mag-sign in sa opencode.ai o i-paste ang cookie gamit ang Ayusin.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Mag-sign in sa OpenCode Go o itakda ang OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>I-install ang Cline CLI (npm i -g cline) at mag-sign in.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>I-set up ang provider na ito para makita ang paggamit dito.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Ibahagi ang buod ng gastos</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Ibahagi ang buod ng gastos bilang larawan</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Buod</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Buod at araw-araw na gastos</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Lahat</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Panahon ng ulat</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 araw</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 araw</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 araw</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 araw</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Buod ng mga provider</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Sukatan ng buod</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Mga Token</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>token</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Hilaw na gastos sa token</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Mga naprosesong token</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Tantiya sa API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Tantiyang katumbas ng API; maaaring iba ang singil sa subscription</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Input, cache read, at output sa {0} session.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Araw-araw na gastos</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Araw-araw na naprosesong token</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Araw-araw na paggamit ayon sa provider</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Naka-cache na input</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Hindi naka-cache na input</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Natipid sa cache</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} bawat aktibong araw</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} ng nakitang input</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} cache write</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>kasama ang {0} reasoning</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x ng hilaw na gastos sa token</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>kumpara sa buong rate ng input</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Detalye</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Detalye ng paggamit</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Araw</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Bahagi</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Walang presyo</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>walang gastos</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Binabasa ang kasaysayan ng paggamit…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Walang lokal na kasaysayan ng paggamit</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Walang lokal na kasaysayan ng provider</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Walang naitalang aktibidad sa panahong ito.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Ngayon · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} hanggang {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Kasaysayan ng paggamit</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Trend ng paggamit</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Walang araw-araw na data</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Walang data</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Ngayon</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Kahapon</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Huling 30 Araw</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: walang lokal na data</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-araw na trend. Walang araw-araw na data ng token.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-araw na trend. Pinakamataas na {0} noong {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} token</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Aktibidad ng ahente</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Pagsubaybay</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Subaybayan ang lokal na aktibidad ng ahente</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Widget ng Aktibidad</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Ipakita ang aktibidad ng ahente sa usage widget</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Walang kamakailang aktibidad ng ahente</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Naka-off ang pagsubaybay sa ahente</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Listahan ng aktibidad ng ahente</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Lumulutang</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Taskbar</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Ipakita ang paggamit sa lumulutang na window sa ibabaw sa halip na sa taskbar</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Ipakita ang paggamit bilang lumulutang na window</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>naka-pin — sumusunod sa screen ng app</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>naka-pin sa {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Gumagawa</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Naghihintay</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Walang ginagawa</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Tapos na</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Nabigo</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Nakaraang ahente</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Susunod na ahente</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Provider ng aktibidad</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Buksan ang aktibidad ng ahente</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Tapos na ang gawain</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Kailangan ng atensyon ang gawain</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} sub-ahente</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} sa pamamagitan ng {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Libre at open source</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Ang bituin sa GitHub ay tumutulong sa ibang developer na makita ang TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Huwag nang magtanong</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Lagyan ng bituin ang TaskbarQuota sa GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Ipaalala sa akin mamaya</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Ipaalala pagkalipas ng dalawang linggo</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Mamaya</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>May bituin na</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>May bagong update!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>May bagong update! Handa na ang v{0}.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>May bagong update sa Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>May bagong update (v{0}) — tingnan ang GitHub release.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>I-download ang update</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Dina-download ang update…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Dina-download ang v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>I-install ang update</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>May bagong update! I-install ngayon.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>May bagong update! I-install ang v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Nabigo ang pag-download — i-tap upang ulitin (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Buksan ang Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Tingnan ang release</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Maghanap ng mga update</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Naghahanap ng mga update…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Suriin ang GitHub para sa mga update anumang oras.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Nasa pinakabagong v{0} ka.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Hindi masuri ang mga update. Subukan muli.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} na-download</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Naabot ang limit</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Nasa bilis</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% sobra</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% sobra</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% sobra</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Sa bilis na ito, mauubos {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Sa bilis na ito, mauubos bago mag-reset</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limit {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% matitira sa reset</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% mas matipid kaysa ideal</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% mas mabilis kaysa ideal</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% magagamit sa reset ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Sa kasalukuyang bilis, mauubos {0}, {1} (~{2}% magagamit bago reset). Forecast lang ito.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Sa kasalukuyang bilis, mauubos bago mag-reset (~{0}% magagamit bago reset). Forecast lang ito.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>malapit na</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>sa {0}a {1}o</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>sa {0}o {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>sa {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>ngayong {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>bukas ng {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} ng {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Screen {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (pangunahin)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>lahat ng screen</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>screen na ito</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>kasalukuyang taskbar</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Kailangan ng mga naka-pin na provider ng dagdag na espasyo sa taskbar para ipakita ang {0} ({1}). {2}. I-off ang ilang row o mag-unpin ng provider.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 row</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} row</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>hindi alam ang lapad</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>kailangan ng {0}px vs {1}px magagamit</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} naka-pin na tile, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Kailangan mag-login — buksan ang app para kumonekta.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Mag-login</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>kailangan</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>kailangan</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Mga Cookie</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Huling na-update {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Ngayon: tantiyang ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Ngayon: {0} · walang gastos</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>pinakaluma mag-e-expire ngayon</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>pinakaluma mag-e-expire sa {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Reset Credits: {0} magagamit</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Hindi ma-refresh ang reset credits. Huling nakumpirma noong {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: binigay {1}, expire {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} pang reset credit</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Nasa {2}% na ang {1} quota ng {0}</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Lumampas sa {0} limit ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Mare-reset sa {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>BABALA</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITIKAL</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{2} na ang {1} quota ng {0}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>Na-renew</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>Napuno muli</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>Tumaas</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>100% na ngayon ang magagamit na quota.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Tumaas ang magagamit na quota mula {0}% hanggang {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Napuno muli ang mga quota ng {0}</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% magagamit.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>At {0} pang window.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Malapit nang mag-expire ang {0} reset credit</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Mag-e-expire ang pinakalumang reset credit sa {0} ({1}). Gamitin bago mag-expire.</value></data>
+</root>

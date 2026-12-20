@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Käschten</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Ubidder</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Astellungen</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Aktualiséieren</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Ofbriechen</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Verbannen</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Onbekannt</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Net disponibel</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Lueden…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Aktualiséieren…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>elo</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>grad elo</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Bild an d'Tëschespäicher kopéiert</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Bild konnt net kopéiert ginn</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Versioun {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota opmaachen</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Agentenaktivitéit opmaachen</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Notzungs-Widget réckelen</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Widget-Positiounen zrécksetzen</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Duerchklick op schwiewendem Widget (Ctrl gedréckt halen)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Stär op GitHub ginn</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Beenden</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Astellungen</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Dësen Ubidder kann net fixéiert ginn</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Ausgesinn</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Sprooch</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Wiel d'Sprooch fir TaskbarQuota. Standardméisseg gëtt d'Windows-Sprooch benotzt.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Systemstandard ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Design</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Wiel wéi TaskbarQuota ausgesäit.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Systemastellung benotzen</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Hell</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Däischter</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Widget-Layout</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Wiel de kompakte Layout (Balken, Prozenter oder béides).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Nëmme Balken</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Nëmme Prozenter</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Balken a Prozenter</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Widget-Dicht</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Wiel wéi kompakt all Kachel an der Taskläischt ass (Normal, Kompakt oder Ultrakompakt).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Kompakt</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ultrakompakt</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Prozent-Uweis</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Wiel ob Prozenter verbrauchten oder verbleiwende Kontingent weisen.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Verbraucht</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Iwwereg</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Balkefaarwen</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Fierft d'Balken nom aktuelle Kontingent oder der Prognos bis zum Reset. Detailer bleiwen am Tooltip.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Kontingentniveau</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Notzungsprognos</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Widget verstoppen wa keng KI-App aktiv ass</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Blent déi aktiv Kachel beim Wiessel an de Browser oder eng aner App aus a weist se nees beim Zréckgoen. Fixéiert Ubidder bleiwen ëmmer siichtbar.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Faarweg Ubidder-Ikonen</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Fierft all Ikon fir änlech Logoen z'ënnerscheeden. Agentenaktivitéit gëtt als Punkt gewisen. Ausschalte fir Designfaarf.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Ikonfaarwen</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Wiel d'Widget-Ikonfaarf fir all Ubidder.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Standard zrécksetzen</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Ikonfaarf fir {0} zrécksetzen</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Ikonfaarf fir {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Wou Notzung uweise soll</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Taskläischt setzt de Widget nieft den Infobereich. Schwiewend benotzt en Acrylic-Fënster ëmmer uewen. Scrollrad ännert d'Stäerkt; Rietsklick geet zréck.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>An der Taskläischt</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Schwiewend Fënster ëmmer uewen</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Taskläischt-Bildschiermer</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Weis déiselwecht Notzung iwwerall, wiel ee Bildschierm oder een aktiven Ubidder pro Schierm. Bei 2+ Schiermer erlaabt Adaptiv d'Fixéieren op ee Schierm.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>All Bildschiermer</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Adaptiv (all Agent verfollegen)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Schwiewend Acrylic-Stäerkt</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Deckkraaft vun der Acrylic-Téinung (méi niddreg Wäerter weisen méi vum onschaarfen Hannergrond).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Deckkraaft vum schwiewende Fënster</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Macht dat ganzt schwiewend Fënster méi transparent (Text, Ikonen a Balken), fir d'App drënner ze gesinn. Ctrl + Scroll geet och.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Duerchklick am schwiewende Fënster</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Léisst Klicken un d'App drënner duerch. Ctrl gedréckt hale fir ze klicken, ze zéien oder ze scrollen. Och am Tray-Menü.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Reiefolleg an der Taskläischt</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Zéi d'Ubidder fir d'Reiefolleg vu lénks no riets. Nëmmen aktivéiert Widget-Ubidder erschéngen hei. Gëllt direkt.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Aktivéier hei drënner de Widget-Schalter vun engem Ubidder fir en hei bäizesetzen.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>No uewen</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Ausgewielten Ubidder no vir réckelen</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>No ënnen</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Ausgewielten Ubidder no hannen réckelen</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Ubidder</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Net disponibel Ubidder verstoppen</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Verstoppt automatesch Ubidder, déi net installéiert oder ageloggt sinn. Du kanns se ëmmer nees derbäisetzen.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Wiel wéi eng Ubidder am Dashboard an am Widget gewise ginn.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Fixéieren</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Konfiguréiert</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Waart op App</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Net ageriicht</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Net fixéiert</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Fixéiert</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Fixéiert — App verfollegen</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Fixéiert — all Bildschiermer</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Fixéiert — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Fixéiert — fréiere Schierm (net disponibel)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Verhalen</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Beim Start opmaachen</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>TaskbarQuota mat Windows starten an nëmmen de Widget weisen.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows huet den Autostart deaktivéiert. Aktivéier TaskbarQuota nees an de Windows-Astellungen &gt; Apps &gt; Autostart.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Eng méi al TaskbarQuota-Installatioun start och mat Windows. Deaktivéier oder desinstalléier se fir zwee Widgeten ze vermeiden.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Notifikatiounen</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Kontingent-Warnungen</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Windows-Notifikatioun weisen wann d'Notzung deng Schwellewäerter iwwerschreit.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Kontingent-Opfëllung</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Bescheed soen wann de verfügbare Kontingent däitlech klëmmt oder sech erneiert.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Ännerungen zënter der leschter Sëtzung</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Beim Start mellen wann de Kontingent zënter der leschter Messung geklommen ass. Brauch Opfëllungs-Notifikatiounen.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Stomm geschalten Ubidder</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Keng Schwellen- oder Opfëllungs-Notifikatiounen fir ausgewielten Ubidder weisen.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Notifikatiounen fir {0} stomm schalten</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Warnschwell</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Mellen wann eng Period dëse verbrauchte Prozentsaz erreecht.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Kritesch Schwell</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Nees mellen wann dëse méi héije Prozentsaz erreecht gëtt.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Notifikatiouns-Paus</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Mindestminuten ier TaskbarQuota déiselwecht Warnung widderhëlt.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Zougangsdaten</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>All Ubidder erkennen Zougangsdaten automatesch. Bei Problemer benotz de Knäppchen „Flécken“ op der Dashboard-Kaart.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Iwwer</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Nativen WinUI-Widget fir d'Notzung vu KI-Programméiertools.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Gefält dir TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>E Stär op GitHub hëlleft aneren de Projet ze fannen.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Stär op GitHub ginn</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Stär gëtt ginn…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Merci fir de Stär!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Du hues TaskbarQuota e Stär op GitHub ginn.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Op GitHub ukucken</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Benotz KI wéi gewinnt</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Maach Claude oder deng Programméier-Apps op wéi ëmmer. TaskbarQuota verfollegt automatesch déi aktiv App, de Browser-Tab oder den Terminal.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Aféierung zoumaachen</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Astellungen opmaachen</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Notzungs-Dashboard</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Notzungs-Dashboard opmaachen</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Notzung aktualiséieren</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Am Widget weisen</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0} am Widget weisen</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0} am Widget fixéieren</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Dësen Ubidder am Widget behalen och wann en anert Tool aktiv ass</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Hei fixéieren</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Op {0} fixéiert</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0} op {1} fixéieren</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Ubidder-Zesummefaassung deelen</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Dës Zesummefaassung als Bild kopéieren</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Méi gewuer ginn</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Flécken</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Zougangsdaten flécken</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Kontingentpräisser</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Guthaben</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Reset-Guthaben</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Zousätzlech Notzung</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Ausgaben</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Aktualiséiert um {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Widget</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Ignoréiert</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Fixéiert</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Fixéieren</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Net abegraff</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>Reset an {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>Reset elo</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Reset: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Sëtzung</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Wöchentlech</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Monatlech</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Notzung</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API-Notzung</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Ergänzungen</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} Kreditter</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} Kreditter</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} iwwereg</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Reset {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 disponibel</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} disponibel</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (lescht bekannt)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} méi</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>iwwer {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Erkannt iwwer {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>Browser</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>Desktop-App</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>Terminal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>Host-App</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Mat Claude aloggen</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Verbann Claude oder logg dech mat Claude Code/Desktop an. De Browser geet op fir den Zougang ze bestätegen.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Verbann däi Konto fir d'Notzung ze liesen. De Browser geet op fir den Zougang ze bestätegen.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Waart op Browser…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Code afügen…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Verbënnt…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude-Login ofschléissen</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Nodeems du den Zougang a Claude bestätegt hues, füg den Autorisatiounscode aus dem Browser an.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Claude-Code oder Callback-URL afügen</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Späicheren &amp; aktualiséieren</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API-Schlëssel</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Däin API-Schlëssel afügen…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie-Header</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie-Wäert oder de ganze kopéierte cURL-Befehl</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Eidel loossen fir automatesch Erkennung.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie-Header sinn Sëtzungsdaten. Hal se privat.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — am Widget fixéiert</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Waart op Antigravity CLI Kontingent.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Waart bis d'Devin-App op geet.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Waart bis Claude op geet.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Waart bis Cursor op geet.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Waart bis d'App op geet.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installéier Grok CLI a féier grok login aus.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installéier Devin CLI oder d'App a logg dech an.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installéier Codex CLI a féier codex login aus.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Maach Claude am Browser op oder installéier Claude CLI/Desktop a logg dech an.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installéier GitHub CLI oder setz en Token an den Astellungen derbäi.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installéier Cursor a logg dech an.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Logg dech op opencode.ai an oder füg Cookies iwwer Flécken an.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Logg dech bei OpenCode Go an oder setz OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installéier Cline CLI (npm i -g cline) a logg dech an.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Riicht dësen Ubidder an fir d'Notzung hei ze gesinn.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Käschten-Zesummefaassung deelen</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Käschten-Zesummefaassung als Bild deelen</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Zesummefaassung</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Zesummefaassung &amp; deeglech Käschten</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Alles</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Berichtsperiod</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 Dag</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 Deeg</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 Deeg</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 Deeg</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Ubidder-Zesummefaassung</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Zesummefaassungs-Metrik</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Token</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>Token</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Réi Token-Käschten</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Veraarbecht Token</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API-Schätzung</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API-Tarif-Äquivalent; Aboskäschte kënnen ofwäichen</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Agang, Cache-Liesungen an Ausgab a {0} Sëtzungen.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Deeglech Käschten</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Deeglech veraarbecht Token</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Deeglech Notzung pro Ubidder</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Cache-Agang</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Agang ouni Cache</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Ausgab</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Cache-Erspuernis</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} pro aktiven Dag</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} vum gesamten Agang</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} Cache-Schreiwungen</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>inkl. {0} Reasoning</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}× réi Token-Käschten</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>géintiwwer vollem Tarif</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Opdeelung</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Notzungsopdeelung</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Dag</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Undeel</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Ouni Präis</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>Käschten net disponibel</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Notzungshistorik gëtt gelies…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Keng lokal Notzungshistorik fonnt</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Keng lokal Ubidder-Historik fonnt</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Keng opgezeechent Aktivitéit an dëser Period.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Haut · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} bis {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Notzungshistorik</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Notzungstrend</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Keng deeglech Daten</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Keng Daten</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Haut</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Gëschter</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Lescht 30 Deeg</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: keng lokal Daten</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-Deeg-Trend. Keng deeglech Token-Daten.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-Deeg-Trend. Spëtzt {0} den {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} Token</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Agentenaktivitéit</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Iwwerwaachung</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Lokal Agentenaktivitéit iwwerwaachen</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Aktivitéits-Widget</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Agentenaktivitéit am Notzungs-Widget weisen</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Keng rezent Agentenaktivitéit</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Agenteniwwerwaachung ass ausgeschalt</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Lëscht vun der Agentenaktivitéit</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Schwiewend</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Taskläischt</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Notzung an engem schwiewende Fënster ëmmer uewen amplaz vun der Taskläischt weisen</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Notzung als schwiewend Fënster weisen</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>fixéiert — follegt dem App-Schierm</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>fixéiert op {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Schafft</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Waart</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Inaktiv</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Ofgeschloss</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Feelgeschloen</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Vireg Agent</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Nächst Agent</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Aktivitéits-Ubidder</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Agentenaktivitéit opmaachen</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Aufgab ofgeschloss</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Aufgab brauch Opmierksamkeet</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} Ënneragenten</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} iwwer {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Gratis &amp; Open Source</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>E Stär op GitHub hëlleft aneren Entwéckler TaskbarQuota ze fannen.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Net méi froen</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>TaskbarQuota e Stär op GitHub ginn</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Méi spéit erënneren</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>An zwou Wochen erënneren</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Méi spéit</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Mat Stär</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Neien Update disponibel!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Neien Update disponibel! v{0} ass prett.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Neien Update am Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Neien Update (v{0}) — GitHub-Release ukucken.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Update eroflueden</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Update gëtt erofgelueden…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} gëtt erofgelueden…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Update installéieren</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Neien Update disponibel! Elo installéieren.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Neien Update disponibel! v{0} installéieren.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Download feelgeschloen — klick fir et nach eng Kéier ze probéieren (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Store opmaachen</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Release ukucken</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>No Updates sichen</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Sicht no Updates…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Kontrolléier GitHub no Updates wanns de prett bass.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Du hues déi neist Versioun v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Konnt net no Updates sichen. Probéier et nach eng Kéier.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} erofgelueden</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Limit erreecht</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Am Tempo</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0 % Spillraum</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1 % Spillraum</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0} % Spillraum</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Bei dësem Tempo eidel {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Bei dësem Tempo eidel virum Reset</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Limit {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0} % iwwereg beim Reset</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0} % ënnert dem gläichméissegen Tempo</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0} % iwwert dem gläichméissegen Tempo</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0} % verbraucht beim Reset ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Beim aktuellen Tempo eidel {0}, {1} (~{2} % bis zum Reset). Nëmmen eng Prognos.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Beim aktuellen Tempo eidel virum Reset (~{0} % bis zum Reset). Nëmmen eng Prognos.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>geschwënn</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>an {0}d {1}St</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>an {0}St {1}m</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>an {0}m</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>haut um {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>muer um {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} um {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Schierm {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (Haaptschierm)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>all Bildschiermer</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>dëse Schierm</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>aktuell Taskläischt</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Fixéiert Ubidder brauche méi Plaz an der Taskläischt fir {0} ({1}) ze weisen. {2}. Schalt Reien aus oder léis en Ubidder.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 Rei</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} Reien</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>Breet onbekannt</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px gebraucht vs {1}px fräi</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} fixéiert Kachelen, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Login néideg — maach d'App op fir ze verbannen.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>erfuerderlech</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>néideg</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookies</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Lescht Aktualiséierung {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Haut: ~${0}{1} gesch. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Haut: {0} · Käschten net disponibel</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>eelsten leeft elo of</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>eelsten leeft an {0} of</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Reset-Guthaben: {0} disponibel</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Reset-Guthaben konnt net aktualiséiert ginn. Lescht Bestätegung {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: zougedeelt {1}, leeft of {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} weider Reset-Guthaben</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1}-Kontingent bei {2} %</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-Schwell iwwerschratt ({1} %).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Reset an {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>WARNUNG</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>KRITESCH</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} {1}-Kontingent {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>erneiert</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>opgefëllt</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>geklommen</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>De verfügbare Kontingent ass elo 100 %.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>De verfügbare Kontingent ass vun {0} % op {1} % geklommen.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0}-Kontingenter opgefëllt</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1} % → {2} % disponibel.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>An {0} weider Perioden.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} Reset-Guthaben leeft geschwënn of</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Dat eelst Reset-Guthaben leeft an {0} of ({1}). Benotz et virum Oflaf.</value></data>
+</root>

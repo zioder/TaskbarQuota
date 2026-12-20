@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Разходи</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Доставчици</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Обнови</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Отказ</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Свържи</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Неизвестно</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Недостъпно</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Зареждане…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Обновяване…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>сега</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>току-що</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Изображението е копирано в клипборда</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Неуспешно копиране на изображението</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Версия {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Отвори TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Отвори активността на агентите</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Премести уиджета за потребление</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Нулирай позициите на уиджетите</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Клик през плаващия уиджет (задръжте Ctrl за работа)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Дай звезда в GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Изход</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Настройки</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Този доставчик не може да бъде закачен</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Външен вид</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Език</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Изберете език на интерфейса за TaskbarQuota. По подразбиране следва езика на Windows.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Системен по подразбиране ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Тема</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Изберете външния вид на TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Използвай системната настройка</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Светла</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Тъмна</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Оформление на уиджета</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Изберете компактно оформление (ленти, проценти или и двете).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Само ленти</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Само проценти</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Ленти и проценти</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Плътност на уиджета</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Изберете колко компактна е всяка плочка в лентата на задачите (Нормална, Компактна или Ултракомпактна).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Нормална</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Компактна</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Ултракомпактна</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Показване на проценти</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Изберете дали процентите показват изразходвана или оставаща квота.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Изразходвана</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Оставаща</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Цветове на лентите</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Оцветява лентите според текущата квота или прогнозата до нулиране. Детайлите остават в подсказките.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Ниво на квотата</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Прогноза за потребление</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Скрий уиджета, когато няма активно AI приложение</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Скрива активната плочка при превключване към браузър или друго приложение и я връща при завръщане. Закачените доставчици остават видими.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Цветни икони на доставчиците</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Оцветява всяка икона за разграничаване на сходни лога. Активността на агентите се показва като точка. Изключете за цвета на темата.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Цветове на иконите</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Изберете цвят на иконата в уиджета за всеки доставчик.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Възстанови по подразбиране</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Възстанови цвета на иконата на {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Цвят на иконата на {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Къде да се показва потреблението</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Лентата на задачите поставя уиджета до системната област. Плаващият режим използва прозорец Acrylic винаги отгоре. Колелцето променя силата; десен клик връща в лентата.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>В лентата на задачите</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Плаващ прозорец винаги отгоре</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Екрани на лентата на задачите</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Показвайте едно и също потребление на всяка лента, изберете един екран или по един активен доставчик на екран. При 2+ екрана Адаптивният режим позволява закачане на конкретен екран.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Всички екрани</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Адаптивен (следва всеки агент)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Сила на плаващия Acrylic</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Непрозрачност на оттенъка Acrylic (по-ниските стойности показват повече размазан фон).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Непрозрачност на плаващия прозорец</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Затъмнява целия плаващ прозорец (текст, икони и ленти), за да виждате приложението отдолу. Работи и Ctrl + колелце.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Клик през плаващия прозорец</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Пропуска кликовете към приложението отдолу. Задръжте Ctrl за клик, влачене или скрол. Налично и в системното меню.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Подредба в лентата на задачите</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Плъзнете доставчиците, за да зададете реда отляво надясно. Тук са само включените за уиджета. Прилага се веднага.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Включете превключвателя Уиджет за доставчик по-долу, за да го добавите тук.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Премести нагоре</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Премести избрания доставчик по-рано</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Премести надолу</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Премести избрания доставчик по-късно</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Доставчици</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Скрий недостъпните доставчици</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Автоматично скрива неинсталираните или невлезлите доставчици. Винаги можете да ги добавите отново.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Изберете кои доставчици да се показват на таблото и в уиджета.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Табло</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Уиджет</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Закачи</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Конфигуриран</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Изчаква приложение</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Не е настроен</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Не е закачен</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Закачен</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Закачен — следва приложението</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Закачен — всички екрани</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Закачен — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Закачен — предишен екран (недостъпен)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Поведение</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Стартиране с Windows</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Стартира TaskbarQuota с Windows и показва само уиджета за потребление.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows е деактивирал автоматичното стартиране. Включете TaskbarQuota отново в Настройки на Windows &gt; Приложения &gt; Стартиране.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>По-стара инсталация на TaskbarQuota също се стартира с Windows. Изключете я или я деинсталирайте, за да избегнете два уиджета.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Известия</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Сигнали за квота</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Показва известия на Windows, когато потреблението надхвърли зададените прагове.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Възстановяване на квота</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Известява, когато наличната квота се увеличи значително или прозорецът се поднови.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Промени от последната сесия</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Известява при стартиране, ако квотата се е увеличила от последното отчитане. Изисква известия за възстановяване.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Заглушени доставчици</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Не показвай известия за праг или възстановяване за избраните доставчици.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Заглуши известията за {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Предупредителен праг</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Известява, когато периодът достигне този процент потребление.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Критичен праг</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Известява отново при достигане на този по-висок процент.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Пауза между известия</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Минимален брой минути преди повторение на същия сигнал.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Удостоверения</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Всички доставчици разпознават удостоверенията автоматично. При проблем използвайте бутона „Поправи“ на картата в таблото.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Относно</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Нативен WinUI уиджет за проследяване на AI инструменти за програмиране.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>Харесвате ли TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Звезда в GitHub помага на други хора да го открият.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Дай звезда в GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Поставяне на звезда…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Благодарим за звездата!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Дадохте звезда на TaskbarQuota в GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Преглед в GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Използвайте AI както обикновено</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Отворете Claude или вашите приложения за програмиране както обикновено. TaskbarQuota автоматично следи активното приложение, раздел или терминал.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Затвори въведението</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Отвори настройките</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Табло за потребление</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Отвори таблото за потребление</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Обнови потреблението</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Покажи в уиджета за потребление</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Покажи {0} в уиджета за потребление</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Закачи {0} в уиджета за потребление</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Запази този доставчик в уиджета, дори когато е активен друг инструмент</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Закачи тук</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Закачен на {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Закачи {0} на {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Сподели обобщение на доставчика</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Копирай това обобщение като изображение</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Научете повече</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Поправи</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Поправи удостоверенията</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Ценоразпис на квотите</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Кредити</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Кредити за нулиране</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Допълнително потребление</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Разход</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Обновено в {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Уиджет</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Игнориран</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Закачен</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Закачи</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Не е включено</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>нулира се след {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>нулира се сега</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Нулиране: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Сесия</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Седмично</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Месечно</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Модел</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Потребление</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Баланс</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API потребление</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Довършвания</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} кредита</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} кредита</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>остават {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Нулиране {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 наличен</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} налични</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (последно известно)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} още</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>чрез {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Открито чрез {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>браузър</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>настолно приложение</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>терминал</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>хост приложение</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Вход с Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Свържете Claude или влезте чрез Claude Code/Desktop. Ще се отвори браузър за одобряване на достъпа.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Свържете акаунта си за четене на потреблението. Ще се отвори браузър за одобряване на достъпа.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Изчакване на браузъра…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Постави код…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Свързване…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Завършете входа в Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>След като одобрите достъпа в Claude, поставете кода за оторизация от браузъра.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Поставете кода на Claude или обратния URL</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Запази и обнови</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API ключ</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Поставете своя API ключ…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Заглавка Cookie</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Стойност на бисквитка или цялата копирана команда cURL</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Оставете празно за автоматично откриване.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Заглавките Cookie са сесийни удостоверения. Пазете ги поверителни.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — закачен в уиджета за потребление</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Изчакване на квота от Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Изчакване приложението Devin да се отвори.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Изчакване Claude да се отвори.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Изчакване Cursor да се отвори.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Изчакване приложението да се отвори.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Инсталирайте Grok CLI и изпълнете grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Инсталирайте Devin CLI или приложението и влезте.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Инсталирайте Codex CLI и изпълнете codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Отворете Claude в браузъра или инсталирайте Claude CLI/Desktop и влезте.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Инсталирайте GitHub CLI или добавете токен в Настройки.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Инсталирайте Cursor и влезте.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Влезте в opencode.ai или поставете бисквитки чрез Поправи.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Влезте в OpenCode Go или задайте OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Инсталирайте Cline CLI (npm i -g cline) и влезте.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Настройте този доставчик, за да виждате потреблението тук.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Сподели обобщение на разходите</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Сподели обобщение на разходите като изображение</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Обобщение</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Обобщение и дневни разходи</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Всичко</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Период на отчета</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 ден</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 дни</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 дни</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 дни</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Обобщение по доставчици</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Показател на обобщението</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Токени</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>токени</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Базова цена на токените</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Обработени токени</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Оценка по API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Оценка по тарифи на API; абонаментът може да се различава</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Вход, четения от кеша и изход в {0} сесии.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Дневен разход</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Дневно обработени токени</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Дневно потребление по доставчик</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Кеширан вход</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Некеширан вход</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Изход</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Спестявания от кеш</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} на активен ден</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} от наблюдавания вход</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} записа в кеша</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>вкл. {0} разсъждение</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}× базова цена на токените</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>спрямо пълни цени на входа</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Разбивка</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Разбивка на потреблението</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Ден</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Дял</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Без цена</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>разходът е недостъпен</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Четене на историята на потреблението…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Не е намерена локална история на потреблението</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Не е намерена локална история за доставчика</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Няма записана активност в този период.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Днес · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} до {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>История на потреблението</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Тенденция на потреблението</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Няма дневни данни</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Няма данни</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Днес</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Вчера</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>Последните 30 дни</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: няма локални данни</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30-дневна тенденция. Няма дневни данни за токени.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30-дневна тенденция. Пик от {0} на {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} токени</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Активност на агентите</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Наблюдение</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Наблюдавай локалната активност на агентите</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Уиджет за активност</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Показвай активността на агентите в уиджета за потребление</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Няма скорошна активност на агентите</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Наблюдението на агентите е изключено</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Списък с активност на агентите</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Плаващ</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Лента на задачите</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Покажи потреблението в плаващ прозорец винаги отгоре вместо в лентата на задачите</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Покажи потреблението като плаващ прозорец</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>закачен — следва екрана на приложението</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>закачен на {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Работи</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Изчаква</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Неактивен</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Завършено</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Неуспешно</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Предишен агент</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Следващ агент</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Доставчик на активност</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Отвори активността на агентите</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Задачата е завършена</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Задачата изисква внимание</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} подагента</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} чрез {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Безплатно и с отворен код</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Звезда в GitHub помага на други разработчици да открият TaskbarQuota.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Не питай отново</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Дай звезда на TaskbarQuota в GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Напомни ми по-късно</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Напомни след две седмици</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>По-късно</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Със звезда</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Налична е нова актуализация!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Налична е нова актуализация! v{0} е готова.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Нова актуализация в Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Нова актуализация (v{0}) — вижте изданието в GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Изтегли актуализацията</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Изтегляне на актуализацията…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Изтегляне на v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Инсталирай актуализацията</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Налична е нова актуализация! Инсталирай сега.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Налична е нова актуализация! Инсталирай v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Неуспешно изтегляне — щракнете за повторен опит (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Отвори Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Виж изданието</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Провери за актуализации</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Проверка за актуализации…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Проверявайте GitHub за актуализации, когато пожелаете.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Използвате най-новата версия v{0}.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Неуспешна проверка за актуализации. Опитайте отново.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>Изтеглени {0}</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Достигнат лимит</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>В ритъм</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% резерв</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% резерв</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% резерв</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>С това темпо свършва {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>С това темпо свършва преди нулиране</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Лимит {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% остават при нулиране</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% под равномерното темпо</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% над равномерното темпо</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% използвани при нулиране ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>При текущото темпо ще свърши {0}, {1} (~{2}% до нулиране). Това е само прогноза.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>При текущото темпо ще свърши преди нулиране (~{0}% до нулиране). Това е само прогноза.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>скоро</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>след {0}д {1}ч</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>след {0}ч {1}м</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>след {0}м</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>днес в {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>утре в {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} в {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Екран {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (основен)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>всички екрани</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>този екран</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>текуща лента на задачите</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Закачените доставчици се нуждаят от повече място в лентата на задачите, за да покажат {0} ({1}). {2}. Изключете редове или откачете доставчик.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 ред</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} реда</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>неизвестна ширина</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>нужни {0}px от {1}px налични</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} закачени плочки, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Изисква се вход — отворете приложението за свързване.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Вход</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>задължително</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>нужно</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Бисквитки</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Последно обновено {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Днес: ~${0}{1} оц. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Днес: {0} · разходът е недостъпен</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>най-старият изтича сега</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>най-старият изтича след {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Кредити за нулиране: {0} налични</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Неуспешно обновяване на кредитите за нулиране. Последно потвърдено {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Нулиране {0}: даден {1}, изтича {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} още кредити за нулиране</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Квотата {1} на {0} е на {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Превишен праг {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Нулира се след {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>ПРЕДУПРЕЖДЕНИЕ</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>КРИТИЧНО</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Квотата {1} на {0} е {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>подновена</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>попълнена</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>увеличена</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Наличната квота вече е 100%.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Наличната квота се увеличи от {0}% на {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Квотите на {0} са попълнени</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% налични.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>И още {0} периода.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Кредит за нулиране на {0} изтича скоро</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Най-старият кредит за нулиране изтича след {0} ({1}). Използвайте го преди изтичане.</value></data>
+</root>

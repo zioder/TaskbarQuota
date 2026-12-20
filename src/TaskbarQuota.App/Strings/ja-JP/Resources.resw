@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>コスト</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>プロバイダー</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>更新</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>接続</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>不明</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>利用不可</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>読み込み中…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>更新中…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>今すぐ</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>たった今</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>画像をクリップボードにコピーしました</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>画像をコピーできませんでした</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>バージョン {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>TaskbarQuota を開く</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>エージェントアクティビティを開く</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>使用状況ウィジェットを移動</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>ウィジェットの位置をリセット</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>フローティングウィジェットのクリックスルー（Ctrl を押しながら操作）</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>GitHub でスターを付ける</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>終了</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>設定</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>このプロバイダーをピン留めできません</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>外観</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>言語</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>TaskbarQuota の表示言語を選択します。既定では Windows の表示言語に従います。</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>システム既定（{0}）</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>テーマ</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>TaskbarQuota の外観を選択します。</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>システム設定を使用</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>ライト</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>ウィジェットレイアウト</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>コンパクト表示のレイアウトを選択します（バー、パーセント、または両方）。</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>バーのみ</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>パーセントのみ</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>バーとパーセント</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>ウィジェット密度</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>タスクバー使用状況タイルのコンパクトさを選択します（標準、コンパクト、超コンパクト）。</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>標準</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>コンパクト</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>超コンパクト</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>パーセント表示</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>使用率を消費済みと残量のどちらで表示するかを選択します。</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>使用済み</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>残り</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>使用量バーの色</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>現在のクォータ水準またはリセット時の予測使用量でバーを着色します。予測の詳細はツールチップで確認できます。</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>クォータ水準</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>使用量予測</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>AI アプリにフォーカスがないときにウィジェットを隠す</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>ブラウザーなどの別アプリに切り替えるとアクティブなプロバイダータイルをフェードアウトし、戻ると再表示します。ピン留めされたプロバイダーは常に表示されます。</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>カラープロバイダーアイコン</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>似たロゴを区別しやすいよう各プロバイダーのアイコンに色を付けます。エージェントアクティビティはアイコン上のステータスドットで表示されます。オフにするとすべてテーマ色になります。</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>プロバイダーアイコンの色</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>プロバイダーごとにウィジェットアイコンの色を選択します。</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>既定に戻す</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>{0} のアイコン色をリセット</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>{0} のアイコン色</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>使用状況の表示場所</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>タスクバーではトレイの横にコンパクトウィジェットを配置します。フローティングでは同じレイアウトのネイティブ Acrylic 最前面ウィンドウを使用します。ホイールで強度を調整し、右クリックでタスクバーに戻ります。</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>タスクバー内</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>最前面フローティングウィンドウ</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>タスクバー画面</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>すべてのタスクバーに同じ使用状況を表示するか、1 画面のみ選択するか、画面ごとにアクティブなプロバイダーを保持します。画面は主画面から順に番号付けされます。2 画面以上ではアダプティブモードでピン留め先画面も指定できます。</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>すべての画面</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>アダプティブ（各エージェントを追従）</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>フローティング Acrylic 強度</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>ネイティブ Acrylic の不透明度（低いほど背後のぼかしたデスクトップが多く見えます）。</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>フローティングウィンドウの不透明度</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>テキスト・アイコン・バーを含めウィンドウ全体を薄くして下のアプリを見やすくします。ウィンドウ上で Ctrl + スクロールでも調整できます。</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>フローティングウィンドウのクリックスルー</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>クリックをフローティングウィンドウの下のアプリへ透過します。ウィンドウ上で Ctrl を押しながらクリック・ドラッグ・スクロールできます。トレイメニューからも切り替えられます。</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>タスクバーの表示順</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>プロバイダーをドラッグして左から右の表示順を設定します。ウィジェットで有効なプロバイダーのみ表示されます。変更は即座に反映され、アプリを切り替えても維持されます。</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>下のプロバイダーで「ウィジェット」を有効にするとここに追加されます。</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>上へ移動</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>選択したプロバイダーを前へ移動</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>下へ移動</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>選択したプロバイダーを後ろへ移動</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>プロバイダー</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>利用不可のプロバイダーを非表示</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>未インストールまたは未サインインのプロバイダーを自動的に非表示にします。ダッシュボードや下方からいつでも追加できます。</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>ダッシュボードと使用状況ウィジェットに表示するプロバイダーを選択します。</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>ダッシュボード</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>ウィジェット</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>ピン留め</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>設定済み</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>アプリ待機中</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>未設定</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>ピン留めなし</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>ピン留め済み</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>ピン留め — アプリを追従</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>ピン留め — すべての画面</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>ピン留め — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>ピン留め — 以前選択した画面（利用不可）</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>動作</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>スタートアップ時に起動</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Windows の起動時に TaskbarQuota を開始し、使用状況ウィジェットのみを表示します。</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Windows によってスタートアップが無効化されています。Windows の設定 &gt; アプリ &gt; スタートアップで TaskbarQuota を再度有効にしてください。</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>旧バージョンの TaskbarQuota も Windows 起動時に開始されます。ウィジェットが二重表示されないよう、古い方のスタートアップを無効化するかアンインストールしてください。</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>通知</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>クォータアラート</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>使用量が設定したしきい値を超えたときに Windows 通知を表示します。</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>クォータ回復通知</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>利用可能なクォータが大幅に増加したときや使用期間が更新されたときに通知します。</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>前回セッション以降の変化</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>起動時に前回のリアルタイム取得時からクォータが増えていた場合に通知します。クォータ回復通知が必要です。</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>ミュートされたプロバイダー</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>選択したプロバイダーのしきい値および回復通知を表示しません。</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>{0} の通知をミュート</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>警告しきい値</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>使用期間がこの消費率に達したときに通知します。</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>重大しきい値</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>使用期間がこのさらに高い消費率に達したときに再度通知します。</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>通知クールダウン</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>TaskbarQuota が同じアラートを再通知するまでの最小分数。</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>資格情報</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>すべてのプロバイダーは資格情報を自動検出します。自動検出に失敗した場合は、ダッシュボードカードの「修復」ボタンを使用してください。</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>バージョン情報</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>AI コーディングツールの使用状況を表示するネイティブ WinUI ウィジェット。</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>TaskbarQuota をお気に入りいただけましたか？</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>GitHub のスターは他の開発者がこのアプリを見つける助けになります。</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>GitHub でスターを付ける</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>スター付与中…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>スターをありがとうございます！</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>GitHub で TaskbarQuota にスターを付けました。</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>GitHub で見る</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>いつも通り AI を使うだけ</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Claude やコーディングアプリを普段通り開いてください。TaskbarQuota はアクティブなアプリ、ブラウザーのタブ、またはターミナルを自動で追従します。</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>オンボーディングを閉じる</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>設定を開く</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>使用状況ダッシュボード</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>使用状況ダッシュボードを開く</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>使用状況を更新</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>使用状況ウィジェットに表示</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>{0} を使用状況ウィジェットに表示</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>{0} を使用状況ウィジェットにピン留め</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>他のツールがアクティブなときもこのプロバイダーをウィジェットに表示し続けます</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>ここにピン留め</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>{0} にピン留め済み</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>{0} を {1} にピン留め</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>プロバイダー概要を共有</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>このプロバイダー概要を画像としてコピー</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>詳細を見る</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>修復</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>資格情報を修復</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>クォータ料金</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>クレジット</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>リセットクレジット</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>追加使用量</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>利用額</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>{0} に更新</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>ウィジェット</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>非表示</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>ピン留め済み</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>ピン留め</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>対象外</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>{0} 後にリセット</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>まもなくリセット</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>リセット: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>セッション</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>週間</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>月間</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>モデル</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>使用量</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>残高</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>API 使用量</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>補完</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} クレジット</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} クレジット</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>残り {0}</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>リセット {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 件利用可能</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} 件利用可能</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value>（最終取得値）</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>他 {0} 件</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>{0} 経由</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>{0} 経由で検出</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>ブラウザー</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>デスクトップアプリ</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>ターミナル</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>ホストアプリ</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Claude でログイン</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Claude を接続するか、Claude Code/デスクトップでサインインしてください。アクセス許可のためブラウザーが開きます。</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>使用状況を読み取るためにアカウントを接続してください。アクセス許可のためブラウザーが開きます。</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>ブラウザー待機中…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>コードを貼り付け…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>接続中…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Claude ログインを完了</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Claude でアクセスを承認した後、ブラウザーに表示された認証コードを貼り付けてください。</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Claude コードまたはコールバック URL を貼り付け</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>保存して更新</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>API キー</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>API キーを貼り付け…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Cookie ヘッダー</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Cookie 値またはコピーした cURL コマンド全体</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>自動検出を維持する場合は空欄にしてください。</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Cookie ヘッダーはセッション資格情報です。他人と共有しないでください。</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — 使用状況ウィジェットにピン留め済み</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI のクォータ待機中。</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin アプリの起動を待機中。</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude の起動を待機中。</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor の起動を待機中。</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>アプリの起動を待機中。</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI をインストールして grok login を実行してください。</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI またはアプリをインストールしてサインインしてください。</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI をインストールして codex login を実行してください。</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ブラウザーで Claude を開くか、Claude CLI/アプリをインストールしてサインインしてください。</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI をインストールするか、設定でトークンを追加してください。</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor をインストールしてサインインしてください。</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai でサインインするか、「修復」から Cookie を貼り付けてください。</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go にサインインするか OPENCODE_API_KEY を設定してください。</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI（npm i -g cline）をインストールしてサインインしてください。</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>使用状況を表示するにはこのプロバイダーを設定してください。</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>コスト概要を共有</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>コスト概要を画像として共有</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>概要のみ</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>概要と日次コスト</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>すべて</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>集計期間</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 日</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 日</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 日</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 日</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>プロバイダー別概要</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>概要指標</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>トークン</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>トークン</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>生トークンコスト</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>処理済みトークン</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>API 換算</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>API 料金換算の見積もりです。サブスクリプション請求とは異なる場合があります</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>{0} セッションの入力、キャッシュ読み取り、出力の合計。</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>日次コスト</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>日次処理済みトークン</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>プロバイダー別の日次使用量</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>キャッシュ入力</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>非キャッシュ入力</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>出力</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>キャッシュ節約</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>稼働日あたり {0}</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>観測入力の {0}</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>キャッシュ書き込み {0}</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>推論 {0} を含む</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>生トークンコストの {0} 倍</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>通常入力単価との比較</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>内訳</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>使用量の内訳</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>日</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>割合</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>価格不明</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>コスト不明</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>使用履歴を読み込み中…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>ローカルの使用履歴が見つかりません</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>ローカルのプロバイダー使用履歴が見つかりません</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>この期間にトランスクリプト活動はありません。</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>今日 · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} ～ {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>使用履歴</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>使用推移</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>日次データなし</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>データなし</value></data>
+  <data name="History_Today" xml:space="preserve"><value>今日</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>昨日</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>過去 30 日間</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: ローカル使用データなし</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>30 日間の使用推移。日次トークンデータはありません。</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>30 日間の使用推移。{1} にピーク {0}。</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} トークン</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>エージェントアクティビティ</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>監視</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>ローカルエージェントのアクティビティを監視</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>アクティビティウィジェット</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>使用状況ウィジェットにエージェントアクティビティを表示</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>最近のエージェントアクティビティはありません</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>エージェントアクティビティ監視はオフです</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>エージェントアクティビティ一覧</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>フローティング</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>タスクバー</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>タスクバーの代わりに最前面フローティングウィンドウで使用状況を表示</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>フローティングウィンドウで使用状況を表示</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>ピン留め — アプリ画面を追従</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>{0} にピン留め</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>実行中</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>待機中</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>アイドル</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>完了</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>失敗</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>前のエージェント</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>次のエージェント</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>アクティビティプロバイダー</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>エージェントアクティビティを開く</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>タスクが完了しました</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>タスクに確認が必要です</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>サブエージェント {0} 件</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0}（{1} 経由）</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>無料・オープンソース</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>GitHub でスターを付けていただくと、他の開発者が TaskbarQuota を見つけやすくなります。</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>今後表示しない</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>GitHub で TaskbarQuota にスターを付ける</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>後で通知</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>2 週間後に通知</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>後で</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>スター済み</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>新しいアップデートがあります！</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>新しいアップデートがあります！v{0} の準備ができました。</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Microsoft Store に新しいアップデートがあります（v{0}）。</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>新しいアップデートがあります（v{0}）— GitHub リリースを確認してください。</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>アップデートをダウンロード</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>アップデートをダウンロード中…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>v{0} をダウンロード中…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>アップデートをインストール</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>新しいアップデートがあります！今すぐインストール。</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>新しいアップデートがあります！v{0} をインストール。</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>ダウンロード失敗 — タップして再試行（v{0}）。</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>ストアを開く</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>リリースを見る</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>アップデートを確認</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>アップデートを確認中…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>準備ができたら GitHub でアップデートを確認できます。</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>最新バージョン v{0} を使用しています。</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>アップデートを確認できませんでした。再試行してください。</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} ダウンロード済み</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>上限到達</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>順調</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>余裕 0%</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>余裕 &lt;1%</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>余裕 約 {0}%</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>このペースだと {0} に枯渇</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>このペースだとリセット前に枯渇</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>{0} で上限</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>リセット時に約 {0}% 残る見込み</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · 理想ペースより {0}% 余裕</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · 理想ペースより {0}% 超過</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>リセット時に約 {0}% 使用見込み（{1}）</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>現在のペースでは {0}（{1}）に枯渇する見込みです（リセットまでに約 {2}% 使用予測）。これは予測であり確定ではありません。</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>現在のペースではリセット前に枯渇する見込みです（リセットまでに約 {0}% 使用予測）。これは予測であり確定ではありません。</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>まもなく</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>{0}日 {1}時間後</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>{0}時間 {1}分後</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>{0}分後</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>本日 {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>明日 {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>画面 {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0}（プライマリ）</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>すべての画面</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>この画面</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>現在のタスクバー</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>ピン留め済みのプロバイダーに {0}（{1}）を表示するためのタスクバー幅が不足しています。{2}。表示行を減らすか、別のプロバイダーのピン留めを外してください。</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 行</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} 行</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>幅不明</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>必要 {0}px / 空き {1}px</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: ピン留めタイル {1} 個、{2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>ログインが必要です — アプリを開いて接続してください。</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>ログイン</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>必須</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>必要</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Cookie</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>最終更新 {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>今日: 推定 ${0}{1} · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>今日: {0} · コスト不明</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>最古のものがまもなく期限切れ</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>最古のものが {0} 後に期限切れ</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>リセットクレジット: {0} 件利用可能</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>リセットクレジットを更新できませんでした。最終確認: {0}。</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>リセット {0}: 付与 {1}、期限 {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>他 {0} 件のリセットクレジット</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} の {1} クォータが {2}% に到達</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} しきい値（{1}%）を超えました。{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value>{0} 後にリセットされます。</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>警告</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>重大</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>{0} の {1} クォータが{2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>更新されました</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>回復しました</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>増加しました</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>利用可能なクォータが 100% になりました。</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>利用可能なクォータが {0}% から {1}% に増加しました。</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>{0} のクォータが回復しました</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: 利用可能 {1}% → {2}%。</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>他 {0} 件の期間。</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>{0} のリセットクレジットがまもなく期限切れ</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>最古のリセットクレジットが {0} 後に期限切れになります（{1}）。期限前にお使いください。</value></data>
+</root>

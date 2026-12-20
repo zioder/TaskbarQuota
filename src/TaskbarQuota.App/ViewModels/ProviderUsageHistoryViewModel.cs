@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using TaskbarQuota.Localization;
 using TaskbarQuota.Usage;
 
 namespace TaskbarQuota.ViewModels
@@ -31,8 +32,8 @@ namespace TaskbarQuota.ViewModels
 
             var peak = trendPoints.OrderByDescending(point => point.Tokens).FirstOrDefault();
             TrendAutomationName = peak is null || peak.Tokens == 0
-                ? "30-day usage trend. No daily token data."
-                : $"30-day usage trend. Peak {FormatTokens(peak.Tokens)} on {peak.Date:MMM d}.";
+                ? Loc.Get("History_TrendNoData")
+                : Loc.Format("History_TrendPeak", FormatTokens(peak.Tokens), $"{peak.Date:MMM d}");
         }
 
         public static ProviderUsageHistoryViewModel From(UsageHistory? history)
@@ -48,9 +49,9 @@ namespace TaskbarQuota.ViewModels
 
             var periods = new[]
             {
-                new ProviderUsagePeriodRowViewModel("Today", history.Today),
-                new ProviderUsagePeriodRowViewModel("Yesterday", history.Yesterday),
-                new ProviderUsagePeriodRowViewModel("Last 30 Days", history.Last30Days),
+                new ProviderUsagePeriodRowViewModel(Loc.Get("History_Today"), history.Today),
+                new ProviderUsagePeriodRowViewModel(Loc.Get("History_Yesterday"), history.Yesterday),
+                new ProviderUsagePeriodRowViewModel(Loc.Get("History_Last30Days"), history.Last30Days),
             };
             var byDate = history.Daily
                 .Select(usage => (Usage: usage, Parsed: ParseDate(usage.Date)))
@@ -81,12 +82,12 @@ namespace TaskbarQuota.ViewModels
         internal static string FormatTokens(ulong tokens)
         {
             if (tokens >= 1_000_000_000)
-                return $"{tokens / 1_000_000_000d:0.##}B tokens";
+                return Loc.Format("History_TokensFormatted", $"{tokens / 1_000_000_000d:0.##}B");
             if (tokens >= 1_000_000)
-                return $"{tokens / 1_000_000d:0.##}M tokens";
+                return Loc.Format("History_TokensFormatted", $"{tokens / 1_000_000d:0.##}M");
             if (tokens >= 1_000)
-                return $"{tokens / 1_000d:0.##}K tokens";
-            return $"{tokens:N0} tokens";
+                return Loc.Format("History_TokensFormatted", $"{tokens / 1_000d:0.##}K");
+            return Loc.Format("History_TokensFormatted", $"{tokens:N0}");
         }
     }
 
@@ -103,8 +104,8 @@ namespace TaskbarQuota.ViewModels
             HasData = period is not null;
             if (period is null)
             {
-                Reading = "No data";
-                TooltipText = $"{label}: no local usage data";
+                Reading = Loc.Get("History_NoData");
+                TooltipText = Loc.Format("History_NoLocalDataTooltip", label);
                 return;
             }
 
@@ -112,11 +113,12 @@ namespace TaskbarQuota.ViewModels
             Reading = period.EstimatedCostUsd is { } cost
                 ? $"${cost:N2} · {tokens}"
                 : tokens;
+            var exactTokens = Loc.Format("History_TokensFormatted", $"{period.Tokens:N0}");
             var figures = period.EstimatedCostUsd is { } exactCost
-                ? $"${exactCost:N2} · {period.Tokens:N0} tokens"
-                : $"{period.Tokens:N0} tokens · cost unavailable";
+                ? $"${exactCost:N2} · {exactTokens}"
+                : $"{exactTokens} · {Loc.Get("Cost_Unavailable")}";
             TooltipText = period.CostEstimated && period.EstimatedCostUsd.HasValue
-                ? $"{figures}\nAPI-equivalent estimate; subscription billing may differ"
+                ? $"{figures}\n{Loc.Get("Cost_ApiEquivalentDetail")}"
                 : figures;
         }
     }
@@ -133,9 +135,10 @@ namespace TaskbarQuota.ViewModels
             Date = date.Date;
             Tokens = usage?.Tokens ?? 0;
             CostUsd = usage?.EstimatedCostUsd;
+            var exactTokens = Loc.Format("History_TokensFormatted", $"{Tokens:N0}");
             TooltipText = CostUsd is { } cost
-                ? $"{Date:dddd, MMM d}: {Tokens:N0} tokens · ${cost:N2}"
-                : $"{Date:dddd, MMM d}: {Tokens:N0} tokens";
+                ? $"{Date:dddd, MMM d}: {exactTokens} · ${cost:N2}"
+                : $"{Date:dddd, MMM d}: {exactTokens}";
         }
     }
 }

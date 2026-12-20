@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Nav_Cost" xml:space="preserve"><value>Costas</value></data>
+  <data name="Nav_Providers" xml:space="preserve"><value>Soláthraithe</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Socruithe</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Athnuaigh</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cealaigh</value></data>
+  <data name="Common_Connect" xml:space="preserve"><value>Ceangail</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Anaithnid</value></data>
+  <data name="Common_Unavailable" xml:space="preserve"><value>Níl ar fáil</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Ag lódáil…</value></data>
+  <data name="Common_Refreshing" xml:space="preserve"><value>Ag athnuachan…</value></data>
+  <data name="Common_Now" xml:space="preserve"><value>anois</value></data>
+  <data name="Common_JustNow" xml:space="preserve"><value>díreach anois</value></data>
+  <data name="Common_ImageCopied" xml:space="preserve"><value>Íomhá cóipeáilte chuig an ngearrthaisce</value></data>
+  <data name="Common_ImageCopyFailed" xml:space="preserve"><value>Níorbh fhéidir an íomhá a chóipeáil</value></data>
+  <data name="Common_Version" xml:space="preserve"><value>Leagan {0}</value></data>
+
+  <data name="Tray_OpenApp" xml:space="preserve"><value>Oscail TaskbarQuota</value></data>
+  <data name="Tray_OpenActivity" xml:space="preserve"><value>Oscail gníomhaíocht gníomhairí</value></data>
+  <data name="Tray_MoveWidget" xml:space="preserve"><value>Bog giuirléid úsáide</value></data>
+  <data name="Tray_ResetPositions" xml:space="preserve"><value>Athshocraigh suíomhanna giuirléidí</value></data>
+  <data name="Tray_FloatingClickThrough" xml:space="preserve"><value>Cliceáil tríd an ngiuirléid snámhach (coinnigh Ctrl síos)</value></data>
+  <data name="Tray_StarGitHub" xml:space="preserve"><value>Tabhair réalt ar GitHub</value></data>
+  <data name="Tray_Quit" xml:space="preserve"><value>Scoir</value></data>
+
+  <data name="Settings_Title" xml:space="preserve"><value>Socruithe</value></data>
+  <data name="Settings_PinBlocked_Title" xml:space="preserve"><value>Ní féidir an soláthraí seo a phionnáil</value></data>
+  <data name="Settings_Section_Appearance" xml:space="preserve"><value>Cuma</value></data>
+  <data name="Settings_Language_Header" xml:space="preserve"><value>Teanga</value></data>
+  <data name="Settings_Language_Description" xml:space="preserve"><value>Roghnaigh teanga taispeána TaskbarQuota. Leanann teanga Windows de réir réamhshocraithe.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Réamhshocrú córais ({0})</value></data>
+  <data name="Settings_Theme_Header" xml:space="preserve"><value>Téama</value></data>
+  <data name="Settings_Theme_Description" xml:space="preserve"><value>Roghnaigh cuma TaskbarQuota.</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Úsáid socrú córais</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Geal</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Dorcha</value></data>
+  <data name="Settings_WidgetLayout_Header" xml:space="preserve"><value>Leagan amach giuirléide</value></data>
+  <data name="Settings_WidgetLayout_Description" xml:space="preserve"><value>Roghnaigh an leagan amach dlúth (barraí, céatadáin nó an dá cheann).</value></data>
+  <data name="Settings_WidgetLayout_BarsOnly" xml:space="preserve"><value>Barraí amháin</value></data>
+  <data name="Settings_WidgetLayout_PercentagesOnly" xml:space="preserve"><value>Céatadáin amháin</value></data>
+  <data name="Settings_WidgetLayout_BarsAndPercentages" xml:space="preserve"><value>Barraí agus céatadáin</value></data>
+  <data name="Settings_WidgetDensity_Header" xml:space="preserve"><value>Dlús giuirléide</value></data>
+  <data name="Settings_WidgetDensity_Description" xml:space="preserve"><value>Roghnaigh dlús gach tíle ar an tascbharra (Gnáth, Dlúth nó Sár-dhlúth).</value></data>
+  <data name="Settings_WidgetDensity_Normal" xml:space="preserve"><value>Gnáth</value></data>
+  <data name="Settings_WidgetDensity_Compact" xml:space="preserve"><value>Dlúth</value></data>
+  <data name="Settings_WidgetDensity_UltraCompact" xml:space="preserve"><value>Sár-dhlúth</value></data>
+  <data name="Settings_PercentageMode_Header" xml:space="preserve"><value>Taispeáint céatadáin</value></data>
+  <data name="Settings_PercentageMode_Description" xml:space="preserve"><value>Roghnaigh an dtaispeánann céatadáin cuóta úsáidte nó fágtha.</value></data>
+  <data name="Settings_PercentageMode_Consumed" xml:space="preserve"><value>Úsáidte</value></data>
+  <data name="Settings_PercentageMode_Remaining" xml:space="preserve"><value>Fágtha</value></data>
+  <data name="Settings_BarColors_Header" xml:space="preserve"><value>Dathanna barraí úsáide</value></data>
+  <data name="Settings_BarColors_Description" xml:space="preserve"><value>Dathaigh barraí de réir cuóta reatha nó réamhaisnéis athshocraithe. Fanann mionsonraí sa leid uirlise.</value></data>
+  <data name="Settings_BarColors_QuotaLevel" xml:space="preserve"><value>Leibhéal cuóta</value></data>
+  <data name="Settings_BarColors_UsageForecast" xml:space="preserve"><value>Réamhaisnéis úsáide</value></data>
+  <data name="Settings_HideUnfocused_Header" xml:space="preserve"><value>Folaigh giuirléid gan aip AI ghníomhach</value></data>
+  <data name="Settings_HideUnfocused_Description" xml:space="preserve"><value>Folaíonn an tíl ghníomhach nuair a athraíonn tú chuig brabhsálaí nó aip eile agus tugann ar ais í ar fhilleadh duit. Fanann soláthraithe pionnálta le feiceáil.</value></data>
+  <data name="Settings_ColoredIcons_Header" xml:space="preserve"><value>Deilbhíní soláthraithe daite</value></data>
+  <data name="Settings_ColoredIcons_Description" xml:space="preserve"><value>Dathaíonn gach deilbhín chun lógónna cosúla a idirdhealú. Taispeántar gníomhaíocht mar phonc stádais. Múch le haghaidh dath téama.</value></data>
+  <data name="Settings_IconColors_Header" xml:space="preserve"><value>Dathanna deilbhíní</value></data>
+  <data name="Settings_IconColors_Description" xml:space="preserve"><value>Roghnaigh dath deilbhín na giuirléide do gach soláthraí.</value></data>
+  <data name="Settings_IconColors_Reset" xml:space="preserve"><value>Athshocraigh go réamhshocrú</value></data>
+  <data name="Settings_IconColors_ResetAutomation" xml:space="preserve"><value>Athshocraigh dath deilbhín {0}</value></data>
+  <data name="Settings_IconColors_SwatchAutomation" xml:space="preserve"><value>Dath deilbhín {0}</value></data>
+  <data name="Settings_Surface_Header" xml:space="preserve"><value>Cá taispeánfar úsáid</value></data>
+  <data name="Settings_Surface_Description" xml:space="preserve"><value>Cuireann an tascbharra an ghiuirléid in aice leis an tráidire. Úsáideann Snámhach fuinneog Acrylic i gcónaí ar barr. Athraíonn an roth neart; filleann deaschliceáil ar an tascbharra.</value></data>
+  <data name="Settings_Surface_Taskbar" xml:space="preserve"><value>Ar an tascbharra</value></data>
+  <data name="Settings_Surface_Floating" xml:space="preserve"><value>Fuinneog snámhach ar barr i gcónaí</value></data>
+  <data name="Settings_TaskbarScreens_Header" xml:space="preserve"><value>Scáileáin tascbharra</value></data>
+  <data name="Settings_TaskbarScreens_Description" xml:space="preserve"><value>Taispeáin an úsáid chéanna ar gach tascbharra, roghnaigh scáileán amháin nó soláthraí gníomhach amháin in aghaidh an scáileáin. Ar 2+ scáileán, ceadaíonn Oiriúnaitheach pionnáil scáileáin.</value></data>
+  <data name="Settings_TaskbarScreens_All" xml:space="preserve"><value>Gach scáileán</value></data>
+  <data name="Settings_TaskbarScreens_Adaptive" xml:space="preserve"><value>Oiriúnaitheach (lean gach gníomhaire)</value></data>
+  <data name="Settings_FloatingOpacity_Header" xml:space="preserve"><value>Neart Acrylic snámhach</value></data>
+  <data name="Settings_FloatingOpacity_Description" xml:space="preserve"><value>Teimhneacht dath Acrylic (taispeánann luachanna níos ísle níos mó cúlra doiléir).</value></data>
+  <data name="Settings_FloatingWindowOpacity_Header" xml:space="preserve"><value>Teimhneacht fuinneoige snámhaí</value></data>
+  <data name="Settings_FloatingWindowOpacity_Description" xml:space="preserve"><value>Maolaíonn an fhuinneog snámhach ar fad (téacs, deilbhíní agus barraí) chun an aip thíos a fheiceáil. Oibríonn Ctrl + scrolla freisin.</value></data>
+  <data name="Settings_FloatingClickThrough_Header" xml:space="preserve"><value>Cliceáil tríd an bhfuinneog snámhach</value></data>
+  <data name="Settings_FloatingClickThrough_Description" xml:space="preserve"><value>Ligeann do chliceanna dul tríd chuig an aip thíos. Coinnigh Ctrl síos le cliceáil, tarraingt nó scrollú. Ar fáil sa roghchlár tráidire freisin.</value></data>
+  <data name="Settings_Section_Order" xml:space="preserve"><value>Ord taispeána tascbharra</value></data>
+  <data name="Settings_Order_Description" xml:space="preserve"><value>Tarraing soláthraithe chun ord ó chlé go deas a shocrú. Ní thaispeántar anseo ach soláthraithe atá cumasaithe don ghiuirléid. Cuirtear i bhfeidhm láithreach.</value></data>
+  <data name="Settings_Order_Empty" xml:space="preserve"><value>Cas air lasc Giuirléid soláthraí thíos chun é a chur anseo.</value></data>
+  <data name="Settings_Order_MoveUp" xml:space="preserve"><value>Bog suas</value></data>
+  <data name="Settings_Order_MoveUpAutomation" xml:space="preserve"><value>Bog an soláthraí roghnaithe níos luaithe</value></data>
+  <data name="Settings_Order_MoveDown" xml:space="preserve"><value>Bog síos</value></data>
+  <data name="Settings_Order_MoveDownAutomation" xml:space="preserve"><value>Bog an soláthraí roghnaithe níos déanaí</value></data>
+  <data name="Settings_Section_Providers" xml:space="preserve"><value>Soláthraithe</value></data>
+  <data name="Settings_AutoHide_Header" xml:space="preserve"><value>Folaigh soláthraithe nach bhfuil ar fáil</value></data>
+  <data name="Settings_AutoHide_Description" xml:space="preserve"><value>Folaíonn go huathoibríoch soláthraithe nach bhfuil suiteáilte nó sínithe isteach. Is féidir iad a chur ar ais am ar bith.</value></data>
+  <data name="Settings_Providers_Caption" xml:space="preserve"><value>Roghnaigh na soláthraithe a thaispeántar ar an deais agus sa ghiuirléid.</value></data>
+  <data name="Settings_Provider_Dashboard" xml:space="preserve"><value>Deais</value></data>
+  <data name="Settings_Provider_Widget" xml:space="preserve"><value>Giuirléid</value></data>
+  <data name="Settings_Provider_Pin" xml:space="preserve"><value>Pionnáil</value></data>
+  <data name="Settings_Provider_StatusConfigured" xml:space="preserve"><value>Cumraithe</value></data>
+  <data name="Settings_Provider_StatusWaiting" xml:space="preserve"><value>Ag fanacht le haip</value></data>
+  <data name="Settings_Provider_StatusNotSetUp" xml:space="preserve"><value>Gan socrú</value></data>
+  <data name="Settings_PinOption_NotPinned" xml:space="preserve"><value>Gan pionnáil</value></data>
+  <data name="Settings_PinOption_Pinned" xml:space="preserve"><value>Pionnálta</value></data>
+  <data name="Settings_PinOption_FollowApp" xml:space="preserve"><value>Pionnálta — lean aip</value></data>
+  <data name="Settings_PinOption_AllScreens" xml:space="preserve"><value>Pionnálta — gach scáileán</value></data>
+  <data name="Settings_PinOption_Screen" xml:space="preserve"><value>Pionnálta — {0}</value></data>
+  <data name="Settings_PinOption_Unavailable" xml:space="preserve"><value>Pionnálta — scáileán roimhe (níl ar fáil)</value></data>
+  <data name="Settings_Section_Behavior" xml:space="preserve"><value>Iompraíocht</value></data>
+  <data name="Settings_Startup_Header" xml:space="preserve"><value>Oscail ag tosú</value></data>
+  <data name="Settings_Startup_Description" xml:space="preserve"><value>Tosaigh TaskbarQuota le Windows agus taispeáin an ghiuirléid úsáide amháin.</value></data>
+  <data name="Settings_Startup_DisabledByWindows" xml:space="preserve"><value>Dhíchumasaigh Windows an aip thosaithe seo. Athchumasaigh TaskbarQuota i Socruithe Windows &gt; Aipeanna &gt; Tosaithe.</value></data>
+  <data name="Settings_Startup_OlderInstall" xml:space="preserve"><value>Tá suiteáil níos sine de TaskbarQuota ag tosú le Windows freisin. Díchumasaigh nó díshuiteáil í chun dhá ghiuirléid a sheachaint.</value></data>
+  <data name="Settings_Section_Notifications" xml:space="preserve"><value>Fógraí</value></data>
+  <data name="Settings_Alerts_Header" xml:space="preserve"><value>Foláirimh chuóta</value></data>
+  <data name="Settings_Alerts_Description" xml:space="preserve"><value>Taispeáin fógraí Windows nuair a sháraíonn úsáid do thairseacha.</value></data>
+  <data name="Settings_Replenishment_Header" xml:space="preserve"><value>Athlíonadh cuóta</value></data>
+  <data name="Settings_Replenishment_Description" xml:space="preserve"><value>Cuir in iúl nuair a mhéadaíonn cuóta ar fáil go mór nó nuair a athnuaitear fuinneog.</value></data>
+  <data name="Settings_CrossSession_Header" xml:space="preserve"><value>Athruithe ón seisiún deireanach</value></data>
+  <data name="Settings_CrossSession_Description" xml:space="preserve"><value>Cuir in iúl ar thosú má mhéadaigh an cuóta ón léamh deireanach. Éilíonn fógraí athlíonta.</value></data>
+  <data name="Settings_Muted_Header" xml:space="preserve"><value>Soláthraithe balbhaithe</value></data>
+  <data name="Settings_Muted_Description" xml:space="preserve"><value>Ná taispeáin fógraí tairsí nó athlíonta do sholáthraithe roghnaithe.</value></data>
+  <data name="Settings_Muted_Automation" xml:space="preserve"><value>Balbhaigh fógraí do {0}</value></data>
+  <data name="Settings_WarningThreshold_Header" xml:space="preserve"><value>Tairseach rabhaidh</value></data>
+  <data name="Settings_WarningThreshold_Description" xml:space="preserve"><value>Cuir in iúl nuair a shroicheann tréimhse an céatadán úsáidte seo.</value></data>
+  <data name="Settings_CriticalThreshold_Header" xml:space="preserve"><value>Tairseach chriticiúil</value></data>
+  <data name="Settings_CriticalThreshold_Description" xml:space="preserve"><value>Cuir in iúl arís nuair a shroichtear an céatadán níos airde seo.</value></data>
+  <data name="Settings_Cooldown_Header" xml:space="preserve"><value>Sos fógraí</value></data>
+  <data name="Settings_Cooldown_Description" xml:space="preserve"><value>Íosmhéid nóiméad sula ndéanann TaskbarQuota an foláireamh céanna arís.</value></data>
+  <data name="Settings_Section_Credentials" xml:space="preserve"><value>Dintiúir</value></data>
+  <data name="Settings_Credentials_Description" xml:space="preserve"><value>Aimsíonn gach soláthraí dintiúir go huathoibríoch. Má theipeann air, úsáid an cnaipe "Deisigh" ar an gcárta deais.</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>Faoi</value></data>
+  <data name="Settings_About_Description" xml:space="preserve"><value>Giuirléid dhúchasach WinUI d'úsáid uirlisí códaithe AI.</value></data>
+  <data name="Settings_Star_Header" xml:space="preserve"><value>An maith leat TaskbarQuota?</value></data>
+  <data name="Settings_Star_Description" xml:space="preserve"><value>Cabhraíonn réalt ar GitHub le daoine eile é a aimsiú.</value></data>
+  <data name="Settings_Star_Button" xml:space="preserve"><value>Tabhair réalt ar GitHub</value></data>
+  <data name="Settings_Star_Starring" xml:space="preserve"><value>Ag tabhairt réalta…</value></data>
+  <data name="Settings_Star_ThanksHeader" xml:space="preserve"><value>Go raibh maith agat as an réalt!</value></data>
+  <data name="Settings_Star_ThanksDescription" xml:space="preserve"><value>Thug tú réalt do TaskbarQuota ar GitHub.</value></data>
+  <data name="Settings_Star_ViewOnGitHub" xml:space="preserve"><value>Féach ar GitHub</value></data>
+
+  <data name="Dashboard_Onboarding_Title" xml:space="preserve"><value>Úsáid AI mar is gnách</value></data>
+  <data name="Dashboard_Onboarding_Body" xml:space="preserve"><value>Oscail Claude nó d'aipeanna códaithe mar is gnách. Leanann TaskbarQuota an aip, cluaisín nó teirminéal gníomhach go huathoibríoch.</value></data>
+  <data name="Dashboard_Onboarding_Dismiss" xml:space="preserve"><value>Dún réamhrá</value></data>
+  <data name="Dashboard_Onboarding_OpenSettings" xml:space="preserve"><value>Oscail socruithe</value></data>
+  <data name="Dashboard_UsageDashboard" xml:space="preserve"><value>Deais úsáide</value></data>
+  <data name="Dashboard_OpenUsageDashboard" xml:space="preserve"><value>Oscail deais úsáide</value></data>
+  <data name="Dashboard_RefreshUsage" xml:space="preserve"><value>Athnuaigh úsáid</value></data>
+  <data name="Dashboard_ShowInWidget" xml:space="preserve"><value>Taispeáin i ngiuirléid úsáide</value></data>
+  <data name="Dashboard_ShowItemInWidget" xml:space="preserve"><value>Taispeáin {0} i ngiuirléid úsáide</value></data>
+  <data name="Dashboard_PinProviderInWidget" xml:space="preserve"><value>Pionnáil {0} sa ghiuirléid úsáide</value></data>
+  <data name="Dashboard_PinTooltipDefault" xml:space="preserve"><value>Coinnigh an soláthraí seo sa ghiuirléid fiú nuair a bhíonn uirlis eile gníomhach</value></data>
+  <data name="Dashboard_PinHere" xml:space="preserve"><value>Pionnáil anseo</value></data>
+  <data name="Dashboard_PinnedToDisplay" xml:space="preserve"><value>Pionnálta ar {0}</value></data>
+  <data name="Dashboard_PinProviderToDisplay" xml:space="preserve"><value>Pionnáil {0} ar {1}</value></data>
+  <data name="Dashboard_ShareProvider" xml:space="preserve"><value>Roinn achoimre soláthraí</value></data>
+  <data name="Dashboard_ShareProviderTooltip" xml:space="preserve"><value>Cóipeáil an achoimre seo mar íomhá</value></data>
+  <data name="Dashboard_LearnMore" xml:space="preserve"><value>Foghlaim níos mó</value></data>
+  <data name="Dashboard_Fix" xml:space="preserve"><value>Deisigh</value></data>
+  <data name="Dashboard_FixCredentials" xml:space="preserve"><value>Deisigh dintiúir</value></data>
+  <data name="Dashboard_QuotaPricing" xml:space="preserve"><value>Praghsáil chuóta</value></data>
+  <data name="Dashboard_Credits" xml:space="preserve"><value>Creidmheasanna</value></data>
+  <data name="Dashboard_ResetCredits" xml:space="preserve"><value>Creidmheasanna athshocraithe</value></data>
+  <data name="Dashboard_AdditionalUsage" xml:space="preserve"><value>Úsáid bhreise</value></data>
+  <data name="Dashboard_Spend" xml:space="preserve"><value>Caiteachas</value></data>
+  <data name="Dashboard_UpdatedAt" xml:space="preserve"><value>Nuashonraithe ag {0}</value></data>
+  <data name="Card_Widget" xml:space="preserve"><value>Giuirléid</value></data>
+  <data name="Card_Ignored" xml:space="preserve"><value>Déanta neamhaird de</value></data>
+  <data name="Card_Pinned" xml:space="preserve"><value>Pionnálta</value></data>
+  <data name="Card_Pin" xml:space="preserve"><value>Pionnáil</value></data>
+  <data name="Card_NotIncluded" xml:space="preserve"><value>Nach bhfuil san áireamh</value></data>
+  <data name="Card_ResetsIn" xml:space="preserve"><value>athshocraíonn i {0}</value></data>
+  <data name="Card_ResetsNow" xml:space="preserve"><value>athshocraíonn anois</value></data>
+  <data name="Card_ResetsAt" xml:space="preserve"><value>Athshocrú: {0}</value></data>
+  <data name="Card_Session" xml:space="preserve"><value>Seisiún</value></data>
+  <data name="Card_Weekly" xml:space="preserve"><value>Seachtainiúil</value></data>
+  <data name="Card_Monthly" xml:space="preserve"><value>Míosúil</value></data>
+  <data name="Card_Model" xml:space="preserve"><value>Samhail</value></data>
+  <data name="Card_Usage" xml:space="preserve"><value>Úsáid</value></data>
+  <data name="Card_Balance" xml:space="preserve"><value>Iarmhéid</value></data>
+  <data name="Card_ApiUsage" xml:space="preserve"><value>Úsáid API</value></data>
+  <data name="Card_Completions" xml:space="preserve"><value>Críochnuithe</value></data>
+  <data name="Card_CreditsUsedOfLimit" xml:space="preserve"><value>{0}/{1} creidmheas</value></data>
+  <data name="Card_CreditsCount" xml:space="preserve"><value>{0} creidmheas</value></data>
+  <data name="Card_CreditsRemaining" xml:space="preserve"><value>{0} fágtha</value></data>
+  <data name="Card_ResetIndex" xml:space="preserve"><value>Athshocrú {0}</value></data>
+  <data name="Card_AvailableOne" xml:space="preserve"><value>1 ar fáil</value></data>
+  <data name="Card_AvailableMany" xml:space="preserve"><value>{0} ar fáil</value></data>
+  <data name="Card_LastKnown" xml:space="preserve"><value> (is déanaí ar eolas)</value></data>
+  <data name="Card_MoreCount" xml:space="preserve"><value>+{0} eile</value></data>
+  <data name="Card_ViaSource" xml:space="preserve"><value>trí {0}</value></data>
+  <data name="Card_DetectedVia" xml:space="preserve"><value>Aimsiú trí {0}</value></data>
+  <data name="Card_SourceBrowser" xml:space="preserve"><value>brabhsálaí</value></data>
+  <data name="Card_SourceDesktopApp" xml:space="preserve"><value>aip deisce</value></data>
+  <data name="Card_SourceTerminal" xml:space="preserve"><value>teirminéal</value></data>
+  <data name="Card_SourceHostApp" xml:space="preserve"><value>óst-aip</value></data>
+  <data name="Card_LoginWithClaude" xml:space="preserve"><value>Logáil isteach le Claude</value></data>
+  <data name="Card_OAuthClaudeDesc" xml:space="preserve"><value>Ceangail Claude nó sínigh isteach le Claude Code/Desktop. Osclófar brabhsálaí chun rochtain a cheadú.</value></data>
+  <data name="Card_OAuthGenericDesc" xml:space="preserve"><value>Ceangail do chuntas chun úsáid a léamh. Osclófar brabhsálaí chun rochtain a cheadú.</value></data>
+  <data name="Card_WaitingForBrowser" xml:space="preserve"><value>Ag fanacht le brabhsálaí…</value></data>
+  <data name="Card_PasteCode" xml:space="preserve"><value>Greamaigh cód…</value></data>
+  <data name="Card_Connecting" xml:space="preserve"><value>Ag ceangal…</value></data>
+  <data name="Card_ClaudeDialogTitle" xml:space="preserve"><value>Críochnaigh logáil isteach Claude</value></data>
+  <data name="Card_ClaudeDialogPrompt" xml:space="preserve"><value>Tar éis rochtain a cheadú i Claude, greamaigh an cód údaraithe ón mbrabhsálaí.</value></data>
+  <data name="Card_ClaudeDialogPlaceholder" xml:space="preserve"><value>Greamaigh cód Claude nó URL aisghlaoite</value></data>
+  <data name="Card_SaveAndRefresh" xml:space="preserve"><value>Sábháil &amp; athnuaigh</value></data>
+  <data name="Card_ApiKey" xml:space="preserve"><value>Eochair API</value></data>
+  <data name="Card_ApiKeyPlaceholder" xml:space="preserve"><value>Greamaigh d'eochair API…</value></data>
+  <data name="Card_CookieHeader" xml:space="preserve"><value>Ceanntásc fianáin</value></data>
+  <data name="Card_CookiePlaceholderOpenCode" xml:space="preserve"><value>Luach fianáin nó an t-ordú cURL cóipeáilte ar fad</value></data>
+  <data name="Card_CookieLeaveBlank" xml:space="preserve"><value>Fág bán le haghaidh braite uathoibríoch.</value></data>
+  <data name="Card_CookiePrivate" xml:space="preserve"><value>Is dintiúir seisiúin iad ceanntásca fianáin. Coinnigh príobháideach iad.</value></data>
+  <data name="Card_NavPinnedTooltip" xml:space="preserve"><value>{0} — pionnálta i ngiuirléid úsáide</value></data>
+  <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Ag fanacht le cuóta Antigravity CLI.</value></data>
+  <data name="Setup_WaitingDevin" xml:space="preserve"><value>Ag fanacht le haip Devin a oscailt.</value></data>
+  <data name="Setup_WaitingClaude" xml:space="preserve"><value>Ag fanacht le Claude a oscailt.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Ag fanacht le Cursor a oscailt.</value></data>
+  <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Ag fanacht leis an aip a oscailt.</value></data>
+  <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Suiteáil Grok CLI agus rith grok login.</value></data>
+  <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Suiteáil Devin CLI nó an aip agus logáil isteach.</value></data>
+  <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Suiteáil Codex CLI agus rith codex login.</value></data>
+  <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Oscail Claude sa bhrabhsálaí nó suiteáil Claude CLI/Desktop agus logáil isteach.</value></data>
+  <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Suiteáil GitHub CLI nó cuir comhartha i Socruithe.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Suiteáil Cursor agus logáil isteach.</value></data>
+  <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Logáil isteach ar opencode.ai nó greamaigh fianáin trí Deisigh.</value></data>
+  <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Logáil isteach in OpenCode Go nó socraigh OPENCODE_API_KEY.</value></data>
+  <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Suiteáil Cline CLI (npm i -g cline) agus logáil isteach.</value></data>
+  <data name="Setup_NotInstalledGeneric" xml:space="preserve"><value>Socraigh an soláthraí seo chun úsáid a fheiceáil anseo.</value></data>
+
+  <data name="Cost_ShareSummary" xml:space="preserve"><value>Roinn achoimre costais</value></data>
+  <data name="Cost_ShareSummaryTooltip" xml:space="preserve"><value>Roinn achoimre costais mar íomhá</value></data>
+  <data name="Cost_ShareOptionSummary" xml:space="preserve"><value>Achoimre</value></data>
+  <data name="Cost_ShareOptionSummaryAndDaily" xml:space="preserve"><value>Achoimre &amp; costas laethúil</value></data>
+  <data name="Cost_ShareOptionEverything" xml:space="preserve"><value>Gach rud</value></data>
+  <data name="Cost_PeriodSelector" xml:space="preserve"><value>Tréimhse tuairisce</value></data>
+  <data name="Cost_Period1Day" xml:space="preserve"><value>1 lá</value></data>
+  <data name="Cost_Period7Days" xml:space="preserve"><value>7 lá</value></data>
+  <data name="Cost_Period30Days" xml:space="preserve"><value>30 lá</value></data>
+  <data name="Cost_Period90Days" xml:space="preserve"><value>90 lá</value></data>
+  <data name="Cost_ProviderSummary" xml:space="preserve"><value>Achoimre soláthraithe</value></data>
+  <data name="Cost_MetricSelector" xml:space="preserve"><value>Méadrach achoimre</value></data>
+  <data name="Cost_Tokens" xml:space="preserve"><value>Comharthaí</value></data>
+  <data name="Cost_TokensLower" xml:space="preserve"><value>comharthaí</value></data>
+  <data name="Cost_RawTokenCost" xml:space="preserve"><value>Costas comharthaí amh</value></data>
+  <data name="Cost_ProcessedTokens" xml:space="preserve"><value>Comharthaí próiseáilte</value></data>
+  <data name="Cost_ApiEstimate" xml:space="preserve"><value>Meastachán API</value></data>
+  <data name="Cost_ApiEquivalentDetail" xml:space="preserve"><value>Coibhéis ráta API; d'fhéadfadh bille síntiúis a bheith éagsúil</value></data>
+  <data name="Cost_ProcessedTokensDetail" xml:space="preserve"><value>Ionchur, léamha taisce agus aschur thar {0} seisiún.</value></data>
+  <data name="Cost_DailyCost" xml:space="preserve"><value>Costas laethúil</value></data>
+  <data name="Cost_DailyProcessedTokens" xml:space="preserve"><value>Comharthaí próiseáilte laethúla</value></data>
+  <data name="Cost_DailyUsageChart" xml:space="preserve"><value>Úsáid laethúil de réir soláthraí</value></data>
+  <data name="Cost_CachedInput" xml:space="preserve"><value>Ionchur taiscthe</value></data>
+  <data name="Cost_UncachedInput" xml:space="preserve"><value>Ionchur neamhthaiscthe</value></data>
+  <data name="Cost_Output" xml:space="preserve"><value>Aschur</value></data>
+  <data name="Cost_CacheSavings" xml:space="preserve"><value>Coigilteas taisce</value></data>
+  <data name="Cost_PerActiveDay" xml:space="preserve"><value>{0} in aghaidh an lae ghníomhaigh</value></data>
+  <data name="Cost_OfObservedInput" xml:space="preserve"><value>{0} den ionchur iomlán</value></data>
+  <data name="Cost_CacheWrites" xml:space="preserve"><value>{0} scríobh taisce</value></data>
+  <data name="Cost_IncludesReasoning" xml:space="preserve"><value>lena n-áirítear {0} réasúnaíocht</value></data>
+  <data name="Cost_MultiplierRawCost" xml:space="preserve"><value>{0}x costas comharthaí amh</value></data>
+  <data name="Cost_VsFullInputRates" xml:space="preserve"><value>i gcoinne rátaí iomlána ionchuir</value></data>
+  <data name="Cost_Breakdown" xml:space="preserve"><value>Miondealú</value></data>
+  <data name="Cost_UsageBreakdown" xml:space="preserve"><value>Miondealú úsáide</value></data>
+  <data name="Cost_Day" xml:space="preserve"><value>Lá</value></data>
+  <data name="Cost_Share" xml:space="preserve"><value>Scair</value></data>
+  <data name="Cost_NotPriced" xml:space="preserve"><value>Gan praghas</value></data>
+  <data name="Cost_Unavailable" xml:space="preserve"><value>costas nach bhfuil ar fáil</value></data>
+  <data name="Cost_ReadingHistory" xml:space="preserve"><value>Ag léamh stair úsáide…</value></data>
+  <data name="Cost_NoLocalHistory" xml:space="preserve"><value>Níor aimsíodh aon stair úsáide áitiúil</value></data>
+  <data name="Cost_NoLocalProviderHistory" xml:space="preserve"><value>Níor aimsíodh stair áitiúil don soláthraí</value></data>
+  <data name="Cost_NoTranscriptActivity" xml:space="preserve"><value>Gan gníomhaíocht taifeadta sa tréimhse seo.</value></data>
+  <data name="Cost_TodaySubtitle" xml:space="preserve"><value>Inniu · {0}</value></data>
+  <data name="Cost_RangeSubtitle" xml:space="preserve"><value>{0} go {1}</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Stair úsáide</value></data>
+  <data name="History_Trend" xml:space="preserve"><value>Treocht úsáide</value></data>
+  <data name="History_NoDailyData" xml:space="preserve"><value>Gan sonraí laethúla</value></data>
+  <data name="History_NoData" xml:space="preserve"><value>Gan sonraí</value></data>
+  <data name="History_Today" xml:space="preserve"><value>Inniu</value></data>
+  <data name="History_Yesterday" xml:space="preserve"><value>Inné</value></data>
+  <data name="History_Last30Days" xml:space="preserve"><value>30 lá anuas</value></data>
+  <data name="History_NoLocalDataTooltip" xml:space="preserve"><value>{0}: gan sonraí áitiúla</value></data>
+  <data name="History_TrendNoData" xml:space="preserve"><value>Treocht 30 lá. Gan sonraí comharthaí laethúla.</value></data>
+  <data name="History_TrendPeak" xml:space="preserve"><value>Treocht 30 lá. Buaic {0} ar {1}.</value></data>
+  <data name="History_TokensFormatted" xml:space="preserve"><value>{0} comhartha</value></data>
+
+  <data name="Flyout_AgentActivity" xml:space="preserve"><value>Gníomhaíocht gníomhairí</value></data>
+  <data name="Flyout_Monitoring" xml:space="preserve"><value>Monatóireacht</value></data>
+  <data name="Flyout_MonitorTooltip" xml:space="preserve"><value>Déan monatóireacht ar ghníomhaíocht áitiúil gníomhairí</value></data>
+  <data name="Flyout_ActivityWidget" xml:space="preserve"><value>Giuirléid gníomhaíochta</value></data>
+  <data name="Flyout_ActivityWidgetTooltip" xml:space="preserve"><value>Taispeáin gníomhaíocht gníomhairí sa ghiuirléid úsáide</value></data>
+  <data name="Flyout_NoRecentActivity" xml:space="preserve"><value>Gan gníomhaíocht gníomhairí le déanaí</value></data>
+  <data name="Flyout_MonitoringOff" xml:space="preserve"><value>Tá monatóireacht gníomhairí múchta</value></data>
+  <data name="Flyout_ActivityList" xml:space="preserve"><value>Liosta gníomhaíochta gníomhairí</value></data>
+  <data name="Flyout_Floating" xml:space="preserve"><value>Snámhach</value></data>
+  <data name="Flyout_Taskbar" xml:space="preserve"><value>Tascbharra</value></data>
+  <data name="Flyout_FloatingTooltip" xml:space="preserve"><value>Taispeáin úsáid i bhfuinneog snámhach i gcónaí ar barr in ionad an tascbharra</value></data>
+  <data name="Flyout_FloatingAutomation" xml:space="preserve"><value>Taispeáin úsáid mar fhuinneog snámhach</value></data>
+  <data name="Flyout_PinnedFollowsApp" xml:space="preserve"><value>pionnálta — leanann scáileán aipe</value></data>
+  <data name="Flyout_PinnedToDisplay" xml:space="preserve"><value>pionnálta ar {0}</value></data>
+  <data name="Activity_Working" xml:space="preserve"><value>Ag obair</value></data>
+  <data name="Activity_Waiting" xml:space="preserve"><value>Ag fanacht</value></data>
+  <data name="Activity_Idle" xml:space="preserve"><value>Díomhaoin</value></data>
+  <data name="Activity_Completed" xml:space="preserve"><value>Críochnaithe</value></data>
+  <data name="Activity_Failed" xml:space="preserve"><value>Theip air</value></data>
+  <data name="Activity_PreviousAgent" xml:space="preserve"><value>Gníomhaire roimhe</value></data>
+  <data name="Activity_NextAgent" xml:space="preserve"><value>Chéad ghníomhaire eile</value></data>
+  <data name="Activity_Provider" xml:space="preserve"><value>Soláthraí gníomhaíochta</value></data>
+  <data name="Activity_Open" xml:space="preserve"><value>Oscail gníomhaíocht gníomhairí</value></data>
+  <data name="Activity_TaskCompleted" xml:space="preserve"><value>Tasc críochnaithe</value></data>
+  <data name="Activity_TaskNeedsAttention" xml:space="preserve"><value>Aird ag teastáil ón tasc</value></data>
+  <data name="Activity_Subagents" xml:space="preserve"><value>{0} fo-ghníomhaire</value></data>
+  <data name="Activity_ProviderThroughHost" xml:space="preserve"><value>{0} trí {1}</value></data>
+
+  <data name="Star_FreeOpenSource" xml:space="preserve"><value>Saor in aisce &amp; foinse oscailte</value></data>
+  <data name="Star_Subtitle" xml:space="preserve"><value>Cabhraíonn réalt ar GitHub le forbróirí eile TaskbarQuota a aimsiú.</value></data>
+  <data name="Star_DontAskAgain" xml:space="preserve"><value>Ná fiafraigh arís</value></data>
+  <data name="Star_OnGitHubAutomation" xml:space="preserve"><value>Tabhair réalt do TaskbarQuota ar GitHub</value></data>
+  <data name="Star_RemindLater" xml:space="preserve"><value>Meabhraigh dom níos déanaí</value></data>
+  <data name="Star_RemindTwoWeeks" xml:space="preserve"><value>Meabhraigh i gceann coicíse</value></data>
+  <data name="Star_Later" xml:space="preserve"><value>Níos déanaí</value></data>
+  <data name="Star_Starred" xml:space="preserve"><value>Réalt tugtha</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Nuashonrú nua ar fáil!</value></data>
+  <data name="Update_AvailableReady" xml:space="preserve"><value>Nuashonrú nua ar fáil! Tá v{0} réidh.</value></data>
+  <data name="Update_AvailableStore" xml:space="preserve"><value>Nuashonrú nua ar Microsoft Store (v{0}).</value></data>
+  <data name="Update_AvailableGitHub" xml:space="preserve"><value>Nuashonrú nua (v{0}) — féach eisiúint GitHub.</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Íoslódáil nuashonrú</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Ag íoslódáil nuashonraithe…</value></data>
+  <data name="Update_DownloadingVersion" xml:space="preserve"><value>Ag íoslódáil v{0}…</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Suiteáil nuashonrú</value></data>
+  <data name="Update_InstallNow" xml:space="preserve"><value>Nuashonrú nua ar fáil! Suiteáil anois.</value></data>
+  <data name="Update_InstallVersion" xml:space="preserve"><value>Nuashonrú nua ar fáil! Suiteáil v{0}.</value></data>
+  <data name="Update_DownloadFailed" xml:space="preserve"><value>Theip ar an íoslódáil — cliceáil le triail arís (v{0}).</value></data>
+  <data name="Update_OpenStore" xml:space="preserve"><value>Oscail Store</value></data>
+  <data name="Update_ViewRelease" xml:space="preserve"><value>Féach eisiúint</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Seiceáil le haghaidh nuashonruithe</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Ag seiceáil le haghaidh nuashonruithe…</value></data>
+  <data name="Update_CheckReady" xml:space="preserve"><value>Seiceáil GitHub do nuashonruithe nuair a bheidh tú réidh.</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Tá an leagan is déanaí v{0} agat.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Níorbh fhéidir nuashonruithe a sheiceáil. Triail arís.</value></data>
+  <data name="Update_DownloadedBytes" xml:space="preserve"><value>{0} íoslódáilte</value></data>
+
+  <data name="Pace_LimitReached" xml:space="preserve"><value>Teorainn sroichte</value></data>
+  <data name="Pace_OnPace" xml:space="preserve"><value>Ar luas</value></data>
+  <data name="Pace_ZeroSpare" xml:space="preserve"><value>0% spártha</value></data>
+  <data name="Pace_LessThanOneSpare" xml:space="preserve"><value>&lt;1% spártha</value></data>
+  <data name="Pace_ApproxSpare" xml:space="preserve"><value>~{0}% spártha</value></data>
+  <data name="Pace_RunsOutRelative" xml:space="preserve"><value>Ar an luas seo rithfidh amach {0}</value></data>
+  <data name="Pace_RunsOutBeforeReset" xml:space="preserve"><value>Ar an luas seo rithfidh amach roimh athshocrú</value></data>
+  <data name="Pace_LimitRelative" xml:space="preserve"><value>Teorainn {0}</value></data>
+  <data name="Pace_TooltipHealthy" xml:space="preserve"><value>~{0}% fágtha ag athshocrú</value></data>
+  <data name="Pace_TooltipDeltaAhead" xml:space="preserve"><value> · {0}% faoi luas cothrom</value></data>
+  <data name="Pace_TooltipDeltaBehind" xml:space="preserve"><value> · {0}% os cionn luais chothroim</value></data>
+  <data name="Pace_TooltipClose" xml:space="preserve"><value>~{0}% úsáidte ag athshocrú ({1})</value></data>
+  <data name="Pace_TooltipRunningOutAt" xml:space="preserve"><value>Ar an luas reatha rithfidh amach {0}, {1} (~{2}% ag athshocrú). Réamhaisnéis amháin.</value></data>
+  <data name="Pace_TooltipRunningOutBefore" xml:space="preserve"><value>Ar an luas reatha rithfidh amach roimh athshocrú (~{0}% ag athshocrú). Réamhaisnéis amháin.</value></data>
+  <data name="Pace_Soon" xml:space="preserve"><value>go luath</value></data>
+  <data name="Pace_InDaysHours" xml:space="preserve"><value>i {0}l {1}u</value></data>
+  <data name="Pace_InHoursMinutes" xml:space="preserve"><value>i {0}u {1}n</value></data>
+  <data name="Pace_InMinutes" xml:space="preserve"><value>i {0}n</value></data>
+  <data name="Pace_TodayAt" xml:space="preserve"><value>inniu ag {0}</value></data>
+  <data name="Pace_TomorrowAt" xml:space="preserve"><value>amárach ag {0}</value></data>
+  <data name="Pace_DateAt" xml:space="preserve"><value>{0} ag {1}</value></data>
+  <data name="Screen_Number" xml:space="preserve"><value>Scáileán {0}</value></data>
+  <data name="Screen_Primary" xml:space="preserve"><value>{0} (príomh)</value></data>
+  <data name="Screen_All" xml:space="preserve"><value>gach scáileán</value></data>
+  <data name="Screen_This" xml:space="preserve"><value>an scáileán seo</value></data>
+  <data name="Screen_CurrentTaskbar" xml:space="preserve"><value>tascbharra reatha</value></data>
+  <data name="Pin_RefusedReason" xml:space="preserve"><value>Teastaíonn níos mó spáis ar an tascbharra ó sholáthraithe pionnálta chun {0} ({1}) a thaispeáint. {2}. Múch roinnt sraitheanna nó díphionnáil soláthraí.</value></data>
+  <data name="Pin_RowOne" xml:space="preserve"><value>1 sraith</value></data>
+  <data name="Pin_RowMany" xml:space="preserve"><value>{0} sraith</value></data>
+  <data name="Pin_WidthUnknown" xml:space="preserve"><value>leithead anaithnid</value></data>
+  <data name="Pin_WidthNeeded" xml:space="preserve"><value>{0}px ag teastáil vs {1}px ar fáil</value></data>
+  <data name="Pin_DisplayCalc" xml:space="preserve"><value>{0}: {1} tíl phionnálta, {2}</value></data>
+  <data name="Widget_LoginRequired" xml:space="preserve"><value>Logáil isteach ag teastáil — oscail an aip le ceangal.</value></data>
+  <data name="Widget_Login" xml:space="preserve"><value>Logáil isteach</value></data>
+  <data name="Widget_Required" xml:space="preserve"><value>riachtanach</value></data>
+  <data name="Widget_Needed" xml:space="preserve"><value>ag teastáil</value></data>
+  <data name="Widget_Cookies" xml:space="preserve"><value>Fianáin</value></data>
+  <data name="Widget_LastUpdated" xml:space="preserve"><value>Nuashonraithe go deireanach {0} — {1}</value></data>
+  <data name="Widget_TodayEstimated" xml:space="preserve"><value>Inniu: ~${0}{1} meast. · {2}</value></data>
+  <data name="Widget_TodayNoCost" xml:space="preserve"><value>Inniu: {0} · costas nach bhfuil ar fáil</value></data>
+  <data name="Widget_OldestExpiresNow" xml:space="preserve"><value>téann an ceann is sine in éag anois</value></data>
+  <data name="Widget_OldestExpiresIn" xml:space="preserve"><value>téann an ceann is sine in éag i {0}</value></data>
+  <data name="Widget_ResetCreditsHeader" xml:space="preserve"><value>Creidmheasanna athshocraithe: {0} ar fáil</value></data>
+  <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Níorbh fhéidir creidmheasanna athshocraithe a athnuachan. Deimhnithe go deireanach {0}.</value></data>
+  <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Athshocrú {0}: deonaithe {1}, éaga {2}</value></data>
+  <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} creidmheas athshocraithe eile</value></data>
+  <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Cuóta {1} de {0} ag {2}%</value></data>
+  <data name="Alert_ThresholdBody" xml:space="preserve"><value>Sáraíodh tairseach {0} ({1}%).{2}</value></data>
+  <data name="Alert_ResetSuffix" xml:space="preserve"><value> Athshocraíonn i {0}.</value></data>
+  <data name="Alert_SeverityWarning" xml:space="preserve"><value>RABHADH</value></data>
+  <data name="Alert_SeverityCritical" xml:space="preserve"><value>CRITICIÚIL</value></data>
+  <data name="Alert_ReplenishedSingleTitle" xml:space="preserve"><value>Cuóta {1} de {0} {2}</value></data>
+  <data name="Alert_VerbRenewed" xml:space="preserve"><value>athnuaite</value></data>
+  <data name="Alert_VerbReplenished" xml:space="preserve"><value>athlíonta</value></data>
+  <data name="Alert_VerbIncreased" xml:space="preserve"><value>méadaithe</value></data>
+  <data name="Alert_FullBody" xml:space="preserve"><value>Tá cuóta ar fáil ag 100% anois.</value></data>
+  <data name="Alert_IncreasedBody" xml:space="preserve"><value>Mhéadaigh an cuóta ar fáil ó {0}% go {1}%.</value></data>
+  <data name="Alert_ReplenishedMultiTitle" xml:space="preserve"><value>Cuótaí {0} athlíonta</value></data>
+  <data name="Alert_ReplenishedMultiLine" xml:space="preserve"><value>{0}: {1}% → {2}% ar fáil.</value></data>
+  <data name="Alert_ReplenishedMoreWindows" xml:space="preserve"><value>Agus {0} tréimhse eile.</value></data>
+  <data name="Alert_ResetCreditExpiryTitle" xml:space="preserve"><value>Creidmheas athshocraithe {0} ag dul in éag go luath</value></data>
+  <data name="Alert_ResetCreditExpiryBody" xml:space="preserve"><value>Téann an creidmheas is sine in éag i {0} ({1}). Úsáid é sula dtéann sé in éag.</value></data>
+</root>
