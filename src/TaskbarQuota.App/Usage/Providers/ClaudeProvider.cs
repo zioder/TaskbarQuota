@@ -37,7 +37,7 @@ namespace TaskbarQuota.Usage.Providers
         public const string PreferWebEnvironmentVariable = "TASKBARQUOTA_CLAUDE_PREFER_WEB";
         public const string ForceLoginEnvironmentVariable = "TASKBARQUOTA_CLAUDE_FORCE_LOGIN";
 
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
+        private static readonly HttpClient Http = ProviderHttp.Client15s;
         private static readonly object RateLimitLock = new();
         private static readonly DateTimeOffset ProcessStartedAt = DateTimeOffset.UtcNow;
         private static DateTimeOffset? _oauthRateLimitedUntil;
@@ -458,7 +458,7 @@ namespace TaskbarQuota.Usage.Providers
                 DateTimeOffset.TryParse(ra.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var dt))
             {
                 resetAt = dt;
-                resetDesc = CodexProvider.FormatResetCountdown(dt);
+                resetDesc = ResetTimeFormatter.FormatCountdown(dt);
             }
 
             return new RateWindow(util, windowMinutes, resetAt, resetDesc);
@@ -491,7 +491,7 @@ namespace TaskbarQuota.Usage.Providers
                     DateTimeOffset.TryParse(ra.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var dt))
                 {
                     resetAt = dt;
-                    resetDesc = CodexProvider.FormatResetCountdown(dt);
+                    resetDesc = ResetTimeFormatter.FormatCountdown(dt);
                 }
 
                 return new RateWindow(percent, 10080, resetAt, resetDesc);
@@ -501,16 +501,7 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         private static bool TryGetFirstProperty(JsonElement root, out JsonElement value, params string[] names)
-        {
-            foreach (var name in names)
-            {
-                if (root.TryGetProperty(name, out value) && value.ValueKind != JsonValueKind.Null)
-                    return true;
-            }
-
-            value = default;
-            return false;
-        }
+            => ProviderJson.TryGetFirstProperty(root, out value, names);
 
         private static bool TryParseExtraUsage(JsonElement root, out CostSnapshot? cost, out AdditionalUsageSnapshot? additional)
         {
@@ -552,29 +543,10 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         private static string? Str(JsonElement obj, params string[] keys)
-        {
-            foreach (var key in keys)
-            {
-                if (obj.TryGetProperty(key, out var value) && value.ValueKind == JsonValueKind.String)
-                    return value.GetString();
-            }
-
-            return null;
-        }
+            => ProviderJson.GetString(obj, keys);
 
         private static bool? Bool(JsonElement obj, params string[] keys)
-        {
-            foreach (var key in keys)
-            {
-                if (obj.TryGetProperty(key, out var value))
-                {
-                    if (value.ValueKind == JsonValueKind.True) return true;
-                    if (value.ValueKind == JsonValueKind.False) return false;
-                }
-            }
-
-            return null;
-        }
+            => ProviderJson.GetBool(obj, keys);
 
         /// <summary>
         /// When the OAuth usage endpoint is cooling down for this token, returns the time it may be asked again.

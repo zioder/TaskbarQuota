@@ -169,7 +169,7 @@ namespace TaskbarQuota.Usage.Providers
         private const string ServerUrl = "https://opencode.ai/_server";
         private const string WorkspacesServerId = "def39973159c7f0483d8793a822b8dbb10d067e12c65455fcb4608459ba0234f";
         private const string BillingServerId = "c83b78a614689c38ebee981f9b39a8b377716db85c1fd7dbab604adc02d3313d";
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(30) };
+        private static readonly HttpClient Http = ProviderHttp.Client30s;
         private static readonly Regex WorkspaceRe = new(@"wrk_[A-Za-z0-9_-]+", RegexOptions.Compiled);
         private static readonly object WorkspaceCacheGate = new();
         private static readonly Dictionary<string, (string workspaceId, DateTimeOffset expiresAt)> WorkspaceCache = new(StringComparer.Ordinal);
@@ -652,13 +652,7 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         internal static string FormatTimeUntil(DateTimeOffset at)
-        {
-            var span = at - DateTimeOffset.Now;
-            if (span < TimeSpan.Zero) span = TimeSpan.Zero;
-            if (span.TotalDays >= 2) return $"{span.TotalDays:0}d";
-            if (span.TotalHours >= 1) return $"{(int)span.TotalHours}h {span.Minutes}m";
-            return $"{Math.Max(0, (int)span.TotalMinutes)}m";
-        }
+            => ResetTimeFormatter.FormatTimeUntil(at);
     }
 
     /// <summary>
@@ -669,7 +663,7 @@ namespace TaskbarQuota.Usage.Providers
     public sealed class OpenCodeGoProvider : IUsageProvider
     {
         private const string UsageUrl = "https://opencode.ai/zen/go/v1/usage";
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
+        private static readonly HttpClient Http = ProviderHttp.Client20s;
 
         public ProviderId Id => ProviderId.OpenCodeGo;
         public string DisplayName => "OpenCode Go";
@@ -744,7 +738,7 @@ namespace TaskbarQuota.Usage.Providers
                 Math.Clamp(usedPercent, 0, 100),
                 windowMinutes,
                 resetAt,
-                resetAt is null ? null : OpenCodeProvider.FormatTimeUntil(resetAt.Value));
+                resetAt is null ? null : ResetTimeFormatter.FormatTimeUntil(resetAt.Value));
         }
 
         internal static string LoadApiKey() => LoadApiKey(null);

@@ -31,7 +31,7 @@ namespace TaskbarQuota.Usage.Providers
         private const string WebSubscriptionUrl = "https://www.kimi.com/apiv2/kimi.gateway.membership.v2.MembershipService/GetSubscriptionStats";
         private const string DashboardUrl = "https://www.kimi.com/code/console";
 
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
+        private static readonly HttpClient Http = ProviderHttp.Client20s;
 
         public ProviderId Id => ProviderId.Kimi;
         public string DisplayName => "Kimi";

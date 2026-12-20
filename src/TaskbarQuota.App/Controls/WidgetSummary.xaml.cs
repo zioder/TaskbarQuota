@@ -599,7 +599,7 @@ namespace TaskbarQuota.Controls
                 }
                 if (usage.ResetCredits is { AvailableCount: > 0 } resetCredits && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowResetCredits))
                 {
-                    string? expiresIn = CodexProvider.FormatResetCountdown(resetCredits.EarliestExpiresAt);
+                    string? expiresIn = ResetTimeFormatter.FormatCountdown(resetCredits.EarliestExpiresAt);
                     rows.Add(new WidgetUsageRow(
                         "Resets",
                         0,
