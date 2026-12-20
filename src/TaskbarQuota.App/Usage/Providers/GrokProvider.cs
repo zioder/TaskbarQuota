@@ -366,8 +366,15 @@ namespace TaskbarQuota.Usage.Providers
                 throw new ProviderException(ProviderErrorKind.Other, $"Grok billing API returned {(int)response.StatusCode}");
             }
 
-            using var doc = JsonDocument.Parse(bodyText);
-            return ParseBilling(doc.RootElement);
+            try
+            {
+                using var doc = JsonDocument.Parse(bodyText);
+                return ParseBilling(doc.RootElement);
+            }
+            catch (JsonException)
+            {
+                throw new ProviderException(ProviderErrorKind.Parse, "Grok billing response changed.");
+            }
             }
         }
 
@@ -378,7 +385,9 @@ namespace TaskbarQuota.Usage.Providers
 
         internal static BillingSnapshot ParseBilling(JsonElement root)
         {
-            if (!root.TryGetProperty("config", out var config) || config.ValueKind != JsonValueKind.Object)
+            if (root.ValueKind != JsonValueKind.Object
+                || !root.TryGetProperty("config", out var config)
+                || config.ValueKind != JsonValueKind.Object)
                 throw new ProviderException(ProviderErrorKind.Parse, "Grok billing response changed.");
 
             double? used = UnitsValue(config, "used");
@@ -440,6 +449,9 @@ namespace TaskbarQuota.Usage.Providers
 
         private static double CurrentPeriodPercent(JsonElement period)
         {
+            if (period.ValueKind != JsonValueKind.Object)
+                return 0;
+
             foreach (var name in new[] { "usedPercent", "percentUsed", "usagePercent", "utilization", "percent" })
             {
                 if (NumberValue(period, name) is double value)
@@ -475,19 +487,21 @@ namespace TaskbarQuota.Usage.Providers
         private static bool TryDate(JsonElement parent, string name, out DateTimeOffset value)
         {
             value = default;
-            return parent.TryGetProperty(name, out var raw) && raw.ValueKind == JsonValueKind.String
+            return parent.ValueKind == JsonValueKind.Object
+                && parent.TryGetProperty(name, out var raw) && raw.ValueKind == JsonValueKind.String
                 && DateTimeOffset.TryParse(raw.GetString(), CultureInfo.InvariantCulture,
                     DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out value);
         }
 
         private static string? StringValue(JsonElement parent, string name)
-            => parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
+            => parent.ValueKind == JsonValueKind.Object
+                && parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
                 ? value.GetString()?.Trim()
                 : null;
 
         private static double? NumberValue(JsonElement parent, string name)
         {
-            if (!parent.TryGetProperty(name, out var value)) return null;
+            if (parent.ValueKind != JsonValueKind.Object || !parent.TryGetProperty(name, out var value)) return null;
             return value.ValueKind switch
             {
                 JsonValueKind.Number => value.GetDouble(),
@@ -498,7 +512,9 @@ namespace TaskbarQuota.Usage.Providers
 
         private static double? UnitsValue(JsonElement parent, string name)
         {
-            if (!parent.TryGetProperty(name, out var obj) || obj.ValueKind != JsonValueKind.Object)
+            if (parent.ValueKind != JsonValueKind.Object
+                || !parent.TryGetProperty(name, out var obj)
+                || obj.ValueKind != JsonValueKind.Object)
                 return null;
             if (!obj.TryGetProperty("val", out var val))
                 return null;

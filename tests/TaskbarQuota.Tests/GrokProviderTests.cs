@@ -358,4 +358,49 @@ public class GrokProviderTests
             Directory.Delete(tempDir);
         }
     }
+
+    [Fact]
+    public void ParseBilling_StringCurrentPeriod_HandlesWithoutThrowingAndUsesConfigDate()
+    {
+        const string json = """
+        {
+          "config": {
+            "currentPeriod": "weekly",
+            "billingPeriodEnd": "2026-07-15T00:00:00Z"
+          }
+        }
+        """;
+        using var doc = JsonDocument.Parse(json);
+
+        var billing = GrokProvider.ParseBilling(doc.RootElement);
+
+        Assert.Equal(0, billing.UsedPercent);
+        Assert.True(billing.IsWeekly);
+        Assert.Equal(new DateTimeOffset(2026, 7, 15, 0, 0, 0, TimeSpan.Zero), billing.ResetAt);
+    }
+
+    [Fact]
+    public async Task FetchUsageWithFallbackAsync_NonObjectBillingRoot_ThrowsParseAndTriggersCliFallback()
+    {
+        var cliUsage = new UsageSnapshot(new RateWindow(33, QuotaWindowLength.Weekly, null, null));
+        bool cliCalled = false;
+
+        var result = await GrokProvider.FetchUsageWithFallbackAsync(
+            _ =>
+            {
+                using var doc = JsonDocument.Parse("[]");
+                return Task.FromResult((GrokProvider.ParseBilling(doc.RootElement), new GrokProvider.Credentials("tok", null, null, null)));
+            },
+            _ =>
+            {
+                cliCalled = true;
+                return Task.FromResult<UsageSnapshot?>(cliUsage);
+            },
+            (_, _) => Task.FromResult<string?>(null),
+            CancellationToken.None);
+
+        Assert.True(cliCalled);
+        Assert.Same(cliUsage, result.Usage);
+        Assert.Equal("grok-cli", result.SourceLabel);
+    }
 }
