@@ -363,6 +363,7 @@ namespace TaskbarQuota.Usage
         public int Records { get; }
         public int Sessions { get; }
         public GrokBotUsageSummary? GrokBot { get; }
+        public double? TokenCostUsd { get; }
 
         public UsagePeriod(
             ulong tokens,
@@ -374,7 +375,8 @@ namespace TaskbarQuota.Usage
             double cacheSavingsUsd = 0,
             int records = 0,
             int sessions = 0,
-            GrokBotUsageSummary? grokBot = null)
+            GrokBotUsageSummary? grokBot = null,
+            double? tokenCostUsd = null)
         {
             TokenBreakdown = tokenBreakdown ?? new TokenBreakdown { Input = tokens };
             Tokens = TokenBreakdown.TotalTokens;
@@ -386,6 +388,7 @@ namespace TaskbarQuota.Usage
             Records = records;
             Sessions = sessions;
             GrokBot = grokBot;
+            TokenCostUsd = tokenCostUsd ?? (grokBot is null ? estimatedCostUsd : null);
         }
     }
 

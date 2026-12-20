@@ -1262,6 +1262,18 @@ namespace TaskbarQuota.Usage
             var allTokens = SumTokens(events.Select(item => item.Tokens));
             var pricedEntries = entries.Where(item => item.CostUsd.HasValue).ToArray();
             var grokBotEvents = events.Where(item => item.IsGrokBot).ToArray();
+            var tokenEvents = events.Where(item => !item.IsGrokBot).ToArray();
+            double? tokenCostUsd = null;
+            if (tokenEvents.Length > 0)
+            {
+                var pricedTokenCosts = tokenEvents
+                    .Select(item => Cost(item))
+                    .Where(cost => cost.HasValue)
+                    .Select(cost => cost!.Value)
+                    .ToArray();
+                if (pricedTokenCosts.Length > 0)
+                    tokenCostUsd = pricedTokenCosts.Sum();
+            }
             GrokBotUsageSummary? grokBot = null;
             if (grokBotEvents.Length > 0)
             {
@@ -1281,7 +1293,8 @@ namespace TaskbarQuota.Usage
                 cacheSavingsUsd: entries.Sum(item => item.CacheSavingsUsd),
                 records: events.Count,
                 sessions: events.Select(item => item.SessionId).Where(id => id.Length > 0).Distinct(StringComparer.Ordinal).Count(),
-                grokBot: grokBot);
+                grokBot: grokBot,
+                tokenCostUsd: tokenCostUsd);
         }
 
         private static TokenBreakdown SumTokens(IEnumerable<TokenBreakdown> values)

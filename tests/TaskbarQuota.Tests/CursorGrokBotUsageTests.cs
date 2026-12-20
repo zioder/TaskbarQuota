@@ -270,5 +270,47 @@ public sealed class CursorGrokBotUsageTests
         var dayItem = new CombinedDayUsageItemViewModel(new DateTime(2026, 8, 5), 0, 1.00, grokBotRequests: 2);
         Assert.Equal("2 reqs", dayItem.TokensText);
         Assert.Equal("$1.00", dayItem.CostText);
+
+        var unpricedDayItem = new CombinedDayUsageItemViewModel(new DateTime(2026, 8, 5), 0, null, grokBotRequests: 1);
+        Assert.Equal("1 req", unpricedDayItem.TokensText);
+        Assert.Equal("Unavailable", unpricedDayItem.CostText);
+
+        var partialDayItem = new CombinedDayUsageItemViewModel(new DateTime(2026, 8, 5), 0, 0.25, grokBotRequests: 2, isPartialCost: true);
+        Assert.Equal("$0.25+", partialDayItem.CostText);
+    }
+
+    [Fact]
+    public void GrokBotOnlyHistory_EnablesDailyTrendAndTokenOnlyCostSeparatesFromCacheSavingsDenominator()
+    {
+        var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);
+        var timestamp = now.AddHours(-1).ToUnixTimeMilliseconds();
+        var grokBotOnlyJson = $$"""
+            {"totalUsageEventsCount":"2","usageEventsDisplay":[{
+              "timestamp":"{{timestamp}}","model":"grok-bot-default","isTokenBasedCall":false,"chargedCents":"50"
+            },{
+              "timestamp":"{{timestamp}}","model":"grok-bot-default","isTokenBasedCall":false,"chargedCents":"25"
+            }]}
+            """;
+
+        var grokOnlyHistory = UsageHistoryService.BuildFromCursorDashboardEvents(
+            CursorUsageEventsClient.ParsePageForTesting(grokBotOnlyJson, out _), now);
+        var historyVm = ProviderUsageHistoryViewModel.CreateForTesting(grokOnlyHistory, now.LocalDateTime.Date);
+        Assert.True(historyVm.HasTrend);
+        Assert.Contains("2 requests", historyVm.TrendAutomationName);
+        Assert.Null(grokOnlyHistory.Today!.TokenCostUsd);
+
+        var mixedJson = $$"""
+            {"totalUsageEventsCount":"2","usageEventsDisplay":[{
+              "timestamp":"{{timestamp}}","model":"claude-4-sonnet","isTokenBasedCall":true,
+              "chargedCents":"100",
+              "tokenUsage":{"inputTokens":1000,"outputTokens":500,"cacheReadTokens":10000,"totalCents":100}
+            },{
+              "timestamp":"{{timestamp}}","model":"grok-bot-default","isTokenBasedCall":false,"chargedCents":"300"
+            }]}
+            """;
+        var mixedHistory = UsageHistoryService.BuildFromCursorDashboardEvents(
+            CursorUsageEventsClient.ParsePageForTesting(mixedJson, out _), now);
+        Assert.Equal(4.00, mixedHistory.Today!.EstimatedCostUsd!.Value, 6);
+        Assert.Equal(1.00, mixedHistory.Today.TokenCostUsd!.Value, 6);
     }
 }

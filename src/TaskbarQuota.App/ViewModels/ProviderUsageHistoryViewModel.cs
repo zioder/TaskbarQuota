@@ -27,12 +27,15 @@ namespace TaskbarQuota.ViewModels
             SourceNote = sourceNote;
             Periods = periods;
             TrendPoints = trendPoints;
-            HasTrend = trendPoints.Any(point => point.Tokens > 0);
+            HasTrend = trendPoints.Any(point => point.Tokens > 0 || (point.GrokBot?.Requests ?? 0) > 0);
 
             var peak = trendPoints.OrderByDescending(point => point.Tokens).FirstOrDefault();
-            TrendAutomationName = peak is null || peak.Tokens == 0
-                ? "30-day usage trend. No daily token data."
-                : $"30-day usage trend. Peak {FormatTokens(peak.Tokens)} on {peak.Date:MMM d}.";
+            var peakGrokBot = trendPoints.OrderByDescending(point => point.GrokBot?.Requests ?? 0).FirstOrDefault();
+            TrendAutomationName = peak is not null && peak.Tokens > 0
+                ? $"30-day usage trend. Peak {FormatTokens(peak.Tokens)} on {peak.Date:MMM d}."
+                : peakGrokBot?.GrokBot is { Requests: > 0 } peakBot
+                    ? $"30-day usage trend. Peak {GrokBotUsageSummary.FormatRequests(peakBot.Requests)} on {peakGrokBot.Date:MMM d}."
+                    : "30-day usage trend. No daily token data.";
         }
 
         public static ProviderUsageHistoryViewModel From(UsageHistory? history)
@@ -69,7 +72,8 @@ namespace TaskbarQuota.ViewModels
                 ?? history.Last30Days?.ModelBreakdown?.SourceNote
                 ?? history.Yesterday?.ModelBreakdown?.SourceNote
                 ?? string.Empty;
-            bool hasData = periods.Any(period => period.HasData) || trend.Any(point => point.Tokens > 0);
+            bool hasData = periods.Any(period => period.HasData)
+                || trend.Any(point => point.Tokens > 0 || (point.GrokBot?.Requests ?? 0) > 0);
             return new ProviderUsageHistoryViewModel(hasData, sourceNote, periods, trend);
         }
 

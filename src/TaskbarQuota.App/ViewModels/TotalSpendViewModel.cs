@@ -142,7 +142,10 @@ namespace TaskbarQuota.ViewModels
             }
 
             var totalTokens = providerPeriods.Aggregate<(UsageResult Result, UsagePeriod Period), ulong>(0, (sum, item) => sum + item.Period.Tokens);
+            var hasAnyPricedPeriod = providerPeriods.Any(item => item.Period.EstimatedCostUsd.HasValue);
+            var isPeriodCostPartial = hasAnyPricedPeriod && providerPeriods.Any(item => !item.Period.EstimateComplete || !item.Period.EstimatedCostUsd.HasValue);
             var totalCost = providerPeriods.Sum(item => item.Period.EstimatedCostUsd ?? 0);
+            var tokenCost = providerPeriods.Sum(item => item.Period.TokenCostUsd ?? 0);
             var totalBreakdown = SumTokens(providerPeriods.Select(item => item.Period.TokenBreakdown));
             var cacheSavings = providerPeriods.Sum(item => item.Period.CacheSavingsUsd);
             var sessions = providerPeriods.Sum(item => item.Period.Sessions);
@@ -157,14 +160,34 @@ namespace TaskbarQuota.ViewModels
             var cachedShare = observedInput == 0 ? 0 : (double)totalBreakdown.CacheRead / observedInput;
 
             HeadlineLabel = SelectedMetric == "tokens" ? "Processed tokens" : "Raw token cost";
-            FormattedCenterValue = SelectedMetric == "tokens" ? $"{totalTokens:N0}" : $"${totalCost:F2}";
-            HeadlineDetail = SelectedMetric == "tokens"
-                ? $"Input, cache reads and output across {sessions:N0} sessions."
-                : "API-equivalent estimate; subscription billing may differ";
-            RingCenterValue = SelectedMetric == "tokens"
-                ? FormatCompactValue(totalTokens)
-                : FormatCompactCost(totalCost);
-            RingCenterUnit = SelectedMetric == "tokens" ? "tokens" : "API estimate";
+            if (SelectedMetric == "tokens")
+            {
+                FormattedCenterValue = $"{totalTokens:N0}";
+                HeadlineDetail = $"Input, cache reads and output across {sessions:N0} sessions.";
+                RingCenterValue = FormatCompactValue(totalTokens);
+                RingCenterUnit = "tokens";
+            }
+            else if (!hasAnyPricedPeriod && providerPeriods.Count > 0)
+            {
+                FormattedCenterValue = "Unavailable";
+                HeadlineDetail = "Cost unavailable for unpriced requests";
+                RingCenterValue = "N/A";
+                RingCenterUnit = "cost unavailable";
+            }
+            else if (isPeriodCostPartial)
+            {
+                FormattedCenterValue = $"${totalCost:F2}+";
+                HeadlineDetail = "Partial API-equivalent estimate; some requests are unpriced";
+                RingCenterValue = $"{FormatCompactCost(totalCost)}+";
+                RingCenterUnit = "partial estimate";
+            }
+            else
+            {
+                FormattedCenterValue = $"${totalCost:F2}";
+                HeadlineDetail = "API-equivalent estimate; subscription billing may differ";
+                RingCenterValue = FormatCompactCost(totalCost);
+                RingCenterUnit = "API estimate";
+            }
             RingTooltip = $"{HeadlineLabel}: {FormattedCenterValue}{Environment.NewLine}{HeadlineDetail}";
             RingAutomationName = $"{HeadlineLabel}, {FormattedCenterValue}. {PeriodSubtitle}.";
             ChartTitle = SelectedMetric == "tokens" ? "Daily processed tokens" : "Daily cost";
@@ -178,8 +201,8 @@ namespace TaskbarQuota.ViewModels
             OutputText = $"{totalBreakdown.Output:N0}";
             OutputDetail = $"includes {totalBreakdown.Reasoning:N0} reasoning";
             CacheSavingsText = $"${cacheSavings:F2}";
-            CacheSavingsDetail = totalCost > 0
-                ? $"{cacheSavings / totalCost:F1}x raw token cost"
+            CacheSavingsDetail = tokenCost > 0
+                ? $"{cacheSavings / tokenCost:F1}x raw token cost"
                 : "vs full input rates";
 
             BuildProviderSlices(providerPeriods, totalCost, totalTokens);
@@ -293,9 +316,11 @@ namespace TaskbarQuota.ViewModels
             foreach (var pair in lookup.OrderByDescending(pair => pair.Key).Take(8))
             {
                 var tokens = pair.Value.Aggregate<(UsageResult Result, DailyUsage Usage), ulong>(0, (sum, value) => sum + value.Usage.Tokens);
-                var cost = pair.Value.Sum(value => value.Usage.EstimatedCostUsd ?? 0);
+                var hasPriced = pair.Value.Any(value => value.Usage.EstimatedCostUsd.HasValue);
+                var isPartial = hasPriced && pair.Value.Any(value => !value.Usage.EstimateComplete || !value.Usage.EstimatedCostUsd.HasValue);
+                double? cost = hasPriced ? pair.Value.Sum(value => value.Usage.EstimatedCostUsd ?? 0) : null;
                 var grokBotRequests = pair.Value.Sum(value => value.Usage.GrokBot?.Requests ?? 0);
-                DayItems.Add(new CombinedDayUsageItemViewModel(pair.Key, tokens, cost, grokBotRequests));
+                DayItems.Add(new CombinedDayUsageItemViewModel(pair.Key, tokens, cost, grokBotRequests, isPartial));
             }
         }
 
@@ -448,10 +473,14 @@ namespace TaskbarQuota.ViewModels
         public string DayText { get; }
         public string CostText { get; }
         public string TokensText { get; }
-        public CombinedDayUsageItemViewModel(DateTime day, ulong tokens, double cost, int grokBotRequests = 0)
+        public CombinedDayUsageItemViewModel(DateTime day, ulong tokens, double? cost, int grokBotRequests = 0, bool isPartialCost = false)
         {
             DayText = day.ToString("MMM d", CultureInfo.CurrentCulture);
-            CostText = $"${cost:F2}";
+            CostText = !cost.HasValue
+                ? "Unavailable"
+                : isPartialCost
+                    ? $"${cost.Value:F2}+"
+                    : $"${cost.Value:F2}";
             TokensText = tokens == 0 && grokBotRequests > 0
                 ? GrokBotUsageSummary.FormatCompactRequests(grokBotRequests)
                 : $"{tokens:N0}";
