@@ -108,4 +108,205 @@ public class AntigravityProviderTests
         }
     }
 
+    [Fact]
+    public void FamilyLabels_UseOtherInsteadOfNonGemini()
+    {
+        var provider = new AntigravityProvider();
+        Assert.Equal("Gemini", provider.SessionLabel);
+        Assert.Equal("Other", provider.WeeklyLabel);
+
+        var rowOptions = WidgetSettingsService.RowOptions(ProviderId.Antigravity);
+        Assert.Contains(rowOptions, o => o.Id == WidgetSettingsService.RowSecondary && o.Label == "Other Weekly");
+        Assert.Contains(rowOptions, o => o.Id == WidgetSettingsService.RowMonthly && o.Label == "Other 5h");
+        Assert.DoesNotContain(rowOptions, o => o.Label.Contains("Non-Gemini", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public void CleanupOldLogs_PreservesActiveLinkTargetAndRemovesExpiredLogs()
+    {
+        var tempRoot = CreateTempDirectory();
+        try
+        {
+            var logDir = Path.Combine(tempRoot, "log");
+            Directory.CreateDirectory(logDir);
+
+            var activeLog = Path.Combine(logDir, "cli-20261220_100000.log");
+            var oldLog = Path.Combine(logDir, "cli-20261210_100000.log");
+            var recentLog = Path.Combine(logDir, "cli-20261220_090000.log");
+            var unrelatedFile = Path.Combine(logDir, "notes.txt");
+
+            File.WriteAllText(activeLog, "active");
+            File.WriteAllText(oldLog, "old");
+            File.WriteAllText(recentLog, "recent");
+            File.WriteAllText(unrelatedFile, "keep");
+
+            // Even with an expired timestamp, the active cli.log target must survive.
+            File.SetLastWriteTimeUtc(activeLog, Now.AddDays(-10).UtcDateTime);
+            File.SetLastWriteTimeUtc(oldLog, Now.AddDays(-5).UtcDateTime);
+            File.SetLastWriteTimeUtc(recentLog, Now.AddHours(-1).UtcDateTime);
+
+            var activeLink = Path.Combine(tempRoot, "cli.log");
+            File.CreateSymbolicLink(activeLink, Path.Combine("log", "cli-20261220_100000.log"));
+
+            int deleted = AntigravityProvider.CleanupOldLogs(
+                rootDirectory: tempRoot,
+                isProcessRunning: () => false,
+                maxAge: TimeSpan.FromHours(24),
+                maxRetained: 10,
+                now: Now);
+
+            Assert.Equal(1, deleted);
+            Assert.True(File.Exists(activeLink));
+            Assert.True(File.Exists(activeLog));
+            Assert.False(File.Exists(oldLog));
+            Assert.True(File.Exists(recentLog));
+            Assert.True(File.Exists(unrelatedFile));
+        }
+        finally
+        {
+            DeleteTempDirectory(tempRoot);
+        }
+    }
+
+    [Fact]
+    public void CleanupOldLogs_SkipsWhenAgyProcessIsRunning()
+    {
+        var tempRoot = CreateTempDirectory();
+        try
+        {
+            var logDir = Path.Combine(tempRoot, "log");
+            Directory.CreateDirectory(logDir);
+
+            var oldLog = Path.Combine(logDir, "cli-20261210_100000.log");
+            File.WriteAllText(oldLog, "old");
+            File.SetLastWriteTimeUtc(oldLog, Now.AddDays(-5).UtcDateTime);
+
+            int deleted = AntigravityProvider.CleanupOldLogs(
+                rootDirectory: tempRoot,
+                isProcessRunning: () => true,
+                maxAge: TimeSpan.FromHours(24),
+                maxRetained: 1,
+                now: Now);
+
+            Assert.Equal(0, deleted);
+            Assert.True(File.Exists(oldLog));
+        }
+        finally
+        {
+            DeleteTempDirectory(tempRoot);
+        }
+    }
+
+    [Fact]
+    public void FindCli_PrefersPathThenLocalAppDataThenMiseInstallOverShim_AndSkipsDirectories()
+    {
+        var tempRoot = CreateTempDirectory();
+        try
+        {
+            var pathDir = Path.Combine(tempRoot, "path");
+            var localAppData = Path.Combine(tempRoot, "local");
+            var userProfile = Path.Combine(tempRoot, "home");
+
+            // Directory named agy.exe on PATH must be ignored.
+            Directory.CreateDirectory(Path.Combine(pathDir, "agy.exe"));
+
+            var shimExe = Path.Combine(localAppData, "mise", "shims", "agy.exe");
+            Directory.CreateDirectory(Path.GetDirectoryName(shimExe)!);
+            File.WriteAllText(shimExe, "shim");
+
+            var miseV1Exe = Path.Combine(userProfile, ".local", "share", "mise", "installs", "antigravity-cli", "1.5.22", "bin", "agy.exe");
+            var miseV2Exe = Path.Combine(userProfile, ".local", "share", "mise", "installs", "antigravity-cli", "1.5.30", "bin", "agy.exe");
+            Directory.CreateDirectory(Path.GetDirectoryName(miseV1Exe)!);
+            Directory.CreateDirectory(Path.GetDirectoryName(miseV2Exe)!);
+            File.WriteAllText(miseV1Exe, "v1");
+            File.WriteAllText(miseV2Exe, "v2");
+
+            // Falls back to highest mise install version over shim.
+            Assert.Equal(miseV2Exe, AntigravityProvider.FindCli(pathDir, localAppData, userProfile));
+
+            // latest symlink/folder wins over version directory.
+            var miseLatestExe = Path.Combine(userProfile, ".local", "share", "mise", "installs", "antigravity-cli", "latest", "bin", "agy.exe");
+            Directory.CreateDirectory(Path.GetDirectoryName(miseLatestExe)!);
+            File.WriteAllText(miseLatestExe, "latest");
+            Assert.Equal(miseLatestExe, AntigravityProvider.FindCli(pathDir, localAppData, userProfile));
+
+            // %LOCALAPPDATA%\agy\bin\agy.exe wins over mise.
+            var localExe = Path.Combine(localAppData, "agy", "bin", "agy.exe");
+            Directory.CreateDirectory(Path.GetDirectoryName(localExe)!);
+            File.WriteAllText(localExe, "local");
+            Assert.Equal(localExe, AntigravityProvider.FindCli(pathDir, localAppData, userProfile));
+
+            // Regular file on PATH wins over %LOCALAPPDATA%\agy\bin\agy.exe.
+            var validPathDir = Path.Combine(tempRoot, "path2");
+            var pathExe = Path.Combine(validPathDir, "agy.exe");
+            Directory.CreateDirectory(validPathDir);
+            File.WriteAllText(pathExe, "path");
+            Assert.Equal(pathExe, AntigravityProvider.FindCli($"{pathDir};{validPathDir}", localAppData, userProfile));
+        }
+        finally
+        {
+            DeleteTempDirectory(tempRoot);
+        }
+    }
+
+    [Fact]
+    public async Task EnsureSupportedVersionAsync_CachesPerFileMetadataAndInvalidatesOnChange()
+    {
+        AntigravityProvider.ResetVersionCacheForTesting();
+        var tempRoot = CreateTempDirectory();
+        try
+        {
+            var fakeCli = Path.Combine(tempRoot, "agy.exe");
+            File.WriteAllText(fakeCli, "binary-v1");
+
+            int calls = 0;
+            Task<string> RunVersion(string exe, string args, CancellationToken ct)
+            {
+                calls++;
+                Assert.Equal("--version", args);
+                return Task.FromResult("1.5.30");
+            }
+
+            await AntigravityProvider.EnsureSupportedVersionAsync(fakeCli, RunVersion, CancellationToken.None);
+            await AntigravityProvider.EnsureSupportedVersionAsync(fakeCli, RunVersion, CancellationToken.None);
+            Assert.Equal(1, calls);
+
+            // Mtime change invalidates cache.
+            File.SetLastWriteTimeUtc(fakeCli, File.GetLastWriteTimeUtc(fakeCli).AddMinutes(1));
+            await AntigravityProvider.EnsureSupportedVersionAsync(fakeCli, RunVersion, CancellationToken.None);
+            Assert.Equal(2, calls);
+
+            // Size change invalidates cache even if mtime is restored.
+            var mtime = File.GetLastWriteTimeUtc(fakeCli);
+            File.WriteAllText(fakeCli, "binary-v1-larger");
+            File.SetLastWriteTimeUtc(fakeCli, mtime);
+            await AntigravityProvider.EnsureSupportedVersionAsync(fakeCli, RunVersion, CancellationToken.None);
+            Assert.Equal(3, calls);
+        }
+        finally
+        {
+            AntigravityProvider.ResetVersionCacheForTesting();
+            DeleteTempDirectory(tempRoot);
+        }
+    }
+
+    private static string CreateTempDirectory()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"taskbarquota-agy-test-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(path);
+        return path;
+    }
+
+    private static void DeleteTempDirectory(string path)
+    {
+        try
+        {
+            if (Directory.Exists(path))
+                Directory.Delete(path, recursive: true);
+        }
+        catch (IOException)
+        {
+        }
+    }
+
 }

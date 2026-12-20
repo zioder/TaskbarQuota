@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -14,13 +15,20 @@ namespace TaskbarQuota.Usage.Providers
     public sealed class AntigravityProvider : IUsageProvider
     {
         private static readonly Version UsageCommandVersion = new(1, 5, 22);
+        private static readonly TimeSpan DefaultLogMaxAge = TimeSpan.FromHours(24);
+        private const int DefaultMaxRetainedLogs = 10;
+        private static readonly ConcurrentDictionary<CliVersionCacheKey, bool> VerifiedVersionCache = new();
+        private static readonly string[] MiseToolDirectoryNames = ["antigravity-cli", "antigravity", "agy"];
+
         internal const string InstallMessage = "Install Antigravity CLI and sign in to see your quota.";
         private const string CliError = "Could not read Antigravity quota. Check your sign-in by running agy usage.";
+
+        private readonly record struct CliVersionCacheKey(string ExecutablePath, DateTime LastWriteTimeUtc, long FileLength);
 
         public ProviderId Id => ProviderId.Antigravity;
         public string DisplayName => "Antigravity";
         public string SessionLabel => "Gemini";
-        public string WeeklyLabel => "Non-Gemini";
+        public string WeeklyLabel => "Other";
         public BillingKind Billing => BillingKind.Subscription;
 
         public async Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
@@ -28,11 +36,18 @@ namespace TaskbarQuota.Usage.Providers
             var cli = FindCli() ?? throw new ProviderException(ProviderErrorKind.NotInstalled, InstallMessage);
 
             // Older releases can interpret an unknown subcommand as a model prompt.
-            var versionText = await RunCliAsync(cli, "--version", ct).ConfigureAwait(false);
-            if (!Version.TryParse(versionText.Trim().Split('-')[0], out var version) || version < UsageCommandVersion)
-                throw new ProviderException(ProviderErrorKind.Other, "Update Antigravity CLI to 1.5.22 or later.");
+            await EnsureSupportedVersionAsync(cli, RunCliAsync, ct).ConfigureAwait(false);
 
-            var json = await RunCliAsync(cli, "usage --json", ct).ConfigureAwait(false);
+            string json;
+            try
+            {
+                json = await RunCliAsync(cli, "usage --json", ct).ConfigureAwait(false);
+            }
+            finally
+            {
+                CleanupOldLogs();
+            }
+
             try
             {
                 using var document = JsonDocument.Parse(json);
@@ -46,21 +61,264 @@ namespace TaskbarQuota.Usage.Providers
             }
         }
 
-        internal static string? FindCli()
+        internal static void ResetVersionCacheForTesting() => VerifiedVersionCache.Clear();
+
+        internal static async Task EnsureSupportedVersionAsync(
+            string cli,
+            Func<string, string, CancellationToken, Task<string>> runCliAsync,
+            CancellationToken ct)
         {
-            var directories = Environment.GetEnvironmentVariable("PATH")?.Split(Path.PathSeparator)
-                ?? Array.Empty<string>();
+            CliVersionCacheKey? cacheKey = TryCreateVersionCacheKey(cli);
+            if (cacheKey is { } key && VerifiedVersionCache.TryGetValue(key, out bool verified) && verified)
+                return;
+
+            var versionText = await runCliAsync(cli, "--version", ct).ConfigureAwait(false);
+            if (!Version.TryParse(versionText.Trim().Split('-')[0], out var version) || version < UsageCommandVersion)
+                throw new ProviderException(ProviderErrorKind.Other, "Update Antigravity CLI to 1.5.22 or later.");
+
+            if (cacheKey is { } validKey)
+            {
+                foreach (var existing in VerifiedVersionCache.Keys)
+                {
+                    if (string.Equals(existing.ExecutablePath, validKey.ExecutablePath, StringComparison.OrdinalIgnoreCase) &&
+                        existing != validKey)
+                    {
+                        VerifiedVersionCache.TryRemove(existing, out _);
+                    }
+                }
+                VerifiedVersionCache[validKey] = true;
+            }
+        }
+
+        private static CliVersionCacheKey? TryCreateVersionCacheKey(string executablePath)
+        {
+            try
+            {
+                var fullPath = Path.GetFullPath(executablePath);
+                var info = new FileInfo(fullPath);
+                if (!info.Exists) return null;
+                return new CliVersionCacheKey(fullPath, info.LastWriteTimeUtc, info.Length);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+            {
+                return null;
+            }
+        }
+
+        internal static string? FindCli() => FindCli(
+            Environment.GetEnvironmentVariable("PATH"),
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+            Environment.GetEnvironmentVariable("MISE_DATA_DIR"));
+
+        internal static string? FindCli(
+            string? pathEnv,
+            string? localAppData,
+            string? userProfile,
+            string? miseDataDir = null)
+        {
+            var directories = pathEnv?.Split(Path.PathSeparator) ?? Array.Empty<string>();
             foreach (var entry in directories)
             {
                 var directory = entry.Trim().Trim('"');
                 if (!Path.IsPathFullyQualified(directory)) continue;
                 var executable = Path.Combine(directory, "agy.exe");
-                if (File.Exists(executable)) return executable;
+                if (IsRegularFile(executable)) return executable;
             }
 
-            var installed = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "agy", "bin", "agy.exe");
-            return File.Exists(installed) ? installed : null;
+            if (!string.IsNullOrWhiteSpace(localAppData))
+            {
+                var installed = Path.Combine(localAppData, "agy", "bin", "agy.exe");
+                if (IsRegularFile(installed)) return installed;
+            }
+
+            return FindMiseCli(localAppData, userProfile, miseDataDir);
+        }
+
+        private static string? FindMiseCli(string? localAppData, string? userProfile, string? miseDataDir)
+        {
+            var dataRoots = new List<string>();
+            if (!string.IsNullOrWhiteSpace(miseDataDir) && Path.IsPathFullyQualified(miseDataDir))
+                dataRoots.Add(miseDataDir);
+            if (!string.IsNullOrWhiteSpace(localAppData))
+                dataRoots.Add(Path.Combine(localAppData, "mise"));
+            if (!string.IsNullOrWhiteSpace(userProfile))
+                dataRoots.Add(Path.Combine(userProfile, ".local", "share", "mise"));
+
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var uniqueRoots = dataRoots.Where(r => seen.Add(r)).ToList();
+
+            // Prefer resolved install binaries over shims (shims may trigger trust prompts).
+            foreach (var dataRoot in uniqueRoots)
+            {
+                var installsRoot = Path.Combine(dataRoot, "installs");
+                if (!Directory.Exists(installsRoot)) continue;
+
+                foreach (var toolName in MiseToolDirectoryNames)
+                {
+                    var candidate = FindCliInMiseToolDirectory(Path.Combine(installsRoot, toolName));
+                    if (candidate is not null) return candidate;
+                }
+            }
+
+            foreach (var dataRoot in uniqueRoots)
+            {
+                var shim = Path.Combine(dataRoot, "shims", "agy.exe");
+                if (IsRegularFile(shim)) return shim;
+            }
+
+            return null;
+        }
+
+        private static string? FindCliInMiseToolDirectory(string toolDirectory)
+        {
+            if (!Directory.Exists(toolDirectory)) return null;
+
+            foreach (var latestPath in new[]
+            {
+                Path.Combine(toolDirectory, "latest", "bin", "agy.exe"),
+                Path.Combine(toolDirectory, "latest", "agy.exe"),
+            })
+            {
+                if (IsRegularFile(latestPath)) return latestPath;
+            }
+
+            try
+            {
+                var versionDirs = new DirectoryInfo(toolDirectory)
+                    .EnumerateDirectories()
+                    .OrderByDescending(d => TryParseMiseVersion(d.Name))
+                    .ThenByDescending(d => d.Name, StringComparer.OrdinalIgnoreCase);
+
+                foreach (var dir in versionDirs)
+                {
+                    var binCandidate = Path.Combine(dir.FullName, "bin", "agy.exe");
+                    if (IsRegularFile(binCandidate)) return binCandidate;
+                    var rootCandidate = Path.Combine(dir.FullName, "agy.exe");
+                    if (IsRegularFile(rootCandidate)) return rootCandidate;
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+            }
+
+            return null;
+        }
+
+        private static Version TryParseMiseVersion(string name)
+        {
+            var trimmed = name.TrimStart('v', 'V').Split('-')[0];
+            return Version.TryParse(trimmed, out var version) ? version : new Version(0, 0);
+        }
+
+        private static bool IsRegularFile(string path)
+        {
+            try
+            {
+                if (!File.Exists(path)) return false;
+                return (File.GetAttributes(path) & FileAttributes.Directory) == 0;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+            {
+                return false;
+            }
+        }
+
+        internal static string DefaultLogRootDirectory()
+            => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".gemini", "antigravity-cli");
+
+        internal static int CleanupOldLogs(
+            string? rootDirectory = null,
+            Func<bool>? isProcessRunning = null,
+            TimeSpan? maxAge = null,
+            int? maxRetained = null,
+            DateTimeOffset? now = null)
+        {
+            if ((isProcessRunning ?? IsAnotherAgyProcessRunning)())
+                return 0;
+
+            var root = rootDirectory ?? DefaultLogRootDirectory();
+            var logDirectory = Path.Combine(root, "log");
+            if (!Directory.Exists(logDirectory))
+                return 0;
+
+            var activeLinkPath = Path.Combine(root, "cli.log");
+            var activeTarget = ResolveActiveLogTarget(activeLinkPath, root);
+            var cutoff = (now ?? DateTimeOffset.UtcNow) - (maxAge ?? DefaultLogMaxAge);
+            var keepCount = Math.Max(0, maxRetained ?? DefaultMaxRetainedLogs);
+
+            int deleted = 0;
+            try
+            {
+                var files = new DirectoryInfo(logDirectory)
+                    .EnumerateFiles("cli-*.log", SearchOption.TopDirectoryOnly)
+                    .Where(f => (f.Attributes & FileAttributes.Directory) == 0)
+                    .OrderByDescending(f => f.LastWriteTimeUtc)
+                    .ToList();
+
+                int retainedNonActive = 0;
+                foreach (var file in files)
+                {
+                    var fullPath = Path.GetFullPath(file.FullName);
+                    if (activeTarget is not null &&
+                        string.Equals(fullPath, activeTarget, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    bool expired = file.LastWriteTimeUtc < cutoff.UtcDateTime;
+                    if (!expired && retainedNonActive < keepCount)
+                    {
+                        retainedNonActive++;
+                        continue;
+                    }
+
+                    try
+                    {
+                        file.Delete();
+                        deleted++;
+                    }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                    {
+                    }
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+            }
+
+            return deleted;
+        }
+
+        private static string? ResolveActiveLogTarget(string linkPath, string rootDirectory)
+        {
+            try
+            {
+                var info = new FileInfo(linkPath);
+                if (info.LinkTarget is { Length: > 0 } target)
+                    return Path.GetFullPath(target, rootDirectory);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+            {
+            }
+
+            return null;
+        }
+
+        private static bool IsAnotherAgyProcessRunning()
+        {
+            try
+            {
+                var processes = Process.GetProcessesByName("agy");
+                bool running = processes.Length > 0;
+                foreach (var process in processes)
+                    process.Dispose();
+                return running;
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or Win32Exception or PlatformNotSupportedException)
+            {
+                return true;
+            }
         }
 
         private static async Task<string> RunCliAsync(string executable, string arguments, CancellationToken ct)
