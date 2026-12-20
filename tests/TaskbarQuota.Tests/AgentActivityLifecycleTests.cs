@@ -518,6 +518,41 @@ public sealed class AgentActivityLifecycleTests
     }
 
     [Fact]
+    public void CodexThreadNameResolver_LongerReplacementRebuildsPrefixAndRemovesStaleNames()
+    {
+        var directory = CreateTemporaryDirectory();
+        try
+        {
+            var path = Path.Combine(directory, "session_index.jsonl");
+            var baseTime = new DateTime(2026, 8, 10, 12, 0, 0, DateTimeKind.Utc);
+            File.WriteAllText(path, "{\"id\":\"t1\",\"thread_name\":\"Original\"}\n{\"id\":\"t_removed\",\"thread_name\":\"Gone\"}\n");
+            File.SetLastWriteTimeUtc(path, baseTime);
+
+            var now = new DateTimeOffset(baseTime);
+            var resolver = new CodexThreadNameResolver(path, () => now);
+
+            Assert.Equal("Original", resolver.GetName("t1"));
+            Assert.Equal("Gone", resolver.GetName("t_removed"));
+
+            // Overwrite with a LONGER file whose prefix replaces t1 and removes t_removed.
+            File.WriteAllText(path,
+                "{\"id\":\"t1\",\"thread_name\":\"Renamed In Prefix\"}\n" +
+                "{\"id\":\"t2\",\"thread_name\":\"Second Entry With Extra Padding\"}\n" +
+                "{\"id\":\"t3\",\"thread_name\":\"Third Entry\"}\n");
+            File.SetLastWriteTimeUtc(path, baseTime.AddSeconds(20));
+            now = now.AddSeconds(20);
+
+            Assert.Equal("Renamed In Prefix", resolver.GetName("t1"));
+            Assert.Null(resolver.GetName("t_removed"));
+            Assert.Equal("Third Entry", resolver.GetName("t3"));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
     public void ProviderSwitchDebounce_RequiresConsecutiveMatchingSamples()
     {
         ProviderId? pending = null;

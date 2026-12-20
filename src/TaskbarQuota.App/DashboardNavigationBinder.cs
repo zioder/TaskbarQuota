@@ -104,6 +104,28 @@ namespace TaskbarQuota
             }
         }
 
+        public void ActivateProvider(ProviderId? providerId)
+        {
+            _providerPageActive = true;
+            _requestedProviderId = providerId is { } id
+                && _viewModel.Cards.Any(card => card.ProviderId == id)
+                ? id
+                : null;
+            if (_requestedProviderId is { } activeId)
+                _viewModel.SelectProvider(activeId);
+
+            bool wasSyncing = IsSyncing;
+            IsSyncing = true;
+            try
+            {
+                SyncSelection();
+            }
+            finally
+            {
+                IsSyncing = wasSyncing;
+            }
+        }
+
         public bool SelectFromNavigation(NavigationViewSelectionChangedEventArgs args)
         {
             if (IsSyncing)

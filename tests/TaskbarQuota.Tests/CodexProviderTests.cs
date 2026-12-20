@@ -9,10 +9,14 @@ namespace TaskbarQuota.Tests;
 public class CodexProviderTests
 {
     [Theory]
-    [InlineData("pro", "Pro 20x")]
-    [InlineData("prolite", "Pro 5x")]
-    [InlineData("pro_lite", "Pro 5x")]
-    public void BuildResult_ProPlans_UseCodexMultiplierLabels(string planType, string expected)
+    [InlineData("pro", "Pro")]
+    [InlineData("prolite", "Pro Lite")]
+    [InlineData("pro_lite", "Pro Lite")]
+    [InlineData("pro-lite", "Pro Lite")]
+    [InlineData("Pro 100", "Pro 100")]
+    [InlineData("Pro 200", "Pro 200")]
+    [InlineData("Pro 10x", "Pro 10x")]
+    public void BuildResult_ProPlans_UseBareNamesAndPreserveExplicitLabels(string planType, string expected)
     {
         using var doc = JsonDocument.Parse(CodexUsageJson(planType));
 
@@ -442,8 +446,9 @@ public class CodexProviderTests
     [Theory]
     [InlineData("Free")]
     [InlineData("Plus")]
-    [InlineData("Pro 20x")]
-    [InlineData("Pro 5x")]
+    [InlineData("Pro")]
+    [InlineData("Pro Lite")]
+    [InlineData("Pro 100")]
     public void WidgetRows_ForCodex_NormalPlansHideZeroCreditsByDefault(string plan)
     {
         WidgetSettingsService.ResetRowVisibilityForTesting();
@@ -644,13 +649,166 @@ public class CodexProviderTests
                """;
     }
 
+    [Fact]
+    public void BuildResult_UnlimitedEnterprise_WithSpendControlUsed_PreservesUncappedCredits()
+    {
+        var resetAt = DateTimeOffset.UtcNow.AddDays(10).ToUnixTimeSeconds();
+        var json = $$"""
+            {
+              "plan_type": "enterprise",
+              "rate_limit": null,
+              "credits": { "has_credits": true, "unlimited": true, "balance": null },
+              "spend_control": {
+                "reached": false,
+                "individual_limit": {
+                  "unit": "credit",
+                  "limit": null,
+                  "used": "1434.58",
+                  "remaining": null,
+                  "used_percent": null,
+                  "reset_at": {{resetAt}}
+                }
+              }
+            }
+            """;
+        using var doc = JsonDocument.Parse(json);
+
+        var result = CodexProvider.BuildResult(doc.RootElement);
+
+        Assert.Equal("Enterprise", result.Usage.LoginMethod);
+        Assert.False(result.Usage.HasPrimaryWindow);
+        Assert.NotNull(result.Usage.Cost);
+        Assert.True(result.Usage.Cost!.IsUncapped);
+        Assert.Null(result.Usage.Cost.Limit);
+        Assert.Equal(1434.58, result.Usage.Cost.Amount, 2);
+        Assert.Equal("Credits", result.Usage.Cost.Label);
+        Assert.Equal(resetAt, result.Usage.Cost.ResetsAt?.ToUnixTimeSeconds());
+        Assert.Contains("No cap", result.Usage.Cost.Display);
+    }
+
+    [Fact]
+    public void BuildResult_UnlimitedEnterprise_WithZeroUsed_PreservesUncappedZero()
+    {
+        var json = """
+            {
+              "plan_type": "enterprise",
+              "rate_limit": null,
+              "credits": { "has_credits": true, "unlimited": true, "balance": null },
+              "spend_control": {
+                "individual_limit": {
+                  "limit": null,
+                  "used": "0"
+                }
+              }
+            }
+            """;
+        using var doc = JsonDocument.Parse(json);
+
+        var result = CodexProvider.BuildResult(doc.RootElement);
+
+        Assert.NotNull(result.Usage.Cost);
+        Assert.True(result.Usage.Cost!.IsUncapped);
+        Assert.Null(result.Usage.Cost.Limit);
+        Assert.Equal(0, result.Usage.Cost.Amount);
+    }
+
+    [Fact]
+    public void BuildResult_UnlimitedEnterprise_WithCreditsMonthlyUsed_PreservesUncappedCredits()
+    {
+        var json = """
+            {
+              "plan_type": "enterprise",
+              "rate_limit": null,
+              "credits": { "has_credits": true, "unlimited": true, "balance": null, "monthly_used": 412.5 }
+            }
+            """;
+        using var doc = JsonDocument.Parse(json);
+
+        var result = CodexProvider.BuildResult(doc.RootElement);
+
+        Assert.NotNull(result.Usage.Cost);
+        Assert.True(result.Usage.Cost!.IsUncapped);
+        Assert.Null(result.Usage.Cost.Limit);
+        Assert.Equal(412.5, result.Usage.Cost.Amount, 2);
+    }
+
+    [Theory]
+    [InlineData("-5")]
+    [InlineData("null")]
+    public void BuildResult_UnlimitedEnterprise_WithoutValidMonthlyUsed_ReturnsNullCost(string usedValue)
+    {
+        var json = $$"""
+            {
+              "plan_type": "enterprise",
+              "rate_limit": null,
+              "credits": { "has_credits": true, "unlimited": true, "balance": null },
+              "spend_control": {
+                "individual_limit": { "limit": null, "used": {{usedValue}} }
+              }
+            }
+            """;
+        using var doc = JsonDocument.Parse(json);
+
+        var result = CodexProvider.BuildResult(doc.RootElement);
+
+        Assert.Null(result.Usage.Cost);
+    }
+
+    [Fact]
+    public void BuildResult_UnlimitedEnterprise_WithActiveCap_ReturnsMonthlyWindowWithoutUncappedCost()
+    {
+        var json = """
+            {
+              "plan_type": "enterprise",
+              "rate_limit": null,
+              "credits": { "has_credits": true, "unlimited": true, "balance": null },
+              "spend_control": {
+                "individual_limit": { "limit": "1000", "used": "250", "used_percent": 25 }
+              }
+            }
+            """;
+        using var doc = JsonDocument.Parse(json);
+
+        var result = CodexProvider.BuildResult(doc.RootElement);
+
+        Assert.True(result.Usage.HasPrimaryWindow);
+        Assert.Equal("Monthly", result.Usage.Primary.Label);
+        Assert.Equal(25, result.Usage.Primary.UsedPercent);
+        Assert.Null(result.Usage.Cost);
+    }
+
+    [Fact]
+    public void WidgetRows_ForCodex_UncappedCredits_ShowsRowByDefault()
+    {
+        WidgetSettingsService.ResetRowVisibilityForTesting();
+        try
+        {
+            var result = UsageResult.Success(ProviderId.Codex, new TestProvider(), new ProviderFetchResult(
+                new UsageSnapshot(new RateWindow(0))
+                {
+                    HasPrimaryWindow = false,
+                    LoginMethod = "Enterprise",
+                    Cost = new CostSnapshot(125, "credits", "Credits") { IsUncapped = true },
+                },
+                "oauth"));
+
+            var labels = WidgetSummary.BuildRowLabelsForTesting(result, result.Fetch!.Usage);
+
+            Assert.Equal(new[] { "Credits" }, labels);
+        }
+        finally
+        {
+            WidgetSettingsService.ResetRowVisibilityForTesting();
+        }
+    }
+
     private static UsageResult CodexWidgetResultWithExtraRows()
     {
         var result = UsageResult.Success(ProviderId.Codex, new TestProvider(), new ProviderFetchResult(
             new UsageSnapshot(new RateWindow(10))
             {
                 Secondary = new RateWindow(20),
-                LoginMethod = "Pro 20x",
+                LoginMethod = "Pro",
             },
             "oauth"));
         result.Fetch!.Usage.ExtraRateWindows.Add(new NamedRateWindow("Spark-session", "Spark Session", new RateWindow(25)));

@@ -106,7 +106,7 @@ Notifications use the coordinator's existing provider refreshes. They work with 
 | Cline Usage-Billing | Credit balance | Local Cline account session |
 | ClinePass | Session, weekly, and monthly windows | Local Cline account session |
 | Z.ai | Session, weekly, and MCP windows | ZCode config or API key |
-| Kimi | Session and weekly quota | Kimi Code OAuth or API key |
+| Kimi | Session quota; monthly quota while a Kimi Code CLI login is fresh (weekly on older plans) | Kimi Code OAuth or API key |
 | Grok | Credits and monthly window | Grok CLI session |
 | Devin | Daily and weekly quota, extra usage | Devin CLI or desktop session |
 
