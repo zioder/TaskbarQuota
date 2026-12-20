@@ -1,5 +1,8 @@
 using System;
+using System.IO;
 using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
 using TaskbarQuota.Usage;
 using TaskbarQuota.Usage.Providers;
 
@@ -163,5 +166,196 @@ public class GrokProviderTests
         using var doc = JsonDocument.Parse("""{ "release_channel": "stable" }""");
 
         Assert.Null(GrokProvider.PlanFromSettings(doc.RootElement));
+    }
+
+    [Fact]
+    public void ParseCliUsage_ParsesValidWeeklyPayloadAndClampsPercent()
+    {
+        var reset = DateTimeOffset.UtcNow.AddDays(3);
+        string json = $$"""
+        {
+          "status": "OK",
+          "period": "weekly",
+          "usedPercent": 124.5,
+          "partialFailure": false,
+          "resetsAt": "{{reset:O}}"
+        }
+        """;
+        using var doc = JsonDocument.Parse(json);
+
+        var usage = GrokProvider.ParseCliUsage(doc.RootElement);
+
+        Assert.NotNull(usage);
+        Assert.Equal(100, usage!.Primary.UsedPercent);
+        Assert.Equal(QuotaWindowLength.Weekly, usage.Primary.WindowMinutes);
+        Assert.Equal("Weekly", usage.Primary.Label);
+        Assert.Equal(reset.UtcDateTime, usage.Primary.ResetAt?.UtcDateTime);
+        Assert.False(string.IsNullOrEmpty(usage.Primary.ResetDescription));
+    }
+
+    [Fact]
+    public void ParseCliUsage_ParsesNonWeeklyPayloadWithoutInventingWindowDuration()
+    {
+        var reset = DateTimeOffset.UtcNow.AddHours(6);
+        string json = $$"""
+        {
+          "status": "ok",
+          "period": "billing_cycle",
+          "usedPercent": 32.5,
+          "partialFailure": null,
+          "resetAt": "{{reset:O}}"
+        }
+        """;
+        using var doc = JsonDocument.Parse(json);
+
+        var usage = GrokProvider.ParseCliUsage(doc.RootElement);
+
+        Assert.NotNull(usage);
+        Assert.Equal(32.5, usage!.Primary.UsedPercent);
+        Assert.Null(usage.Primary.WindowMinutes);
+        Assert.Null(usage.Primary.Label);
+        Assert.Equal(reset.UtcDateTime, usage.Primary.ResetAt?.UtcDateTime);
+        Assert.False(string.IsNullOrEmpty(usage.Primary.ResetDescription));
+    }
+
+    [Theory]
+    [InlineData("""{ "status": "error", "usedPercent": 10 }""")]
+    [InlineData("""{ "status": "ok", "usedPercent": 10, "partialFailure": true }""")]
+    [InlineData("""{ "status": "ok", "usedPercent": 10, "partialFailure": "timeout" }""")]
+    [InlineData("""{ "status": "ok", "usedPercent": 10, "partialFailure": {} }""")]
+    [InlineData("""{ "status": "ok" }""")]
+    [InlineData("""{ "status": "ok", "usedPercent": "NaN" }""")]
+    [InlineData("""{ "status": "ok", "usedPercent": "Infinity" }""")]
+    [InlineData("""[]""")]
+    public void ParseCliUsage_RejectsInvalidOrPartialPayloads(string json)
+    {
+        using var doc = JsonDocument.Parse(json);
+
+        Assert.Null(GrokProvider.ParseCliUsage(doc.RootElement));
+    }
+
+    [Fact]
+    public async Task FetchUsageWithFallbackAsync_UsesCliFallbackWhenHttpReturns401()
+    {
+        var cliUsage = new UsageSnapshot(new RateWindow(42, QuotaWindowLength.Weekly, label: "Weekly"));
+        bool cliCalled = false;
+
+        var result = await GrokProvider.FetchUsageWithFallbackAsync(
+            _ => Task.FromException<(GrokProvider.BillingSnapshot, GrokProvider.Credentials)>(
+                new ProviderException(ProviderErrorKind.AuthRequired, "Grok token expired. Run `grok login`.")),
+            _ =>
+            {
+                cliCalled = true;
+                return Task.FromResult<UsageSnapshot?>(cliUsage);
+            },
+            (_, _) => Task.FromResult<string?>(null),
+            CancellationToken.None);
+
+        Assert.True(cliCalled);
+        Assert.Same(cliUsage, result.Usage);
+        Assert.Equal("grok-cli", result.SourceLabel);
+    }
+
+    [Fact]
+    public async Task FetchUsageWithFallbackAsync_PreservesOriginalErrorWhenCliFails()
+    {
+        var original = new ProviderException(ProviderErrorKind.AuthRequired, "Grok token expired. Run `grok login`.");
+
+        var thrown = await Assert.ThrowsAsync<ProviderException>(() =>
+            GrokProvider.FetchUsageWithFallbackAsync(
+                _ => Task.FromException<(GrokProvider.BillingSnapshot, GrokProvider.Credentials)>(original),
+                _ => Task.FromResult<UsageSnapshot?>(null),
+                (_, _) => Task.FromResult<string?>(null),
+                CancellationToken.None));
+
+        Assert.Equal(ProviderErrorKind.AuthRequired, thrown.Kind);
+        Assert.Equal(original.Message, thrown.Message);
+    }
+
+    [Fact]
+    public void ParseBilling_ParsesPrepaidBalanceWithoutAffectingSubscriptionPercent()
+    {
+        const string json = """
+        {
+          "config": {
+            "currentPeriod": { "type": "weekly", "percentUsed": 25, "billingPeriodEnd": "2026-07-15T00:00:00Z" },
+            "prepaidBalance": { "val": 250 }
+          }
+        }
+        """;
+        using var doc = JsonDocument.Parse(json);
+
+        var billing = GrokProvider.ParseBilling(doc.RootElement);
+        var usage = GrokProvider.BuildUsageSnapshot(billing, "user@example.com");
+
+        Assert.Equal(25, billing.UsedPercent);
+        Assert.Equal(250, billing.PrepaidBalanceUnits);
+        Assert.Equal(25, usage.Primary.UsedPercent);
+        Assert.NotNull(usage.Cost);
+        Assert.Equal("Extra Usage", usage.Cost!.Label);
+        Assert.Equal("credits", usage.Cost.Currency);
+        Assert.Equal(250, usage.Cost.Amount);
+    }
+
+    [Theory]
+    [InlineData("""{ "config": { "currentPeriod": { "type": "weekly", "percentUsed": 10 }, "prepaid_balance": 42.5 } }""", 42.5)]
+    [InlineData("""{ "config": { "currentPeriod": { "type": "weekly", "percentUsed": 10 }, "prepaid_balance": "100" } }""", 100.0)]
+    [InlineData("""{ "config": { "currentPeriod": { "type": "weekly", "percentUsed": 10 }, "prepaidBalance": { "val": 0 } } }""", 0.0)]
+    [InlineData("""{ "config": { "currentPeriod": { "type": "weekly", "percentUsed": 10 } } }""", null)]
+    [InlineData("""{ "config": { "currentPeriod": { "type": "weekly", "percentUsed": 10 }, "prepaidBalance": { "val": -5 } } }""", null)]
+    public void ParseBilling_HandlesPrepaidBalanceVariants(string json, double? expected)
+    {
+        using var doc = JsonDocument.Parse(json);
+
+        var billing = GrokProvider.ParseBilling(doc.RootElement);
+        var usage = GrokProvider.BuildUsageSnapshot(billing, null);
+
+        Assert.Equal(expected, billing.PrepaidBalanceUnits);
+        Assert.Equal(10, usage.Primary.UsedPercent);
+        if (expected is > 0)
+            Assert.Equal(expected, usage.Cost?.Amount);
+        else
+            Assert.Null(usage.Cost);
+    }
+
+    [Fact]
+    public void BuildUsageSnapshot_DoesNotOverwriteIncludedCreditsWithPrepaidBalance()
+    {
+        const string json = """
+        {
+          "config": {
+            "monthlyLimit": { "val": 1000 },
+            "used": { "val": 250 },
+            "prepaidBalance": { "val": 500 },
+            "billingPeriodEnd": "2026-07-01T00:00:00Z"
+          }
+        }
+        """;
+        using var doc = JsonDocument.Parse(json);
+
+        var billing = GrokProvider.ParseBilling(doc.RootElement);
+        var usage = GrokProvider.BuildUsageSnapshot(billing, null);
+
+        Assert.Equal(25, billing.UsedPercent);
+        Assert.Equal(500, billing.PrepaidBalanceUnits);
+        Assert.Equal("Credits", usage.Cost?.Label);
+        Assert.Equal(750, usage.Cost?.Amount);
+        Assert.Equal(1000, usage.Cost?.Limit);
+    }
+
+    [Fact]
+    public void IsRealFile_RejectsDirectories()
+    {
+        string tempDir = Path.Combine(Path.GetTempPath(), "taskbarquota-grok-dir-test-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempDir);
+        try
+        {
+            Assert.False(GrokProvider.IsRealFile(tempDir));
+            Assert.False(GrokProvider.IsRealFile(Path.Combine(tempDir, "missing.exe")));
+        }
+        finally
+        {
+            Directory.Delete(tempDir);
+        }
     }
 }
