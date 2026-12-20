@@ -16,8 +16,9 @@ namespace TaskbarQuota.Usage.Providers
     /// <summary>
     /// Kimi Code CLI usage. Ported from CodexBar Sources/CodexBarCore/Providers/Kimi/.
     ///
-    /// Kimi Code is a terminal-only CLI (like Cline). Auth via KIMI_CODE_API_KEY env var
-    /// or credentials.json. The Code API returns weekly usage and optional rate limits.
+    /// Kimi Code is a terminal-only CLI (like Cline). Auth via the CLI's OAuth credentials or the
+    /// KIMI_CODE_API_KEY env var. The Code API returns the 5h rate limit plus, depending on plan and
+    /// credential, a legacy weekly `usage` object or a monthly ratio.
     /// An optional web API path also exists for subscription balance (monthly window).
     ///
     /// Install: irm https://code.kimi.com/kimi-code/install.ps1 | iex
@@ -41,16 +42,31 @@ namespace TaskbarQuota.Usage.Providers
 
         public async Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
         {
-            // Try API key first (Code API), then auth token (Web API)
             var apiKey = TryLoadApiKey();
-            if (!string.IsNullOrEmpty(apiKey))
-                return await FetchCodeAPIUsage(apiKey!, ct).ConfigureAwait(false);
 
-            // The official CLI stores a short-lived OAuth token here after `kimi` + /login.
-            // It is accepted by the same Code API and avoids requiring a duplicate manual key.
+            // A fresh CLI OAuth token goes first: only it gets the monthly quota (`usages.limit_month_total`);
+            // an API key gets just the 5h window. The token lives ~15 min and only the running CLI refreshes
+            // it, so the API key is the steady-state source. Don't refresh it here: that could invalidate
+            // the CLI's refresh token.
             var cliAccessToken = TryLoadCliAccessToken();
             if (!string.IsNullOrEmpty(cliAccessToken))
-                return await FetchCodeAPIUsage(cliAccessToken!, ct, includeCliIdentity: true).ConfigureAwait(false);
+            {
+                try
+                {
+                    var cliResult = await FetchCodeAPIUsage(cliAccessToken!, ct, includeCliIdentity: true).ConfigureAwait(false);
+                    if (string.IsNullOrEmpty(apiKey) || HasUsageWindow(cliResult))
+                        return cliResult;
+                }
+                // Any token-side failure (401, transport, HttpClient timeout, non-JSON body) must not hide a
+                // working key; only the caller's own cancellation propagates.
+                catch (Exception ex) when (!string.IsNullOrEmpty(apiKey) && !ct.IsCancellationRequested)
+                {
+                    Diagnostics.Log.Debug($"[kimi] CLI token fetch failed, falling back to API key: {ex.GetType().Name}: {ex.Message}");
+                }
+            }
+
+            if (!string.IsNullOrEmpty(apiKey))
+                return await FetchCodeAPIUsage(apiKey!, ct).ConfigureAwait(false);
 
             var authToken = TryLoadAuthToken();
             if (!string.IsNullOrEmpty(authToken))
@@ -118,8 +134,31 @@ namespace TaskbarQuota.Usage.Providers
                 }
             }
 
-            return BuildSnapshot(weekly, rateLimit, sourceLabel: "api");
+            var result = BuildSnapshot(weekly, rateLimit, sourceLabel: "api");
+            result.Usage.Monthly = ParseMonthlyRatio(root);
+            return result;
         }
+
+        // Current plans replaced the weekly `usage` object with ratios:
+        // "usages": { "limit_5h": {...}, "limit_month_total": { "used_ratio": 0.06, "reset_time": "..." }, "limit_month_code": {...} }.
+        // limit_month_total matches the CLI's "Monthly limit" line.
+        private static RateWindow? ParseMonthlyRatio(JsonElement root)
+        {
+            if (!root.TryGetProperty("usages", out var usages) || usages.ValueKind != JsonValueKind.Object
+                || !usages.TryGetProperty("limit_month_total", out var month) || month.ValueKind != JsonValueKind.Object
+                || !month.TryGetProperty("used_ratio", out var ratio) || ratio.ValueKind != JsonValueKind.Number)
+                return null;
+            // String only: DateTimeOffset.TryParse reads a bare number like "1.5" as a date.
+            var resetAt = month.TryGetProperty("reset_time", out var reset) && reset.ValueKind == JsonValueKind.String
+                ? ParseIsoDate(reset.GetString())
+                : null;
+            return new RateWindow(ratio.GetDouble() * 100, QuotaWindowLength.Monthly(resetAt), resetAt,
+                CodexProvider.FormatResetCountdown(resetAt), label: "Monthly");
+        }
+
+        // BuildSnapshot's placeholder primary has no WindowMinutes; a response with only that carries no data.
+        internal static bool HasUsageWindow(ProviderFetchResult result)
+            => result.Usage.Primary.WindowMinutes != null || result.Usage.Monthly != null;
 
 
         // --- Web API path (fallback, uses JWT auth token) -----------------------------
@@ -243,27 +282,19 @@ namespace TaskbarQuota.Usage.Providers
             // Kimi's rate limit is a rolling five-hour window, so it is the session-style
             // primary row. The coding-plan quota is the seven-day weekly secondary row.
             var weeklyWindow = weekly != null
-                ? MakeRateWindow(weekly, windowMinutes: QuotaWindowLength.Weekly, resetDescription: $"{ParseInt(weekly.Used)}/{ParseInt(weekly.Limit)} requests")
+                ? MakeRateWindow(weekly, windowMinutes: QuotaWindowLength.Weekly)
                 : new RateWindow(0, resetDescription: "No usage data");
-            RateWindow? rateLimitWindow = null;
-            if (rateLimit != null)
-            {
-                int rateUsed = ParseInt(rateLimit.Used);
-                int rateLimitVal = ParseInt(rateLimit.Limit);
-                rateLimitWindow = MakeRateWindow(rateLimit,
-                    windowMinutes: 300,
-                    resetDescription: $"Rate: {rateUsed}/{rateLimitVal} per 5 hours");
-            }
+            RateWindow? rateLimitWindow = rateLimit != null ? MakeRateWindow(rateLimit, windowMinutes: 300) : null;
 
             var usage = new UsageSnapshot(rateLimitWindow ?? weeklyWindow);
-            if (rateLimitWindow != null)
+            if (rateLimitWindow != null && weekly != null)
                 usage.Secondary = weeklyWindow;
 
             usage.UsageDashboardUrl = DashboardUrl;
             return new ProviderFetchResult(usage, sourceLabel);
         }
 
-        private static RateWindow MakeRateWindow(KimiUsageDetail detail, int? windowMinutes = null, string? resetDescription = null)
+        private static RateWindow MakeRateWindow(KimiUsageDetail detail, int? windowMinutes = null)
         {
             int limit = ParseInt(detail.Limit);
             int remaining = ParseInt(detail.Remaining);
@@ -272,7 +303,8 @@ namespace TaskbarQuota.Usage.Providers
                 used = Math.Max(0, limit - remaining);
             double percent = limit > 0 ? Math.Min(100, Math.Max(0, (double)used / limit * 100)) : 0;
             var resetAt = ParseIsoDate(detail.ResetTime);
-            return new RateWindow(percent, windowMinutes: windowMinutes, resetAt: resetAt, resetDescription: resetDescription);
+            return new RateWindow(percent, windowMinutes: windowMinutes, resetAt: resetAt,
+                resetDescription: CodexProvider.FormatResetCountdown(resetAt));
         }
 
 
@@ -282,7 +314,8 @@ namespace TaskbarQuota.Usage.Providers
         {
             if (!el.TryGetProperty(key, out var v)) return null;
             if (v.ValueKind == JsonValueKind.String) return v.GetString()?.Trim();
-            if (v.ValueKind == JsonValueKind.Number) return v.GetInt64().ToString(CultureInfo.InvariantCulture);
+            if (v.ValueKind == JsonValueKind.Number)
+                return v.TryGetInt64(out var n) ? n.ToString(CultureInfo.InvariantCulture) : v.GetRawText();
             return null;
         }
 
@@ -300,7 +333,11 @@ namespace TaskbarQuota.Usage.Providers
 
         internal static string? TryLoadApiKey()
         {
-            var fromEnv = Environment.GetEnvironmentVariable("KIMI_CODE_API_KEY")?.Trim();
+            // User scope (HKCU\Environment) first: the process environment is frozen at launch and the widget
+            // runs for days, so it would miss a key set or rotated later. Process scope covers launcher-injected keys.
+            var fromEnv = Environment.GetEnvironmentVariable("KIMI_CODE_API_KEY", EnvironmentVariableTarget.User)?.Trim();
+            if (string.IsNullOrEmpty(fromEnv))
+                fromEnv = Environment.GetEnvironmentVariable("KIMI_CODE_API_KEY")?.Trim();
             if (!string.IsNullOrEmpty(fromEnv)) return fromEnv;
             var fromStore = CredentialStore.Instance.ApiKey(ProviderId.Kimi, "KIMI_CODE_API_KEY");
             return !string.IsNullOrWhiteSpace(fromStore) ? fromStore : null;
@@ -317,10 +354,33 @@ namespace TaskbarQuota.Usage.Providers
 
         internal static string? TryLoadCliAccessToken(string? homeOverride = null, DateTimeOffset? now = null)
         {
+            var envHome = Environment.GetEnvironmentVariable("KIMI_CODE_HOME")?.Trim();
             var home = homeOverride
-                ?? Environment.GetEnvironmentVariable("KIMI_CODE_HOME")?.Trim()
+                ?? (string.IsNullOrEmpty(envHome) ? null : envHome)
                 ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".kimi-code");
-            var path = Path.Combine(home, "credentials", "kimi-code.json");
+            // CLI 2.10+ names the file kimi-code-env-<hash>.json; older builds used kimi-code.json.
+            string[] paths;
+            try { paths = Directory.GetFiles(Path.Combine(home, "credentials"), "kimi-code*.json"); }
+            catch (IOException) { return null; }
+            catch (UnauthorizedAccessException) { return null; }
+
+            var current = (now ?? DateTimeOffset.UtcNow).ToUnixTimeSeconds();
+            string? best = null;
+            double bestExpiry = 0;
+            foreach (var path in paths)
+            {
+                if (TryReadCliCredential(path) is not { } cred) continue;
+                if (cred.Expiry > current + 60 && cred.Expiry > bestExpiry)
+                {
+                    best = cred.Token;
+                    bestExpiry = cred.Expiry;
+                }
+            }
+            return best;
+        }
+
+        private static (string Token, double Expiry)? TryReadCliCredential(string path)
+        {
             try
             {
                 using var doc = JsonDocument.Parse(File.ReadAllText(path));
@@ -335,12 +395,12 @@ namespace TaskbarQuota.Usage.Providers
                     JsonValueKind.String when double.TryParse(expiryEl.GetString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed) => parsed,
                     _ => 0,
                 };
-                var current = (now ?? DateTimeOffset.UtcNow).ToUnixTimeSeconds();
-                return expiry > current + 60 ? token : null;
+                return (token!, expiry);
             }
             catch (IOException) { return null; }
             catch (UnauthorizedAccessException) { return null; }
             catch (JsonException) { return null; }
+            catch (InvalidOperationException) { return null; }
         }
     }
 

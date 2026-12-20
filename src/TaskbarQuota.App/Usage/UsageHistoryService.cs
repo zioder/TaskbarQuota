@@ -300,7 +300,9 @@ namespace TaskbarQuota.Usage
                     => ParseCodex(ReadSharedLines(path)).Where(item => !IsOpenCodeGoModel(item.Model)),
                 ProviderId.Grok when Path.GetFileName(path).Equals("updates.jsonl", StringComparison.OrdinalIgnoreCase)
                     => ParseGrokSessionUpdates(ReadSharedLines(path)),
-                ProviderId.Claude or ProviderId.Grok
+                ProviderId.Claude
+                    => ParseClaude(ReadSharedLines(path, MaxClaudeHistoryLineBytes)),
+                ProviderId.Grok
                     => ParseEvents(providerId, ReadSharedLines(path)),
                 _ => Array.Empty<UsageEvent>(),
             };
@@ -595,17 +597,19 @@ namespace TaskbarQuota.Usage
             return 0;
         }
 
-        // Usage records are under 200 KB; longer lines carry embedded images and can reach tens of MB.
+        // Usage records are normally under 200 KB; longer lines carry embedded images or large tool outputs.
         internal const int MaxHistoryLineBytes = 1024 * 1024;
+        // Claude assistant records with large tool outputs or embedded images can exceed 1 MiB.
+        internal const int MaxClaudeHistoryLineBytes = 16 * 1024 * 1024;
 
-        private static IEnumerable<string> ReadSharedLines(string path)
+        private static IEnumerable<string> ReadSharedLines(string path, int maxLineBytes = MaxHistoryLineBytes)
         {
             using var stream = new FileStream(
                 path,
                 FileMode.Open,
                 FileAccess.Read,
                 FileShare.ReadWrite | FileShare.Delete);
-            foreach (var line in ReadBoundedLines(stream, MaxHistoryLineBytes))
+            foreach (var line in ReadBoundedLines(stream, maxLineBytes))
                 yield return line;
         }
 
@@ -623,12 +627,22 @@ namespace TaskbarQuota.Usage
                     if (buffer[i] != (byte)'\n')
                         continue;
 
-                    if (!skipping && line.Length + (i - start) <= maxLineBytes)
+                    int chunkLength = i - start;
+                    if (!skipping && line.Length + chunkLength <= maxLineBytes)
                     {
-                        line.Write(buffer, start, i - start);
-                        yield return DecodeLine(line);
+                        if (line.Length == 0)
+                        {
+                            yield return DecodeLine(buffer.AsSpan(start, chunkLength));
+                        }
+                        else
+                        {
+                            line.Write(buffer, start, chunkLength);
+                            yield return DecodeLine(line.GetBuffer().AsSpan(0, (int)line.Length));
+                        }
                     }
-                    line.SetLength(0);
+
+                    if (line.Length > 0)
+                        ResetLineBuffer(ref line);
                     skipping = false;
                     start = i + 1;
                 }
@@ -637,7 +651,7 @@ namespace TaskbarQuota.Usage
                     continue;
                 if (line.Length + (read - start) > maxLineBytes)
                 {
-                    line.SetLength(0);
+                    ResetLineBuffer(ref line);
                     skipping = true;
                 }
                 else
@@ -647,12 +661,19 @@ namespace TaskbarQuota.Usage
             }
 
             if (!skipping && line.Length > 0)
-                yield return DecodeLine(line);
+                yield return DecodeLine(line.GetBuffer().AsSpan(0, (int)line.Length));
         }
 
-        private static string DecodeLine(MemoryStream line)
+        private static void ResetLineBuffer(ref MemoryStream line)
         {
-            var bytes = line.GetBuffer().AsSpan(0, (int)line.Length);
+            if (line.Capacity > MaxHistoryLineBytes)
+                line = new MemoryStream();
+            else
+                line.SetLength(0);
+        }
+
+        private static string DecodeLine(ReadOnlySpan<byte> bytes)
+        {
             if (bytes.Length > 0 && bytes[^1] == (byte)'\r')
                 bytes = bytes[..^1];
             if (bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF)
@@ -687,8 +708,10 @@ namespace TaskbarQuota.Usage
                     && !line.Contains("thread_settings_applied", StringComparison.OrdinalIgnoreCase))
                     continue;
 
-                if (!TryDocument(line, out var root))
+                using var document = TryParseDocument(line);
+                if (document is null)
                     continue;
+                var root = document.RootElement;
 
                 if (root.TryGetProperty("type", out var type)
                     && type.GetString() == "session_meta"
@@ -776,9 +799,13 @@ namespace TaskbarQuota.Usage
             var events = new List<UsageEvent>();
             foreach (var line in lines)
             {
-                if (!line.Contains("\"usage\"", StringComparison.OrdinalIgnoreCase)
-                    || !TryDocument(line, out var root)
-                    || !TryFindTimestamp(root, out var timestamp)
+                if (!line.Contains("\"usage\"", StringComparison.OrdinalIgnoreCase))
+                    continue;
+                using var document = TryParseDocument(line);
+                if (document is null)
+                    continue;
+                var root = document.RootElement;
+                if (!TryFindTimestamp(root, out var timestamp)
                     || !TryFindProperty(root, "message", out var message)
                     || !TryFindProperty(message, "usage", out var usage))
                     continue;
@@ -832,9 +859,13 @@ namespace TaskbarQuota.Usage
             var events = new List<UsageEvent>();
             foreach (var line in lines)
             {
-                if (!line.Contains("\"turn_completed\"", StringComparison.Ordinal)
-                    || !TryDocument(line, out var root)
-                    || !root.TryGetProperty("params", out var parameters)
+                if (!line.Contains("\"turn_completed\"", StringComparison.Ordinal))
+                    continue;
+                using var document = TryParseDocument(line);
+                if (document is null)
+                    continue;
+                var root = document.RootElement;
+                if (!root.TryGetProperty("params", out var parameters)
                     || parameters.ValueKind != JsonValueKind.Object
                     || !parameters.TryGetProperty("update", out var update)
                     || update.ValueKind != JsonValueKind.Object
@@ -917,7 +948,11 @@ namespace TaskbarQuota.Usage
             var modelByProcess = new Dictionary<long, string>();
             foreach (var line in lines)
             {
-                if (!TryDocument(line, out var root) || !TryFindTimestamp(root, out var timestamp))
+                using var document = TryParseDocument(line);
+                if (document is null)
+                    continue;
+                var root = document.RootElement;
+                if (!TryFindTimestamp(root, out var timestamp))
                     continue;
 
                 var message = TryFindString(root, "msg") ?? string.Empty;
@@ -974,8 +1009,11 @@ namespace TaskbarQuota.Usage
             while (reader.Read())
             {
                 var data = reader.GetString(3);
-                if (!TryDocument(data, out var root)
-                    || !string.Equals(ReadDirectString(root, "role"), "assistant", StringComparison.OrdinalIgnoreCase)
+                using var document = TryParseDocument(data);
+                if (document is null)
+                    continue;
+                var root = document.RootElement;
+                if (!string.Equals(ReadDirectString(root, "role"), "assistant", StringComparison.OrdinalIgnoreCase)
                     || !string.Equals(ReadDirectString(root, "providerID"), expectedProvider, StringComparison.OrdinalIgnoreCase)
                     || !root.TryGetProperty("tokens", out var usage)
                     || usage.ValueKind != JsonValueKind.Object)
@@ -1358,16 +1396,17 @@ namespace TaskbarQuota.Usage
             _ => id.ToString(),
         };
 
-        private static bool TryDocument(string line, out JsonElement root)
+        private static JsonDocument? TryParseDocument(string line)
         {
-            root = default;
             try
             {
-                using var document = JsonDocument.Parse(line);
-                root = document.RootElement.Clone();
-                return root.ValueKind == JsonValueKind.Object;
+                var document = JsonDocument.Parse(line);
+                if (document.RootElement.ValueKind == JsonValueKind.Object)
+                    return document;
+                document.Dispose();
+                return null;
             }
-            catch (JsonException) { return false; }
+            catch (JsonException) { return null; }
         }
 
         private static bool TryFindProperty(JsonElement element, string name, out JsonElement value)
