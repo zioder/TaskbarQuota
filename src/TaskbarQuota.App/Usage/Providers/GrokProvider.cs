@@ -1,9 +1,14 @@
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Runtime.ExceptionServices;
+using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -37,6 +42,7 @@ namespace TaskbarQuota.Usage.Providers
         // first automatic fetch recovers on its own instead of needing a manual refresh.
         private const int BillingRetries = 8;
         private static readonly TimeSpan BillingRetryDelay = TimeSpan.FromMilliseconds(600);
+        private static readonly TimeSpan CliUsageTimeout = TimeSpan.FromSeconds(15);
 
         private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
 
@@ -46,12 +52,53 @@ namespace TaskbarQuota.Usage.Providers
         public string WeeklyLabel => "Monthly";
         public BillingKind Billing => BillingKind.Subscription;
 
-        public async Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
+        public Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
+            => FetchUsageWithFallbackAsync(
+                async token =>
+                {
+                    var creds = LoadCredentials();
+                    var billing = await FetchBillingAsync(creds.AccessToken, token).ConfigureAwait(false);
+                    return (billing, creds);
+                },
+                TryFetchCliUsageAsync,
+                TryFetchPlanAsync,
+                ct);
+
+        internal static async Task<ProviderFetchResult> FetchUsageWithFallbackAsync(
+            Func<CancellationToken, Task<(BillingSnapshot Billing, Credentials Creds)>> fetchHttpAsync,
+            Func<CancellationToken, Task<UsageSnapshot?>> tryFetchCliAsync,
+            Func<Credentials, CancellationToken, Task<string?>> tryFetchPlanAsync,
+            CancellationToken ct)
         {
-            var creds = LoadCredentials();
+            BillingSnapshot billing;
+            Credentials creds;
+            try
+            {
+                (billing, creds) = await fetchHttpAsync(ct).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is ProviderException or JsonException)
+            {
+                ct.ThrowIfCancellationRequested();
+                var cliUsage = await tryFetchCliAsync(ct).ConfigureAwait(false);
+                if (cliUsage is not null)
+                    return new ProviderFetchResult(cliUsage, "grok-cli");
 
-            var billing = await FetchBillingAsync(creds.AccessToken, ct).ConfigureAwait(false);
+                ExceptionDispatchInfo.Capture(ex).Throw();
+                throw;
+            }
 
+            var usage = BuildUsageSnapshot(billing, creds.Email);
+
+            // Plan name is best-effort: xAI formats it for us, but a missing field must not fail the fetch.
+            var plan = await tryFetchPlanAsync(creds, ct).ConfigureAwait(false);
+            if (!string.IsNullOrWhiteSpace(plan))
+                usage.LoginMethod = plan;
+
+            return new ProviderFetchResult(usage, "grok-cli");
+        }
+
+        internal static UsageSnapshot BuildUsageSnapshot(BillingSnapshot billing, string? email)
+        {
             var primary = new RateWindow(
                 billing.UsedPercent,
                 windowMinutes: billing.IsWeekly ? QuotaWindowLength.Weekly : QuotaWindowLength.Monthly(billing.ResetAt),
@@ -61,7 +108,7 @@ namespace TaskbarQuota.Usage.Providers
 
             var usage = new UsageSnapshot(primary)
             {
-                Email = creds.Email,
+                Email = email,
                 UsageDashboardUrl = "https://grok.com/?_s=usage",
             };
 
@@ -87,18 +134,184 @@ namespace TaskbarQuota.Usage.Providers
                     IsCredits = true,
                 };
             }
+            else if (billing.PrepaidBalanceUnits is double prepaid && double.IsFinite(prepaid) && prepaid > 0)
+            {
+                usage.Cost = new CostSnapshot(prepaid, "credits", "Extra Usage");
+            }
 
-            // Plan name is best-effort: xAI formats it for us, but a missing field must not fail the fetch.
-            var plan = await TryFetchPlanAsync(creds, ct).ConfigureAwait(false);
-            if (!string.IsNullOrWhiteSpace(plan))
-                usage.LoginMethod = plan;
+            return usage;
+        }
 
-            return new ProviderFetchResult(usage, "grok-cli");
+        // --- CLI fallback (`grok usage --json`) ---------------------------------------------------
+
+        internal static string? FindCli()
+        {
+            var directories = Environment.GetEnvironmentVariable("PATH")?.Split(Path.PathSeparator)
+                ?? Array.Empty<string>();
+            foreach (var entry in directories)
+            {
+                var directory = entry.Trim().Trim('"');
+                if (!Path.IsPathFullyQualified(directory)) continue;
+                var executable = Path.Combine(directory, "grok.exe");
+                if (IsRealFile(executable)) return executable;
+            }
+
+            foreach (var candidate in StandardCliCandidates())
+            {
+                if (IsRealFile(candidate)) return candidate;
+            }
+
+            return null;
+        }
+
+        private static IEnumerable<string> StandardCliCandidates()
+        {
+            var grokHome = Environment.GetEnvironmentVariable("GROK_HOME")?.Trim();
+            if (!string.IsNullOrEmpty(grokHome))
+                yield return Path.Combine(grokHome, "bin", "grok.exe");
+
+            var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            yield return Path.Combine(userProfile, ".grok", "bin", "grok.exe");
+            yield return Path.Combine(userProfile, ".local", "bin", "grok.exe");
+            yield return Path.Combine(localAppData, "grok", "bin", "grok.exe");
+            yield return Path.Combine(localAppData, "Programs", "grok", "grok.exe");
+        }
+
+        internal static bool IsRealFile(string path)
+        {
+            try
+            {
+                return File.Exists(path) && (File.GetAttributes(path) & FileAttributes.Directory) == 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static async Task<UsageSnapshot?> TryFetchCliUsageAsync(CancellationToken ct)
+        {
+            var executable = FindCli();
+            if (executable is null)
+                return null;
+
+            var json = await RunCliUsageAsync(executable, ct).ConfigureAwait(false);
+            if (string.IsNullOrWhiteSpace(json))
+                return null;
+
+            try
+            {
+                using var doc = JsonDocument.Parse(json);
+                return ParseCliUsage(doc.RootElement);
+            }
+            catch (JsonException)
+            {
+                return null;
+            }
+        }
+
+        private static async Task<string?> RunCliUsageAsync(string executable, CancellationToken ct)
+        {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeout.CancelAfter(CliUsageTimeout);
+            timeout.Token.ThrowIfCancellationRequested();
+
+            using var process = new Process
+            {
+                StartInfo = new ProcessStartInfo(executable, "usage --json")
+                {
+                    WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    RedirectStandardInput = true,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    StandardOutputEncoding = Encoding.UTF8,
+                },
+            };
+
+            try
+            {
+                process.Start();
+            }
+            catch (Win32Exception)
+            {
+                return null;
+            }
+
+            try
+            {
+                process.StandardInput.Close();
+                var output = process.StandardOutput.ReadToEndAsync(timeout.Token);
+                var error = process.StandardError.ReadToEndAsync(timeout.Token);
+                await Task.WhenAll(output, error, process.WaitForExitAsync(timeout.Token))
+                    .WaitAsync(timeout.Token)
+                    .ConfigureAwait(false);
+                if (process.ExitCode != 0)
+                    return null;
+                return await output.ConfigureAwait(false);
+            }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+                return null;
+            }
+            finally
+            {
+                try { if (!process.HasExited) process.Kill(entireProcessTree: true); }
+                catch (InvalidOperationException) { }
+                catch (Win32Exception) { }
+            }
+        }
+
+        internal static UsageSnapshot? ParseCliUsage(JsonElement root)
+        {
+            if (root.ValueKind != JsonValueKind.Object)
+                return null;
+
+            var status = StringValue(root, "status");
+            if (!string.Equals(status, "ok", StringComparison.OrdinalIgnoreCase))
+                return null;
+
+            if (root.TryGetProperty("partialFailure", out var partial)
+                && partial.ValueKind is not (JsonValueKind.Null or JsonValueKind.False))
+                return null;
+
+            double? rawPercent = NumberValue(root, "usedPercent");
+            if (rawPercent is not double percent || !double.IsFinite(percent))
+                return null;
+
+            double clamped = Math.Clamp(percent, 0, 100);
+            string? period = StringValue(root, "period");
+            bool isWeekly = string.Equals(period, "weekly", StringComparison.OrdinalIgnoreCase);
+
+            DateTimeOffset? resetAt = null;
+            if (TryDate(root, "resetsAt", out var parsedReset) || TryDate(root, "resetAt", out parsedReset))
+                resetAt = parsedReset;
+
+            var primary = new RateWindow(
+                clamped,
+                windowMinutes: isWeekly ? QuotaWindowLength.Weekly : null,
+                resetAt: resetAt,
+                resetDescription: CodexProvider.FormatResetCountdown(resetAt),
+                label: isWeekly ? "Weekly" : null);
+
+            return new UsageSnapshot(primary)
+            {
+                UsageDashboardUrl = "https://grok.com/?_s=usage",
+            };
         }
 
         // --- Credits (/v1/billing JSON) ----------------------------------------------------------
 
-        internal sealed record BillingSnapshot(double UsedPercent, double UsedUnits, double LimitUnits, double OnDemandCapUnits, DateTimeOffset? ResetAt, bool IsWeekly = false);
+        internal sealed record BillingSnapshot(
+            double UsedPercent,
+            double UsedUnits,
+            double LimitUnits,
+            double OnDemandCapUnits,
+            DateTimeOffset? ResetAt,
+            bool IsWeekly = false,
+            double? PrepaidBalanceUnits = null);
 
         private static async Task<BillingSnapshot> FetchBillingAsync(string accessToken, CancellationToken ct)
         {
@@ -153,8 +366,15 @@ namespace TaskbarQuota.Usage.Providers
                 throw new ProviderException(ProviderErrorKind.Other, $"Grok billing API returned {(int)response.StatusCode}");
             }
 
-            using var doc = JsonDocument.Parse(bodyText);
-            return ParseBilling(doc.RootElement);
+            try
+            {
+                using var doc = JsonDocument.Parse(bodyText);
+                return ParseBilling(doc.RootElement);
+            }
+            catch (JsonException)
+            {
+                throw new ProviderException(ProviderErrorKind.Parse, "Grok billing response changed.");
+            }
             }
         }
 
@@ -165,7 +385,9 @@ namespace TaskbarQuota.Usage.Providers
 
         internal static BillingSnapshot ParseBilling(JsonElement root)
         {
-            if (!root.TryGetProperty("config", out var config) || config.ValueKind != JsonValueKind.Object)
+            if (root.ValueKind != JsonValueKind.Object
+                || !root.TryGetProperty("config", out var config)
+                || config.ValueKind != JsonValueKind.Object)
                 throw new ProviderException(ProviderErrorKind.Parse, "Grok billing response changed.");
 
             double? used = UnitsValue(config, "used");
@@ -189,7 +411,8 @@ namespace TaskbarQuota.Usage.Providers
                     LimitUnits: 0,
                     OnDemandCapUnits: UnitsValue(config, "onDemandCap") ?? 0,
                     ResetAt: periodReset,
-                    IsWeekly: IsWeeklyPeriod(period));
+                    IsWeekly: IsWeeklyPeriod(period),
+                    PrepaidBalanceUnits: PrepaidBalanceValue(config));
             }
 
             double percent = Math.Clamp(used.Value / limit.Value * 100.0, 0, 100);
@@ -203,11 +426,32 @@ namespace TaskbarQuota.Usage.Providers
             }
 
             double onDemandCap = UnitsValue(config, "onDemandCap") ?? 0;
-            return new BillingSnapshot(percent, used.Value, limit.Value, onDemandCap, reset, IsWeekly: false);
+            return new BillingSnapshot(
+                percent,
+                used.Value,
+                limit.Value,
+                onDemandCap,
+                reset,
+                IsWeekly: false,
+                PrepaidBalanceUnits: PrepaidBalanceValue(config));
+        }
+
+        private static double? PrepaidBalanceValue(JsonElement config)
+        {
+            foreach (var name in new[] { "prepaidBalance", "prepaid_balance" })
+            {
+                var value = UnitsValue(config, name) ?? NumberValue(config, name);
+                if (value is double balance && double.IsFinite(balance) && balance >= 0)
+                    return balance;
+            }
+            return null;
         }
 
         private static double CurrentPeriodPercent(JsonElement period)
         {
+            if (period.ValueKind != JsonValueKind.Object)
+                return 0;
+
             foreach (var name in new[] { "usedPercent", "percentUsed", "usagePercent", "utilization", "percent" })
             {
                 if (NumberValue(period, name) is double value)
@@ -243,19 +487,21 @@ namespace TaskbarQuota.Usage.Providers
         private static bool TryDate(JsonElement parent, string name, out DateTimeOffset value)
         {
             value = default;
-            return parent.TryGetProperty(name, out var raw) && raw.ValueKind == JsonValueKind.String
+            return parent.ValueKind == JsonValueKind.Object
+                && parent.TryGetProperty(name, out var raw) && raw.ValueKind == JsonValueKind.String
                 && DateTimeOffset.TryParse(raw.GetString(), CultureInfo.InvariantCulture,
                     DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out value);
         }
 
         private static string? StringValue(JsonElement parent, string name)
-            => parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
+            => parent.ValueKind == JsonValueKind.Object
+                && parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
                 ? value.GetString()?.Trim()
                 : null;
 
         private static double? NumberValue(JsonElement parent, string name)
         {
-            if (!parent.TryGetProperty(name, out var value)) return null;
+            if (parent.ValueKind != JsonValueKind.Object || !parent.TryGetProperty(name, out var value)) return null;
             return value.ValueKind switch
             {
                 JsonValueKind.Number => value.GetDouble(),
@@ -266,7 +512,9 @@ namespace TaskbarQuota.Usage.Providers
 
         private static double? UnitsValue(JsonElement parent, string name)
         {
-            if (!parent.TryGetProperty(name, out var obj) || obj.ValueKind != JsonValueKind.Object)
+            if (parent.ValueKind != JsonValueKind.Object
+                || !parent.TryGetProperty(name, out var obj)
+                || obj.ValueKind != JsonValueKind.Object)
                 return null;
             if (!obj.TryGetProperty("val", out var val))
                 return null;

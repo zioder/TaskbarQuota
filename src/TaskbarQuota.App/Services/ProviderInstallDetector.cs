@@ -53,7 +53,7 @@ internal static class ProviderInstallDetector
     {
         ProviderId.Antigravity => IsAntigravityInstalled(),
         ProviderId.Codex => IsCliAvailable("codex") || File.Exists(CodexAuthPath()),
-        ProviderId.Grok => IsCliAvailable("grok") || File.Exists(GrokAuthPath()),
+        ProviderId.Grok => IsCliAvailable("grok") || File.Exists(GrokAuthPath()) || GrokProvider.FindCli() is not null,
         ProviderId.Claude => IsCliAvailable("claude")
             || IsClaudeInstalledWithoutCli(),
         ProviderId.Devin => IsCliAvailable("devin")
@@ -74,7 +74,7 @@ internal static class ProviderInstallDetector
     {
         ProviderId.Antigravity => IsAntigravityInstalledWithoutCli(),
         ProviderId.Codex => File.Exists(CodexAuthPath()) || HasCachedCli("codex"),
-        ProviderId.Grok => File.Exists(GrokAuthPath()) || HasCachedCli("grok"),
+        ProviderId.Grok => File.Exists(GrokAuthPath()) || HasCachedCli("grok") || GrokProvider.FindCli() is not null,
         ProviderId.Claude => IsClaudeInstalledWithoutCli()
             || HasCachedCli("claude"),
         ProviderId.Devin => File.Exists(DevinCredentialsPath())
