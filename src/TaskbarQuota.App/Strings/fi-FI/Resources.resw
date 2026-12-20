@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Odotetaan Antigravity CLI -kiintiötä.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Odotetaan Devin-sovelluksen avaamista.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Odotetaan Clauden avaamista.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Odotetaan Cursorin avaamista.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Odotetaan Grok Buildin avaamista.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Odotetaan sovelluksen avaamista.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Asenna Grok CLI ja suorita grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Asenna Devin CLI tai sovellus ja kirjaudu sisään.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Asenna Codex CLI ja suorita codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Avaa Claude selaimessa tai asenna Claude CLI/sovellus ja kirjaudu sisään.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Asenna GitHub CLI tai lisää tunnus Asetuksissa.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Asenna Cursor ja kirjaudu sisään.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Asenna Grok Build ja kirjaudu sisään.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Kirjaudu osoitteessa opencode.ai tai liitä evästeet Korjaa-painikkeella.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Kirjaudu OpenCode Go -palveluun tai aseta OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Asenna Cline CLI (npm i -g cline) ja kirjaudu sisään.</value></data>

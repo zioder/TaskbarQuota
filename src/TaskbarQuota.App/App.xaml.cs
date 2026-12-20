@@ -219,6 +219,9 @@ namespace TaskbarQuota
             Interlocked.Exchange(ref _taskbarInitializationQueued, 0);
         }
 
+        internal static void ScheduleMemoryTrimAfterHide()
+            => ((App)Current)._memoryTrimmer?.ScheduleTrimAfterHide();
+
         public void ShowSettings()
         {
             if (_mainWindow is null)

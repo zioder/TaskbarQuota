@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Waart op Antigravity CLI Kontingent.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Waart bis d'Devin-App op geet.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Waart bis Claude op geet.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Waart bis Cursor op geet.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Waart bis Grok Build op geet.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Waart bis d'App op geet.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installéier Grok CLI a féier grok login aus.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installéier Devin CLI oder d'App a logg dech an.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installéier Codex CLI a féier codex login aus.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Maach Claude am Browser op oder installéier Claude CLI/Desktop a logg dech an.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installéier GitHub CLI oder setz en Token an den Astellungen derbäi.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installéier Cursor a logg dech an.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installéier Grok Build a logg dech an.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Logg dech op opencode.ai an oder füg Cookies iwwer Flécken an.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Logg dech bei OpenCode Go an oder setz OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installéier Cline CLI (npm i -g cline) a logg dech an.</value></data>

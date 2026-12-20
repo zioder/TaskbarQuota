@@ -327,8 +327,8 @@ namespace TaskbarQuota.ViewModels
                 {
                     if (u.HasPrimaryWindow) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowPrimary, "Gemini Weekly", u.Primary));
                     if (u.ModelSpecific != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowModelSpecific, "Gemini 5h", u.ModelSpecific));
-                    if (u.Secondary != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowSecondary, "Non-Gemini Weekly", u.Secondary));
-                    if (u.Monthly != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowMonthly, "Non-Gemini 5h", u.Monthly));
+                    if (u.Secondary != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowSecondary, "Other Weekly", u.Secondary));
+                    if (u.Monthly != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowMonthly, "Other 5h", u.Monthly));
                     foreach (var extra in u.ExtraRateWindows)
                     {
                         bars.Add(new BarViewModel(r.Id, extra));
@@ -358,22 +358,29 @@ namespace TaskbarQuota.ViewModels
                     if (u.Cost is { Label: "Credits" } credits)
                     {
                         var remaining = credits.Amount;
-                        if (credits.Limit is { } limit && limit > 0)
+                        if (credits.IsUncapped)
+                        {
+                            CreditPercent = 0;
+                            CreditLeftText = $"{FormatCount(credits.Amount)} Credits used";
+                            CreditLimitText = FormatUncappedCreditDetail(credits.ResetsAt, u.Primary.ResetDescription);
+                        }
+                        else if (credits.Limit is { } limit && limit > 0)
                         {
                             var used = System.Math.Max(0, limit - remaining);
                             CreditPercent = System.Math.Clamp(used / limit * 100, 0, 100);
                             CreditLeftText = Loc.Format("Card_CreditsUsedOfLimit", FormatCount(used), FormatCount(limit));
+                            CreditLimitText = FormatCreditReset(credits.ResetsAt, u.Primary.ResetDescription);
                         }
                         else
                         {
                             // No cap reported (e.g. Codex Business/Enterprise): show the raw balance
-                            // on its own instead of a fabricated "N / N" — matches CodexBar.
+                            // on its own instead of a fabricated "N / N".
                             CreditPercent = 0;
                             CreditLeftText = Loc.Format("Card_CreditsCount", FormatCount(remaining));
+                            CreditLimitText = FormatCreditReset(credits.ResetsAt, u.Primary.ResetDescription);
                         }
                         CreditBrush = Ui.ConsumedUsageBrush(CreditPercent);
-                        CreditLimitText = FormatCreditReset(credits.ResetsAt, u.Primary.ResetDescription);
-                        CreditOpacity = r.Id == ProviderId.Codex && remaining <= 0 ? 0.55 : 1.0;
+                        CreditOpacity = r.Id == ProviderId.Codex && !credits.IsUncapped && remaining <= 0 ? 0.55 : 1.0;
                         CostText = string.Empty;
                     }
                     else
@@ -506,8 +513,8 @@ namespace TaskbarQuota.ViewModels
             if (r.Ok && r.Fetch is { } f)
             {
                 var url = fromSnapshot(f.Usage);
-                if (!string.IsNullOrEmpty(url))
-                    return url;
+                if (EndpointUrlValidator.TryCreateSafeExternalUri(url, out var uri))
+                    return uri.AbsoluteUri;
             }
             return fallback(r.Id);
         }
@@ -541,6 +548,12 @@ namespace TaskbarQuota.ViewModels
             }
 
             return resetCountdown is { Length: > 0 } countdown ? Loc.Format("Card_ResetsIn", countdown) : string.Empty;
+        }
+
+        private static string FormatUncappedCreditDetail(DateTimeOffset? resetsAt, string? resetCountdown)
+        {
+            var reset = FormatCreditReset(resetsAt, resetCountdown);
+            return reset.Length > 0 ? $"No cap · {reset}" : "No cap";
         }
 
         private static string FormatAvailableResetCredits(int count)

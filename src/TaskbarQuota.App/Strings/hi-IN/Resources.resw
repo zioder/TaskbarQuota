@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI कोटा की प्रतीक्षा में।</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ऐप खुलने की प्रतीक्षा में।</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude खुलने की प्रतीक्षा में।</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor खुलने की प्रतीक्षा में।</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build खुलने की प्रतीक्षा में।</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>ऐप खुलने की प्रतीक्षा में।</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI इंस्टॉल करें और grok login चलाएं।</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI या ऐप इंस्टॉल करें, फिर साइन इन करें।</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI इंस्टॉल करें और codex login चलाएं।</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ब्राउज़र में Claude खोलें, या Claude CLI/ऐप इंस्टॉल कर साइन इन करें।</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI इंस्टॉल करें या सेटिंग्स में टोकन जोड़ें।</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor इंस्टॉल करें और साइन इन करें।</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build इंस्टॉल करें और साइन इन करें।</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai पर साइन इन करें या "ठीक करें" के जरिए कुकी पेस्ट करें।</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go में साइन इन करें या OPENCODE_API_KEY सेट करें।</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) इंस्टॉल करें और साइन इन करें।</value></data>

@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI ஒதுக்கீட்டிற்காகக் காத்திருக்கிறது.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin செயலி திறப்பதற்காகக் காத்திருக்கிறது.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude திறப்பதற்காகக் காத்திருக்கிறது.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor திறப்பதற்காகக் காத்திருக்கிறது.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build திறப்பதற்காகக் காத்திருக்கிறது.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>செயலி திறப்பதற்காகக் காத்திருக்கிறது.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI நிறுவி grok login இயக்கவும்.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI அல்லது செயலியை நிறுவி உள்நுழையவும்.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI நிறுவி codex login இயக்கவும்.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>உலாவியில் Claude திறக்கவும் அல்லது Claude CLI/Desktop நிறுவி உள்நுழையவும்.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI நிறுவவும் அல்லது அமைப்புகளில் டோக்கன் சேர்க்கவும்.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor நிறுவி உள்நுழையவும்.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build நிறுவி உள்நுழையவும்.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai-இல் உள்நுழையவும் அல்லது சரிசெய் வழியாக குக்கீகளை ஒட்டவும்.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go-இல் உள்நுழையவும் அல்லது OPENCODE_API_KEY அமைக்கவும்.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) நிறுவி உள்நுழையவும்.</value></data>

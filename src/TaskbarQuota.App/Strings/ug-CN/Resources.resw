@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI نورمىسىنى كۈتۈۋاتىدۇ.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ئەپىنىڭ ئېچىلىشىنى كۈتۈۋاتىدۇ.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude نىڭ ئېچىلىشىنى كۈتۈۋاتىدۇ.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor نىڭ ئېچىلىشىنى كۈتۈۋاتىدۇ.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build نىڭ ئېچىلىشىنى كۈتۈۋاتىدۇ.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>ئەپنىڭ ئېچىلىشىنى كۈتۈۋاتىدۇ.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI نى قاچىلاپ grok login نى ئىجرا قىلىڭ.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI ياكى ئەپىنى قاچىلاپ كىرىڭ.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI نى قاچىلاپ codex login نى ئىجرا قىلىڭ.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>توركۆرگۈدە Claude نى ئېچىڭ ياكى Claude CLI/Desktop نى قاچىلاپ كىرىڭ.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI نى قاچىلاڭ ياكى تەڭشەكلەردە بەلگە قوشۇڭ.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor نى قاچىلاپ كىرىڭ.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build نى قاچىلاپ كىرىڭ.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai غا كىرىڭ ياكى ئوڭشاش ئارقىلىق cookie چاپلاڭ.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go غا كىرىڭ ياكى OPENCODE_API_KEY نى تەڭشەڭ.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) نى قاچىلاپ كىرىڭ.</value></data>

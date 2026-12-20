@@ -29,6 +29,9 @@ namespace TaskbarQuota.ActiveApp
 
             foreach (var desktopDir in ActiveAppDetector.GetDesktopDirs())
                 AddWatcher(desktopDir, "*.dat");
+
+            foreach (var runeDir in ActiveAppDetector.GetRuneDesktopDirs())
+                AddWatcher(runeDir, "opencode.sqlite*");
         }
 
         private void AddWatcher(string directory, string filter, bool includeSubdirectories = false)

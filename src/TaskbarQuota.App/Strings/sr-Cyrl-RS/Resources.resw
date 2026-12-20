@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Чека се квота Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Чека се отварање апликације Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Чека се отварање Claude-а.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Чека се отварање Cursor-а.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Чека се отварање Grok Build-а.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Чека се отварање апликације.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Инсталирајте Grok CLI и покрените grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Инсталирајте Devin CLI или апликацију и пријавите се.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Инсталирајте Codex CLI и покрените codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Отворите Claude у прегледачу или инсталирајте Claude CLI/Desktop и пријавите се.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Инсталирајте GitHub CLI или додајте токен у Подешавањима.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Инсталирајте Cursor и пријавите се.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Инсталирајте Grok Build и пријавите се.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Пријавите се на opencode.ai или налепите колачиће путем Поправи.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Пријавите се у OpenCode Go или поставите OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Инсталирајте Cline CLI (npm i -g cline) и пријавите се.</value></data>

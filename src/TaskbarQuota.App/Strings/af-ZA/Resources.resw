@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Wag vir Antigravity CLI-kwota.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Wag vir Devin-program om oop te maak.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Wag vir Claude om oop te maak.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Wag vir Cursor om oop te maak.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Wag vir Grok Build om oop te maak.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Wag vir program om oop te maak.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installeer Grok CLI en voer grok login uit.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installeer Devin CLI of program en meld aan.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installeer Codex CLI en voer codex login uit.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Maak Claude in jou blaaier oop, of installeer Claude CLI/Desktop en meld aan.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installeer GitHub CLI of voeg 'n teken by Instellings.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installeer Cursor en meld aan.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installeer Grok Build en meld aan.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Meld aan op opencode.ai of plak koekies via Herstel.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Meld aan by OpenCode Go of stel OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installeer Cline CLI (npm i -g cline) en meld aan.</value></data>

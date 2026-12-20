@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>正在等待 Antigravity CLI 配額。</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>正在等待開啟 Devin 應用程式。</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>正在等待開啟 Claude。</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>正在等待開啟 Cursor。</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>正在等待開啟 Grok Build。</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>正在等待開啟應用程式。</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>請安裝 Grok CLI 並執行 grok login。</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>請安裝 Devin CLI 或應用程式，然後登入。</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>請安裝 Codex CLI 並執行 codex login。</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>請在瀏覽器開啟 Claude，或安裝 Claude CLI/應用程式並登入。</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>請安裝 GitHub CLI 或於設定中新增權杖。</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>請安裝 Cursor 並登入。</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>請安裝 Grok Build 並登入。</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>請於 opencode.ai 登入或透過「修正」貼上 Cookie。</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>請登入 OpenCode Go 或設定 OPENCODE_API_KEY。</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>請安裝 Cline CLI（npm i -g cline）並登入。</value></data>

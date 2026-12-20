@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI কোটার অপেক্ষায়।</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin অ্যাপ খোলার অপেক্ষায়।</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude খোলার অপেক্ষায়।</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor খোলার অপেক্ষায়।</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build খোলার অপেক্ষায়।</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>অ্যাপ খোলার অপেক্ষায়।</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ইনস্টল করুন এবং grok login চালান।</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI বা অ্যাপ ইনস্টল করুন এবং সাইন ইন করুন।</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ইনস্টল করুন এবং codex login চালান।</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ব্রাউজারে Claude খুলুন অথবা Claude CLI/Desktop ইনস্টল করে সাইন ইন করুন।</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ইনস্টল করুন অথবা সেটিংসে টোকেন যোগ করুন।</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor ইনস্টল করুন এবং সাইন ইন করুন।</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build ইনস্টল করুন এবং সাইন ইন করুন।</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai-এ সাইন ইন করুন বা ঠিক করুন দিয়ে কুকি পেস্ট করুন।</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go-তে সাইন ইন করুন বা OPENCODE_API_KEY সেট করুন।</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ইনস্টল করুন এবং সাইন ইন করুন।</value></data>

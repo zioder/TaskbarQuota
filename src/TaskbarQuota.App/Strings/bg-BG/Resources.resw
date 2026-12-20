@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Изчакване на квота от Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Изчакване приложението Devin да се отвори.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Изчакване Claude да се отвори.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Изчакване Cursor да се отвори.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Изчакване Grok Build да се отвори.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Изчакване приложението да се отвори.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Инсталирайте Grok CLI и изпълнете grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Инсталирайте Devin CLI или приложението и влезте.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Инсталирайте Codex CLI и изпълнете codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Отворете Claude в браузъра или инсталирайте Claude CLI/Desktop и влезте.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Инсталирайте GitHub CLI или добавете токен в Настройки.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Инсталирайте Cursor и влезте.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Инсталирайте Grok Build и влезте.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Влезте в opencode.ai или поставете бисквитки чрез Поправи.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Влезте в OpenCode Go или задайте OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Инсталирайте Cline CLI (npm i -g cline) и влезте.</value></data>

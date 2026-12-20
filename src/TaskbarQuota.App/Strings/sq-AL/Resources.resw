@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Duke pritur kuotën e Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Duke pritur hapjen e aplikacionit Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Duke pritur hapjen e Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Duke pritur hapjen e Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Duke pritur hapjen e Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Duke pritur hapjen e aplikacionit.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instalo Grok CLI dhe ekzekuto grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instalo Devin CLI ose aplikacionin dhe hyr.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instalo Codex CLI dhe ekzekuto codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Hap Claude në shfletues ose instalo Claude CLI/Desktop dhe hyr.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instalo GitHub CLI ose shto një token te Cilësimet.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalo Cursor dhe hyr.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalo Grok Build dhe hyr.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Hyr në opencode.ai ose ngjit cookies përmes Rregullo.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Hyr në OpenCode Go ose cakto OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instalo Cline CLI (npm i -g cline) dhe hyr.</value></data>

@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI kvotası gözlənilir.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin tətbiqinin açılması gözlənilir.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude-un açılması gözlənilir.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor-un açılması gözlənilir.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build-un açılması gözlənilir.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Tətbiqin açılması gözlənilir.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI quraşdırın və grok login işə salın.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI və ya tətbiqi quraşdırın və daxil olun.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI quraşdırın və codex login işə salın.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Brauzerdə Claude açın və ya Claude CLI/Desktop quraşdırıb daxil olun.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI quraşdırın və ya Parametrlərdə token əlavə edin.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor quraşdırın və daxil olun.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build quraşdırın və daxil olun.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai saytına daxil olun və ya Düzəlt ilə kukiləri yapışdırın.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go-ya daxil olun və ya OPENCODE_API_KEY təyin edin.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) quraşdırın və daxil olun.</value></data>

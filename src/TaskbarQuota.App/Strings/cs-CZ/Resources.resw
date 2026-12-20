@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Čekání na kvótu Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Čekání na spuštění aplikace Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Čekání na spuštění Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Čekání na spuštění Cursoru.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Čekání na spuštění Grok Buildu.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Čekání na spuštění aplikace.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Nainstalujte Grok CLI a spusťte grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Nainstalujte Devin CLI nebo aplikaci a přihlaste se.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Nainstalujte Codex CLI a spusťte codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Otevřete Claude v prohlížeči nebo nainstalujte Claude CLI/Desktop a přihlaste se.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Nainstalujte GitHub CLI nebo přidejte token v Nastavení.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Nainstalujte Cursor a přihlaste se.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Nainstalujte Grok Build a přihlaste se.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Přihlaste se na opencode.ai nebo vložte cookies přes Opravit.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Přihlaste se do OpenCode Go nebo nastavte OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Nainstalujte Cline CLI (npm i -g cline) a přihlaste se.</value></data>

@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Menunggu kuota Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Menunggu aplikasi Devin dibuka.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Menunggu Claude dibuka.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Menunggu Cursor dibuka.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Menunggu Grok Build dibuka.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Menunggu aplikasi dibuka.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Pasang Grok CLI dan jalankan grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Pasang Devin CLI atau aplikasi, kemudian log masuk.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Pasang Codex CLI dan jalankan codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Buka Claude dalam pelayar, atau pasang Claude CLI/Desktop dan log masuk.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Pasang GitHub CLI atau tambah token dalam Tetapan.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Pasang Cursor dan log masuk.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Pasang Grok Build dan log masuk.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Log masuk di opencode.ai atau tampal kuki melalui Baiki.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Log masuk OpenCode Go atau tetapkan OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Pasang Cline CLI (npm i -g cline) dan log masuk.</value></data>

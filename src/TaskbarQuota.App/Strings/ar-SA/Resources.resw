@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>بانتظار حصة Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>بانتظار فتح تطبيق Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>بانتظار فتح Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>بانتظار فتح Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>بانتظار فتح Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>بانتظار فتح التطبيق.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>ثبّت Grok CLI وشغّل grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>ثبّت Devin CLI أو التطبيق ثم سجّل الدخول.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>ثبّت Codex CLI وشغّل codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>افتح Claude في المتصفح أو ثبّت Claude CLI/التطبيق وسجّل الدخول.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>ثبّت GitHub CLI أو أضف رمزاً في الإعدادات.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>ثبّت Cursor وسجّل الدخول.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>ثبّت Grok Build وسجّل الدخول.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>سجّل الدخول في opencode.ai أو الصق ملفات تعريف الارتباط عبر «إصلاح».</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>سجّل الدخول في OpenCode Go أو اضبط OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>ثبّت Cline CLI (npm i -g cline) وسجّل الدخول.</value></data>

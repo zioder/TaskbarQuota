@@ -42,6 +42,7 @@ internal sealed class SessionTopologyWatcher : IDisposable
     internal const int WtsSessionLogon = 0x5;
     internal const int WtsSessionUnlock = 0x8;
     internal const int PbtApmResumeAutomatic = 0x12;
+    internal const int SpiSetWorkArea = 0x002F;
 
     private readonly string className = $"TaskbarQuotaSessionTopology-{Environment.ProcessId}";
     private readonly WndProc windowProc;
@@ -104,6 +105,9 @@ internal sealed class SessionTopologyWatcher : IDisposable
             Raise(new(TopologyChangeKind.ExplorerRestart, "Explorer taskbar created"));
         else if (message == User32.WM_DISPLAYCHANGE || message == User32.WM_DEVICECHANGE)
             Raise(new(TopologyChangeKind.Display, "display topology changed"));
+        else if (message == (uint)WindowMessage.WM_SETTINGCHANGE
+                 && wParam.ToInt32() == SpiSetWorkArea)
+            Raise(new(TopologyChangeKind.Display, "work area changed"));
         else if (message == User32.WM_WTSSESSION_CHANGE
                  && TryMapSessionChange(wParam.ToInt32(), out var change))
             Raise(change);

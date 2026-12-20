@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Laukiama Antigravity CLI kvotos.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Laukiama, kol atsidarys Devin programa.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Laukiama, kol atsidarys Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Laukiama, kol atsidarys Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Laukiama, kol atsidarys Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Laukiama, kol atsidarys programa.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Įdiekite Grok CLI ir paleiskite grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Įdiekite Devin CLI arba programą ir prisijunkite.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Įdiekite Codex CLI ir paleiskite codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Atidarykite Claude naršyklėje arba įdiekite Claude CLI/Desktop ir prisijunkite.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Įdiekite GitHub CLI arba pridėkite žetoną Nustatymuose.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Įdiekite Cursor ir prisijunkite.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Įdiekite Grok Build ir prisijunkite.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Prisijunkite opencode.ai arba įklijuokite slapukus per Taisyti.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Prisijunkite prie OpenCode Go arba nustatykite OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Įdiekite Cline CLI (npm i -g cline) ir prisijunkite.</value></data>

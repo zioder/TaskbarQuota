@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI कोट्याची प्रतीक्षा.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin अ‍ॅप उघडण्याची प्रतीक्षा.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude उघडण्याची प्रतीक्षा.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor उघडण्याची प्रतीक्षा.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build उघडण्याची प्रतीक्षा.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>अ‍ॅप उघडण्याची प्रतीक्षा.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI इंस्टॉल करा आणि grok login चालवा.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI किंवा अ‍ॅप इंस्टॉल करून साइन इन करा.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI इंस्टॉल करा आणि codex login चालवा.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ब्राउझरमध्ये Claude उघडा किंवा Claude CLI/Desktop इंस्टॉल करून साइन इन करा.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI इंस्टॉल करा किंवा सेटिंग्जमध्ये टोकन जोडा.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor इंस्टॉल करा आणि साइन इन करा.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build इंस्टॉल करा आणि साइन इन करा.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai वर साइन इन करा किंवा दुरुस्त करा द्वारे कुकीज पेस्ट करा.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go मध्ये साइन इन करा किंवा OPENCODE_API_KEY सेट करा.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) इंस्टॉल करा आणि साइन इन करा.</value></data>

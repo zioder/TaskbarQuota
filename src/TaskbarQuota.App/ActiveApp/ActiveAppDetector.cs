@@ -6,6 +6,7 @@ using System.Linq;
 using System.Management;
 using System.Runtime.InteropServices;
 using System.Text.Json;
+using Microsoft.Data.Sqlite;
 using TaskbarQuota.Interop;
 using TaskbarQuota.Usage;
 using static TaskbarQuota.Interop.User32;
@@ -336,6 +337,7 @@ namespace TaskbarQuota.ActiveApp
 
         private void OnOpenCodeModelStateChanged()
         {
+            InvalidateRuneSqliteCache();
             _openCodeModelStateDirty = true;
             OpenCodeModelStateChanged?.Invoke();
         }
@@ -621,6 +623,9 @@ namespace TaskbarQuota.ActiveApp
                 "codex" or "chatgpt" => "Codex app",
                 "devin" or "devin - next" => "Devin app",
                 "code" or "code-insiders" => "VS Code",
+                "opencode" or "opencode beta" or "opencode-beta"
+                    or "opencode dev" or "opencode-dev"
+                    or "opencode-desktop" or "opencode-desktop-beta" or "opencode-desktop-dev" => "OpenCode",
                 _ => string.IsNullOrWhiteSpace(normalized) ? "desktop app" : normalized,
             };
             return new ProviderSource(ProviderSourceKind.DesktopApp, name, "desktop");
@@ -915,13 +920,24 @@ namespace TaskbarQuota.ActiveApp
             return false;
         }
 
+        internal enum OpenCodeClientKind
+        {
+            Any,
+            Cli,
+            ElectronDesktop,
+            RuneDesktop,
+            RuneDesktopStable,
+            RuneDesktopBeta,
+            RuneDesktopDev,
+        }
+
         internal static ProviderId? TryResolveGuiProcess(string? processName)
         {
             if (string.IsNullOrWhiteSpace(processName))
                 return null;
 
-            if (IsOpenCodeGuiProcessName(processName))
-                return DetectOpenCodeProviderFromModelState() ?? ProviderId.OpenCode;
+            if (TryResolveOpenCodeGuiClient(processName) is { } openCodeClient)
+                return DetectOpenCodeProviderFromModelState(openCodeClient) ?? ProviderId.OpenCode;
 
             return GuiApps.TryGetValue(processName, out var gui) ? gui : null;
         }
@@ -931,13 +947,30 @@ namespace TaskbarQuota.ActiveApp
             if (string.IsNullOrWhiteSpace(processName))
                 return false;
 
-            return TryResolveGuiProcess(processName) != null;
+            return IsOpenCodeGuiProcessName(processName) || GuiApps.ContainsKey(processName);
+        }
+
+        private static OpenCodeClientKind? TryResolveOpenCodeGuiClient(string processName)
+        {
+            if (processName.Equals("opencode-desktop", StringComparison.OrdinalIgnoreCase))
+                return OpenCodeClientKind.RuneDesktopStable;
+            if (processName.Equals("opencode-desktop-beta", StringComparison.OrdinalIgnoreCase))
+                return OpenCodeClientKind.RuneDesktopBeta;
+            if (processName.Equals("opencode-desktop-dev", StringComparison.OrdinalIgnoreCase))
+                return OpenCodeClientKind.RuneDesktopDev;
+
+            if (processName.Equals("opencode", StringComparison.OrdinalIgnoreCase)
+                || processName.Equals("opencode beta", StringComparison.OrdinalIgnoreCase)
+                || processName.Equals("opencode-beta", StringComparison.OrdinalIgnoreCase)
+                || processName.Equals("opencode dev", StringComparison.OrdinalIgnoreCase)
+                || processName.Equals("opencode-dev", StringComparison.OrdinalIgnoreCase))
+                return OpenCodeClientKind.ElectronDesktop;
+
+            return null;
         }
 
         private static bool IsOpenCodeGuiProcessName(string processName) =>
-            processName.Equals("opencode", StringComparison.OrdinalIgnoreCase)
-            || processName.Equals("opencode beta", StringComparison.OrdinalIgnoreCase)
-            || processName.Equals("opencode-beta", StringComparison.OrdinalIgnoreCase);
+            TryResolveOpenCodeGuiClient(processName) is not null;
 
         private static string? TryGetProcessName(int pid)
         {
@@ -1507,6 +1540,17 @@ namespace TaskbarQuota.ActiveApp
                     latest = MaxWriteUtc(latest, workspaceDat);
             }
 
+            foreach (var runeDir in GetRuneDesktopDirs())
+            {
+                var sqlitePath = Path.Combine(runeDir, "opencode.sqlite");
+                if (File.Exists(sqlitePath))
+                    latest = MaxWriteUtc(latest, sqlitePath);
+
+                var walPath = sqlitePath + "-wal";
+                if (File.Exists(walPath))
+                    latest = MaxWriteUtc(latest, walPath);
+            }
+
             return latest;
         }
 
@@ -1518,6 +1562,13 @@ namespace TaskbarQuota.ActiveApp
 
             if (name.Equals("opencode.global.dat", StringComparison.OrdinalIgnoreCase))
                 return true;
+
+            if (name.Equals("opencode.sqlite", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("opencode.sqlite-wal", StringComparison.OrdinalIgnoreCase))
+            {
+                var parentName = Path.GetFileName(Path.GetDirectoryName(fullPath) ?? "");
+                return parentName.StartsWith("rune-opencode", StringComparison.OrdinalIgnoreCase);
+            }
 
             return name.StartsWith("opencode.workspace.", StringComparison.OrdinalIgnoreCase)
                 && name.EndsWith(".dat", StringComparison.OrdinalIgnoreCase);
@@ -1547,47 +1598,125 @@ namespace TaskbarQuota.ActiveApp
             }
         }
 
+        internal static IEnumerable<string> GetRuneDesktopDirs(OpenCodeClientKind client = OpenCodeClientKind.Any)
+        {
+            var appData = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
+            if (string.IsNullOrWhiteSpace(appData))
+                appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            var names = client switch
+            {
+                OpenCodeClientKind.RuneDesktopStable => new[] { "rune-opencode.stable" },
+                OpenCodeClientKind.RuneDesktopBeta => new[] { "rune-opencode.beta" },
+                OpenCodeClientKind.RuneDesktopDev => new[] { "rune-opencode" },
+                _ => new[] { "rune-opencode.stable", "rune-opencode.beta", "rune-opencode" },
+            };
+            foreach (var name in names)
+            {
+                var dir = Path.Combine(appData, name);
+                if (Directory.Exists(dir)) yield return dir;
+            }
+        }
+
+        internal static readonly TimeSpan RuneSqliteCacheTtl = TimeSpan.FromSeconds(2);
+        internal static Func<DateTime> UtcNowProviderForTesting = static () => DateTime.UtcNow;
+
+        private readonly record struct RuneSqliteCacheKey(
+            DateTime DbWriteUtc,
+            long DbLength,
+            bool WalExists,
+            DateTime WalWriteUtc,
+            long WalLength);
+
+        private readonly record struct RuneSqliteCacheEntry(
+            RuneSqliteCacheKey Key,
+            DateTime CachedAtUtc,
+            (ProviderId Provider, DateTime Timestamp)[] Results);
+
+        private static readonly object RuneSqliteCacheLock = new();
+        private static readonly Dictionary<string, RuneSqliteCacheEntry> RuneSqliteCache
+            = new(StringComparer.OrdinalIgnoreCase);
+        private static long _runeSqliteCacheGeneration;
+
+        internal static void InvalidateRuneSqliteCache(string? dbPath = null)
+        {
+            lock (RuneSqliteCacheLock)
+            {
+                _runeSqliteCacheGeneration++;
+                if (string.IsNullOrWhiteSpace(dbPath))
+                    RuneSqliteCache.Clear();
+                else
+                    RuneSqliteCache.Remove(dbPath);
+            }
+        }
+
+        internal static void ClearRuneSqliteCacheForTesting() => InvalidateRuneSqliteCache();
+
         private static DateTime MaxWriteUtc(DateTime current, string path)
         {
             var writeUtc = File.GetLastWriteTimeUtc(path);
             return writeUtc > current ? writeUtc : current;
         }
 
-        internal static ProviderId? DetectOpenCodeProviderFromModelState()
+        internal static ProviderId? DetectOpenCodeProviderFromModelState(OpenCodeClientKind client = OpenCodeClientKind.Any)
         {
             var candidates = new List<(ProviderId provider, DateTime timestamp)>();
 
-            var modelJsonPath = GetModelJsonPath();
-            if (File.Exists(modelJsonPath))
+            if (client is OpenCodeClientKind.Any or OpenCodeClientKind.Cli)
             {
-                try
+                var modelJsonPath = GetModelJsonPath();
+                if (File.Exists(modelJsonPath))
                 {
-                    var ts = File.GetLastWriteTimeUtc(modelJsonPath);
-                    var p = DetectFromModelJson(modelJsonPath);
-                    if (p != null) candidates.Add((p.Value, ts));
+                    try
+                    {
+                        var ts = File.GetLastWriteTimeUtc(modelJsonPath);
+                        var p = DetectFromModelJson(modelJsonPath);
+                        if (p != null) candidates.Add((p.Value, ts));
+                    }
+                    catch (Exception ex) { Diagnostics.Log.Warning(ex, "Failed model.json detection"); }
                 }
-                catch (Exception ex) { Diagnostics.Log.Warning(ex, "Failed model.json detection"); }
             }
 
-            foreach (var desktopDir in GetDesktopDirs())
+            if (client is OpenCodeClientKind.Any or OpenCodeClientKind.ElectronDesktop)
             {
-                var globalDatPath = Path.Combine(desktopDir, "opencode.global.dat");
-                if (!File.Exists(globalDatPath)) continue;
+                foreach (var desktopDir in GetDesktopDirs())
+                {
+                    var globalDatPath = Path.Combine(desktopDir, "opencode.global.dat");
+                    if (!File.Exists(globalDatPath)) continue;
+                    try
+                    {
+                        var ts = File.GetLastWriteTimeUtc(globalDatPath);
+                        var p = DetectFromGlobalDat(globalDatPath);
+                        if (p != null) candidates.Add((p.Value, ts));
+                    }
+                    catch (Exception ex) { Diagnostics.Log.Warning(ex, "Failed global.dat detection"); }
+                }
+
                 try
                 {
-                    var ts = File.GetLastWriteTimeUtc(globalDatPath);
-                    var p = DetectFromGlobalDat(globalDatPath);
-                    if (p != null) candidates.Add((p.Value, ts));
+                    var (wsProvider, wsTimestamp) = DetectFromDesktopWorkspaces();
+                    if (wsProvider != null) candidates.Add((wsProvider.Value, wsTimestamp));
                 }
-                catch (Exception ex) { Diagnostics.Log.Warning(ex, "Failed global.dat detection"); }
+                catch (Exception ex) { Diagnostics.Log.Warning(ex, "Failed workspace detection"); }
             }
 
-            try
+            if (client is OpenCodeClientKind.Any
+                or OpenCodeClientKind.RuneDesktop
+                or OpenCodeClientKind.RuneDesktopStable
+                or OpenCodeClientKind.RuneDesktopBeta
+                or OpenCodeClientKind.RuneDesktopDev)
             {
-                var (wsProvider, wsTimestamp) = DetectFromDesktopWorkspaces();
-                if (wsProvider != null) candidates.Add((wsProvider.Value, wsTimestamp));
+                foreach (var runeDir in GetRuneDesktopDirs(client))
+                {
+                    var sqlitePath = Path.Combine(runeDir, "opencode.sqlite");
+                    if (!File.Exists(sqlitePath)) continue;
+                    try
+                    {
+                        foreach (var candidate in DetectFromRuneSqlite(sqlitePath))
+                            candidates.Add(candidate);
+                    }
+                    catch (Exception ex) { Diagnostics.Log.Warning(ex, "Failed Rune opencode.sqlite detection"); }
+                }
             }
-            catch (Exception ex) { Diagnostics.Log.Warning(ex, "Failed workspace detection"); }
 
             if (candidates.Count > 0)
                 return candidates.OrderByDescending(c => c.timestamp).First().provider;
@@ -1596,9 +1725,9 @@ namespace TaskbarQuota.ActiveApp
         }
 
         /// <summary>Resolves native CLI ids that map to more than one surface to the currently-active one.</summary>
-        private static ProviderId ResolveDynamicCliProvider(ProviderId nativeId) => nativeId switch
+        internal static ProviderId ResolveDynamicCliProvider(ProviderId nativeId) => nativeId switch
         {
-            ProviderId.OpenCode => DetectOpenCodeProviderFromModelState() ?? ProviderId.OpenCode,
+            ProviderId.OpenCode => DetectOpenCodeProviderFromModelState(OpenCodeClientKind.Cli) ?? ProviderId.OpenCode,
             ProviderId.Cline or ProviderId.ClinePass => DetectClineProviderFromState() ?? ProviderId.Cline,
             _ => nativeId,
         };
@@ -1621,8 +1750,11 @@ namespace TaskbarQuota.ActiveApp
         }
 
         private static ProviderId? DetectFromModelJson(string path)
+            => DetectFromModelJsonText(File.ReadAllText(path));
+
+        private static ProviderId? DetectFromModelJsonText(string json)
         {
-            using var doc = JsonDocument.Parse(File.ReadAllText(path));
+            using var doc = JsonDocument.Parse(json);
             if (!doc.RootElement.TryGetProperty("recent", out var recent) || recent.ValueKind != JsonValueKind.Array)
                 return null;
 
@@ -1631,12 +1763,7 @@ namespace TaskbarQuota.ActiveApp
                 if (!item.TryGetProperty("providerID", out var provider) || provider.ValueKind != JsonValueKind.String)
                     continue;
 
-                return provider.GetString()?.ToLowerInvariant() switch
-                {
-                    "opencode-go" => ProviderId.OpenCodeGo,
-                    "opencode" => ProviderId.OpenCode,
-                    _ => null,
-                };
+                return TryMapOpenCodeProviderId(provider.GetString(), out var mapped) ? mapped : null;
             }
 
             return null;
@@ -1651,24 +1778,250 @@ namespace TaskbarQuota.ActiveApp
             var modelJson = modelProp.GetString();
             if (string.IsNullOrEmpty(modelJson)) return null;
 
-            using var modelDoc = JsonDocument.Parse(modelJson);
-            if (!modelDoc.RootElement.TryGetProperty("recent", out var recent) || recent.ValueKind != JsonValueKind.Array)
-                return null;
+            return DetectFromModelJsonText(modelJson);
+        }
 
-            foreach (var item in recent.EnumerateArray())
+        private static (ProviderId Provider, DateTime Timestamp)[] DetectFromRuneSqlite(string dbPath)
+        {
+            var dbInfo = new FileInfo(dbPath);
+            if (!dbInfo.Exists)
+                return Array.Empty<(ProviderId, DateTime)>();
+
+            var walPath = dbPath + "-wal";
+            var walInfo = new FileInfo(walPath);
+            var key = new RuneSqliteCacheKey(
+                dbInfo.LastWriteTimeUtc,
+                dbInfo.Length,
+                walInfo.Exists,
+                walInfo.Exists ? walInfo.LastWriteTimeUtc : DateTime.MinValue,
+                walInfo.Exists ? walInfo.Length : 0);
+
+            var nowUtc = UtcNowProviderForTesting();
+            long generation;
+            lock (RuneSqliteCacheLock)
             {
-                if (!item.TryGetProperty("providerID", out var provider) || provider.ValueKind != JsonValueKind.String)
+                generation = _runeSqliteCacheGeneration;
+                if (RuneSqliteCache.TryGetValue(dbPath, out var cached)
+                    && cached.Key == key
+                    && nowUtc - cached.CachedAtUtc < RuneSqliteCacheTtl)
+                    return cached.Results;
+            }
+
+            var fallbackUtc = walInfo.Exists && walInfo.LastWriteTimeUtc > dbInfo.LastWriteTimeUtc
+                ? walInfo.LastWriteTimeUtc
+                : dbInfo.LastWriteTimeUtc;
+            var results = ReadRuneSqliteModelCandidates(dbPath, walInfo.Exists && walInfo.Length > 0 ? walPath : null, fallbackUtc);
+
+            lock (RuneSqliteCacheLock)
+            {
+                if (_runeSqliteCacheGeneration == generation)
+                    RuneSqliteCache[dbPath] = new RuneSqliteCacheEntry(key, UtcNowProviderForTesting(), results);
+            }
+
+            return results;
+        }
+
+        private static RuneSqliteCacheKey ReadRuneFileStamp(string dbPath, string walPath)
+        {
+            var dbInfo = new FileInfo(dbPath);
+            var walInfo = new FileInfo(walPath);
+            return new RuneSqliteCacheKey(
+                dbInfo.Exists ? dbInfo.LastWriteTimeUtc : DateTime.MinValue,
+                dbInfo.Exists ? dbInfo.Length : 0,
+                walInfo.Exists,
+                walInfo.Exists ? walInfo.LastWriteTimeUtc : DateTime.MinValue,
+                walInfo.Exists ? walInfo.Length : 0);
+        }
+
+        private static (ProviderId Provider, DateTime Timestamp)[] ReadRuneSqliteModelCandidates(
+            string dbPath,
+            string? walPath,
+            DateTime fallbackUtc)
+        {
+            var tempDir = Path.Combine(Path.GetTempPath(), $"TaskbarQuota-rune-{Guid.NewGuid():N}");
+            Directory.CreateDirectory(tempDir);
+            try
+            {
+                var tempDb = Path.Combine(tempDir, "opencode.sqlite");
+                var effectiveWalPath = walPath ?? (dbPath + "-wal");
+                for (int attempt = 0; attempt < 3; attempt++)
+                {
+                    var before = ReadRuneFileStamp(dbPath, effectiveWalPath);
+                    CopyFileShared(dbPath, tempDb);
+                    var tempWal = tempDb + "-wal";
+                    if (before.WalExists && before.WalLength > 0)
+                        CopyFileShared(effectiveWalPath, tempWal);
+                    else if (File.Exists(tempWal))
+                        File.Delete(tempWal);
+
+                    var after = ReadRuneFileStamp(dbPath, effectiveWalPath);
+                    if (after == before)
+                        break;
+                }
+
+                var candidates = new List<(ProviderId Provider, DateTime Timestamp)>();
+                var cs = new SqliteConnectionStringBuilder
+                {
+                    DataSource = tempDb,
+                    Mode = SqliteOpenMode.ReadWrite,
+                    Pooling = false,
+                }.ToString();
+
+                using var connection = new SqliteConnection(cs);
+                connection.Open();
+                using var cmd = connection.CreateCommand();
+                cmd.CommandText = """
+                    SELECT key, value, updated_at
+                    FROM state
+                    WHERE name = 'opencode.global.dat'
+                      AND key IN ('model', 'rune.model-selection')
+                    """;
+
+                using var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    if (reader.IsDBNull(0) || reader.IsDBNull(1))
+                        continue;
+
+                    var rowKey = reader.GetString(0);
+                    var value = reader.GetString(1);
+                    var updatedAtMs = reader.IsDBNull(2) ? 0L : reader.GetInt64(2);
+                    var rowUtc = TryUnixMsToUtc(updatedAtMs) ?? fallbackUtc;
+
+                    if (rowKey.Equals("model", StringComparison.Ordinal))
+                    {
+                        var provider = DetectFromModelJsonText(value);
+                        if (provider != null)
+                            candidates.Add((provider.Value, rowUtc));
+                    }
+                    else if (rowKey.Equals("rune.model-selection", StringComparison.Ordinal))
+                    {
+                        var (provider, ts) = DetectFromRuneModelSelection(value, rowUtc);
+                        if (provider != null)
+                            candidates.Add((provider.Value, ts));
+                    }
+                }
+
+                return candidates.ToArray();
+            }
+            finally
+            {
+                try { Directory.Delete(tempDir, recursive: true); } catch { }
+            }
+        }
+
+        private static void CopyFileShared(string sourcePath, string destinationPath)
+        {
+            using var source = new FileStream(sourcePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using var destination = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None);
+            source.CopyTo(destination);
+        }
+
+        internal static (ProviderId? Provider, DateTime Timestamp) DetectFromRuneModelSelection(
+            string json,
+            DateTime fallbackTimestamp)
+        {
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object)
+                return (null, default);
+
+            JsonElement? newestEntry = null;
+            long newestAt = long.MinValue;
+            bool hasAnyAt = false;
+
+            foreach (var prop in doc.RootElement.EnumerateObject())
+            {
+                if (prop.Value.ValueKind != JsonValueKind.Object)
                     continue;
 
-                return provider.GetString()?.ToLowerInvariant() switch
+                long at = long.MinValue;
+                if (prop.Value.TryGetProperty("at", out var atProp) && atProp.TryGetInt64(out var parsedAt))
                 {
-                    "opencode-go" => ProviderId.OpenCodeGo,
-                    "opencode" => ProviderId.OpenCode,
-                    _ => null,
-                };
+                    at = parsedAt;
+                    hasAnyAt = true;
+                }
+
+                if (newestEntry is null || at > newestAt)
+                {
+                    newestEntry = prop.Value;
+                    newestAt = at;
+                }
+            }
+
+            if (newestEntry is not { } entry)
+                return (null, default);
+
+            var provider = ExtractProviderFromRuneSelectionEntry(entry);
+            if (provider is null)
+                return (null, default);
+
+            var timestamp = hasAnyAt ? (TryUnixMsToUtc(newestAt) ?? fallbackTimestamp) : fallbackTimestamp;
+            return (provider, timestamp);
+        }
+
+        private static ProviderId? ExtractProviderFromRuneSelectionEntry(JsonElement entry)
+        {
+            if (entry.TryGetProperty("choice", out var choice)
+                && choice.ValueKind == JsonValueKind.Object
+                && TryGetProviderIdString(choice, out var choiceProviderId))
+            {
+                return TryMapOpenCodeProviderId(choiceProviderId, out var choiceProvider) ? choiceProvider : null;
+            }
+
+            if (entry.TryGetProperty("choices", out var choices) && choices.ValueKind == JsonValueKind.Object)
+            {
+                if (entry.TryGetProperty("agent", out var agentProp)
+                    && agentProp.ValueKind == JsonValueKind.String
+                    && agentProp.GetString() is { Length: > 0 } agentName
+                    && choices.TryGetProperty(agentName, out var agentChoice)
+                    && agentChoice.ValueKind == JsonValueKind.Object
+                    && TryGetProviderIdString(agentChoice, out var agentProviderId))
+                {
+                    return TryMapOpenCodeProviderId(agentProviderId, out var agentProvider) ? agentProvider : null;
+                }
+
+                foreach (var prop in choices.EnumerateObject())
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Object
+                        && TryGetProviderIdString(prop.Value, out var pid))
+                        return TryMapOpenCodeProviderId(pid, out var p) ? p : null;
+                }
             }
 
             return null;
+        }
+
+        private static bool TryGetProviderIdString(JsonElement obj, out string? providerId)
+        {
+            providerId = null;
+            if (!obj.TryGetProperty("providerID", out var pid) || pid.ValueKind != JsonValueKind.String)
+                return false;
+
+            providerId = pid.GetString();
+            return !string.IsNullOrEmpty(providerId);
+        }
+
+        private static bool TryMapOpenCodeProviderId(string? providerId, out ProviderId provider)
+        {
+            switch (providerId?.ToLowerInvariant())
+            {
+                case "opencode-go":
+                    provider = ProviderId.OpenCodeGo;
+                    return true;
+                case "opencode":
+                    provider = ProviderId.OpenCode;
+                    return true;
+                default:
+                    provider = default;
+                    return false;
+            }
+        }
+
+        private static DateTime? TryUnixMsToUtc(long unixMs)
+        {
+            if (unixMs <= 0 || unixMs > 253_402_300_799_999L)
+                return null;
+            return DateTimeOffset.FromUnixTimeMilliseconds(unixMs).UtcDateTime;
         }
 
         private static (ProviderId? Provider, DateTime Timestamp) DetectFromDesktopWorkspaces()

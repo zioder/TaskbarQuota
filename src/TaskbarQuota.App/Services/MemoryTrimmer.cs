@@ -17,6 +17,7 @@ namespace TaskbarQuota.Services;
 internal sealed class MemoryTrimmer : IDisposable
 {
     private static readonly TimeSpan FirstTrimDelay = TimeSpan.FromSeconds(45);
+    private static readonly TimeSpan HideTrimDelay = TimeSpan.FromSeconds(2);
     private static readonly TimeSpan TrimInterval = TimeSpan.FromMinutes(5);
     private static readonly TimeSpan SkippedRetryDelay = TimeSpan.FromSeconds(30);
 
@@ -31,6 +32,19 @@ internal sealed class MemoryTrimmer : IDisposable
             try { _timer?.Change(trimmed ? TrimInterval : SkippedRetryDelay, Timeout.InfiniteTimeSpan); }
             catch (ObjectDisposedException) { }
         }, null, FirstTrimDelay, Timeout.InfiniteTimeSpan);
+    }
+
+    /// <summary>
+    /// Re-arms the single one-shot trim timer shortly after hiding the main window so unloaded
+    /// visual trees can be reclaimed without racing focus teardown or double-trimming.
+    /// </summary>
+    internal void ScheduleTrimAfterHide()
+    {
+        try
+        {
+            _timer.Change(HideTrimDelay, Timeout.InfiniteTimeSpan);
+        }
+        catch (ObjectDisposedException) { }
     }
 
     /// <returns>True when a trim ran (or failed); false when it was skipped to retry shortly.</returns>

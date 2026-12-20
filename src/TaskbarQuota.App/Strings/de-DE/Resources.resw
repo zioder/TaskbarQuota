@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Warte auf Antigravity-CLI-Kontingent.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Warte darauf, dass die Devin-App geöffnet wird.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Warte darauf, dass Claude geöffnet wird.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Warte darauf, dass Cursor geöffnet wird.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Warte darauf, dass Grok Build geöffnet wird.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Warte darauf, dass die App geöffnet wird.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installieren Sie die Grok CLI und führen Sie grok login aus.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installieren Sie die Devin CLI oder App und melden Sie sich an.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installieren Sie die Codex CLI und führen Sie codex login aus.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Öffnen Sie Claude im Browser oder installieren Sie Claude CLI/Desktop und melden Sie sich an.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installieren Sie die GitHub CLI oder fügen Sie in den Einstellungen ein Token hinzu.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installieren Sie Cursor und melden Sie sich an.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installieren Sie Grok Build und melden Sie sich an.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Melden Sie sich bei opencode.ai an oder fügen Sie Cookies über Reparieren ein.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Melden Sie sich bei OpenCode Go an oder setzen Sie OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installieren Sie die Cline CLI (npm i -g cline) und melden Sie sich an.</value></data>

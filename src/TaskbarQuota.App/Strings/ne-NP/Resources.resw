@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI कोटा पर्खँदै।</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin एप खुल्ने पर्खँदै।</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude खुल्ने पर्खँदै।</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor खुल्ने पर्खँदै।</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build खुल्ने पर्खँदै।</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>एप खुल्ने पर्खँदै।</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI इन्स्टल गर्नुहोस् र grok login चलाउनुहोस्।</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI वा एप इन्स्टल गरी साइन इन गर्नुहोस्।</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI इन्स्टल गर्नुहोस् र codex login चलाउनुहोस्।</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ब्राउजरमा Claude खोल्नुहोस् वा Claude CLI/Desktop इन्स्टल गरी साइन इन गर्नुहोस्।</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI इन्स्टल गर्नुहोस् वा सेटिङहरूमा टोकन थप्नुहोस्।</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor इन्स्टल गरी साइन इन गर्नुहोस्।</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build इन्स्टल गरी साइन इन गर्नुहोस्।</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai मा साइन इन गर्नुहोस् वा सुधार्नुहोस् बाट कुकी पेस्ट गर्नुहोस्।</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go मा साइन इन गर्नुहोस् वा OPENCODE_API_KEY सेट गर्नुहोस्।</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) इन्स्टल गरी साइन इन गर्नुहोस्।</value></data>

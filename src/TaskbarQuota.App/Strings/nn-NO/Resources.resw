@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Ventar på Antigravity CLI-kvote.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Ventar på at Devin-appen opnar.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Ventar på at Claude opnar.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Ventar på at Cursor opnar.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Ventar på at Grok Build opnar.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Ventar på at appen opnar.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installer Grok CLI og køyr grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installer Devin CLI eller appen, og logg inn.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installer Codex CLI og køyr codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Opne Claude i nettlesaren eller installer Claude CLI/Desktop og logg inn.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installer GitHub CLI eller legg til token i Innstillingar.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installer Cursor og logg inn.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installer Grok Build og logg inn.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Logg inn på opencode.ai eller lim inn infokapslar via Fiks.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Logg inn på OpenCode Go eller set OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installer Cline CLI (npm i -g cline) og logg inn.</value></data>

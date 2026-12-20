@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Се чека квота од Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Се чека да се отвори апликацијата Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Се чека да се отвори Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Се чека да се отвори Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Се чека да се отвори Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Се чека да се отвори апликацијата.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Инсталирајте Grok CLI и извршете grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Инсталирајте Devin CLI или апликација и најавете се.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Инсталирајте Codex CLI и извршете codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Отворете Claude во прелистувач или инсталирајте Claude CLI/Desktop и најавете се.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Инсталирајте GitHub CLI или додајте токен во Поставки.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Инсталирајте Cursor и најавете се.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Инсталирајте Grok Build и најавете се.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Најавете се на opencode.ai или залепете колачиња преку Поправи.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Најавете се во OpenCode Go или поставете OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Инсталирајте Cline CLI (npm i -g cline) и најавете се.</value></data>

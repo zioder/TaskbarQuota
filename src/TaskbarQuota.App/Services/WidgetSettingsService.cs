@@ -851,8 +851,8 @@ public static class WidgetSettingsService
             [
                 new(RowPrimary, "Gemini Weekly"),
                 new(RowModelSpecific, "Gemini 5h"),
-                new(RowSecondary, "Non-Gemini Weekly"),
-                new(RowMonthly, "Non-Gemini 5h"),
+                new(RowSecondary, "Other Weekly"),
+                new(RowMonthly, "Other 5h"),
                 new(RowExtra, "Argon / extra rows"),
             ],
             ProviderId.OpenCode =>
@@ -885,7 +885,7 @@ public static class WidgetSettingsService
             ],
             ProviderId.Cursor =>
             [
-                new(RowSecondary, "Auto + Composer"),
+                new(RowSecondary, "Build Models"),
                 new(RowModelSpecific, "API usage"),
                 new(RowPrimary, "Total usage"),
                 new(RowCursorGrokBot, "Grok Bot"),

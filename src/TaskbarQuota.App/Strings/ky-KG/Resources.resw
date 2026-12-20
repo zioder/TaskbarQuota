@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI квотасы күтүлүүдө.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin тиркемеси ачылышы күтүлүүдө.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude ачылышы күтүлүүдө.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor ачылышы күтүлүүдө.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build ачылышы күтүлүүдө.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Тиркеме ачылышы күтүлүүдө.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI орнотуп, grok login иштетиңиз.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI же тиркемесин орнотуп кириңиз.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI орнотуп, codex login иштетиңиз.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Браузерде Claude ачыңыз же Claude CLI/Desktop орнотуп кириңиз.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI орнотуңуз же Орнотууларда токен кошуңуз.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor орнотуп кириңиз.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build орнотуп кириңиз.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai сайтына кириңиз же Оңдоо аркылуу cookie коюңуз.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go-го кириңиз же OPENCODE_API_KEY коюңуз.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) орнотуп кириңиз.</value></data>

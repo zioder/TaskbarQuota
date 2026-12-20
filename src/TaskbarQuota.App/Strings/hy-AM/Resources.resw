@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Սպասում է Antigravity CLI քվոտային։</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Սպասում է Devin հավելվածի բացմանը։</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Սպասում է Claude-ի բացմանը։</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Սպասում է Cursor-ի բացմանը։</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Սպասում է Grok Build-ի բացմանը։</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Սպասում է հավելվածի բացմանը։</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Տեղադրեք Grok CLI և գործարկեք grok login։</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Տեղադրեք Devin CLI կամ հավելվածը և մուտք գործեք։</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Տեղադրեք Codex CLI և գործարկեք codex login։</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Բացեք Claude-ը բրաուզերում կամ տեղադրեք Claude CLI/Desktop և մուտք գործեք։</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Տեղադրեք GitHub CLI կամ ավելացրեք տոկեն Կարգավորումներում։</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Տեղադրեք Cursor և մուտք գործեք։</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Տեղադրեք Grok Build և մուտք գործեք։</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Մուտք գործեք opencode.ai կամ տեղադրեք cookie-ներ Ուղղել-ով։</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Մուտք գործեք OpenCode Go կամ սահմանեք OPENCODE_API_KEY։</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Տեղադրեք Cline CLI (npm i -g cline) և մուտք գործեք։</value></data>

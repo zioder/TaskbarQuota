@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI kuotata suyashan.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ruwana kicharikunanta suyashan.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude kicharikunanta suyashan.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor kicharikunanta suyashan.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build kicharikunanta suyashan.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Ruwana kicharikunanta suyashan.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI churay, grok login purichiy.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI utaq ruwanata churay, yaykuy.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI churay, codex login purichiy.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Wamp'uqpi Claude kichay utaq Claude CLI/Desktop churaspa yaykuy.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI churay utaq Allichaykunapi token yapay.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor churay, yaykuy.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build churay, yaykuy.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai-man yaykuy utaq Allichay-wan cookieta k'askachiy.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go-man yaykuy utaq OPENCODE_API_KEY churay.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) churay, yaykuy.</value></data>

@@ -34,6 +34,9 @@ namespace TaskbarQuota
     public sealed partial class FlyoutWindow : Window
     {
         private IntPtr _widgetHandle;
+        private TaskbarEdge? _anchorEdge;
+        private FlyoutOpenDirection _lastOpenDirection = FlyoutOpenDirection.BottomToTop;
+        private Storyboard? _openStoryboard;
         private bool _shown;
         private bool _prewarmed;
         private bool _dashboardLoaded;
@@ -160,7 +163,7 @@ namespace TaskbarQuota
             }
         }
 
-        public void ToggleAbove(IntPtr widgetHandle, ProviderId provider)
+        public void ToggleAbove(IntPtr widgetHandle, ProviderId provider, TaskbarEdge? anchorEdge = null)
         {
             if (FlyoutNavigation.ShouldHideProvider(
                 _shown, _showingActivity, _showingCost, _widgetHandle, widgetHandle,
@@ -170,10 +173,10 @@ namespace TaskbarQuota
                 return;
             }
 
-            ShowAbove(widgetHandle, provider);
+            ShowAbove(widgetHandle, provider, anchorEdge);
         }
 
-        public void ToggleActivityAbove(IntPtr widgetHandle, string? selectedActivityId = null)
+        public void ToggleActivityAbove(IntPtr widgetHandle, string? selectedActivityId = null, TaskbarEdge? anchorEdge = null)
         {
             if (_shown && _showingActivity && _selectedActivityId == selectedActivityId)
             {
@@ -181,7 +184,7 @@ namespace TaskbarQuota
                 return;
             }
 
-            ShowActivityAbove(widgetHandle, selectedActivityId);
+            ShowActivityAbove(widgetHandle, selectedActivityId, anchorEdge);
         }
 
         /// <summary>
@@ -221,11 +224,11 @@ namespace TaskbarQuota
             ContentFrame.Navigate(typeof(CostPage), true, new SuppressNavigationTransitionInfo());
         }
 
-        public void ShowAbove(IntPtr widgetHandle, ProviderId provider)
-            => ShowSurfaceAbove(widgetHandle, showActivity: false, selectedActivityId: null, provider);
+        public void ShowAbove(IntPtr widgetHandle, ProviderId provider, TaskbarEdge? anchorEdge = null)
+            => ShowSurfaceAbove(widgetHandle, showActivity: false, selectedActivityId: null, provider, anchorEdge);
 
-        public void ShowActivityAbove(IntPtr widgetHandle, string? selectedActivityId = null)
-            => ShowSurfaceAbove(widgetHandle, showActivity: true, selectedActivityId);
+        public void ShowActivityAbove(IntPtr widgetHandle, string? selectedActivityId = null, TaskbarEdge? anchorEdge = null)
+            => ShowSurfaceAbove(widgetHandle, showActivity: true, selectedActivityId, provider: null, anchorEdge);
 
         private void ShowCostPage()
         {
@@ -240,9 +243,16 @@ namespace TaskbarQuota
             ScheduleFlyoutBoundsUpdate();
         }
 
-        private void ShowSurfaceAbove(IntPtr widgetHandle, bool showActivity, string? selectedActivityId, ProviderId? provider = null)
+        private void ShowSurfaceAbove(
+            IntPtr widgetHandle,
+            bool showActivity,
+            string? selectedActivityId,
+            ProviderId? provider = null,
+            TaskbarEdge? anchorEdge = null)
         {
+            bool wasAlreadyShown = _shown;
             _widgetHandle = widgetHandle;
+            _anchorEdge = anchorEdge;
             _selectedActivityId = showActivity ? selectedActivityId : null;
             _showingCost = false;
             EnsureDashboardLoaded();
@@ -257,20 +267,79 @@ namespace TaskbarQuota
             if (!showActivity && provider is { } clickedProvider)
                 _dashboardViewModel.SelectWidgetProvider(clickedProvider);
 
-            PresentAbove();
+            PresentAbove(animateEntrance: !wasAlreadyShown);
         }
 
-        private void PresentAbove()
+        private void PresentAbove(bool animateEntrance = true)
         {
             Log.Debug("[cost-flyout] present above");
             _shown = true;
             UpdateSurfaceControls();
             ApplyFlyoutBounds();
+            if (animateEntrance)
+                PlayOpenAnimation(_lastOpenDirection);
             GetAppWindow().Show();
             ActivateFlyout();
             ScheduleFlyoutBoundsUpdate();
 
             _ = UpdateAvailabilityService.Instance.CheckSilentlyAsync();
+        }
+
+        private void PlayOpenAnimation(FlyoutOpenDirection direction)
+        {
+            try
+            {
+                _openStoryboard?.Stop();
+
+                const double horizontalSlidePx = 22;
+                const double verticalSlidePx = 16;
+                string axisProperty = direction is FlyoutOpenDirection.LeftToRight or FlyoutOpenDirection.RightToLeft
+                    ? "X"
+                    : "Y";
+                double fromOffset = direction switch
+                {
+                    FlyoutOpenDirection.LeftToRight => -horizontalSlidePx,
+                    FlyoutOpenDirection.RightToLeft => horizontalSlidePx,
+                    FlyoutOpenDirection.TopToBottom => -verticalSlidePx,
+                    _ => verticalSlidePx,
+                };
+
+                RootTranslate.X = 0;
+                RootTranslate.Y = 0;
+                Root.Opacity = 1;
+
+                var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+                var slide = new DoubleAnimation
+                {
+                    From = fromOffset,
+                    To = 0,
+                    Duration = TimeSpan.FromMilliseconds(190),
+                    EasingFunction = ease,
+                };
+                Storyboard.SetTarget(slide, RootTranslate);
+                Storyboard.SetTargetProperty(slide, axisProperty);
+
+                var fade = new DoubleAnimation
+                {
+                    From = 0.2,
+                    To = 1.0,
+                    Duration = TimeSpan.FromMilliseconds(150),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+                };
+                Storyboard.SetTarget(fade, Root);
+                Storyboard.SetTargetProperty(fade, "Opacity");
+
+                _openStoryboard = new Storyboard();
+                _openStoryboard.Children.Add(slide);
+                _openStoryboard.Children.Add(fade);
+                _openStoryboard.Begin();
+            }
+            catch
+            {
+                RootTranslate.X = 0;
+                RootTranslate.Y = 0;
+                Root.Opacity = 1;
+            }
         }
 
         private void ActivateFlyout()
@@ -744,10 +813,31 @@ namespace TaskbarQuota
                     };
                 }
 
+                // Prefer the explicit taskbar edge passed by TaskBarWidget; fall back to anchor
+                // geometry inference when opened from a floating widget or external handle.
+                TaskbarEdge edge;
+                if (_anchorEdge is { } explicitEdge)
+                {
+                    edge = explicitEdge;
+                }
+                else if (wr.bottom - wr.top > wr.right - wr.left)
+                {
+                    int distToWorkLeft = wr.left - work.left;
+                    int distToWorkRight = work.right - wr.right;
+                    edge = distToWorkLeft <= distToWorkRight
+                        ? TaskbarEdge.Left
+                        : TaskbarEdge.Right;
+                }
+                else
+                {
+                    edge = TaskbarEdge.Bottom;
+                }
+
                 var placement = FlyoutLayout.ComputePlacement(
                     wr.left, wr.top, wr.right, wr.bottom,
                     work.left, work.top, work.right, work.bottom,
-                    w, h, gap);
+                    w, h, gap, edge);
+                _lastOpenDirection = placement.Direction;
 
                 var bounds = new RectInt32(
                     placement.X, placement.Y, placement.Width, placement.Height);
@@ -799,6 +889,7 @@ namespace TaskbarQuota
             Log.Debug($"[cost-flyout] hide showingCost={_showingCost}");
             _shown = false;
             _lastAppliedBounds = null;
+            _openStoryboard?.Stop();
             GetAppWindow().Hide();
             if (_showingActivity)
                 AgentActivityService.Instance.AcknowledgeAll();

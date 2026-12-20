@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>A' feitheamh ri cuòta Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>A' feitheamh ri aplacaid Devin fhosgladh.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>A' feitheamh ri Claude fhosgladh.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>A' feitheamh ri Cursor fhosgladh.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>A' feitheamh ri Grok Build fhosgladh.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>A' feitheamh ris an aplacaid fhosgladh.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Stàlaich Grok CLI is ruith grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Stàlaich Devin CLI no an aplacaid is clàraich a-steach.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Stàlaich Codex CLI is ruith codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Fosgail Claude sa bhrabhsair no stàlaich Claude CLI/Desktop is clàraich a-steach.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Stàlaich GitHub CLI no cuir tòcan ann an Roghainnean.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Stàlaich Cursor is clàraich a-steach.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Stàlaich Grok Build is clàraich a-steach.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Clàraich a-steach air opencode.ai no cuir briosgaidean ann tro Càraich.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Clàraich a-steach gu OpenCode Go no suidhich OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Stàlaich Cline CLI (npm i -g cline) is clàraich a-steach.</value></data>

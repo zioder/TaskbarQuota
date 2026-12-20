@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Yn disgwyl am gwota Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Yn disgwyl i ap Devin agor.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Yn disgwyl i Claude agor.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Yn disgwyl i Cursor agor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Yn disgwyl i Grok Build agor.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Yn disgwyl i'r ap agor.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Gosodwch Grok CLI a rhedeg grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Gosodwch Devin CLI neu'r ap a mewngofnodwch.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Gosodwch Codex CLI a rhedeg codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Agorwch Claude yn y porwr neu gosodwch Claude CLI/Desktop a mewngofnodwch.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Gosodwch GitHub CLI neu ychwanegwch docyn yn Gosodiadau.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Gosodwch Cursor a mewngofnodwch.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Gosodwch Grok Build a mewngofnodwch.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Mewngofnodwch ar opencode.ai neu gludwch gwcis drwy Trwsio.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Mewngofnodwch i OpenCode Go neu gosodwch OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Gosodwch Cline CLI (npm i -g cline) a mewngofnodwch.</value></data>

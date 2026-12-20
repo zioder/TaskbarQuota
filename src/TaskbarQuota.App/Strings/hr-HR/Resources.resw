@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Čeka se kvota Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Čeka se otvaranje aplikacije Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Čeka se otvaranje Claudea.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Čeka se otvaranje Cursora.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Čeka se otvaranje Grok Builda.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Čeka se otvaranje aplikacije.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instalirajte Grok CLI i pokrenite grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instalirajte Devin CLI ili aplikaciju i prijavite se.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instalirajte Codex CLI i pokrenite codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Otvorite Claude u pregledniku ili instalirajte Claude CLI/Desktop i prijavite se.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instalirajte GitHub CLI ili dodajte token u Postavkama.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalirajte Cursor i prijavite se.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalirajte Grok Build i prijavite se.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Prijavite se na opencode.ai ili zalijepite kolačiće putem Popravi.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Prijavite se u OpenCode Go ili postavite OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instalirajte Cline CLI (npm i -g cline) i prijavite se.</value></data>

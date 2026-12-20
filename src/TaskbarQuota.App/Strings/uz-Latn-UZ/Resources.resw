@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI kvotasi kutilmoqda.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ilovasi ochilishi kutilmoqda.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude ochilishi kutilmoqda.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor ochilishi kutilmoqda.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build ochilishi kutilmoqda.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Ilova ochilishi kutilmoqda.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI o'rnating va grok login ishga tushiring.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI yoki ilovasini o'rnating va kiring.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI o'rnating va codex login ishga tushiring.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Brauzerda Claude oching yoki Claude CLI/Desktop o'rnatib kiring.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI o'rnating yoki Sozlamalarda token qo'shing.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor o'rnating va kiring.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build o'rnating va kiring.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai saytiga kiring yoki Tuzatish orqali cookie joylashtiring.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go-ga kiring yoki OPENCODE_API_KEY sozlang.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) o'rnating va kiring.</value></data>

@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI квотасы көтелә.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin кушымтасы ачылуы көтелә.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude ачылуы көтелә.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor ачылуы көтелә.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build ачылуы көтелә.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Кушымта ачылуы көтелә.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI урнаштырыгыз һәм grok login җибәрегез.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI яки кушымтасын урнаштырып керегез.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI урнаштырыгыз һәм codex login җибәрегез.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Браузерда Claude ачыгыз яки Claude CLI/Desktop урнаштырып керегез.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI урнаштырыгыз яки Көйләүләрдә токен өстәгез.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor урнаштырып керегез.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build урнаштырып керегез.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai сайтына керегез яки Төзәтү аша cookie куегыз.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go системасына керегез яки OPENCODE_API_KEY куегыз.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) урнаштырып керегез.</value></data>

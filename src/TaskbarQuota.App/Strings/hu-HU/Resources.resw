@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Várakozás az Antigravity CLI kvótájára.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Várakozás a Devin alkalmazás megnyitására.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Várakozás a Claude megnyitására.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Várakozás a Cursor megnyitására.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Várakozás a Grok Build megnyitására.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Várakozás az alkalmazás megnyitására.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Telepítse a Grok CLI-t és futtassa a grok login parancsot.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Telepítse a Devin CLI-t vagy alkalmazást, majd jelentkezzen be.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Telepítse a Codex CLI-t és futtassa a codex login parancsot.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Nyissa meg a Claude-ot böngészőben, vagy telepítse a Claude CLI/alkalmazást és lépjen be.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Telepítse a GitHub CLI-t vagy adjon hozzá tokent a Beállításokban.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Telepítse a Cursort és jelentkezzen be.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Telepítse a Grok Buildt és jelentkezzen be.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Jelentkezzen be az opencode.ai oldalon vagy illessze be a sütiket a Javítással.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Jelentkezzen be az OpenCode Go-ba vagy állítsa be az OPENCODE_API_KEY változót.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Telepítse a Cline CLI-t (npm i -g cline) és jelentkezzen be.</value></data>

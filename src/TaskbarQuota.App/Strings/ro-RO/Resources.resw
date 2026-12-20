@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Se așteaptă cota Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Se așteaptă deschiderea aplicației Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Se așteaptă deschiderea Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Se așteaptă deschiderea Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Se așteaptă deschiderea Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Se așteaptă deschiderea aplicației.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instalați Grok CLI și rulați grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instalați Devin CLI sau aplicația, apoi autentificați-vă.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instalați Codex CLI și rulați codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Deschideți Claude în browser sau instalați Claude CLI/Desktop și autentificați-vă.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instalați GitHub CLI sau adăugați un token în Setări.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalați Cursor și autentificați-vă.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalați Grok Build și autentificați-vă.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Autentificați-vă pe opencode.ai sau lipiți cookie-uri prin Repară.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Autentificați-vă în OpenCode Go sau setați OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instalați Cline CLI (npm i -g cline) și autentificați-vă.</value></data>

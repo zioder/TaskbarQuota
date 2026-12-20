@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>در انتظار سهمیه Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>در انتظار باز شدن برنامه Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>در انتظار باز شدن Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>در انتظار باز شدن Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>در انتظار باز شدن Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>در انتظار باز شدن برنامه.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI را نصب و grok login را اجرا کنید.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI یا برنامه را نصب کرده و وارد شوید.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI را نصب و codex login را اجرا کنید.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Claude را در مرورگر باز کنید یا Claude CLI/Desktop را نصب کرده و وارد شوید.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI را نصب کنید یا در تنظیمات توکن بیفزایید.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor را نصب کرده و وارد شوید.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build را نصب کرده و وارد شوید.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>در opencode.ai وارد شوید یا از طریق «اصلاح» کوکی را بچسبانید.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>وارد OpenCode Go شوید یا OPENCODE_API_KEY را تنظیم کنید.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) را نصب کرده و وارد شوید.</value></data>

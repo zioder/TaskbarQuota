@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>E tatari ana ki te rohe Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>E tatari ana kia huaki te taupānga Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>E tatari ana kia huaki a Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>E tatari ana kia huaki a Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>E tatari ana kia huaki a Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>E tatari ana kia huaki te taupānga.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Tāutahia te Grok CLI ka whakahaere i te grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Tāutahia te Devin CLI, taupānga rānei ka takiuru.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Tāutahia te Codex CLI ka whakahaere i te codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Huakina a Claude i te pūtirotiro, tāutahia rānei a Claude CLI/Desktop ka takiuru.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Tāutahia te GitHub CLI, tāpirihia rānei he tohu ki Ngā tautuhinga.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Tāutahia a Cursor ka takiuru.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Tāutahia a Grok Build ka takiuru.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Takiuru ki opencode.ai, whakapiri pihikete rānei mā Whakatika.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Takiuru ki OpenCode Go, tautuhia rānei OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Tāutahia te Cline CLI (npm i -g cline) ka takiuru.</value></data>

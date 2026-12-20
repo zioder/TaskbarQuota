@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI कोटाची वाट पळयता.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin अ‍ॅप उगडपाची वाट पळयता.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude उगडपाची वाट पळयता.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor उगडपाची वाट पळयता.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build उगडपाची वाट पळयता.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>अ‍ॅप उगडपाची वाट पळयता.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI इंस्टॉल करात आनी grok login चलयात.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI वा अ‍ॅप इंस्टॉल करून साइन इन करात.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI इंस्टॉल करात आनी codex login चलयात.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ब्राउझरांत Claude उगडात वा Claude CLI/Desktop इंस्टॉल करून साइन इन करात.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI इंस्टॉल करात वा सेटिंग्सांत टोकन जोडात.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor इंस्टॉल करात आनी साइन इन करात.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build इंस्टॉल करात आनी साइन इन करात.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai चेर साइन इन करात वा दुरुस्त करात वरवीं कुकी पेस्ट करात.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go त साइन इन करात वा OPENCODE_API_KEY सेट करात.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) इंस्टॉल करून साइन इन करात.</value></data>

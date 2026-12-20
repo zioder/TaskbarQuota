@@ -20,7 +20,7 @@ namespace TaskbarQuota.Usage.Providers
         private const string SubscriptionPath = "api/biz/subscription/list";
         private static readonly TimeSpan SubscriptionMetadataTimeout = TimeSpan.FromSeconds(2);
         private const string DashboardUrl = "https://z.ai/manage-apikey/coding-plan/personal/my-plan";
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
+        private static readonly HttpClient Http = ProviderHttp.Client20s;
         // Current Z.ai individual credit products published by ZCode's live client catalogue on
         // 2026-08-13. Tier names are deliberately not enough: legacy products reused Lite/Pro/Max.
         private static readonly HashSet<string> CurrentCreditProductIds = new(StringComparer.OrdinalIgnoreCase)
@@ -205,7 +205,7 @@ namespace TaskbarQuota.Usage.Providers
             double percent = entry.UsedPercent;
             int? windowMinutes = entry.WindowMinutes;
             string? resetDesc = entry.NextResetTime.HasValue
-                ? CodexProvider.FormatResetCountdown(entry.NextResetTime)
+                ? ResetTimeFormatter.FormatCountdown(entry.NextResetTime)
                 : null;
             return new RateWindow(percent, windowMinutes: windowMinutes, resetAt: entry.NextResetTime, resetDescription: resetDesc, label: label);
         }
@@ -304,9 +304,7 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         private static string? StringProperty(JsonElement element, string name)
-            => element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
-                ? value.GetString()?.Trim()
-                : null;
+            => ProviderJson.GetString(element, name)?.Trim();
 
         private static bool BoolProperty(JsonElement element, string name)
             => element.TryGetProperty(name, out var value)
@@ -417,11 +415,18 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         private static string ResolveBaseUrl()
+            => ResolveBaseUrl(
+                Environment.GetEnvironmentVariable("Z_AI_QUOTA_URL"),
+                Environment.GetEnvironmentVariable("Z_AI_API_HOST"));
+
+        internal static string ResolveBaseUrl(string? quotaUrl, string? apiHost)
         {
-            var quotaUrl = Environment.GetEnvironmentVariable("Z_AI_QUOTA_URL")?.Trim();
-            if (!string.IsNullOrEmpty(quotaUrl)) return quotaUrl!;
-            var apiHost = Environment.GetEnvironmentVariable("Z_AI_API_HOST")?.Trim();
-            if (!string.IsNullOrEmpty(apiHost)) return apiHost!.TrimEnd('/');
+            if (!string.IsNullOrWhiteSpace(quotaUrl))
+                return EndpointUrlValidator.ResolveProviderBaseUrl(
+                    quotaUrl, DefaultGlobalBaseUrl, EndpointUrlValidator.ZaiAllowedHosts, "Z.ai");
+            if (!string.IsNullOrWhiteSpace(apiHost))
+                return EndpointUrlValidator.ResolveProviderBaseUrl(
+                    apiHost, DefaultGlobalBaseUrl, EndpointUrlValidator.ZaiAllowedHosts, "Z.ai");
             return DefaultGlobalBaseUrl;
         }
 

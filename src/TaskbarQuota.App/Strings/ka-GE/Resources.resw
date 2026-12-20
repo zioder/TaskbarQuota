@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI კვოტის მოლოდინში.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin აპის გახსნის მოლოდინში.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude-ის გახსნის მოლოდინში.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor-ის გახსნის მოლოდინში.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build-ის გახსნის მოლოდინში.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>აპის გახსნის მოლოდინში.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>დააყენეთ Grok CLI და გაუშვით grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>დააყენეთ Devin CLI ან აპი და შედით.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>დააყენეთ Codex CLI და გაუშვით codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>გახსენით Claude ბრაუზერში ან დააყენეთ Claude CLI/Desktop და შედით.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>დააყენეთ GitHub CLI ან დაამატეთ ტოკენი პარამეტრებში.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>დააყენეთ Cursor და შედით.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>დააყენეთ Grok Build და შედით.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>შედით opencode.ai-ზე ან ჩასვით cookie-ები გასწორებით.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>შედით OpenCode Go-ში ან დააყენეთ OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>დააყენეთ Cline CLI (npm i -g cline) და შედით.</value></data>

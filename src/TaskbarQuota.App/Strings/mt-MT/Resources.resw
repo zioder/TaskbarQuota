@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Qed jistenna l-kwota ta' Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Qed jistenna li tinfetaħ l-app Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Qed jistenna li jinfetaħ Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Qed jistenna li jinfetaħ Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Qed jistenna li jinfetaħ Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Qed jistenna li tinfetaħ l-app.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installa Grok CLI u mexxi grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installa Devin CLI jew l-app u idħol.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installa Codex CLI u mexxi codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Iftaħ Claude fil-browser jew installa Claude CLI/Desktop u idħol.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installa GitHub CLI jew żid token fis-Settings.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installa Cursor u idħol.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installa Grok Build u idħol.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Idħol fuq opencode.ai jew waħħal cookies permezz ta' Irranġa.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Idħol f'OpenCode Go jew issettja OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installa Cline CLI (npm i -g cline) u idħol.</value></data>

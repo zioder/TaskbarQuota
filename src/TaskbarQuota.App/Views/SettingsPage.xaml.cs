@@ -81,14 +81,12 @@ namespace TaskbarQuota.Views
             // The tray menu can toggle click-through while this page is open.
             Loaded += (_, _) =>
             {
+                WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
                 WidgetSettingsService.Changed += OnWidgetSettingsChanged;
+                LocalizationService.LanguageChanged -= OnLocalizationChanged;
                 LocalizationService.LanguageChanged += OnLocalizationChanged;
             };
-            Unloaded += (_, _) =>
-            {
-                WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
-                LocalizationService.LanguageChanged -= OnLocalizationChanged;
-            };
+            Unloaded += (_, _) => DetachStaticEvents();
             WidgetModeCombo.SelectedIndex = WidgetSettingsService.Current switch
             {
                 WidgetDisplayMode.PercentagesOnly => 1,
@@ -124,6 +122,8 @@ namespace TaskbarQuota.Views
                 ProviderDiscoveryService.Changed -= OnProviderDiscoveryChanged;
                 ProviderDiscoveryService.Changed += OnProviderDiscoveryChanged;
                 await RefreshStartupToggleAsync();
+                if (!IsLoaded)
+                    return;
                 Log.Information(
                     $"Settings page loaded (surface={WidgetSettingsService.CurrentSurface}, layout={WidgetSettingsService.Current})");
                 ViewModel.ReloadProviders();
@@ -134,14 +134,29 @@ namespace TaskbarQuota.Views
                 RebuildIconColorSettings();
                 RefreshProviderOrder();
             };
-            Unloaded += (_, _) => ProviderDiscoveryService.Changed -= OnProviderDiscoveryChanged;
-            Unloaded += (_, _) => GitHubStarService.Changed -= OnStarStateChanged;
             _isInitializing = false;
+        }
+
+        protected override void OnNavigatedFrom(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
+        {
+            DetachStaticEvents();
+            base.OnNavigatedFrom(e);
+        }
+
+        private void DetachStaticEvents()
+        {
+            WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
+            LocalizationService.LanguageChanged -= OnLocalizationChanged;
+            ProviderDiscoveryService.Changed -= OnProviderDiscoveryChanged;
+            GitHubStarService.Changed -= OnStarStateChanged;
+            DetachProviderOrderEvents();
         }
 
         private void OnProviderDiscoveryChanged(ProviderId id)
             => DispatcherQueue.TryEnqueue(() =>
             {
+                if (!IsLoaded)
+                    return;
                 string status = ViewModel.RefreshProviderStatus(id);
                 if (_providerRows.TryGetValue(id, out var row) && row.Status is { } text)
                     text.Text = status;
@@ -883,6 +898,8 @@ namespace TaskbarQuota.Views
         private void OnStarStateChanged() =>
             _ = DispatcherQueue.TryEnqueue(() =>
             {
+                if (!IsLoaded)
+                    return;
                 if (GitHubStarService.IsMarkedStarred())
                     ShowStarred();
             });
@@ -931,6 +948,8 @@ namespace TaskbarQuota.Views
         private void OnWidgetSettingsChanged(object? sender, System.EventArgs e)
             => DispatcherQueue.TryEnqueue(() =>
             {
+                if (!IsLoaded)
+                    return;
                 // Writing back the current value re-applies the same setting, which the Apply* methods
                 // ignore — no feedback loop with the slider/toggle change handlers.
                 if (FloatingClickThroughToggle.IsOn != WidgetSettingsService.FloatingClickThrough)

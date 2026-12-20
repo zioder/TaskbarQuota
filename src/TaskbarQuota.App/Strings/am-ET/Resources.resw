@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>የAntigravity CLI ኮታ በመጠበቅ ላይ።</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>የDevin መተግበሪያ እስኪከፈት በመጠበቅ ላይ።</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude እስኪከፈት በመጠበቅ ላይ።</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor እስኪከፈት በመጠበቅ ላይ።</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build እስኪከፈት በመጠበቅ ላይ።</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>መተግበሪያው እስኪከፈት በመጠበቅ ላይ።</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ይጫኑ እና grok login ያሂዱ።</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI ወይም መተግበሪያውን ይጫኑና ይግቡ።</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ይጫኑ እና codex login ያሂዱ።</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Claude ን በአሳሽ ይክፈቱ ወይም Claude CLI/Desktop ጫኑና ይግቡ።</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ይጫኑ ወይም በቅንብሮች ውስጥ ቶከን ያክሉ።</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor ን ይጫኑና ይግቡ።</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build ን ይጫኑና ይግቡ።</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>በopencode.ai ይግቡ ወይም በአስተካክል ኩኪዎችን ይለጥፉ።</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>በOpenCode Go ይግቡ ወይም OPENCODE_API_KEY ያዘጋጁ።</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ይጫኑና ይግቡ።</value></data>

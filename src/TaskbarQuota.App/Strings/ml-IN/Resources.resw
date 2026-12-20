@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI കോട്ടയ്ക്കായി കാത്തിരിക്കുന്നു.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ആപ്പ് തുറക്കാൻ കാത്തിരിക്കുന്നു.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude തുറക്കാൻ കാത്തിരിക്കുന്നു.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor തുറക്കാൻ കാത്തിരിക്കുന്നു.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build തുറക്കാൻ കാത്തിരിക്കുന്നു.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>ആപ്പ് തുറക്കാൻ കാത്തിരിക്കുന്നു.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ഇൻസ്റ്റാൾ ചെയ്ത് grok login പ്രവർത്തിപ്പിക്കുക.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI അല്ലെങ്കിൽ ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്ത് സൈൻ ഇൻ ചെയ്യുക.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ഇൻസ്റ്റാൾ ചെയ്ത് codex login പ്രവർത്തിപ്പിക്കുക.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ബ്രൗസറിൽ Claude തുറക്കുക അല്ലെങ്കിൽ Claude CLI/Desktop ഇൻസ്റ്റാൾ ചെയ്ത് സൈൻ ഇൻ ചെയ്യുക.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ഇൻസ്റ്റാൾ ചെയ്യുക അല്ലെങ്കിൽ ക്രമീകരണങ്ങളിൽ ടോക്കൺ ചേർക്കുക.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor ഇൻസ്റ്റാൾ ചെയ്ത് സൈൻ ഇൻ ചെയ്യുക.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build ഇൻസ്റ്റാൾ ചെയ്ത് സൈൻ ഇൻ ചെയ്യുക.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai-ൽ സൈൻ ഇൻ ചെയ്യുക അല്ലെങ്കിൽ ശരിയാക്കുക വഴി കുക്കികൾ ഒട്ടിക്കുക.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go-യിൽ സൈൻ ഇൻ ചെയ്യുക അല്ലെങ്കിൽ OPENCODE_API_KEY സജ്ജമാക്കുക.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ഇൻസ്റ്റാൾ ചെയ്ത് സൈൻ ഇൻ ചെയ്യുക.</value></data>

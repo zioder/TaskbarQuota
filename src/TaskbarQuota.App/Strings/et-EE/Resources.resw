@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Ootab Antigravity CLI kvooti.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Ootab Devini rakenduse avamist.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Ootab Claude'i avamist.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Ootab Cursori avamist.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Ootab Grok Buildi avamist.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Ootab rakenduse avamist.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Paigalda Grok CLI ja käivita grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Paigalda Devin CLI või rakendus ja logi sisse.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Paigalda Codex CLI ja käivita codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Ava Claude brauseris või paigalda Claude CLI/Desktop ja logi sisse.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Paigalda GitHub CLI või lisa luba Seadetes.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Paigalda Cursor ja logi sisse.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Paigalda Grok Build ja logi sisse.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Logi sisse lehel opencode.ai või kleebi küpsised nupu Paranda kaudu.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Logi sisse OpenCode Go'sse või määra OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Paigalda Cline CLI (npm i -g cline) ja logi sisse.</value></data>

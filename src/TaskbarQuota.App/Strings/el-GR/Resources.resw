@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Αναμονή ορίου Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Αναμονή ανοίγματος της εφαρμογής Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Αναμονή ανοίγματος του Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Αναμονή ανοίγματος του Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Αναμονή ανοίγματος του Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Αναμονή ανοίγματος της εφαρμογής.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Εγκαταστήστε το Grok CLI και εκτελέστε grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Εγκαταστήστε το Devin CLI ή την εφαρμογή και συνδεθείτε.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Εγκαταστήστε το Codex CLI και εκτελέστε codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Ανοίξτε το Claude στον browser ή εγκαταστήστε το Claude CLI/Desktop και συνδεθείτε.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Εγκαταστήστε το GitHub CLI ή προσθέστε token στις Ρυθμίσεις.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Εγκαταστήστε το Cursor και συνδεθείτε.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Εγκαταστήστε το Grok Build και συνδεθείτε.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Συνδεθείτε στο opencode.ai ή επικολλήστε cookies μέσω Διόρθωσης.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Συνδεθείτε στο OpenCode Go ή ορίστε OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Εγκαταστήστε το Cline CLI (npm i -g cline) και συνδεθείτε.</value></data>

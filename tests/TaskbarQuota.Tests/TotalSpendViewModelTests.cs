@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TaskbarQuota.Controls;
 using TaskbarQuota.Usage;
 using TaskbarQuota.ViewModels;
@@ -40,6 +41,127 @@ namespace TaskbarQuota.Tests
         public void IdenticalHistory_DoesNotRefreshAfterInterval()
         {
             Assert.False(TotalSpendViewModel.ShouldRefreshSnapshot(7, 7, true, false));
+        }
+
+        [Fact]
+        public void IdenticalHistory_SkipsForcedRefreshWhenUnchanged()
+        {
+            Assert.False(TotalSpendViewModel.ShouldRefreshSnapshot(7, 7, true, true));
+            Assert.False(TotalSpendViewModel.ShouldRefreshSnapshot(7, 7, false, true));
+        }
+
+        [Fact]
+        public void UpdateResults_SkipsRebuildAndNotificationsForIdenticalHistory()
+        {
+            var vm = new TotalSpendViewModel();
+            var todayStr = DateTime.Today.ToString("yyyy-MM-dd");
+            var history = new UsageHistory
+            {
+                Today = new UsagePeriod(1_000, 1.50),
+                Last30Days = new UsagePeriod(1_000, 1.50),
+                Daily = new[] { new DailyUsage(todayStr, 1_000, 1.50) },
+            };
+            var results = new[] { MakeHistoryResult(ProviderId.Codex, "Codex", history) };
+
+            vm.UpdateResults(results, force: true);
+            Assert.True(vm.HasSpendData);
+            var initialChart = vm.ChartDays;
+            var changedProps = new List<string?>();
+            var sliceChanges = 0;
+            vm.PropertyChanged += (_, e) => changedProps.Add(e.PropertyName);
+            vm.ProviderSlices.CollectionChanged += (_, _) => sliceChanges++;
+
+            vm.UpdateResults(results, force: true);
+            Assert.Empty(changedProps);
+            Assert.Equal(0, sliceChanges);
+            Assert.Same(initialChart, vm.ChartDays);
+
+            // Different instance with identical content also skips rebuild.
+            var clone = new UsageHistory
+            {
+                Today = new UsagePeriod(1_000, 1.50),
+                Last30Days = new UsagePeriod(1_000, 1.50),
+                Daily = new[] { new DailyUsage(todayStr, 1_000, 1.50) },
+            };
+            vm.UpdateResults(new[] { MakeHistoryResult(ProviderId.Codex, "Codex", clone) }, force: true);
+            Assert.Empty(changedProps);
+            Assert.Equal(0, sliceChanges);
+            Assert.Same(initialChart, vm.ChartDays);
+        }
+
+        [Fact]
+        public void UpdateResults_UpdatesImmediatelyWhenHistoryOrMetadataChanges()
+        {
+            var vm = new TotalSpendViewModel();
+            var todayStr = DateTime.Today.ToString("yyyy-MM-dd");
+            var initial = new UsageHistory
+            {
+                Today = new UsagePeriod(1_000, 1.50),
+                Last30Days = new UsagePeriod(1_000, 1.50),
+                Daily = new[] { new DailyUsage(todayStr, 1_000, 1.50) },
+            };
+            vm.UpdateResults(new[] { MakeHistoryResult(ProviderId.Codex, "Codex", initial) }, force: true);
+            Assert.Equal("$1.50", vm.FormattedCenterValue);
+
+            var changedProps = new List<string?>();
+            vm.PropertyChanged += (_, e) => changedProps.Add(e.PropertyName);
+
+            var updated = new UsageHistory
+            {
+                Today = new UsagePeriod(2_500, 3.75),
+                Last30Days = new UsagePeriod(2_500, 3.75),
+                Daily = new[] { new DailyUsage(todayStr, 2_500, 3.75) },
+            };
+            vm.UpdateResults(new[] { MakeHistoryResult(ProviderId.Codex, "Codex", updated) }, force: true);
+            Assert.Equal("$3.75", vm.FormattedCenterValue);
+            Assert.Contains(nameof(TotalSpendViewModel.FormattedCenterValue), changedProps);
+
+            changedProps.Clear();
+            vm.UpdateResults(new[] { MakeHistoryResult(ProviderId.Codex, "Codex CLI", updated) }, force: true);
+            Assert.Equal("Codex CLI", vm.ProviderSlices[0].ProviderName);
+            Assert.NotEmpty(changedProps);
+        }
+
+        [Fact]
+        public void UpdateResults_UpdatesWhenPeriodChangesWithUnchangedResults()
+        {
+            var vm = new TotalSpendViewModel();
+            var todayStr = DateTime.Today.ToString("yyyy-MM-dd");
+            var history = new UsageHistory
+            {
+                Today = new UsagePeriod(1_000, 1.00),
+                Last30Days = new UsagePeriod(5_000, 5.00),
+                Daily = new[] { new DailyUsage(todayStr, 1_000, 1.00) },
+            };
+            vm.UpdateResults(new[] { MakeHistoryResult(ProviderId.Codex, "Codex", history) }, force: true);
+            Assert.Equal("$1.00", vm.FormattedCenterValue);
+
+            vm.SelectedPeriod = "30";
+            Assert.Equal("$5.00", vm.FormattedCenterValue);
+        }
+
+        private static UsageResult MakeHistoryResult(ProviderId id, string displayName, UsageHistory history)
+        {
+            var usage = new UsageSnapshot(new RateWindow(0)) { UsageHistory = history };
+            return UsageResult.Success(id, new StubProvider(id, displayName), new ProviderFetchResult(usage, "test"));
+        }
+
+        private sealed class StubProvider : IUsageProvider
+        {
+            public ProviderId Id { get; }
+            public string DisplayName { get; }
+            public string SessionLabel => "Session";
+            public string WeeklyLabel => "Weekly";
+            public BillingKind Billing => BillingKind.Subscription;
+
+            public StubProvider(ProviderId id, string displayName)
+            {
+                Id = id;
+                DisplayName = displayName;
+            }
+
+            public System.Threading.Tasks.Task<ProviderFetchResult> FetchUsageAsync(System.Threading.CancellationToken ct = default)
+                => throw new NotSupportedException();
         }
 
         [Fact]

@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Ожидание квоты Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Ожидание запуска приложения Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Ожидание запуска Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Ожидание запуска Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Ожидание запуска Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Ожидание запуска приложения.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Установите Grok CLI и выполните grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Установите Devin CLI или приложение и войдите.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Установите Codex CLI и выполните codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Откройте Claude в браузере или установите Claude CLI/Desktop и войдите.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Установите GitHub CLI или добавьте токен в Настройках.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Установите Cursor и войдите в аккаунт.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Установите Grok Build и войдите в аккаунт.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Войдите на opencode.ai или вставьте cookie через «Исправить».</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Войдите в OpenCode Go или задайте OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Установите Cline CLI (npm i -g cline) и войдите.</value></data>

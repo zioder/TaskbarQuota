@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Esperando cuota de Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Esperando a que se abra la app Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Esperando a que se abra Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Esperando a que se abra Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Esperando a que se abra Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Esperando a que se abra la aplicación.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instala Grok CLI y ejecuta grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instala Devin CLI o la app e inicia sesión.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instala Codex CLI y ejecuta codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Abre Claude en el navegador o instala Claude CLI/Desktop e inicia sesión.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instala GitHub CLI o añade un token en Configuración.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instala Cursor e inicia sesión.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instala Grok Build e inicia sesión.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Inicia sesión en opencode.ai o pega cookies mediante Reparar.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Inicia sesión en OpenCode Go o configura OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instala Cline CLI (npm i -g cline) e inicia sesión.</value></data>

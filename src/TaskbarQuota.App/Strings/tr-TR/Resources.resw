@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI kotası bekleniyor.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin uygulamasının açılması bekleniyor.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude'un açılması bekleniyor.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor'ın açılması bekleniyor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build'ın açılması bekleniyor.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Uygulamanın açılması bekleniyor.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI kurun ve grok login komutunu çalıştırın.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI veya uygulamasını kurun, ardından giriş yapın.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI kurun ve codex login komutunu çalıştırın.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Tarayıcıda Claude'u açın veya Claude CLI/uygulamasını kurup giriş yapın.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI kurun veya Ayarlar'da belirteç ekleyin.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor'ı kurun ve giriş yapın.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build'ı kurun ve giriş yapın.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai adresinde oturum açın veya Düzelt ile çerez yapıştırın.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go'da oturum açın veya OPENCODE_API_KEY ayarlayın.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) kurun ve giriş yapın.</value></data>

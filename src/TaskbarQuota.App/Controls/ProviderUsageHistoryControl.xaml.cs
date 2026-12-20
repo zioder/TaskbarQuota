@@ -58,7 +58,8 @@ namespace TaskbarQuota.Controls
                 return;
 
             var maxTokens = points.Max(point => point.Tokens);
-            if (maxTokens == 0)
+            var maxRequests = points.Max(point => point.GrokBot?.Requests ?? 0);
+            if (maxTokens == 0 && maxRequests == 0)
                 return;
 
             var width = TrendCanvas.ActualWidth;
@@ -69,9 +70,34 @@ namespace TaskbarQuota.Controls
             for (int index = 0; index < points.Count; index++)
             {
                 var point = points[index];
-                var barHeight = point.Tokens == 0
-                    ? 1
-                    : Math.Max(2, point.Tokens / (double)maxTokens * (height - 4));
+                var requests = point.GrokBot?.Requests ?? 0;
+                double barHeight;
+                double opacity;
+                if (maxTokens > 0)
+                {
+                    if (point.Tokens > 0)
+                    {
+                        barHeight = Math.Max(2, point.Tokens / (double)maxTokens * (height - 4));
+                        opacity = 1;
+                    }
+                    else if (requests > 0)
+                    {
+                        barHeight = 4;
+                        opacity = 0.65;
+                    }
+                    else
+                    {
+                        barHeight = 1;
+                        opacity = 0.28;
+                    }
+                }
+                else
+                {
+                    barHeight = requests == 0
+                        ? 1
+                        : Math.Max(2, requests / (double)maxRequests * (height - 4));
+                    opacity = requests == 0 ? 0.28 : 1;
+                }
                 var bar = new Rectangle
                 {
                     Width = barWidth,
@@ -79,7 +105,7 @@ namespace TaskbarQuota.Controls
                     Fill = fill,
                     RadiusX = 1,
                     RadiusY = 1,
-                    Opacity = point.Tokens == 0 ? 0.28 : 1,
+                    Opacity = opacity,
                 };
                 ToolTipService.SetToolTip(bar, point.TooltipText);
                 Canvas.SetLeft(bar, index * slot + (slot - barWidth) / 2);

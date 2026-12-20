@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI කෝටාව බලාපොරොත්තුවෙන්.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin යෙදුම විවෘත වන තෙක් රැඳී සිටී.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude විවෘත වන තෙක් රැඳී සිටී.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor විවෘත වන තෙක් රැඳී සිටී.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build විවෘත වන තෙක් රැඳී සිටී.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>යෙදුම විවෘත වන තෙක් රැඳී සිටී.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ස්ථාපනය කර grok login ධාවනය කරන්න.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI හෝ යෙදුම ස්ථාපනය කර පිවිසෙන්න.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ස්ථාපනය කර codex login ධාවනය කරන්න.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>බ්‍රවුසරයේ Claude විවෘත කරන්න හෝ Claude CLI/Desktop ස්ථාපනය කර පිවිසෙන්න.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ස්ථාපනය කරන්න හෝ සැකසුම්වල ටෝකනයක් එක් කරන්න.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor ස්ථාපනය කර පිවිසෙන්න.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build ස්ථාපනය කර පිවිසෙන්න.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai හි පිවිසෙන්න හෝ සකසන්න හරහා කුකී අලවන්න.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go හි පිවිසෙන්න හෝ OPENCODE_API_KEY සකසන්න.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ස්ථාපනය කර පිවිසෙන්න.</value></data>

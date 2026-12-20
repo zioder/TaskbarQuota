@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Bíður eftir kvóta frá Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Bíður eftir að Devin opnist.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Bíður eftir að Claude opnist.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Bíður eftir að Cursor opnist.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Bíður eftir að Grok Build opnist.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Bíður eftir að forrit opnist.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Settu upp Grok CLI og keyrðu grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Settu upp Devin CLI eða forritið og skráðu þig inn.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Settu upp Codex CLI og keyrðu codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Opnaðu Claude í vafra eða settu upp Claude CLI/Desktop og skráðu þig inn.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Settu upp GitHub CLI eða bættu við lykli í Stillingum.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Settu upp Cursor og skráðu þig inn.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Settu upp Grok Build og skráðu þig inn.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Skráðu þig inn á opencode.ai eða límdu vafrakökur með Laga.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Skráðu þig inn í OpenCode Go eða stilltu OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Settu upp Cline CLI (npm i -g cline) og skráðu þig inn.</value></data>

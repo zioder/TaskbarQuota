@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>In attesa della quota di Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>In attesa che l'app Devin venga aperta.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>In attesa che Claude venga aperto.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>In attesa che Cursor venga aperto.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>In attesa che Grok Build venga aperto.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>In attesa che l'app venga aperta.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installa Grok CLI ed esegui grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installa Devin CLI o l'app e accedi.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installa Codex CLI ed esegui codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Apri Claude nel browser o installa Claude CLI/Desktop e accedi.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installa GitHub CLI o aggiungi un token nelle Impostazioni.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installa Cursor e accedi.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installa Grok Build e accedi.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Accedi su opencode.ai o incolla i cookie tramite Correggi.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Accedi a OpenCode Go o imposta OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installa Cline CLI (npm i -g cline) e accedi.</value></data>

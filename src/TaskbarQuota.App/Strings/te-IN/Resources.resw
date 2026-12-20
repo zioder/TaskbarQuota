@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI కోటా కోసం వేచి ఉంది.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin యాప్ తెరుచుకోవడానికి వేచి ఉంది.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude తెరుచుకోవడానికి వేచి ఉంది.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor తెరుచుకోవడానికి వేచి ఉంది.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build తెరుచుకోవడానికి వేచి ఉంది.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>యాప్ తెరుచుకోవడానికి వేచి ఉంది.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ఇన్‌స్టాల్ చేసి grok login నడపండి.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI లేదా యాప్ ఇన్‌స్టాల్ చేసి సైన్ ఇన్ చేయండి.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ఇన్‌స్టాల్ చేసి codex login నడపండి.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>బ్రౌజర్‌లో Claude తెరవండి లేదా Claude CLI/Desktop ఇన్‌స్టాల్ చేసి సైన్ ఇన్ చేయండి.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ఇన్‌స్టాల్ చేయండి లేదా సెట్టింగ్‌లలో టోకెన్ జోడించండి.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor ఇన్‌స్టాల్ చేసి సైన్ ఇన్ చేయండి.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build ఇన్‌స్టాల్ చేసి సైన్ ఇన్ చేయండి.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai లో సైన్ ఇన్ చేయండి లేదా సరిచేయి ద్వారా కుకీలను అతికించండి.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go లో సైన్ ఇన్ చేయండి లేదా OPENCODE_API_KEY సెట్ చేయండి.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ఇన్‌స్టాల్ చేసి సైన్ ఇన్ చేయండి.</value></data>

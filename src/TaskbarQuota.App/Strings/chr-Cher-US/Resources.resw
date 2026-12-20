@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI ᎠᎦᏘᏯ.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ᎠᏍᏚᎢ ᎠᎦᏘᏯ.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude ᎠᏍᏚᎢ ᎠᎦᏘᏯ.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor ᎠᏍᏚᎢ ᎠᎦᏘᏯ.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build ᎠᏍᏚᎢ ᎠᎦᏘᏯ.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>ᎠᏛᏁᎵᏓᏍᏗ ᎠᏍᏚᎢ ᎠᎦᏘᏯ.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ᏘᏠᏯᏍᏓ, grok login ᏘᎴᏂ.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI ᎠᎴ ᎠᏛᏁᎵᏓᏍᏗ ᏘᏠᏯᏍᏓ.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ᏘᏠᏯᏍᏓ, codex login ᏘᎴᏂ.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Claude ᏘᏍᏚᎢ ᎠᎴ Claude CLI/Desktop ᏘᏠᏯᏍᏓ.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ᏘᏠᏯᏍᏓ ᎠᎴ ᏗᎧᎿᏩᏛᏍᏗ token ᏘᏠᏯᏍᏓ.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor ᏘᏠᏯᏍᏓ, ᏘᏴᏍᏓ.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build ᏘᏠᏯᏍᏓ, ᏘᏴᏍᏓ.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai ᏘᏴᏍᏓ ᎠᎴ ᎣᏍᏓ ᏘᏲᎯ cookie.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go ᏘᏴᏍᏓ ᎠᎴ OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ᏘᏠᏯᏍᏓ.</value></data>

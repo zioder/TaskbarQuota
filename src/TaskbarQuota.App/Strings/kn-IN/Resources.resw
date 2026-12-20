@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI ಕೋಟಾಗಾಗಿ ಕಾಯುತ್ತಿದೆ.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ಆ್ಯಪ್ ತೆರೆಯಲು ಕಾಯುತ್ತಿದೆ.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude ತೆರೆಯಲು ಕಾಯುತ್ತಿದೆ.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor ತೆರೆಯಲು ಕಾಯುತ್ತಿದೆ.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build ತೆರೆಯಲು ಕಾಯುತ್ತಿದೆ.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>ಆ್ಯಪ್ ತೆರೆಯಲು ಕಾಯುತ್ತಿದೆ.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ grok login ರನ್ ಮಾಡಿ.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI ಅಥವಾ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಸೈನ್ ಇನ್ ಆಗಿ.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ codex login ರನ್ ಮಾಡಿ.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ಬ್ರೌಸರ್‌ನಲ್ಲಿ Claude ತೆರೆಯಿರಿ ಅಥವಾ Claude CLI/Desktop ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಸೈನ್ ಇನ್ ಆಗಿ.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಟೋಕನ್ ಸೇರಿಸಿ.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಸೈನ್ ಇನ್ ಆಗಿ.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಸೈನ್ ಇನ್ ಆಗಿ.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಆಗಿ ಅಥವಾ ಸರಿಪಡಿಸಿ ಮೂಲಕ ಕುಕೀಗಳನ್ನು ಅಂಟಿಸಿ.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go ನಲ್ಲಿ ಸೈನ್ ಇನ್ ಆಗಿ ಅಥವಾ OPENCODE_API_KEY ಸೆಟ್ ಮಾಡಿ.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಸೈನ್ ಇನ್ ಆಗಿ.</value></data>

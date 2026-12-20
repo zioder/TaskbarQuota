@@ -15,9 +15,8 @@ using TaskbarQuota.Browser;
 namespace TaskbarQuota.Usage.Providers
 {
     /// <summary>
-    /// Cursor usage via cursor.com/api/usage-summary, authenticated with browser cookies
+    /// Grok Build (Cursor) usage via cursor.com/api/usage-summary, authenticated with browser cookies
     /// (Edge/Chrome/Brave) or a manually pasted cookie header.
-    /// Ported from Win-CodexBar rust/src/providers/cursor/api.rs.
     /// </summary>
     public sealed class CursorProvider : IUsageProvider
     {
@@ -29,12 +28,12 @@ namespace TaskbarQuota.Usage.Providers
         private static readonly TimeSpan GrokBotUsageTimeout = TimeSpan.FromSeconds(2);
         private const string CursorAuthClientId = "KbZUR41cY7W6zRSdpSUJ7I7mLYBKOCmB";
         private static readonly string[] CookieDomains = { "cursor.com", "cursor.sh" };
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
+        private static readonly HttpClient Http = ProviderHttp.Client15s;
 
         public ProviderId Id => ProviderId.Cursor;
-        public string DisplayName => "Cursor";
+        public string DisplayName => "Grok Build";
         public string SessionLabel => "Total usage";
-        public string WeeklyLabel => "Auto + Composer Usage";
+        public string WeeklyLabel => "Build Models";
         public BillingKind Billing => BillingKind.Api;
 
         public async Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
@@ -166,7 +165,7 @@ namespace TaskbarQuota.Usage.Providers
         /// </summary>
         private static async Task<ProviderFetchResult> FetchUsageWithAppTokenAsync(CursorAppAuth auth, CancellationToken ct)
         {
-            var token = auth.AccessToken ?? throw new ProviderException(ProviderErrorKind.AuthRequired, "Cursor app token missing");
+            var token = auth.AccessToken ?? throw new ProviderException(ProviderErrorKind.AuthRequired, "Grok Build app token missing");
             JsonDocument usage;
             try
             {
@@ -180,7 +179,7 @@ namespace TaskbarQuota.Usage.Providers
 
             using (usage)
             {
-                var fetch = BuildFromAppUsage(usage.RootElement, auth);
+                var fetch = BuildFromAppUsage(usage.RootElement, auth.Email, auth.PlanType);
 
                 try
                 {
@@ -288,7 +287,7 @@ namespace TaskbarQuota.Usage.Providers
                 return null;
 
             var resetAt = ParseDateEither(root, "nextResetTimestampUtc", "next_reset_timestamp_utc");
-            var resetDescription = CodexProvider.FormatResetCountdown(resetAt);
+            var resetDescription = ResetTimeFormatter.FormatCountdown(resetAt);
             var window = new RateWindow(
                 DisplayPercent(used),
                 QuotaWindowLength.Weekly,
@@ -311,16 +310,16 @@ namespace TaskbarQuota.Usage.Providers
             req.Headers.Accept.ParseAdd("application/json");
             using var resp = await Http.SendAsync(req, ct).ConfigureAwait(false);
             if (resp.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
-                throw new ProviderException(ProviderErrorKind.AuthRequired, "Cursor cookies expired. Sign in again.");
+                throw new ProviderException(ProviderErrorKind.AuthRequired, "Grok Build cookies expired. Sign in again.");
             if (!resp.IsSuccessStatusCode)
-                throw new ProviderException(ProviderErrorKind.Other, $"Cursor API returned {(int)resp.StatusCode}");
+                throw new ProviderException(ProviderErrorKind.Other, $"Grok Build API returned {(int)resp.StatusCode}");
             var s = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
             return await JsonDocument.ParseAsync(s, cancellationToken: ct).ConfigureAwait(false);
         }
 
         private static string ResolveCookieHeader()
             => TryResolveCookieHeader() ?? throw new ProviderException(ProviderErrorKind.AuthRequired,
-                "No Cursor cookies found. Sign in via Edge/Chrome, or paste a cookie header in credentials.json.");
+                "No Grok Build cookies found. Sign in via Edge/Chrome, or paste a cookie header in credentials.json.");
 
         private static string? TryResolveCookieHeader()
         {
@@ -341,9 +340,9 @@ namespace TaskbarQuota.Usage.Providers
             req.Headers.Accept.ParseAdd("application/json");
             using var resp = await Http.SendAsync(req, ct).ConfigureAwait(false);
             if (resp.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
-                throw new ProviderException(ProviderErrorKind.AuthRequired, "Cursor cookies expired. Sign in again.");
+                throw new ProviderException(ProviderErrorKind.AuthRequired, "Grok Build cookies expired. Sign in again.");
             if (!resp.IsSuccessStatusCode)
-                throw new ProviderException(ProviderErrorKind.Other, $"Cursor API returned {(int)resp.StatusCode}");
+                throw new ProviderException(ProviderErrorKind.Other, $"Grok Build API returned {(int)resp.StatusCode}");
             var s = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
             return await JsonDocument.ParseAsync(s, cancellationToken: ct).ConfigureAwait(false);
         }
@@ -355,9 +354,9 @@ namespace TaskbarQuota.Usage.Providers
             req.Headers.Accept.ParseAdd("application/json");
             using var resp = await Http.SendAsync(req, ct).ConfigureAwait(false);
             if (resp.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
-                throw new ProviderException(ProviderErrorKind.AuthRequired, "Cursor app token expired. Sign in to Cursor again.");
+                throw new ProviderException(ProviderErrorKind.AuthRequired, "Grok Build app token expired. Sign in to Grok Build again.");
             if (!resp.IsSuccessStatusCode)
-                throw new ProviderException(ProviderErrorKind.Other, $"Cursor app API returned {(int)resp.StatusCode}");
+                throw new ProviderException(ProviderErrorKind.Other, $"Grok Build app API returned {(int)resp.StatusCode}");
             var s = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
             return await JsonDocument.ParseAsync(s, cancellationToken: ct).ConfigureAwait(false);
         }
@@ -373,9 +372,9 @@ namespace TaskbarQuota.Usage.Providers
             req.Headers.Accept.ParseAdd("application/json");
             using var resp = await Http.SendAsync(req, ct).ConfigureAwait(false);
             if (resp.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
-                throw new ProviderException(ProviderErrorKind.AuthRequired, "Cursor app token expired. Sign in to Cursor again.");
+                throw new ProviderException(ProviderErrorKind.AuthRequired, "Grok Build app token expired. Sign in to Grok Build again.");
             if (!resp.IsSuccessStatusCode)
-                throw new ProviderException(ProviderErrorKind.Other, $"Cursor app API returned {(int)resp.StatusCode}");
+                throw new ProviderException(ProviderErrorKind.Other, $"Grok Build app API returned {(int)resp.StatusCode}");
             var s = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
             return await JsonDocument.ParseAsync(s, cancellationToken: ct).ConfigureAwait(false);
         }
@@ -391,44 +390,44 @@ namespace TaskbarQuota.Usage.Providers
             using var doc = await PostAppJson("/oauth/token", refreshToken, body, ct).ConfigureAwait(false);
             if (GetStr(doc.RootElement, "access_token") is { Length: > 0 } access)
                 return access;
-            throw new ProviderException(ProviderErrorKind.AuthRequired, "Cursor refresh token expired. Sign in to Cursor again.");
+            throw new ProviderException(ProviderErrorKind.AuthRequired, "Grok Build refresh token expired. Sign in to Grok Build again.");
         }
 
-        private static ProviderFetchResult BuildFromAppUsage(JsonElement root, CursorAppAuth auth)
+        internal static ProviderFetchResult BuildFromAppUsage(JsonElement root, string? email = null, string? planType = null)
         {
-            if (!TryGetObject(root, "planUsage", out var plan))
-                throw new ProviderException(ProviderErrorKind.Parse, "Cursor app usage response did not include planUsage.");
+            var hasPlan = TryGetPlanScope(root, out var usageScope, out var plan);
+            var billingEnd = ParseCursorMillis(FindString(root, "billingCycleEnd", "cycleEnd", "renewAt", "renewsAt"));
+            var resetDescription = ResetTimeFormatter.FormatCountdown(billingEnd);
+            var cost = FindSpendCost(root, hasPlan ? usageScope : null, billingEnd, "On-demand");
 
-            var billingEnd = ParseCursorMillis(FindString(root, "billingCycleEnd"));
-            var resetDescription = CodexProvider.FormatResetCountdown(billingEnd);
-            var total = PercentFromPlan(plan, "totalPercentUsed", "totalSpend", "limit");
-            var auto = GetNum(plan, "autoPercentUsed");
-            var api = GetNum(plan, "apiPercentUsed");
+            if (!hasPlan && cost is null)
+                throw new ProviderException(ProviderErrorKind.Parse, "Grok Build app usage response did not include planUsage.");
+
+            double total = 0;
+            double? auto = null;
+            double? api = null;
+            if (hasPlan)
+            {
+                var metrics = ReadPlanMetrics(plan);
+                total = metrics.Percent;
+                auto = GetNum(plan, "autoPercentUsed");
+                api = GetNum(plan, "apiPercentUsed");
+            }
+            else if (cost?.Limit is double costLimit && costLimit > 0)
+            {
+                total = cost.Amount / costLimit * 100.0;
+            }
 
             var usage = new UsageSnapshot(new RateWindow(total, QuotaWindowLength.Monthly(billingEnd), billingEnd, resetDescription))
             {
                 Secondary = auto is double autoPercent ? new RateWindow(DisplayPercent(autoPercent), QuotaWindowLength.Monthly(billingEnd), billingEnd, resetDescription) : null,
                 ModelSpecific = api is double apiPercent ? new RateWindow(apiPercent, QuotaWindowLength.Monthly(billingEnd), billingEnd, resetDescription) : null,
-                LoginMethod = PlanDisplay(auth.PlanType),
-                Email = auth.Email,
+                Cost = cost,
+                LoginMethod = PlanDisplay(planType),
+                Email = email,
             };
 
-            if (TryGetObject(root, "spendLimitUsage", out var spendLimit))
-                usage.Cost = AppCost(spendLimit, billingEnd);
-
             return new ProviderFetchResult(usage, "cursor app");
-        }
-
-        private static CostSnapshot? AppCost(JsonElement spendLimit, DateTimeOffset? billingEnd)
-        {
-            var used = GetNum(spendLimit, "used") ?? GetNum(spendLimit, "current") ?? GetNum(spendLimit, "spend") ?? 0;
-            var limit = GetNum(spendLimit, "limit") ?? GetNum(spendLimit, "userLimit") ?? GetNum(spendLimit, "pooledLimit");
-            if (used <= 0 && limit is not > 0) return null;
-
-            var cost = new CostSnapshot(used / 100.0, "USD", "On-demand");
-            if (limit is > 0) cost.WithLimit(limit.Value / 100.0);
-            if (billingEnd is { } end) cost.WithResetsAt(end);
-            return cost;
         }
 
         private static void EnrichFromAppProfile(UsageSnapshot usage, JsonElement profile)
@@ -437,33 +436,36 @@ namespace TaskbarQuota.Usage.Providers
                 usage.LoginMethod = PlanDisplay(plan);
         }
 
-        private static ProviderFetchResult Build(JsonElement summary, JsonElement? me)
+        internal static ProviderFetchResult Build(JsonElement summary, JsonElement? me)
         {
             DateTimeOffset? billingEnd = ParseDate(FindString(summary, "billingCycleEnd", "cycleEnd", "renewAt", "renewsAt"));
-            var resetDescription = CodexProvider.FormatResetCountdown(billingEnd);
+            var resetDescription = ResetTimeFormatter.FormatCountdown(billingEnd);
 
             double percent = 0; RateWindow? secondary = null, model = null; CostSnapshot? cost = null;
 
-            if (TryGetPlanScope(summary, out var usageScope, out var plan))
+            var hasPlan = TryGetPlanScope(summary, out var usageScope, out var plan);
+            cost = FindSpendCost(summary, hasPlan ? usageScope : null, billingEnd, "Monthly");
+
+            if (hasPlan)
             {
-                double usedCents = GetNum(plan, "used") ?? 0;
-                double limitCents = (TryGetObject(plan, "breakdown", out var bd) ? GetNum(bd, "total") : null)
-                                    ?? GetNum(plan, "limit") ?? 0;
-                percent = limitCents > 0 ? usedCents / limitCents * 100.0 : GetNum(plan, "totalPercentUsed") ?? 0;
+                var metrics = ReadPlanMetrics(plan, preferSpendRatio: true);
+                percent = metrics.Percent;
 
                 if (GetNum(plan, "autoPercentUsed") is double auto)
                     secondary = new RateWindow(DisplayPercent(auto), QuotaWindowLength.Monthly(billingEnd), billingEnd, resetDescription);
                 if (GetNum(plan, "apiPercentUsed") is double api)
                     model = new RateWindow(api, QuotaWindowLength.Monthly(billingEnd), billingEnd, resetDescription);
 
-                cost = OnDemandCost(usageScope, billingEnd)
-                    ?? (TryGetObject(summary, "teamUsage", out var teamUsage) ? OnDemandCost(teamUsage, billingEnd) : null);
                 if (cost == null)
                 {
-                    cost = new CostSnapshot(usedCents / 100.0, "USD", "Monthly");
-                    if (limitCents > 0) cost.WithLimit(limitCents / 100.0);
+                    cost = new CostSnapshot(metrics.UsedCents / 100.0, "USD", "Monthly");
+                    if (metrics.LimitCents > 0) cost.WithLimit(metrics.LimitCents / 100.0);
                     if (billingEnd is { } be) cost.WithResetsAt(be);
                 }
+            }
+            else if (cost?.Limit is double costLimit && costLimit > 0)
+            {
+                percent = cost.Amount / costLimit * 100.0;
             }
 
             var primary = new RateWindow(percent, QuotaWindowLength.Monthly(billingEnd), billingEnd, resetDescription);
@@ -471,15 +473,8 @@ namespace TaskbarQuota.Usage.Providers
 
             var planText = FindString(summary, "membershipType", "planType", "planName", "plan", "subscriptionPlan")
                 ?? (me is { } meRoot ? FindString(meRoot, "membershipType", "planType", "planName", "plan", "subscriptionPlan") : null);
-            usage.LoginMethod = planText is { } mt
-                ? mt.ToLowerInvariant() switch
-                {
-                    "enterprise" => "Cursor Enterprise",
-                    "pro" => "Cursor Pro",
-                    "hobby" => "Cursor Hobby",
-                    "team" => "Cursor Team",
-                    _ => "Cursor " + char.ToUpperInvariant(mt[0]) + mt[1..],
-                }
+            usage.LoginMethod = PlanDisplay(planText) is { } planDisplay
+                ? $"Grok Build {planDisplay}"
                 : null;
 
             if (me is { } m && m.TryGetProperty("email", out var em) && em.ValueKind == JsonValueKind.String)
@@ -616,46 +611,114 @@ namespace TaskbarQuota.Usage.Providers
             return cmd.ExecuteScalar() as string;
         }
 
-        private static CostSnapshot? OnDemandCost(JsonElement iu, DateTimeOffset? billingEnd)
+        private static CostSnapshot? FindSpendCost(
+            JsonElement root,
+            JsonElement? primaryScope,
+            DateTimeOffset? billingEnd,
+            string label)
         {
-            if (!iu.TryGetProperty("onDemand", out var od) || od.ValueKind != JsonValueKind.Object) return null;
-            if (od.TryGetProperty("enabled", out var en) && en.ValueKind == JsonValueKind.False) return null;
-            double used = GetNum(od, "used") ?? 0;
-            double limit = GetNum(od, "limit") ?? ((GetNum(od, "remaining") ?? 0) + used);
-            if (used <= 0 && limit <= 0) return null;
-            var c = new CostSnapshot(used / 100.0, "USD", "Monthly");
-            if (limit > 0) c.WithLimit(limit / 100.0);
-            if (billingEnd is { } be) c.WithResetsAt(be);
-            return c;
+            if (primaryScope is { } scope && TrySpendCostFromScope(scope, billingEnd, label) is { } scopedCost)
+                return scopedCost;
+            if (TryGetObject(root, "individualUsage", out var individual) && TrySpendCostFromScope(individual, billingEnd, label) is { } indCost)
+                return indCost;
+            if (TryGetObject(root, "teamUsage", out var team) && TrySpendCostFromScope(team, billingEnd, label) is { } teamCost)
+                return teamCost;
+            return TrySpendCostFromScope(root, billingEnd, label);
         }
 
-        private static double? GetNum(JsonElement e, string name)
+        private static CostSnapshot? TrySpendCostFromScope(JsonElement scope, DateTimeOffset? billingEnd, string label)
         {
-            if (!e.TryGetProperty(name, out var v)) return null;
-            return v.ValueKind switch
-            {
-                JsonValueKind.Number => v.GetDouble(),
-                JsonValueKind.String when double.TryParse(v.GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out var d) => d,
-                _ => null,
-            };
+            if (TryGetObject(scope, "spendLimitUsage", out var spendLimit)
+                && ParseSpendCost(spendLimit, billingEnd, label) is { } spendCost)
+                return spendCost;
+            if (TryGetObject(scope, "onDemand", out var onDemand)
+                && ParseSpendCost(onDemand, billingEnd, label) is { } onDemandCost)
+                return onDemandCost;
+            return null;
         }
+
+        private static CostSnapshot? ParseSpendCost(JsonElement obj, DateTimeOffset? billingEnd, string label)
+        {
+            if (obj.TryGetProperty("enabled", out var en) && en.ValueKind == JsonValueKind.False)
+                return null;
+
+            double? rawUsed = GetNum(obj, "used") ?? GetNum(obj, "current") ?? GetNum(obj, "spend");
+            double? rawLimit = GetNum(obj, "limit") ?? GetNum(obj, "userLimit") ?? GetNum(obj, "pooledLimit");
+            double? rawRemaining = GetNum(obj, "remaining");
+
+            double used = rawUsed ?? (rawLimit is double l && rawRemaining is double r ? Math.Max(0, l - r) : 0);
+            double? limit = rawLimit ?? (rawRemaining is double rem && rem + used > 0 ? rem + used : null);
+
+            if (used <= 0 && limit is not > 0)
+                return null;
+
+            var cost = new CostSnapshot(used / 100.0, "USD", label);
+            if (limit is > 0) cost.WithLimit(limit.Value / 100.0);
+            if (billingEnd is { } end) cost.WithResetsAt(end);
+            return cost;
+        }
+
+        private static (double UsedCents, double LimitCents, double Percent) ReadPlanMetrics(
+            JsonElement plan,
+            bool preferSpendRatio = false)
+        {
+            double? rawUsed = GetNum(plan, "used") ?? GetNum(plan, "totalSpend") ?? GetNum(plan, "spend");
+            double? breakdownTotal = null;
+            if (TryGetObject(plan, "breakdown", out var bd))
+            {
+                breakdownTotal = GetNum(bd, "total");
+                if (breakdownTotal is not > 0)
+                {
+                    double included = GetNum(bd, "included") ?? 0;
+                    double bonus = GetNum(bd, "bonus") ?? 0;
+                    breakdownTotal = included + bonus > 0 ? included + bonus : null;
+                }
+            }
+
+            double limit = breakdownTotal
+                ?? GetNum(plan, "limit")
+                ?? GetNum(plan, "userLimit")
+                ?? GetNum(plan, "pooledLimit")
+                ?? 0;
+
+            double? rawRemaining = GetNum(plan, "remaining");
+            double used = rawUsed ?? (limit > 0 && rawRemaining is double rem ? Math.Max(0, limit - rem) : 0);
+            bool hasKnownSpend = rawUsed.HasValue || (limit > 0 && rawRemaining.HasValue);
+            double? explicitPercent = GetNum(plan, "totalPercentUsed");
+
+            double percent;
+            if (preferSpendRatio && hasKnownSpend && limit > 0)
+            {
+                percent = used / limit * 100.0;
+            }
+            else if (explicitPercent is double ep && (ep > 0 || used <= 0 || limit <= 0))
+            {
+                percent = ep;
+            }
+            else
+            {
+                percent = limit > 0 ? used / limit * 100.0 : 0;
+            }
+
+            return (used, limit, percent);
+        }
+
+        private static double? GetNum(JsonElement e, string name) => ProviderJson.GetDouble(e, name);
 
         /// <summary>Reads a numeric field accepting camelCase or snake_case names.</summary>
         private static double? GetNumEither(JsonElement e, string primary, string alternate)
-            => GetNum(e, primary) ?? GetNum(e, alternate);
+            => ProviderJson.GetDouble(e, primary, alternate);
 
         /// <summary>Reads a boolean field accepting camelCase or snake_case names.</summary>
         private static bool? GetBool(JsonElement e, string primary, string alternate)
-        {
-            if (!TryGetEitherProperty(e, primary, alternate, out var v))
-                return null;
-            return v.ValueKind switch
-            {
-                JsonValueKind.True => true,
-                JsonValueKind.False => false,
-                _ => null,
-            };
-        }
+            => TryGetEitherProperty(e, primary, alternate, out var value)
+                ? value.ValueKind switch
+                {
+                    JsonValueKind.True => true,
+                    JsonValueKind.False => false,
+                    _ => (bool?)null,
+                }
+                : null;
 
         /// <summary>Reads an ISO date string accepting camelCase or snake_case property names.</summary>
         private static DateTimeOffset? ParseDateEither(JsonElement e, string primary, string alternate)
@@ -668,10 +731,13 @@ namespace TaskbarQuota.Usage.Providers
         /// <summary>Resolves a JSON property by primary or alternate name.</summary>
         private static bool TryGetEitherProperty(JsonElement e, string primary, string alternate, out JsonElement value)
         {
-            if (e.TryGetProperty(primary, out value))
-                return true;
-            if (e.TryGetProperty(alternate, out value))
-                return true;
+            if (e.ValueKind == JsonValueKind.Object)
+            {
+                if (e.TryGetProperty(primary, out value))
+                    return true;
+                if (e.TryGetProperty(alternate, out value))
+                    return true;
+            }
             value = default;
             return false;
         }
@@ -679,19 +745,9 @@ namespace TaskbarQuota.Usage.Providers
         // Cursor displays any positive fractional usage as at least 1%.
         private static double DisplayPercent(double value) => value > 0 && value < 1 ? 1 : value;
 
-        private static string? GetStr(JsonElement e, string name)
-            => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+        private static string? GetStr(JsonElement e, string name) => ProviderJson.GetString(e, name);
         private static DateTimeOffset? ParseDate(string? s)
             => s != null && DateTimeOffset.TryParse(s, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var d) ? d : null;
-
-        private static double PercentFromPlan(JsonElement plan, string percentName, string usedName, string limitName)
-        {
-            if (GetNum(plan, percentName) is double percent)
-                return percent;
-            var used = GetNum(plan, usedName) ?? 0;
-            var limit = GetNum(plan, limitName) ?? 0;
-            return limit > 0 ? used / limit * 100.0 : 0;
-        }
 
         private static DateTimeOffset? ParseCursorMillis(string? s)
         {
@@ -717,29 +773,29 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         private static bool TryGetObject(JsonElement element, string name, out JsonElement obj)
-        {
-            if (element.TryGetProperty(name, out obj) && obj.ValueKind == JsonValueKind.Object)
-                return true;
-            obj = default;
-            return false;
-        }
+            => ProviderJson.TryGetObject(element, name, out obj);
 
-        private static bool TryGetUsageScope(JsonElement summary, out JsonElement scope)
+        private static bool TryGetPlanObject(JsonElement container, out JsonElement plan)
         {
-            if (TryGetObject(summary, "individualUsage", out scope))
+            if (TryGetObject(container, "planUsage", out plan))
                 return true;
-            if (TryGetObject(summary, "teamUsage", out scope))
+            if (TryGetObject(container, "plan", out plan))
                 return true;
-            scope = default;
+            plan = default;
             return false;
         }
 
         private static bool TryGetPlanScope(JsonElement summary, out JsonElement scope, out JsonElement plan)
         {
-            if (TryGetUsageScope(summary, out scope) && TryGetObject(scope, "plan", out plan))
+            if (TryGetObject(summary, "individualUsage", out scope) && TryGetPlanObject(scope, out plan))
                 return true;
-            if (TryGetObject(summary, "teamUsage", out scope) && TryGetObject(scope, "plan", out plan))
+            if (TryGetObject(summary, "teamUsage", out scope) && TryGetPlanObject(scope, out plan))
                 return true;
+            if (TryGetPlanObject(summary, out plan))
+            {
+                scope = summary;
+                return true;
+            }
             scope = default;
             plan = default;
             return false;

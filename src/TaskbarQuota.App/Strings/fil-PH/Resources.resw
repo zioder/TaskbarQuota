@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Naghihintay ng quota ng Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Naghihintay na mabuksan ang Devin app.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Naghihintay na mabuksan ang Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Naghihintay na mabuksan ang Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Naghihintay na mabuksan ang Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Naghihintay na mabuksan ang app.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>I-install ang Grok CLI at patakbuhin ang grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>I-install ang Devin CLI o app, saka mag-sign in.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>I-install ang Codex CLI at patakbuhin ang codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Buksan ang Claude sa browser, o i-install ang Claude CLI/Desktop at mag-sign in.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>I-install ang GitHub CLI o magdagdag ng token sa Mga Setting.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>I-install ang Cursor at mag-sign in.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>I-install ang Grok Build at mag-sign in.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Mag-sign in sa opencode.ai o i-paste ang cookie gamit ang Ayusin.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Mag-sign in sa OpenCode Go o itakda ang OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>I-install ang Cline CLI (npm i -g cline) at mag-sign in.</value></data>

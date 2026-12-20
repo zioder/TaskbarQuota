@@ -16,10 +16,7 @@ namespace TaskbarQuota.Usage.Providers
     {
         private const string UserEndpoint = "https://api.github.com/copilot_internal/user";
 
-        private static readonly HttpClient Http = new()
-        {
-            Timeout = TimeSpan.FromSeconds(30),
-        };
+        private static readonly HttpClient Http = ProviderHttp.Client30s;
 
         public ProviderId Id => ProviderId.Copilot;
         public string DisplayName => "Copilot";
@@ -52,7 +49,7 @@ namespace TaskbarQuota.Usage.Providers
         internal static ProviderFetchResult BuildResult(JsonElement root)
         {
             var reset = ParseReset(root);
-            var resetDescription = CodexProvider.FormatResetCountdown(reset);
+            var resetDescription = ResetTimeFormatter.FormatCountdown(reset);
 
             if (TryParseAiCredits(root, out var credits))
             {
@@ -241,34 +238,14 @@ namespace TaskbarQuota.Usage.Providers
             if (snapshot.TryGetProperty("quota_reset_at", out var resetEl) && resetEl.TryGetInt64(out long ts) && ts > 0)
                 resetAt = DateTimeOffset.FromUnixTimeSeconds(ts);
 
-            return new RateWindow(used, QuotaWindowLength.Monthly(resetAt), resetAt, CodexProvider.FormatResetCountdown(resetAt));
+            return new RateWindow(used, QuotaWindowLength.Monthly(resetAt), resetAt, ResetTimeFormatter.FormatCountdown(resetAt));
         }
 
         private static DateTimeOffset? ParseReset(JsonElement root)
-        {
-            if (root.TryGetProperty("quota_reset_date_utc", out var resetUtc)
-                && resetUtc.ValueKind == JsonValueKind.String
-                && DateTimeOffset.TryParse(resetUtc.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var parsed))
-                return parsed;
+            => ProviderJson.GetDateTimeOffset(root, "quota_reset_date_utc", DateTimeStyles.AssumeUniversal)
+                ?? ProviderJson.GetDateTimeOffset(root, "quota_reset_date", DateTimeStyles.AssumeUniversal);
 
-            if (root.TryGetProperty("quota_reset_date", out var resetDate)
-                && resetDate.ValueKind == JsonValueKind.String
-                && DateTimeOffset.TryParse(resetDate.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out parsed))
-                return parsed;
-
-            return null;
-        }
-
-        private static double? TryF64(JsonElement parent, string name)
-        {
-            if (!parent.TryGetProperty(name, out var el)) return null;
-            return el.ValueKind switch
-            {
-                JsonValueKind.Number => el.GetDouble(),
-                JsonValueKind.String when double.TryParse(el.GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out var value) => value,
-                _ => null,
-            };
-        }
+        private static double? TryF64(JsonElement parent, string name) => ProviderJson.GetDouble(parent, name);
 
         private static string ResolveToken()
         {

@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Väntar på kvot från Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Väntar på att Devin-appen ska öppnas.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Väntar på att Claude ska öppnas.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Väntar på att Cursor ska öppnas.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Väntar på att Grok Build ska öppnas.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Väntar på att appen ska öppnas.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installera Grok CLI och kör grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installera Devin CLI eller appen och logga in.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installera Codex CLI och kör codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Öppna Claude i webbläsaren eller installera Claude CLI/appen och logga in.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installera GitHub CLI eller lägg till en token i Inställningar.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installera Cursor och logga in.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installera Grok Build och logga in.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Logga in på opencode.ai eller klistra in cookies via Åtgärda.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Logga in i OpenCode Go eller ange OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installera Cline CLI (npm i -g cline) och logga in.</value></data>

@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI kuotaren zain.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin aplikazioa irekitzearen zain.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude irekitzearen zain.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor irekitzearen zain.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build irekitzearen zain.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Aplikazioa irekitzearen zain.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instalatu Grok CLI eta exekutatu grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instalatu Devin CLI edo aplikazioa, eta hasi saioa.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instalatu Codex CLI eta exekutatu codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Ireki Claude nabigatzailean edo instalatu Claude CLI/Desktop eta hasi saioa.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instalatu GitHub CLI edo gehitu token bat Ezarpenetan.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalatu Cursor eta hasi saioa.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instalatu Grok Build eta hasi saioa.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Hasi saioa opencode.ai webgunean edo itsatsi cookieak Konpondu bidez.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Hasi saioa OpenCode Go-n edo ezarri OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instalatu Cline CLI (npm i -g cline) eta hasi saioa.</value></data>

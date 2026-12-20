@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Đang chờ hạn mức Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Đang chờ ứng dụng Devin mở.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Đang chờ Claude mở.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Đang chờ Cursor mở.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Đang chờ Grok Build mở.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Đang chờ ứng dụng mở.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Cài đặt Grok CLI và chạy grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Cài đặt Devin CLI hoặc ứng dụng rồi đăng nhập.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Cài đặt Codex CLI và chạy codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Mở Claude trên trình duyệt, hoặc cài Claude CLI/Desktop rồi đăng nhập.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Cài GitHub CLI hoặc thêm mã thông báo trong Cài đặt.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cài đặt Cursor và đăng nhập.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cài đặt Grok Build và đăng nhập.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Đăng nhập trên opencode.ai hoặc dán cookie qua nút Sửa.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Đăng nhập OpenCode Go hoặc đặt biến OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cài Cline CLI (npm i -g cline) và đăng nhập.</value></data>

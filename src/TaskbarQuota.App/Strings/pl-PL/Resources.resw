@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Oczekiwanie na limit Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Oczekiwanie na otwarcie aplikacji Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Oczekiwanie na otwarcie Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Oczekiwanie na otwarcie Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Oczekiwanie na otwarcie Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Oczekiwanie na otwarcie aplikacji.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Zainstaluj Grok CLI i uruchom grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Zainstaluj Devin CLI lub aplikację, a następnie zaloguj się.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Zainstaluj Codex CLI i uruchom codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Otwórz Claude w przeglądarce lub zainstaluj Claude CLI/Desktop i zaloguj się.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Zainstaluj GitHub CLI lub dodaj token w Ustawieniach.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Zainstaluj Cursor i zaloguj się.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Zainstaluj Grok Build i zaloguj się.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Zaloguj się na opencode.ai lub wklej pliki cookie przez Napraw.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Zaloguj się do OpenCode Go lub ustaw OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Zainstaluj Cline CLI (npm i -g cline) i zaloguj się.</value></data>

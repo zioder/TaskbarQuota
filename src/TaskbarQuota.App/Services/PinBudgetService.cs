@@ -14,7 +14,9 @@ internal readonly record struct PinBudgetDisplay(
     string DisplayKey,
     int AvailableWidth,
     IReadOnlyList<ProviderId> Providers,
-    int FitMargin = 0);
+    int FitMargin = 0,
+    bool IsVertical = false,
+    IReadOnlyDictionary<ProviderId, int>? TileWidths = null);
 
 /// <summary>State carried between budget evaluations so transient geometry does not evict a pin.</summary>
 internal readonly record struct BudgetHysteresisState(
@@ -57,6 +59,9 @@ public static class PinBudgetService
     private const int TileBaseLogicalPx = 45;
     private const int TileGroupLogicalPx = 180;
     private const int RowsPerGroup = 2;
+    // Vertical tiles stack rows inside a narrow column; calibrated from WidgetSummary.CalculateVerticalDesiredHeight.
+    private const int VerticalTileBaseLogicalPx = 48;
+    private const int VerticalTileRowLogicalPx = 32;
     // Slack for a set containing a provider that has never been rendered, whose width can only be modelled.
     private const int EstimatedFitMarginLogicalPx = 12;
     // No slack once every width in a display group is the widget's own measurement.
@@ -64,9 +69,11 @@ public static class PinBudgetService
 
     private static BudgetHysteresisState budgetHysteresis;
 
-    /// <summary>Width a provider's tile takes, from the column groups its rows occupy.</summary>
-    internal static int EstimateTileWidth(int rows)
-        => TileBaseLogicalPx + (((Math.Max(1, rows) + RowsPerGroup - 1) / RowsPerGroup) * TileGroupLogicalPx);
+    /// <summary>Span a provider's tile takes along the taskbar axis, modelled from its row count.</summary>
+    internal static int EstimateTileWidth(int rows, bool isVertical = false)
+        => isVertical
+            ? VerticalTileBaseLogicalPx + (Math.Max(1, rows) * VerticalTileRowLogicalPx)
+            : TileBaseLogicalPx + (((Math.Max(1, rows) + RowsPerGroup - 1) / RowsPerGroup) * TileGroupLogicalPx);
 
     /// <summary>Width a whole row of tiles takes, including margins and dividers.</summary>
     internal static int RowWidth(IReadOnlyList<int> tileWidths)
@@ -79,26 +86,31 @@ public static class PinBudgetService
 
     /// <summary>Width a whole row takes, given each tile's row count. Modelled, for tests and estimates.</summary>
     internal static int EstimateRowWidth(IReadOnlyList<int> rowCounts)
-        => RowWidth(rowCounts.Select(EstimateTileWidth).ToList());
+        => RowWidth(rowCounts.Select(rows => EstimateTileWidth(rows)).ToList());
 
     /// <summary>
-    /// A provider's tile width: what the widget actually measured for it, or the model when it has never
-    /// been rendered.
+    /// A provider's tile span on a specific display/orientation: what the widget actually measured for
+    /// it, or the orientation-appropriate model when it has never been rendered there.
     /// </summary>
-    private static int TileWidth(ProviderId provider)
-        => TaskbarSpace.TryGetTileWidth(provider, out int measured)
+    private static int TileWidth(ProviderId provider, string displayKey = "", bool isVertical = false)
+        => TaskbarSpace.TryGetTileWidth(displayKey, provider, isVertical, out int measured)
             ? measured
-            : EstimateTileWidth(RowCount(provider));
+            : EstimateTileWidth(RowCount(provider), isVertical);
 
-    private static bool IsTileWidthMeasured(ProviderId provider)
-        => TaskbarSpace.TryGetTileWidth(provider, out _);
+    private static bool IsTileWidthMeasured(ProviderId provider, string displayKey = "", bool isVertical = false)
+        => TaskbarSpace.TryGetTileWidth(displayKey, provider, isVertical, out _);
+
+    private static int ResolveDisplayTileWidth(PinBudgetDisplay display, ProviderId provider, int fallbackWidth)
+        => display.TileWidths is not null && display.TileWidths.TryGetValue(provider, out int width)
+            ? width
+            : fallbackWidth;
 
     /// <summary>
     /// Whether tiles of these row counts fit. Returns true when nothing has been measured yet — for the
     /// second or two before a widget reports a span, pinning is allowed until its width is known.
     /// </summary>
     internal static bool FitsTaskbar(IReadOnlyList<int> rowCounts, int availableWidth)
-        => FitsWidth(rowCounts.Select(EstimateTileWidth).ToList(), availableWidth, EstimatedFitMarginLogicalPx);
+        => FitsWidth(rowCounts.Select(rows => EstimateTileWidth(rows)).ToList(), availableWidth, EstimatedFitMarginLogicalPx);
 
     private static bool FitsWidth(IReadOnlyList<int> tileWidths, int availableWidth, int margin)
         => availableWidth <= TaskbarSpace.UnknownWidth
@@ -376,7 +388,7 @@ public static class PinBudgetService
 
             if (display.AvailableWidth > TaskbarSpace.UnknownWidth
                 && routed.Count > 0
-                && RowWidth(routed.Select(entry => entry.Width).ToList()) + display.FitMargin > display.AvailableWidth)
+                && RowWidth(routed.Select(entry => ResolveDisplayTileWidth(display, entry.Provider, entry.Width)).ToList()) + display.FitMargin > display.AvailableWidth)
             {
                 return false;
             }
@@ -399,7 +411,7 @@ public static class PinBudgetService
             bool capOver = routed.Count > maxCount;
             bool widthOver = display.AvailableWidth > TaskbarSpace.UnknownWidth
                 && routed.Count > 0
-                && RowWidth(routed.Select(entry => entry.Width).ToList()) + display.FitMargin > display.AvailableWidth;
+                && RowWidth(routed.Select(entry => ResolveDisplayTileWidth(display, entry.Provider, entry.Width)).ToList()) + display.FitMargin > display.AvailableWidth;
 
             if (!capOver && !widthOver)
             {
@@ -431,7 +443,10 @@ public static class PinBudgetService
             if (routed.Length == 0)
                 continue;
 
-            int required = RowWidth(routed.Select(TileWidth).ToList()) + display.FitMargin;
+            int required = RowWidth(routed.Select(provider =>
+                display.TileWidths is not null && display.TileWidths.TryGetValue(provider, out int width)
+                    ? width
+                    : TileWidth(provider, display.DisplayKey, display.IsVertical)).ToList()) + display.FitMargin;
             calculations.Add(new DisplayBudgetCalculation(
                 display.DisplayKey,
                 display.AvailableWidth,
@@ -491,13 +506,17 @@ public static class PinBudgetService
             if (routed.Length == 0)
                 continue;
 
+            bool isVertical = TaskbarSpace.IsDisplayVertical(displayKey);
             int availableWidth = TaskbarSpace.TryGetAvailableWidth(displayKey, out int measured)
                 ? measured
                 : TaskbarSpace.UnknownWidth;
-            int fitMargin = routed.Any(provider => !IsTileWidthMeasured(provider))
+            var tileWidths = routed.ToDictionary(
+                provider => provider,
+                provider => TileWidth(provider, displayKey, isVertical));
+            int fitMargin = routed.Any(provider => !IsTileWidthMeasured(provider, displayKey, isVertical))
                 ? EstimatedFitMarginLogicalPx
                 : MeasuredFitMarginLogicalPx;
-            displays.Add(new PinBudgetDisplay(displayKey, availableWidth, routed, fitMargin));
+            displays.Add(new PinBudgetDisplay(displayKey, availableWidth, routed, fitMargin, isVertical, tileWidths));
         }
 
         return displays;
@@ -535,9 +554,11 @@ public static class PinBudgetService
         foreach (var display in displays.OrderBy(display => display.DisplayKey, StringComparer.OrdinalIgnoreCase))
         {
             builder.Append("|d:").Append(display.DisplayKey)
+                .Append(':').Append(display.IsVertical ? 'V' : 'H')
                 .Append(':').Append(display.AvailableWidth)
                 .Append(':').Append(display.FitMargin)
-                .Append(':').Append(string.Join(',', display.Providers));
+                .Append(':').Append(string.Join(',', display.Providers.Select(provider =>
+                    $"{provider}={(display.TileWidths is not null && display.TileWidths.TryGetValue(provider, out int w) ? w : TileWidth(provider, display.DisplayKey, display.IsVertical))}")));
         }
 
         return builder.ToString();

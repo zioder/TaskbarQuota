@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Esperant la quota d'Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Esperant que s'obri l'aplicació Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Esperant que s'obri Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Esperant que s'obri Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Esperant que s'obri Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Esperant que s'obri l'aplicació.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Instal·la Grok CLI i executa grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Instal·la Devin CLI o l'aplicació i inicia sessió.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Instal·la Codex CLI i executa codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Obre Claude al navegador o instal·la Claude CLI/Desktop i inicia sessió.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Instal·la GitHub CLI o afegeix un testimoni a Configuració.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instal·la Cursor i inicia sessió.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Instal·la Grok Build i inicia sessió.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Inicia sessió a opencode.ai o enganxa galetes amb Corregeix.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Inicia sessió a OpenCode Go o defineix OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Instal·la Cline CLI (npm i -g cline) i inicia sessió.</value></data>

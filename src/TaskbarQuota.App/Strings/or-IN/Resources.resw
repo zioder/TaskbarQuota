@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI କୋଟା ଅପେକ୍ଷାରେ।</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin ଆପ୍ ଖୋଲିବା ଅପେକ୍ଷାରେ।</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude ଖୋଲିବା ଅପେକ୍ଷାରେ।</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor ଖୋଲିବା ଅପେକ୍ଷାରେ।</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build ଖୋଲିବା ଅପେକ୍ଷାରେ।</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>ଆପ୍ ଖୋଲିବା ଅପେକ୍ଷାରେ।</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI ଇନ୍‌ଷ୍ଟଲ୍ କରି grok login ଚଲାନ୍ତୁ।</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI କିମ୍ବା ଆପ୍ ଇନ୍‌ଷ୍ଟଲ୍ କରି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI ଇନ୍‌ଷ୍ଟଲ୍ କରି codex login ଚଲାନ୍ତୁ।</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ବ୍ରାଉଜର୍‌ରେ Claude ଖୋଲନ୍ତୁ କିମ୍ବା Claude CLI/Desktop ଇନ୍‌ଷ୍ଟଲ୍ କରି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI ଇନ୍‌ଷ୍ଟଲ୍ କରନ୍ତୁ କିମ୍ବା ସେଟିଂସ୍‌ରେ ଟୋକେନ୍ ଯୋଡ଼ନ୍ତୁ।</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor ଇନ୍‌ଷ୍ଟଲ୍ କରି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build ଇନ୍‌ଷ୍ଟଲ୍ କରି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai ରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ କିମ୍ବା ଠିକ୍ କରନ୍ତୁ ଦ୍ୱାରା କୁକି ପେଷ୍ଟ କରନ୍ତୁ।</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go ରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ କିମ୍ବା OPENCODE_API_KEY ସେଟ୍ କରନ୍ତୁ।</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI (npm i -g cline) ଇନ୍‌ଷ୍ଟଲ୍ କରି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।</value></data>

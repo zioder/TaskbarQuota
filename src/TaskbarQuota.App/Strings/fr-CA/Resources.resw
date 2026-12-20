@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>En attente du quota Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>En attente de l'ouverture de l'appli Devin.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>En attente de l'ouverture de Claude.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>En attente de l'ouverture de Cursor.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>En attente de l'ouverture de Grok Build.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>En attente de l'ouverture de l'appli.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Installez Grok CLI et exécutez grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Installez Devin CLI ou l'appli, puis connectez-vous.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Installez Codex CLI et exécutez codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Ouvrez Claude dans le navigateur ou installez Claude CLI/Desktop et connectez-vous.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Installez GitHub CLI ou ajoutez un jeton dans Paramètres.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installez Cursor et connectez-vous.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Installez Grok Build et connectez-vous.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Connectez-vous sur opencode.ai ou collez vos témoins via Corriger.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Connectez-vous à OpenCode Go ou définissez OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Installez Cline CLI (npm i -g cline) et connectez-vous.</value></data>

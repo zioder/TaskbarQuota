@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>กำลังรอโควตา Antigravity CLI</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>กำลังรอให้แอป Devin เปิด</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>กำลังรอให้ Claude เปิด</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>กำลังรอให้ Cursor เปิด</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>กำลังรอให้ Grok Build เปิด</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>กำลังรอให้แอปเปิด</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>ติดตั้ง Grok CLI แล้วรัน grok login</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>ติดตั้ง Devin CLI หรือแอป แล้วลงชื่อเข้าใช้</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>ติดตั้ง Codex CLI แล้วรัน codex login</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>เปิด Claude ในเบราว์เซอร์ หรือติดตั้ง Claude CLI/Desktop แล้วลงชื่อเข้าใช้</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>ติดตั้ง GitHub CLI หรือเพิ่มโทเค็นในการตั้งค่า</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>ติดตั้ง Cursor และลงชื่อเข้าใช้</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>ติดตั้ง Grok Build และลงชื่อเข้าใช้</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>ลงชื่อเข้าใช้ที่ opencode.ai หรือวางคุกกี้ผ่านปุ่มแก้ไข</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>ลงชื่อเข้าใช้ OpenCode Go หรือตั้งค่า OPENCODE_API_KEY</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>ติดตั้ง Cline CLI (npm i -g cline) แล้วลงชื่อเข้าใช้</value></data>

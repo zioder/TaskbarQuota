@@ -274,7 +274,11 @@ namespace TaskbarQuota.Taskbar
             if (!User32.GetWindowRect(hwndTaskbar, out var bar) || bar.bottom <= bar.top)
                 return true;
 
-            return TaskBarWidget.IsInVerticalBand(rect, bar.top, bar.bottom);
+            // On a left/right bar the band is horizontal (popups hang off the inner edge, to the
+            // side of the bar) instead of vertical.
+            return bar.right - bar.left < bar.bottom - bar.top
+                ? TaskBarWidget.IsInHorizontalBand(rect, bar.left, bar.right)
+                : TaskBarWidget.IsInVerticalBand(rect, bar.top, bar.bottom);
         }
 
         private List<RECT>? CachedTaskButtonRects()
@@ -315,11 +319,33 @@ namespace TaskbarQuota.Taskbar
             WindowId id = Win32Interop.GetWindowIdFromWindow(hwndTaskbar);
             var area = DisplayArea.GetFromWindowId(id, DisplayAreaFallback.Primary);
             User32.GetWindowRect(hwndTaskbar, out var rect);
-            return IsAutoHideTaskbarOffscreen(rect.bottom, area.OuterBounds.Y, area.OuterBounds.Height);
+            return IsAutoHideTaskbarOffscreen(rect, area.OuterBounds);
         }
 
         internal static bool IsAutoHideTaskbarOffscreen(int taskbarBottom, int displayTop, int displayHeight)
             => taskbarBottom > displayTop + displayHeight;
+
+        /// <summary>Edge-aware auto-hide test: an auto-hidden bar slides partly or completely past its
+        /// display's edge (typically leaving a 2px activation strip inside the display).</summary>
+        internal static bool IsAutoHideTaskbarOffscreen(RECT taskbar, Windows.Graphics.RectInt32 bounds)
+        {
+            int width = taskbar.right - taskbar.left;
+            int height = taskbar.bottom - taskbar.top;
+            if (width <= 0 || height <= 0)
+                return false;
+
+            int displayRight = bounds.X + bounds.Width;
+            int displayBottom = bounds.Y + bounds.Height;
+            if (width < height)
+            {
+                return taskbar.left < bounds.X
+                    || taskbar.right > displayRight
+                    || taskbar.top < bounds.Y
+                    || taskbar.bottom > displayBottom;
+            }
+
+            return taskbar.top < bounds.Y || taskbar.bottom > displayBottom;
+        }
 
         private static void ReleaseCom(object? obj)
         {

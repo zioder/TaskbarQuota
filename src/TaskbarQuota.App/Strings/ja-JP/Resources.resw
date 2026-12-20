@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Antigravity CLI のクォータ待機中。</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Devin アプリの起動を待機中。</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Claude の起動を待機中。</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Cursor の起動を待機中。</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Grok Build の起動を待機中。</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>アプリの起動を待機中。</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Grok CLI をインストールして grok login を実行してください。</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Devin CLI またはアプリをインストールしてサインインしてください。</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Codex CLI をインストールして codex login を実行してください。</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>ブラウザーで Claude を開くか、Claude CLI/アプリをインストールしてサインインしてください。</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>GitHub CLI をインストールするか、設定でトークンを追加してください。</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Cursor をインストールしてサインインしてください。</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Grok Build をインストールしてサインインしてください。</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>opencode.ai でサインインするか、「修復」から Cookie を貼り付けてください。</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>OpenCode Go にサインインするか OPENCODE_API_KEY を設定してください。</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Cline CLI（npm i -g cline）をインストールしてサインインしてください。</value></data>

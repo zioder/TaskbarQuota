@@ -212,14 +212,14 @@
   <data name="Setup_WaitingAntigravity" xml:space="preserve"><value>Ag fanacht le cuóta Antigravity CLI.</value></data>
   <data name="Setup_WaitingDevin" xml:space="preserve"><value>Ag fanacht le haip Devin a oscailt.</value></data>
   <data name="Setup_WaitingClaude" xml:space="preserve"><value>Ag fanacht le Claude a oscailt.</value></data>
-  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Ag fanacht le Cursor a oscailt.</value></data>
+  <data name="Setup_WaitingCursor" xml:space="preserve"><value>Ag fanacht le Grok Build a oscailt.</value></data>
   <data name="Setup_WaitingGeneric" xml:space="preserve"><value>Ag fanacht leis an aip a oscailt.</value></data>
   <data name="Setup_NotInstalledGrok" xml:space="preserve"><value>Suiteáil Grok CLI agus rith grok login.</value></data>
   <data name="Setup_NotInstalledDevin" xml:space="preserve"><value>Suiteáil Devin CLI nó an aip agus logáil isteach.</value></data>
   <data name="Setup_NotInstalledCodex" xml:space="preserve"><value>Suiteáil Codex CLI agus rith codex login.</value></data>
   <data name="Setup_NotInstalledClaude" xml:space="preserve"><value>Oscail Claude sa bhrabhsálaí nó suiteáil Claude CLI/Desktop agus logáil isteach.</value></data>
   <data name="Setup_NotInstalledCopilot" xml:space="preserve"><value>Suiteáil GitHub CLI nó cuir comhartha i Socruithe.</value></data>
-  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Suiteáil Cursor agus logáil isteach.</value></data>
+  <data name="Setup_NotInstalledCursor" xml:space="preserve"><value>Suiteáil Grok Build agus logáil isteach.</value></data>
   <data name="Setup_NotInstalledOpenCode" xml:space="preserve"><value>Logáil isteach ar opencode.ai nó greamaigh fianáin trí Deisigh.</value></data>
   <data name="Setup_NotInstalledOpenCodeGo" xml:space="preserve"><value>Logáil isteach in OpenCode Go nó socraigh OPENCODE_API_KEY.</value></data>
   <data name="Setup_NotInstalledCline" xml:space="preserve"><value>Suiteáil Cline CLI (npm i -g cline) agus logáil isteach.</value></data>
