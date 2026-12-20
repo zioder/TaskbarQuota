@@ -20,12 +20,17 @@ namespace TaskbarQuota.Views
 
         private void OnProviderOrderPageLoaded(object sender, RoutedEventArgs e)
         {
+            WidgetSettingsService.Changed -= OnProviderOrderSettingsChanged;
             WidgetSettingsService.Changed += OnProviderOrderSettingsChanged;
+            ProviderDisplayOrderService.Changed -= OnProviderOrderSettingsChanged;
             ProviderDisplayOrderService.Changed += OnProviderOrderSettingsChanged;
             RefreshProviderOrder();
         }
 
         private void OnProviderOrderPageUnloaded(object sender, RoutedEventArgs e)
+            => DetachProviderOrderEvents();
+
+        private void DetachProviderOrderEvents()
         {
             WidgetSettingsService.Changed -= OnProviderOrderSettingsChanged;
             ProviderDisplayOrderService.Changed -= OnProviderOrderSettingsChanged;
