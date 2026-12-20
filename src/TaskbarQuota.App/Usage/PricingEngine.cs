@@ -121,7 +121,10 @@ public static class PricingEngine
     private static readonly string[] OpenAiLongContextModels = new[]
     {
         "gpt-5", "gpt-5.1", "gpt-5.2", "gpt-5.3", "gpt-5.4", "gpt-5.5",
-        "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-4.1", "gpt-4o",
+        "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna",
+        "gpt-6", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna",
+        "gpt-6.1-sol", "gpt-6.3-astra",
+        "gpt-4.1", "gpt-4o",
     };
 
     private static readonly Lazy<Dictionary<string, ModelRates>> OverrideRates = new(() => _bundledOnlyForTesting
