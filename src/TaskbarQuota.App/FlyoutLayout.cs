@@ -1,4 +1,5 @@
 using System;
+using TaskbarQuota.Taskbar;
 
 namespace TaskbarQuota
 {
@@ -89,7 +90,9 @@ namespace TaskbarQuota
         /// <summary>
         /// Positions a flyout relative to an anchor (taskbar widget or floating window), preferring
         /// above when there is room and flipping below when the top of the work area would crush height.
-        /// All coordinates are physical pixels.
+        /// All coordinates are physical pixels. For a left/right taskbar anchor the flyout opens
+        /// sideways instead (right of a left bar, left of a right bar), falling back to the roomier
+        /// side of the anchor when the preferred side cannot fit the width.
         /// </summary>
         public static FlyoutPlacementResult ComputePlacement(
             int anchorLeft,
@@ -102,7 +105,8 @@ namespace TaskbarQuota
             int workBottom,
             int width,
             int height,
-            int gap)
+            int gap,
+            TaskbarEdge edge = TaskbarEdge.Bottom)
         {
             int workWidth = Math.Max(0, workRight - workLeft);
             int workHeight = Math.Max(0, workBottom - workTop);
@@ -110,11 +114,44 @@ namespace TaskbarQuota
             height = Math.Clamp(height, 1, Math.Max(1, workHeight));
             gap = Math.Max(0, gap);
 
+            if (edge is TaskbarEdge.Left or TaskbarEdge.Right)
+            {
+                int spaceRight = Math.Max(0, workRight - anchorRight - gap);
+                int spaceLeft = Math.Max(0, anchorLeft - workLeft - gap);
+                bool placeRight = edge == TaskbarEdge.Left
+                    ? spaceRight >= width || spaceRight >= spaceLeft
+                    : !(spaceLeft >= width || spaceLeft >= spaceRight);
+                int availableWidth = placeRight ? spaceRight : spaceLeft;
+                if (availableWidth < width)
+                    width = Math.Max(1, availableWidth);
+
+                int sideX = placeRight ? anchorRight + gap : anchorLeft - width - gap;
+                int x2 = Math.Clamp(sideX, workLeft, Math.Max(workLeft, workRight - width));
+                int edgeInset = workHeight >= height + (gap * 2) ? gap : 0;
+                int minY = workTop + edgeInset;
+                int maxY = Math.Max(minY, workBottom - height - edgeInset);
+                int y2 = Math.Clamp(anchorTop, minY, maxY);
+                var sideDirection = placeRight
+                    ? FlyoutOpenDirection.LeftToRight
+                    : FlyoutOpenDirection.RightToLeft;
+                return new FlyoutPlacementResult(x2, y2, width, height, PlacedAbove: false, sideDirection);
+            }
+
             int spaceAbove = Math.Max(0, anchorTop - workTop - gap);
             int spaceBelow = Math.Max(0, workBottom - anchorBottom - gap);
 
             bool placeAbove;
-            if (spaceAbove >= height)
+            if (edge == TaskbarEdge.Top)
+            {
+                // Top bar: prefer below (away from the bar), flip above only when below cannot fit.
+                if (spaceBelow >= height)
+                    placeAbove = false;
+                else if (spaceAbove >= height)
+                    placeAbove = true;
+                else
+                    placeAbove = spaceAbove > spaceBelow;
+            }
+            else if (spaceAbove >= height)
                 placeAbove = true;
             else if (spaceBelow >= height)
                 placeAbove = false;
@@ -132,8 +169,19 @@ namespace TaskbarQuota
                 : anchorBottom + gap;
             y = Math.Clamp(y, workTop, Math.Max(workTop, workBottom - height));
 
-            return new FlyoutPlacementResult(x, y, width, height, placeAbove);
+            var verticalDirection = placeAbove
+                ? FlyoutOpenDirection.BottomToTop
+                : FlyoutOpenDirection.TopToBottom;
+            return new FlyoutPlacementResult(x, y, width, height, placeAbove, verticalDirection);
         }
+    }
+
+    internal enum FlyoutOpenDirection
+    {
+        BottomToTop,
+        TopToBottom,
+        LeftToRight,
+        RightToLeft,
     }
 
     /// <summary>Result of <see cref="FlyoutLayout.ComputePlacement"/> in physical pixels.</summary>
@@ -142,5 +190,6 @@ namespace TaskbarQuota
         int Y,
         int Width,
         int Height,
-        bool PlacedAbove);
+        bool PlacedAbove,
+        FlyoutOpenDirection Direction = FlyoutOpenDirection.BottomToTop);
 }

@@ -11,6 +11,9 @@
             BorderBrush="{ThemeResource SurfaceStrokeColorFlyoutBrush}"
             BorderThickness="1"
             CornerRadius="{StaticResource OverlayCornerRadius}">
+        <Border.RenderTransform>
+            <TranslateTransform x:Name="RootTranslate"/>
+        </Border.RenderTransform>
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>

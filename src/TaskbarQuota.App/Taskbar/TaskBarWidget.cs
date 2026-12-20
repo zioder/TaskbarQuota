@@ -86,6 +86,10 @@ namespace TaskbarQuota.Taskbar
         private readonly IntPtr hwndReBar;
         private readonly IntPtr hwndStart;
         private readonly bool isPrimaryTaskbar;
+        // Which monitor edge this taskbar is docked to, fixed at construction. A runtime edge change
+        // (user drags the bar from bottom to left) recreates the widget via IsConfirmedTargetMismatch,
+        // so tile orientation built from this value never has to be rebuilt in place.
+        private readonly TaskbarEdge taskbarEdge;
         private readonly string displayKey;
         private readonly string WidgetClassName = "TaskbarQuotaWidgetWinRT";
         private readonly TaskbarStructureWatcher taskbarWatcher;
@@ -114,8 +118,8 @@ namespace TaskbarQuota.Taskbar
         private AgentActivitySnapshot activitySnapshot = new(Array.Empty<AgentActivityItem>());
         private AgentActivitySnapshot? pendingEmptyActivitySnapshot;
         private readonly Microsoft.UI.Xaml.DispatcherTimer activityEmptySnapshotTimer;
-        // separators[i] is the "|" divider between slot i and slot i+1.
-        private Microsoft.UI.Xaml.Controls.TextBlock[] separators = [];
+        // separators[i] is the divider between slot i and slot i+1 ("|" horizontally, crisp hairline vertically).
+        private Microsoft.UI.Xaml.FrameworkElement[] separators = [];
         private ProviderId?[] tileProviders = [];
         // Slot has a provider AND fits inside the measured taskbar gap. A pinned tile is never suppressed;
         // the active tile is the courtesy tile that gives way when the pins fill the gap.
@@ -166,12 +170,12 @@ namespace TaskbarQuota.Taskbar
         private bool quotaHideInProgress;
         private int WidgetHostWidth;
         private int ActivityHostWidth;
-        private int currentOffsetX = int.MinValue;
-        private int activityOffsetX = int.MinValue;
-        // Runtime placement updates activityOffsetX on every adaptive pass. Only a coordinate loaded from
+        private int currentAxisOffset = int.MinValue;
+        private int activityAxisOffset = int.MinValue;
+        // Runtime placement updates activityAxisOffset on every adaptive pass. Only a coordinate loaded from
         // disk or committed by an Activity drag is user-owned and must survive later quota width changes.
         private bool hasManualActivityPosition;
-        private int currentOffsetY = 0;
+        private int currentCrossOffset = 0;
         // Last known Widgets/weather pill bounds in taskbar-client coords, captured during the resting
         // reposition so the synchronous drag path can avoid it without an async UIA read.
         private RECT? lastWidgetsButtonClientRect;
@@ -198,15 +202,15 @@ namespace TaskbarQuota.Taskbar
         public static bool IsAnyUserRepositioning => Volatile.Read(ref userRepositioningCount) > 0;
         private bool userRepositioningRegistered;
         private bool isSettling;
-        private int draggingInnerOffsetX;
+        private int draggingInnerAxis;
         // Where the drag currently sits, and the free gap it is tracking the cursor inside.
-        private int? dragPreviewX;
+        private int? dragPreviewAxis;
         private (int start, int end)? activeDragGap;
         // Last drag solve written to the log, so a held drag logs on change instead of once per pointer sample.
         private (int start, int end)? loggedDragZone;
         private int loggedDragGapHash;
-        private int lastCursorPositionX;
-        private int pressCursorPositionX;
+        private int lastCursorAxis;
+        private int pressCursorAxis;
         private int dragOriginX;
         private int dragPartnerOriginX;
         private TaskbarWidgetOrder dragOriginOrder;
@@ -234,7 +238,56 @@ namespace TaskbarQuota.Taskbar
         private AppWindow? DragAppWindow => draggingActivity ? activityAppWindow : appWindow;
         private Microsoft.UI.Xaml.FrameworkElement? DragContent => draggingActivity ? activityHostContent : hostContent;
         private int DragWidth => draggingActivity ? ActivityHostWidth : WidgetHostWidth;
-        private int DragCurrentOffsetX => draggingActivity ? activityOffsetX : currentOffsetX;
+        private int DragCurrentOffsetX => draggingActivity ? activityAxisOffset : currentAxisOffset;
+        internal TaskbarEdge Edge => taskbarEdge;
+        internal bool IsVerticalBar => taskbarEdge.IsVertical();
+
+        /// <summary>Axis size of a client rect (width on a horizontal bar, height on a vertical bar).</summary>
+        private int AxisLengthOf(RECT rect)
+            => IsVerticalBar ? rect.bottom - rect.top : rect.right - rect.left;
+
+        /// <summary>Cross-axis size of a client rect (the bar's thickness).</summary>
+        private int CrossLengthOf(RECT rect)
+            => IsVerticalBar ? rect.right - rect.left : rect.bottom - rect.top;
+
+        /// <summary>Host window size for an axis length + cross length, in the right order per edge.</summary>
+        private SizeInt32 HostSize(int axisPhysical, int crossPhysical)
+            => IsVerticalBar
+                ? new SizeInt32(crossPhysical, axisPhysical)
+                : new SizeInt32(axisPhysical, crossPhysical);
+
+        /// <summary>Child-window position (taskbar-client coords) for an axis + cross offset.</summary>
+        private PointInt32 PositionPoint(int axisOffset, int crossOffset)
+            => IsVerticalBar
+                ? new PointInt32(crossOffset, axisOffset)
+                : new PointInt32(axisOffset, crossOffset);
+
+        private int AxisPositionOf(AppWindow window)
+            => IsVerticalBar ? window.Position.Y : window.Position.X;
+
+        /// <summary>Screen coordinate along the bar axis (Y for left/right bars, X otherwise).</summary>
+        private int ScreenAxisOf(POINT point) => IsVerticalBar ? point.y : point.x;
+
+        /// <summary>Cursor position along the bar axis in taskbar-client coordinates.</summary>
+        private int ClientAxisOf(POINT point, RECT taskbarScreenRect)
+            => IsVerticalBar ? point.y - taskbarScreenRect.top : point.x - taskbarScreenRect.left;
+
+        /// <summary>Maps a screen rect onto 1-D axis spans as left/right rects the gap solver consumes.</summary>
+        private List<RECT> ToAxisSpans(List<RECT> rects)
+        {
+            if (!IsVerticalBar)
+                return rects;
+            var spans = new List<RECT>(rects.Count);
+            foreach (var r in rects)
+                spans.Add(new RECT { left = r.top, top = 0, right = r.bottom, bottom = 1 });
+            return spans;
+        }
+
+        /// <summary>Builds a client rect spanning [start,end) along the bar axis, full cross size.</summary>
+        private RECT AxisSpanRect(int start, int end, int crossLength)
+            => IsVerticalBar
+                ? new RECT { left = 0, top = start, right = crossLength, bottom = end }
+                : new RECT { left = start, top = 0, right = end, bottom = crossLength };
         /// <summary>True once <see cref="Initialize"/> has built the tile panel. A live window without it can
         /// render nothing at all, so the manager treats that pairing as a dead widget and recreates it.</summary>
         public bool IsHostContentReady => summaryPanel is not null;
@@ -271,6 +324,7 @@ namespace TaskbarQuota.Taskbar
 
             hwndShell = target.Handle;
             isPrimaryTaskbar = target.IsPrimary;
+            taskbarEdge = DetectEdgeForWindow(hwndShell, target.Edge);
             displayKey = target.DisplayKey;
             hwndTrayNotify = User32.FindWindowEx(hwndShell, IntPtr.Zero, NotificationAreaClassName, null);
             hwndReBar = User32.FindWindowEx(hwndShell, IntPtr.Zero, ReBarWindow32ClassName, null);
@@ -289,7 +343,7 @@ namespace TaskbarQuota.Taskbar
             dpiScale = taskbarDpi / 96d;
             WidgetHostWidth = (int)Math.Ceiling(dpiScale * DefaultWidgetHostWidth);
             ActivityHostWidth = (int)Math.Ceiling(dpiScale * AgentActivitySummary.DefaultLogicalWidth);
-            Log.Debug($"Widget ctor: taskbar=0x{hwndShell.ToInt64():X}, primary={isPrimaryTaskbar}, DPI={taskbarDpi}, Width={WidgetHostWidth}");
+            Log.Debug($"Widget ctor: taskbar=0x{hwndShell.ToInt64():X}, primary={isPrimaryTaskbar}, edge={taskbarEdge}, targetEdge={target.Edge}, targetBounds={target.Bounds.left},{target.Bounds.top},{target.Bounds.right},{target.Bounds.bottom}, DPI={taskbarDpi}, Width={WidgetHostWidth}");
             positionPath = target.GetPositionPath();
             orderPath = positionPath + ".order";
             activityPositionPath = positionPath + ".activity";
@@ -321,7 +375,7 @@ namespace TaskbarQuota.Taskbar
             {
                 throw new InvalidOperationException("Windows taskbar bounds are not ready.");
             }
-            appWindow.ResizeClient(new SizeInt32(WidgetHostWidth, taskbarRect.bottom - taskbarRect.top));
+            appWindow.ResizeClient(HostSize(WidgetHostWidth, CrossLengthOf(taskbarRect)));
 
             host.Initialize(id);
             host.SiteBridge.ResizePolicy = Microsoft.UI.Content.ContentSizePolicy.ResizeContentToParentWindow;
@@ -359,7 +413,7 @@ namespace TaskbarQuota.Taskbar
             activityAppWindow = AppWindow.GetFromWindowId(activityId);
             activityAppWindow.IsShownInSwitchers = false;
             activityAppWindow.Destroying += ActivityAppWindow_Destroying;
-            activityAppWindow.ResizeClient(new SizeInt32(ActivityHostWidth, taskbarRect.bottom - taskbarRect.top));
+            activityAppWindow.ResizeClient(HostSize(ActivityHostWidth, CrossLengthOf(taskbarRect)));
             activityHost.Initialize(activityId);
             activityHost.SiteBridge.ResizePolicy = Microsoft.UI.Content.ContentSizePolicy.ResizeContentToParentWindow;
             activitySummary = CreateActivitySummary();
@@ -373,9 +427,43 @@ namespace TaskbarQuota.Taskbar
             User32.SetParent(activityHwnd, hwndShell);
             if (User32.GetAncestor(activityHwnd, GetAncestorFlags.GA_PARENT) != hwndShell)
                 throw new InvalidOperationException("Could not inject the activity widget into the taskbar.");
+            activityAppWindow.Move(new PointInt32(0, 0));
             activityAppWindow.Hide();
             LoadWidgetOrder();
             LoadActivityPosition();
+        }
+
+        private int ActivityMinimumLogicalLength => IsVerticalBar
+            ? AgentActivitySummary.VerticalMinimumLogicalHeight
+            : AgentActivitySummary.MinimumLogicalWidth;
+
+        private int ActivityDesiredLogicalLength => IsVerticalBar
+            ? AgentActivitySummary.VerticalDesiredLogicalHeight
+            : AgentActivitySummary.DesiredLogicalWidth;
+
+        private double CurrentCrossLogicalWidth()
+        {
+            int crossPx = 0;
+            if (appWindow is not null)
+                crossPx = IsVerticalBar ? appWindow.Size.Width : appWindow.Size.Height;
+            if (crossPx <= 0 && User32.GetWindowRect(hwndShell, out RECT rect))
+                crossPx = CrossLengthOf(rect);
+            double scale = dpiScale > 0 ? dpiScale : 1d;
+            return crossPx > 0 ? crossPx / scale : 48d;
+        }
+
+        private void SyncVerticalColumnWidths(int targetCrossPx)
+        {
+            if (!IsVerticalBar || targetCrossPx <= 0)
+                return;
+            double crossLogical = targetCrossPx / (dpiScale > 0 ? dpiScale : 1d);
+            foreach (var tile in tiles)
+            {
+                if (tile is not null)
+                    tile.VerticalColumnWidth = crossLogical;
+            }
+            if (activitySummary is not null)
+                activitySummary.VerticalColumnWidth = crossLogical;
         }
 
         private AgentActivitySummary CreateActivitySummary()
@@ -386,6 +474,11 @@ namespace TaskbarQuota.Taskbar
                 HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment.Center,
                 VerticalAlignment = Microsoft.UI.Xaml.VerticalAlignment.Stretch,
             };
+            if (IsVerticalBar)
+            {
+                summary.VerticalColumnWidth = CurrentCrossLogicalWidth();
+                summary.IsVerticalLayout = true;
+            }
             // Listen even when a child button marks the press handled. Dragging starts only after the
             // movement threshold, so a normal click still activates the button while the whole surface
             // remains draggable.
@@ -447,7 +540,8 @@ namespace TaskbarQuota.Taskbar
         public bool MatchesTarget(TaskbarWindowTarget target)
             => target.Handle == hwndShell
                 && target.IsPrimary == isPrimaryTaskbar
-                && string.Equals(target.DisplayKey, displayKey, StringComparison.Ordinal);
+                && string.Equals(target.DisplayKey, displayKey, StringComparison.Ordinal)
+                && target.Edge == taskbarEdge;
 
         /// <summary>
         /// Display identity can be temporarily unavailable while Explorer rebuilds its monitor topology.
@@ -456,6 +550,10 @@ namespace TaskbarQuota.Taskbar
         public bool IsConfirmedTargetMismatch(TaskbarWindowTarget target)
         {
             if (target.Handle != hwndShell || target.IsPrimary != isPrimaryTaskbar)
+                return true;
+            // Moving the taskbar to another edge (e.g. Bottom -> Left) immediately changes its
+            // window rectangle geometry, so rebuild right away instead of stranding the old axis.
+            if (target.Edge != taskbarEdge)
                 return true;
             if (string.Equals(target.DisplayKey, displayKey, StringComparison.OrdinalIgnoreCase))
             {
@@ -515,23 +613,26 @@ namespace TaskbarQuota.Taskbar
                 ActivityHostWidth,
                 previousDpi,
                 newDpi,
-                AgentActivitySummary.MinimumLogicalWidth);
+                ActivityMinimumLogicalLength);
             taskbarDpi = newDpi;
             dpiScale = newDpi / 96d;
             dpiChangeDebouncer.Reset();
 
             ActivityHostWidth = nextActivityWidth;
-            int taskbarHeight = appWindow?.Size.Height ?? 0;
+            int taskbarCross = IsVerticalBar
+                ? appWindow?.Size.Width ?? 0
+                : appWindow?.Size.Height ?? 0;
             if (User32.GetWindowRect(hwndShell, out RECT taskbarRect)
-                && taskbarRect.bottom > taskbarRect.top)
+                && CrossLengthOf(taskbarRect) > 0)
             {
-                taskbarHeight = taskbarRect.bottom - taskbarRect.top;
+                taskbarCross = CrossLengthOf(taskbarRect);
             }
 
-            if (taskbarHeight > 0)
+            if (taskbarCross > 0)
             {
-                appWindow?.ResizeClient(new SizeInt32(WidgetHostWidth, taskbarHeight));
-                activityAppWindow?.ResizeClient(new SizeInt32(ActivityHostWidth, taskbarHeight));
+                SyncVerticalColumnWidths(taskbarCross);
+                appWindow?.ResizeClient(HostSize(WidgetHostWidth, taskbarCross));
+                activityAppWindow?.ResizeClient(HostSize(ActivityHostWidth, taskbarCross));
             }
 
             lastWidgetsButtonClientRect = null;
@@ -699,7 +800,7 @@ namespace TaskbarQuota.Taskbar
                 SaveCustomPosition(-1);
                 widgetOrder = TaskbarWidgetOrder.QuotaFirst;
                 SaveWidgetOrder();
-                activityOffsetX = int.MinValue;
+                activityAxisOffset = int.MinValue;
                 hasManualActivityPosition = false;
                 try { if (File.Exists(activityPositionPath)) File.Delete(activityPositionPath); }
                 catch (Exception ex) { Log.Warning(ex, "Could not clear detached activity position"); }
@@ -779,11 +880,18 @@ namespace TaskbarQuota.Taskbar
         {
             var panel = new Microsoft.UI.Xaml.Controls.StackPanel
             {
-                // The inter-tile gap comes from each tile's own 4px L/R margin plus the divider, so no
-                // StackPanel.Spacing — that keeps the width math to content + margins + separators.
-                Orientation = Microsoft.UI.Xaml.Controls.Orientation.Horizontal,
-                HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment.Center,
-                VerticalAlignment = Microsoft.UI.Xaml.VerticalAlignment.Stretch,
+                // The inter-tile gap comes from each tile's own 4px axis margin plus the divider, so no
+                // StackPanel.Spacing — that keeps the axis math to content + margins + separators.
+                // On a vertical bar the panel runs top-to-bottom with native upright vertical tiles.
+                Orientation = IsVerticalBar
+                    ? Microsoft.UI.Xaml.Controls.Orientation.Vertical
+                    : Microsoft.UI.Xaml.Controls.Orientation.Horizontal,
+                HorizontalAlignment = IsVerticalBar
+                    ? Microsoft.UI.Xaml.HorizontalAlignment.Stretch
+                    : Microsoft.UI.Xaml.HorizontalAlignment.Center,
+                VerticalAlignment = IsVerticalBar
+                    ? Microsoft.UI.Xaml.VerticalAlignment.Center
+                    : Microsoft.UI.Xaml.VerticalAlignment.Stretch,
             };
 
             return panel;
@@ -816,18 +924,28 @@ namespace TaskbarQuota.Taskbar
                 tiles[i].SetAgentActivity(activitySnapshot);
                 panel.Children.Add(tiles[i]);
             }
-
         }
 
         private WidgetSummary CreateTile()
         {
             var summary = new WidgetSummary
             {
-                Margin = new Microsoft.UI.Xaml.Thickness(2, 0, 2, 0),
-                HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment.Center,
-                VerticalAlignment = Microsoft.UI.Xaml.VerticalAlignment.Stretch,
+                Margin = IsVerticalBar
+                    ? new Microsoft.UI.Xaml.Thickness(0, 2, 0, 2)
+                    : new Microsoft.UI.Xaml.Thickness(2, 0, 2, 0),
+                HorizontalAlignment = IsVerticalBar
+                    ? Microsoft.UI.Xaml.HorizontalAlignment.Stretch
+                    : Microsoft.UI.Xaml.HorizontalAlignment.Center,
+                VerticalAlignment = IsVerticalBar
+                    ? Microsoft.UI.Xaml.VerticalAlignment.Center
+                    : Microsoft.UI.Xaml.VerticalAlignment.Stretch,
                 Visibility = Microsoft.UI.Xaml.Visibility.Collapsed,
             };
+            if (IsVerticalBar)
+            {
+                summary.VerticalColumnWidth = CurrentCrossLogicalWidth();
+                summary.IsVerticalLayout = true;
+            }
             summary.DesiredHostWidthChanged += WidgetSummary_DesiredHostWidthChanged;
             summary.PointerPressed += WidgetSummary_PointerPressed;
             summary.PointerMoved += WidgetSummary_PointerMoved;
@@ -837,18 +955,39 @@ namespace TaskbarQuota.Taskbar
             return summary;
         }
 
-        private static Microsoft.UI.Xaml.Controls.TextBlock CreateSeparator() => new()
+        private Microsoft.UI.Xaml.FrameworkElement CreateSeparator()
         {
-            Text = "|",
-            Width = TileSeparatorLogicalPx,
-            FontSize = 12,
-            Opacity = 0.35,
-            TextAlignment = Microsoft.UI.Xaml.TextAlignment.Center,
-            HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment.Center,
-            VerticalAlignment = Microsoft.UI.Xaml.VerticalAlignment.Center,
-            Visibility = Microsoft.UI.Xaml.Visibility.Collapsed,
-            IsHitTestVisible = false,
-        };
+            if (IsVerticalBar)
+            {
+                // Sleek 1px horizontal hairline between vertically stacked tiles.
+                // Margin 3px top + 1px height + 3px bottom = 7px == TileSeparatorLogicalPx.
+                return new Microsoft.UI.Xaml.Controls.Border
+                {
+                    Width = 24,
+                    Height = 1,
+                    CornerRadius = new Microsoft.UI.Xaml.CornerRadius(0.5),
+                    Margin = new Microsoft.UI.Xaml.Thickness(0, 3, 0, 3),
+                    Opacity = 0.25,
+                    HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment.Center,
+                    VerticalAlignment = Microsoft.UI.Xaml.VerticalAlignment.Center,
+                    Visibility = Microsoft.UI.Xaml.Visibility.Collapsed,
+                    IsHitTestVisible = false,
+                };
+            }
+
+            return new Microsoft.UI.Xaml.Controls.TextBlock
+            {
+                Text = "|",
+                Width = TileSeparatorLogicalPx,
+                FontSize = 12,
+                Opacity = 0.35,
+                TextAlignment = Microsoft.UI.Xaml.TextAlignment.Center,
+                HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment.Center,
+                VerticalAlignment = Microsoft.UI.Xaml.VerticalAlignment.Center,
+                Visibility = Microsoft.UI.Xaml.Visibility.Collapsed,
+                IsHitTestVisible = false,
+            };
+        }
 
         private void OnTileClicked(ProviderId provider) => Clicked?.Invoke(provider);
 
@@ -1079,17 +1218,17 @@ namespace TaskbarQuota.Taskbar
                 if (showActivity && activitySummary is not null)
                 {
                     int quotaWidth = (int)Math.Ceiling((total == 0 ? DefaultWidgetHostWidth : total) * dpiScale);
-                    if (availableLogicalWidth < AgentActivitySummary.MinimumLogicalWidth
+                    if (availableLogicalWidth < ActivityMinimumLogicalLength
                         || (measuredGaps is not null && TaskbarWidgetPlacement.PlaceActivityBesideQuota(
-                            measuredQuotaAnchor, quotaWidth, hasManualActivityPosition ? activityOffsetX : int.MinValue,
-                            dpiScale, widgetOrder, measuredGaps) is null))
+                            measuredQuotaAnchor, quotaWidth, hasManualActivityPosition ? activityAxisOffset : int.MinValue,
+                            dpiScale, widgetOrder, measuredGaps, IsVerticalBar) is null))
                         showActivity = false;
                     else
                     {
                         activityWidth = Math.Clamp(
                             (int)Math.Floor(ActivityHostWidth / dpiScale),
-                            AgentActivitySummary.MinimumLogicalWidth,
-                            AgentActivitySummary.DesiredLogicalWidth);
+                            ActivityMinimumLogicalLength,
+                            ActivityDesiredLogicalLength);
                         activitySummary.SetLogicalWidth(activityWidth);
                     }
                 }
@@ -1114,7 +1253,10 @@ namespace TaskbarQuota.Taskbar
                     separators[i].Visibility = tileFits[i] && tileFits[i + 1]
                         ? Microsoft.UI.Xaml.Visibility.Visible
                         : Microsoft.UI.Xaml.Visibility.Collapsed;
-                    separators[i].Foreground = brush;
+                    if (separators[i] is Microsoft.UI.Xaml.Controls.TextBlock tb)
+                        tb.Foreground = brush;
+                    else if (separators[i] is Microsoft.UI.Xaml.Controls.Border divider)
+                        divider.Background = brush;
                 }
 
                 AnimateTileMovement(layoutSlots, count, layoutWidths);
@@ -1171,8 +1313,8 @@ namespace TaskbarQuota.Taskbar
                 int compact = rest + tile.MeasureDesiredWidth(hideCodexResetCredits: true);
                 bool hide = TaskbarWidgetPlacement.ShouldHideCodexResetCredits(full, compact,
                     tile.HideCodexResetCredits, dpiScale, measuredQuotaAnchor,
-                    hasManualActivityPosition ? activityOffsetX : int.MinValue,
-                    showActivity, widgetOrder, measuredGaps);
+                    hasManualActivityPosition ? activityAxisOffset : int.MinValue,
+                    showActivity, widgetOrder, measuredGaps, IsVerticalBar);
                 if (hide != tile.HideCodexResetCredits)
                 {
                     Log.Debug($"[widget] Codex ResetCredits hidden={hide} full={full} compact={compact} budget={availableLogicalWidth} activity={showActivity}");
@@ -1232,7 +1374,7 @@ namespace TaskbarQuota.Taskbar
             {
                 int rowWidth = MeasureRow(slots, count, allowCompact: measuredGaps is not null);
                 if (TaskbarWidgetPlacement.CanFitQuotaRow(rowWidth, availableLogicalWidth, measuredQuotaAnchor,
-                    hasManualActivityPosition ? activityOffsetX : int.MinValue, dpiScale, showActivity, widgetOrder, measuredGaps))
+                    hasManualActivityPosition ? activityAxisOffset : int.MinValue, dpiScale, showActivity, widgetOrder, measuredGaps, IsVerticalBar))
                     break;
 
                 int worstAt = -1;
@@ -1402,7 +1544,8 @@ namespace TaskbarQuota.Taskbar
                 return false;
 
             WidgetHostWidth = width;
-            appWindow.ResizeClient(new SizeInt32(WidgetHostWidth, appWindow.Size.Height));
+            int cross = IsVerticalBar ? appWindow.Size.Width : appWindow.Size.Height;
+            appWindow.ResizeClient(HostSize(WidgetHostWidth, cross));
             AnimateLayoutSurface(hostContent, ref quotaLayoutStoryboard, 0);
             return true;
         }
@@ -1416,7 +1559,8 @@ namespace TaskbarQuota.Taskbar
             if (ActivityHostWidth != width)
             {
                 ActivityHostWidth = width;
-                activityAppWindow.ResizeClient(new SizeInt32(width, activityAppWindow.Size.Height));
+                int cross = IsVerticalBar ? activityAppWindow.Size.Width : activityAppWindow.Size.Height;
+                activityAppWindow.ResizeClient(HostSize(width, cross));
                 AnimateLayoutSurface(activityHostContent, ref activityLayoutStoryboard, 0);
                 return true;
             }
@@ -1426,7 +1570,8 @@ namespace TaskbarQuota.Taskbar
         private static void AnimateLayoutSurface(
             Microsoft.UI.Xaml.FrameworkElement? content,
             ref Anim.Storyboard? storyboard,
-            int travel)
+            int travel,
+            bool vertical = false)
         {
             if (content?.RenderTransform is not Microsoft.UI.Xaml.Media.CompositeTransform transform)
                 return;
@@ -1434,8 +1579,16 @@ namespace TaskbarQuota.Taskbar
             try
             {
                 storyboard?.Stop();
-                transform.TranslateX = travel;
-                transform.ScaleX = 0.985;
+                if (vertical)
+                {
+                    transform.TranslateY = travel;
+                    transform.ScaleY = 0.985;
+                }
+                else
+                {
+                    transform.TranslateX = travel;
+                    transform.ScaleX = 0.985;
+                }
                 content.Opacity = Math.Min(content.Opacity <= 0 ? 1 : content.Opacity, 0.94);
 
                 var easing = new Anim.CubicEase { EasingMode = Anim.EasingMode.EaseOut };
@@ -1447,7 +1600,7 @@ namespace TaskbarQuota.Taskbar
                     EnableDependentAnimation = true,
                 };
                 Anim.Storyboard.SetTarget(slide, transform);
-                Anim.Storyboard.SetTargetProperty(slide, "TranslateX");
+                Anim.Storyboard.SetTargetProperty(slide, vertical ? "TranslateY" : "TranslateX");
 
                 var scale = new Anim.DoubleAnimation
                 {
@@ -1456,7 +1609,7 @@ namespace TaskbarQuota.Taskbar
                     EasingFunction = easing,
                 };
                 Anim.Storyboard.SetTarget(scale, transform);
-                Anim.Storyboard.SetTargetProperty(scale, "ScaleX");
+                Anim.Storyboard.SetTargetProperty(scale, vertical ? "ScaleY" : "ScaleX");
 
                 var fade = new Anim.DoubleAnimation
                 {
@@ -1480,7 +1633,9 @@ namespace TaskbarQuota.Taskbar
                 try
                 {
                     transform.TranslateX = 0;
+                    transform.TranslateY = 0;
                     transform.ScaleX = 1;
+                    transform.ScaleY = 1;
                     content.Opacity = 1;
                 }
                 catch { }
@@ -1685,24 +1840,36 @@ namespace TaskbarQuota.Taskbar
                     lastTaskButtonClientRects = converted;
                 }
 
-                var (leftBound, rightBound) = ComputeUsableHorizontalBounds(
-                    taskbarRect,
-                    hasNotificationArea ? trayNotifyRect : null,
-                    TrayClearancePx,
-                    IsRtlUI);
+                // All placement below runs along the bar's axis: X for top/bottom bars, Y for left/right
+                // bars. Obstacles are mapped to 1-D axis spans so the existing gap/placement solvers
+                // (written for X) apply unchanged.
+                var (axisStart, axisEnd) = IsVerticalBar
+                    ? ComputeUsableVerticalBounds(
+                        taskbarRect,
+                        hasNotificationArea ? trayNotifyRect : null,
+                        TrayClearancePx)
+                    : ComputeUsableHorizontalBounds(
+                        taskbarRect,
+                        hasNotificationArea ? trayNotifyRect : null,
+                        TrayClearancePx,
+                        IsRtlUI);
 
-                // Preferred X: the saved manual position, or the side-appropriate default anchor.
+                // Preferred axis position: the saved manual position, or the side-appropriate default
+                // anchor. On a vertical bar the default is the top of the usable lane (past the Start
+                // button, which the gap solver treats as an obstacle either way).
                 int preferredX;
                 if (!useDefault)
                     preferredX = offsetX;
+                else if (IsVerticalBar)
+                    preferredX = axisStart;
                 else if (IsRtlUI && hasNotificationArea)
                     preferredX = ComputeFarLeftAnchor(taskbarRect, trayNotifyRect, wbRect, taskbarScreenRect, isCentered, isWidgetsEnabled);
                 else if (IsRtlUI)
-                    preferredX = rightBound - WidgetHostWidth;
+                    preferredX = axisEnd - WidgetHostWidth;
                 else if (hasNotificationArea)
                     preferredX = ComputeFarLeftAnchor(taskbarRect, trayNotifyRect, wbRect, taskbarScreenRect, isCentered, isWidgetsEnabled);
                 else
-                    preferredX = leftBound;
+                    preferredX = axisStart;
 
                 // Every taskbar button (app icons + system buttons) is an obstacle, so the widget can never rest
                 // on top of the app cluster — same set for resting and dragging (issue #17).
@@ -1712,7 +1879,7 @@ namespace TaskbarQuota.Taskbar
 
                 // Only ever rest inside a gap that FULLY fits the widget; if none does, don't move it into an
                 // overlap — keep the last valid spot (issue #17). First run with no fit hugs the tray.
-                var gaps = ComputeFreeGaps(leftBound, rightBound, obstacles);
+                var gaps = ComputeFreeGaps(axisStart, axisEnd, ToAxisSpans(obstacles));
                 // The widget is not one of its own obstacles, so the gap it sits in measures the full space
                 // it may occupy. That is the budget the tile-fit math trims against.
                 await RunOnWidgetDispatcherAsync(() =>
@@ -1729,7 +1896,7 @@ namespace TaskbarQuota.Taskbar
                 // width is flexible, so the quota anchor and the user's chosen left/right order stay stable.
                 var pairPlacement = isActivityVisible
                     ? TaskbarWidgetPlacement.PlaceActivityBesideQuota(preferredX, WidgetHostWidth,
-                        hasManualActivityPosition ? activityOffsetX : int.MinValue, dpiScale, widgetOrder, gaps)
+                        hasManualActivityPosition ? activityAxisOffset : int.MinValue, dpiScale, widgetOrder, gaps, IsVerticalBar)
                     : null;
 
                 int? placed = pairPlacement is { } pair
@@ -1737,9 +1904,9 @@ namespace TaskbarQuota.Taskbar
                     : PlaceInFittingGap(preferredX, gaps, WidgetHostWidth);
                 if (placed is not { } fitX)
                 {
-                    if (currentOffsetX != int.MinValue)
+                    if (currentAxisOffset != int.MinValue)
                         return;
-                    offsetX = Math.Clamp(preferredX, leftBound, Math.Max(leftBound, rightBound - WidgetHostWidth));
+                    offsetX = Math.Clamp(preferredX, axisStart, Math.Max(axisStart, axisEnd - WidgetHostWidth));
                 }
                 else
                 {
@@ -1752,8 +1919,8 @@ namespace TaskbarQuota.Taskbar
                 {
                     adaptiveLogicalWidth = Math.Clamp(
                         (int)Math.Floor(adaptivePair.ActivityWidth / dpiScale),
-                        AgentActivitySummary.MinimumLogicalWidth,
-                        AgentActivitySummary.DesiredLogicalWidth);
+                        ActivityMinimumLogicalLength,
+                        ActivityDesiredLogicalLength);
                     adaptivePhysicalWidth = (int)Math.Ceiling(adaptiveLogicalWidth * dpiScale);
                 }
 
@@ -1764,9 +1931,10 @@ namespace TaskbarQuota.Taskbar
                     notificationScreenRect,
                     barScreenRect,
                     hwndShell,
-                    hasNotificationArea);
+                    hasNotificationArea,
+                    IsVerticalBar);
 
-                int offsetY = barRect.top;
+                int crossOffset = IsVerticalBar ? barRect.left : barRect.top;
                 cancellationToken.ThrowIfCancellationRequested();
                 if (disposedValue || appWindow is null || !IsAlive)
                     return;
@@ -1775,8 +1943,8 @@ namespace TaskbarQuota.Taskbar
                     ? resolvedPair.ActivityX + (offsetX - resolvedPair.QuotaX)
                     : int.MinValue;
                 int targetX = offsetX;
-                int targetY = offsetY;
-                int targetHeight = barRect.bottom - barRect.top;
+                int targetY = crossOffset;
+                int targetCross = CrossLengthOf(barRect);
                 int measuredActivityWidth = ActivityHostWidth;
                 await RunOnWidgetDispatcherAsync(() =>
                 {
@@ -1792,20 +1960,27 @@ namespace TaskbarQuota.Taskbar
                         activitySummary?.SetLogicalWidth(adaptiveLogicalWidth);
                     }
 
-                    int previousQuotaOffsetX = currentOffsetX;
-                    if (currentOffsetY != targetY)
+                    int previousQuotaOffsetX = currentAxisOffset;
+                    int currentHostCross = IsVerticalBar ? appWindow.Size.Width : appWindow.Size.Height;
+                    if (currentCrossOffset != targetY || currentHostCross != targetCross)
                     {
-                        appWindow.MoveAndResize(new RectInt32(targetX, targetY, WidgetHostWidth, targetHeight));
-                        currentOffsetX = targetX;
-                        currentOffsetY = targetY;
+                        SyncVerticalColumnWidths(targetCross);
+                        var size = HostSize(WidgetHostWidth, targetCross);
+                        appWindow.MoveAndResize(new RectInt32(
+                            PositionPoint(targetX, targetY).X,
+                            PositionPoint(targetX, targetY).Y,
+                            size.Width,
+                            size.Height));
+                        currentAxisOffset = targetX;
+                        currentCrossOffset = targetY;
                     }
-                    else if (ShouldReposition(currentOffsetX, targetX, RepositionDeadbandPx))
+                    else if (ShouldReposition(currentAxisOffset, targetX, RepositionDeadbandPx))
                     {
-                        appWindow.Move(new PointInt32(targetX, targetY));
-                        currentOffsetX = targetX;
+                        appWindow.Move(PositionPoint(targetX, targetY));
+                        currentAxisOffset = targetX;
                     }
                     if (previousQuotaOffsetX != int.MinValue && previousQuotaOffsetX != targetX)
-                        AnimateLayoutSurface(hostContent, ref quotaLayoutStoryboard, previousQuotaOffsetX - targetX);
+                        AnimateLayoutSurface(hostContent, ref quotaLayoutStoryboard, previousQuotaOffsetX - targetX, IsVerticalBar);
 
                     if (!isActivityVisible || activityAppWindow is null)
                         return;
@@ -1816,12 +1991,14 @@ namespace TaskbarQuota.Taskbar
                         return;
                     }
 
-                    int previousActivityOffsetX = activityOffsetX;
+                    int previousActivityOffsetX = activityAxisOffset;
+                    var activitySize = HostSize(ActivityHostWidth, targetCross);
+                    var activityPoint = PositionPoint(activityX, targetY);
                     activityAppWindow.MoveAndResize(new RectInt32(
-                        activityX, targetY, ActivityHostWidth, targetHeight));
-                    activityOffsetX = activityX;
+                        activityPoint.X, activityPoint.Y, activitySize.Width, activitySize.Height));
+                    activityAxisOffset = activityX;
                     if (previousActivityOffsetX != int.MinValue && previousActivityOffsetX != activityX)
-                        AnimateLayoutSurface(activityHostContent, ref activityLayoutStoryboard, previousActivityOffsetX - activityX);
+                        AnimateLayoutSurface(activityHostContent, ref activityLayoutStoryboard, previousActivityOffsetX - activityX, IsVerticalBar);
                 }, cancellationToken);
             }
             catch (OperationCanceledException)
@@ -1877,13 +2054,13 @@ namespace TaskbarQuota.Taskbar
 
         /// <summary>Deadband: ignore sub-threshold recompute deltas (rounding / transient tray width
         /// changes) so the widget doesn't visibly twitch on routine taskbar events.</summary>
-        /// <remarks><paramref name="currentOffsetX"/> is <see cref="int.MinValue"/> until the widget
+        /// <remarks><paramref name="currentAxisOffset"/> is <see cref="int.MinValue"/> until the widget
         /// has been placed once, which must always reposition. Subtracting from that sentinel
         /// overflows: when <paramref name="offsetX"/> is 0 the difference is exactly
         /// <see cref="int.MinValue"/>, and <c>Math.Abs</c> of that throws. Widen to long.</remarks>
-        internal static bool ShouldReposition(int currentOffsetX, int offsetX, int deadbandPx)
-            => currentOffsetX == int.MinValue
-            || Math.Abs((long)currentOffsetX - offsetX) >= deadbandPx;
+        internal static bool ShouldReposition(int currentAxisOffset, int offsetX, int deadbandPx)
+            => currentAxisOffset == int.MinValue
+            || Math.Abs((long)currentAxisOffset - offsetX) >= deadbandPx;
 
         public void StartDragging()
         {
@@ -1933,7 +2110,7 @@ namespace TaskbarQuota.Taskbar
                 RenderDeferredActivitySnapshot();
                 return;
             }
-            _ = SnapToValidPositionAsync(dragPreviewX ?? dragWindow.Position.X);
+            _ = SnapToValidPositionAsync(dragPreviewAxis ?? AxisPositionOf(dragWindow));
         }
 
         private void Content_KeyUp(object sender, KeyRoutedEventArgs e)
@@ -1951,9 +2128,9 @@ namespace TaskbarQuota.Taskbar
             dragContent.PointerMoved += Content_PointerMoved;
             dragContent.CapturePointer(e.Pointer);
             User32.GetCursorPos(out var point);
-            lastCursorPositionX = point.x;
+            lastCursorAxis = ScreenAxisOf(point);
             User32.GetWindowRect(hwndShell, out var taskbarRect);
-            draggingInnerOffsetX = point.x - taskbarRect.left - dragWindow.Position.X;
+            draggingInnerAxis = ClientAxisOf(point, taskbarRect) - AxisPositionOf(dragWindow);
             StartDragPolling();
         }
 
@@ -1981,10 +2158,10 @@ namespace TaskbarQuota.Taskbar
             PrimeObstacleCacheForDrag();
             element.CapturePointer(e.Pointer);
             User32.GetCursorPos(out var point);
-            pressCursorPositionX = point.x;
-            lastCursorPositionX = point.x;
+            pressCursorAxis = ScreenAxisOf(point);
+            lastCursorAxis = ScreenAxisOf(point);
             User32.GetWindowRect(hwndShell, out var taskbarRect);
-            draggingInnerOffsetX = point.x - taskbarRect.left - dragWindow.Position.X;
+            draggingInnerAxis = ClientAxisOf(point, taskbarRect) - AxisPositionOf(dragWindow);
             StartDragPolling();
         }
 
@@ -1994,7 +2171,7 @@ namespace TaskbarQuota.Taskbar
             User32.GetCursorPos(out var point);
             if (!isDirectDrag)
             {
-                if (Math.Abs(point.x - pressCursorPositionX) < Math.Ceiling(4 * dpiScale))
+                if (Math.Abs(ScreenAxisOf(point) - pressCursorAxis) < Math.Ceiling(4 * dpiScale))
                     return;
                 BeginDirectDrag();
                 e.Handled = true;
@@ -2012,7 +2189,7 @@ namespace TaskbarQuota.Taskbar
             (sender as Microsoft.UI.Xaml.UIElement)?.ReleasePointerCaptures();
             if (wasDirectDrag && DragAppWindow is not null)
             {
-                _ = SnapToValidPositionAsync(dragPreviewX ?? DragAppWindow.Position.X);
+                _ = SnapToValidPositionAsync(dragPreviewAxis ?? AxisPositionOf(DragAppWindow));
                 SuppressTileClicks();
                 e.Handled = true;
             }
@@ -2091,7 +2268,7 @@ namespace TaskbarQuota.Taskbar
 
             if (isPointerTracking && !isDirectDrag)
             {
-                if (Math.Abs(point.x - pressCursorPositionX) < Math.Ceiling(4 * dpiScale))
+                if (Math.Abs(ScreenAxisOf(point) - pressCursorAxis) < Math.Ceiling(4 * dpiScale))
                     return;
                 BeginDirectDrag();
             }
@@ -2099,10 +2276,10 @@ namespace TaskbarQuota.Taskbar
             // Pointer events and the polling timer used to solve and move the native window in parallel.
             // Polling is now the single clock; skip an unchanged sample unless a partner exchange is still
             // easing to its destination.
-            if (point.x == lastCursorPositionX && pendingSwapDraggedX is null)
+            if (ScreenAxisOf(point) == lastCursorAxis && pendingSwapDraggedX is null)
                 return;
 
-            MoveWidgetWithCursor(point.x);
+            MoveWidgetWithCursor(ScreenAxisOf(point));
         }
 
         private void BeginDirectDrag()
@@ -2118,13 +2295,13 @@ namespace TaskbarQuota.Taskbar
         {
             int dragLogicalWidth = Math.Clamp(
                 ActivityDragLogicalWidth,
-                AgentActivitySummary.MinimumLogicalWidth,
-                AgentActivitySummary.DesiredLogicalWidth);
+                ActivityMinimumLogicalLength,
+                ActivityDesiredLogicalLength);
             activitySummary?.SetLogicalWidth(dragLogicalWidth);
             ResizeActivityHost(dragLogicalWidth);
             // A drag may begin from the far-right side of the expanded summary. Once compacted, keep the
             // cursor's grab point inside the native window so crossing the centred icon cluster stays smooth.
-            draggingInnerOffsetX = Math.Clamp(draggingInnerOffsetX, 0, ActivityHostWidth);
+            draggingInnerAxis = Math.Clamp(draggingInnerAxis, 0, ActivityHostWidth);
         }
 
         private void FinishDirectDragFromPolling()
@@ -2138,7 +2315,7 @@ namespace TaskbarQuota.Taskbar
             isDirectDrag = false;
             if (wasDirectDrag && DragAppWindow is not null)
             {
-                _ = SnapToValidPositionAsync(dragPreviewX ?? DragAppWindow.Position.X);
+                _ = SnapToValidPositionAsync(dragPreviewAxis ?? AxisPositionOf(DragAppWindow));
                 SuppressTileClicks();
             }
             else
@@ -2171,8 +2348,8 @@ namespace TaskbarQuota.Taskbar
         {
             dragOriginX = DragCurrentOffsetX != int.MinValue
                 ? DragCurrentOffsetX
-                : DragAppWindow?.Position.X ?? 0;
-            dragPartnerOriginX = draggingActivity ? currentOffsetX : activityOffsetX;
+                : DragAppWindow is { } w ? AxisPositionOf(w) : 0;
+            dragPartnerOriginX = draggingActivity ? currentAxisOffset : activityAxisOffset;
             dragOriginOrder = widgetOrder;
             pendingSwapDraggedX = null;
             pendingSwapVisual = null;
@@ -2182,25 +2359,25 @@ namespace TaskbarQuota.Taskbar
         {
             if (draggingActivity)
             {
-                activityAppWindow?.Move(new PointInt32(dragOriginX, currentOffsetY));
+                activityAppWindow?.Move(PositionPoint(dragOriginX, currentCrossOffset));
                 if (dragPartnerOriginX != int.MinValue)
-                    appWindow?.Move(new PointInt32(dragPartnerOriginX, currentOffsetY));
-                activityOffsetX = dragOriginX;
-                currentOffsetX = dragPartnerOriginX;
+                    appWindow?.Move(PositionPoint(dragPartnerOriginX, currentCrossOffset));
+                activityAxisOffset = dragOriginX;
+                currentAxisOffset = dragPartnerOriginX;
             }
             else
             {
-                appWindow?.Move(new PointInt32(dragOriginX, currentOffsetY));
+                appWindow?.Move(PositionPoint(dragOriginX, currentCrossOffset));
                 if (dragPartnerOriginX != int.MinValue)
-                    activityAppWindow?.Move(new PointInt32(dragPartnerOriginX, currentOffsetY));
-                currentOffsetX = dragOriginX;
-                activityOffsetX = dragPartnerOriginX;
+                    activityAppWindow?.Move(PositionPoint(dragPartnerOriginX, currentCrossOffset));
+                currentAxisOffset = dragOriginX;
+                activityAxisOffset = dragPartnerOriginX;
             }
 
             widgetOrder = dragOriginOrder;
             pendingSwapDraggedX = null;
             pendingSwapVisual = null;
-            dragPreviewX = null;
+            dragPreviewAxis = null;
             activeDragGap = null;
         }
 
@@ -2238,7 +2415,7 @@ namespace TaskbarQuota.Taskbar
         /// enters the next gap. The old "nearest fitting gap" rule flipped between the left and right zones
         /// mid-drag, which read as the widget jumping between lanes at random or refusing to move.
         /// </summary>
-        private void MoveWidgetWithCursor(int cursorX)
+        private void MoveWidgetWithCursor(int cursorAxisScreen)
         {
             var dragWindow = DragAppWindow;
             if (dragWindow is null) return;
@@ -2253,17 +2430,24 @@ namespace TaskbarQuota.Taskbar
             var taskbarClientRect = ToTaskbarClientRect(taskbarRect, taskbarRect);
             var trayNotifyClientRect = ToTaskbarClientRect(notificationRect, taskbarRect);
 
-            var (leftBound, rightBound) = ComputeUsableHorizontalBounds(
-                taskbarClientRect,
-                hasNotificationArea ? trayNotifyClientRect : null,
-                TrayClearancePx,
-                IsRtlUI);
+            // Axis-space throughout: bounds/gaps/desired/target are positions along the bar (Y on a
+            // vertical bar), only the final Move translates back to a window Point.
+            var (leftBound, rightBound) = IsVerticalBar
+                ? ComputeUsableVerticalBounds(
+                    taskbarClientRect,
+                    hasNotificationArea ? trayNotifyClientRect : null,
+                    TrayClearancePx)
+                : ComputeUsableHorizontalBounds(
+                    taskbarClientRect,
+                    hasNotificationArea ? trayNotifyClientRect : null,
+                    TrayClearancePx,
+                    IsRtlUI);
             var obstacles = CollectObstacleClientRects(taskbarRect, lastWidgetsButtonClientRect, lastTaskButtonClientRects,
                 pendingTaskbarCentered, hasNotificationArea ? trayNotifyClientRect : null);
-            var gaps = ComputeFreeGaps(leftBound, rightBound, obstacles);
+            var gaps = ComputeFreeGaps(leftBound, rightBound, ToAxisSpans(obstacles));
 
-            int cursorClientX = cursorX - taskbarRect.left;
-            int desiredX = cursorClientX - draggingInnerOffsetX;
+            int cursorClientX = cursorAxisScreen - (IsVerticalBar ? taskbarRect.top : taskbarRect.left);
+            int desiredX = cursorClientX - draggingInnerAxis;
 
             var gap = SelectDragGap(gaps, cursorClientX, desiredX, DragWidth, activeDragGap);
             // A separated pair can share one shell lane. While the pointer crosses the partner, the
@@ -2277,8 +2461,8 @@ namespace TaskbarQuota.Taskbar
             if (gap is not { } selectedZone)
             {
                 // No gap can hold the widget at all (very crowded bar): leave it where it is.
-                LogDragState(cursorClientX, desiredX, leftBound, rightBound, gaps, obstacles, null, currentOffsetX);
-                lastCursorPositionX = cursorX;
+                LogDragState(cursorClientX, desiredX, leftBound, rightBound, gaps, obstacles, null, currentAxisOffset);
+                lastCursorAxis = cursorAxisScreen;
                 return;
             }
 
@@ -2291,7 +2475,7 @@ namespace TaskbarQuota.Taskbar
 
             // Never allow the two native windows to occupy the same pixels. A pointer crossing the
             // partner is held at the nearest separated edge until the atomic pair swap takes over.
-            int partnerX = draggingActivity ? currentOffsetX : activityOffsetX;
+            int partnerX = draggingActivity ? currentAxisOffset : activityAxisOffset;
             int partnerWidth = draggingActivity ? WidgetHostWidth : ActivityHostWidth;
             if (partnerX != int.MinValue
                 && targetX < partnerX + partnerWidth
@@ -2322,18 +2506,18 @@ namespace TaskbarQuota.Taskbar
             }
 
             LogDragState(cursorClientX, desiredX, leftBound, rightBound, gaps, obstacles, selectedZone, targetX);
-            dragWindow.Move(new PointInt32(targetX, currentOffsetY));
-            dragPreviewX = targetX;
+            dragWindow.Move(PositionPoint(targetX, currentCrossOffset));
+            dragPreviewAxis = targetX;
             if (swapVisual is { } visual)
                 AnimatePairSwapVisual(visual.quotaOld, visual.quotaNew, visual.activityOld, visual.activityNew);
             pendingSwapVisual = null;
             ResyncGrabPoint(cursorClientX, targetX, desiredX);
-            lastCursorPositionX = cursorX;
+            lastCursorAxis = cursorAxisScreen;
         }
 
         private void UpdatePartnerSwap(int draggedX, List<(int start, int end)> gaps)
         {
-            int partnerX = draggingActivity ? currentOffsetX : activityOffsetX;
+            int partnerX = draggingActivity ? currentAxisOffset : activityAxisOffset;
             if (partnerX == int.MinValue)
                 return;
 
@@ -2359,19 +2543,19 @@ namespace TaskbarQuota.Taskbar
                 if (pair is not { } placement)
                     return;
 
-                int oldQuotaX = currentOffsetX;
-                int oldActivityX = activityOffsetX;
+                int oldQuotaX = currentAxisOffset;
+                int oldActivityX = activityAxisOffset;
                 int partnerTarget = draggingActivity ? placement.QuotaX : placement.ActivityX;
                 int draggedTarget = draggingActivity ? placement.ActivityX : placement.QuotaX;
                 if (draggingActivity)
                 {
-                    appWindow?.Move(new PointInt32(partnerTarget, currentOffsetY));
-                    currentOffsetX = partnerTarget;
+                    appWindow?.Move(PositionPoint(partnerTarget, currentCrossOffset));
+                    currentAxisOffset = partnerTarget;
                 }
                 else
                 {
-                    activityAppWindow?.Move(new PointInt32(partnerTarget, currentOffsetY));
-                    activityOffsetX = partnerTarget;
+                    activityAppWindow?.Move(PositionPoint(partnerTarget, currentCrossOffset));
+                    activityAxisOffset = partnerTarget;
                 }
 
                 widgetOrder = nextOrder;
@@ -2394,8 +2578,17 @@ namespace TaskbarQuota.Taskbar
             try
             {
                 swapVisualStoryboard?.Stop();
-                quotaTransform.TranslateX = quotaOldX - quotaNewX;
-                activityTransform.TranslateX = activityOldX - activityNewX;
+                string axisProperty = IsVerticalBar ? "TranslateY" : "TranslateX";
+                if (IsVerticalBar)
+                {
+                    quotaTransform.TranslateY = quotaOldX - quotaNewX;
+                    activityTransform.TranslateY = activityOldX - activityNewX;
+                }
+                else
+                {
+                    quotaTransform.TranslateX = quotaOldX - quotaNewX;
+                    activityTransform.TranslateX = activityOldX - activityNewX;
+                }
 
                 var storyboard = new Anim.Storyboard();
                 var quotaSlide = new Anim.DoubleAnimation
@@ -2406,7 +2599,7 @@ namespace TaskbarQuota.Taskbar
                     EnableDependentAnimation = true,
                 };
                 Anim.Storyboard.SetTarget(quotaSlide, quotaTransform);
-                Anim.Storyboard.SetTargetProperty(quotaSlide, "TranslateX");
+                Anim.Storyboard.SetTargetProperty(quotaSlide, axisProperty);
 
                 var activitySlide = new Anim.DoubleAnimation
                 {
@@ -2416,7 +2609,7 @@ namespace TaskbarQuota.Taskbar
                     EnableDependentAnimation = true,
                 };
                 Anim.Storyboard.SetTarget(activitySlide, activityTransform);
-                Anim.Storyboard.SetTargetProperty(activitySlide, "TranslateX");
+                Anim.Storyboard.SetTargetProperty(activitySlide, axisProperty);
 
                 storyboard.Children.Add(quotaSlide);
                 storyboard.Children.Add(activitySlide);
@@ -2429,7 +2622,9 @@ namespace TaskbarQuota.Taskbar
                 try
                 {
                     quotaTransform.TranslateX = 0;
+                    quotaTransform.TranslateY = 0;
                     activityTransform.TranslateX = 0;
+                    activityTransform.TranslateY = 0;
                 }
                 catch { }
                 Log.Warning(ex, "[widget] pair-swap animation skipped");
@@ -2466,7 +2661,7 @@ namespace TaskbarQuota.Taskbar
             // string lists per line on a path that runs inside a live drag.
             var text = new StringBuilder(256);
             text.Append("drag solve: cursor=").Append(cursorClientX)
-                .Append(" grab=").Append(draggingInnerOffsetX)
+                .Append(" grab=").Append(draggingInnerAxis)
                 .Append(" desired=").Append(desiredX)
                 .Append(" width=").Append(DragWidth)
                 .Append(" bounds=[").Append(leftBound).Append(',').Append(rightBound).Append(')')
@@ -2478,7 +2673,7 @@ namespace TaskbarQuota.Taskbar
             text.Append(" target=").Append(targetX).Append(" gaps=");
             AppendSpans(text, gaps);
             text.Append(" obstacles=");
-            AppendObstacles(text, obstacles);
+            AppendObstacles(text, obstacles, IsVerticalBar);
             Log.Debug(text.ToString());
         }
 
@@ -2503,13 +2698,14 @@ namespace TaskbarQuota.Taskbar
             }
         }
 
-        private static void AppendObstacles(StringBuilder text, List<RECT> obstacles)
+        private static void AppendObstacles(StringBuilder text, List<RECT> obstacles, bool vertical = false)
         {
             if (obstacles.Count == 0) { text.Append('-'); return; }
             for (int i = 0; i < obstacles.Count; i++)
             {
                 if (i > 0) text.Append(',');
-                text.Append('[').Append(obstacles[i].left).Append(',').Append(obstacles[i].right).Append(')');
+                var o = obstacles[i];
+                text.Append('[').Append(vertical ? o.top : o.left).Append(',').Append(vertical ? o.bottom : o.right).Append(')');
             }
         }
 
@@ -2528,7 +2724,7 @@ namespace TaskbarQuota.Taskbar
             if (desiredX == targetX)
                 return;
 
-            draggingInnerOffsetX = Math.Clamp(cursorClientX - targetX, 0, DragWidth);
+            draggingInnerAxis = Math.Clamp(cursorClientX - targetX, 0, DragWidth);
         }
 
         /// <summary>
@@ -2634,53 +2830,53 @@ namespace TaskbarQuota.Taskbar
 
                 // A newer drag or press may have started while this settle was suspended on the UIA read
                 // above, and the widget may have been torn down. Either way this result is stale: letting
-                // it run would move the window, clear the new drag's dragPreviewX/activeDragGap, and
+                // it run would move the window, clear the new drag's dragPreviewAxis/activeDragGap, and
                 // persist a position the user has already dragged away from.
                 if (disposedValue || appWindow is null || !IsAlive || isDragging || isPointerTracking)
                     return;
 
                 var obstacles = CollectObstacleClientRects(taskbarScreenRect, lastWidgetsButtonClientRect, lastTaskButtonClientRects,
                     pendingTaskbarCentered, hasNotificationArea ? trayNotifyRect : null);
-                var (leftBound, rightBound) = ComputeUsableHorizontalBounds(
-                    taskbarRect,
-                    hasNotificationArea ? trayNotifyRect : null,
-                    TrayClearancePx,
-                    IsRtlUI);
-                var gaps = ComputeFreeGaps(leftBound, rightBound, obstacles);
+                var (leftBound, rightBound) = IsVerticalBar
+                    ? ComputeUsableVerticalBounds(
+                        taskbarRect,
+                        hasNotificationArea ? trayNotifyRect : null,
+                        TrayClearancePx)
+                    : ComputeUsableHorizontalBounds(
+                        taskbarRect,
+                        hasNotificationArea ? trayNotifyRect : null,
+                        TrayClearancePx,
+                        IsRtlUI);
+                var gaps = ComputeFreeGaps(leftBound, rightBound, ToAxisSpans(obstacles));
 
                 int snapGap = (int)Math.Ceiling(ActivitySummaryMarginLogicalPx * dpiScale);
+                int crossLength = CrossLengthOf(taskbarRect);
                 var independentObstacles = new List<RECT>(obstacles);
-                if (draggingActivity && currentOffsetX != int.MinValue)
+                if (draggingActivity && currentAxisOffset != int.MinValue)
                 {
-                    independentObstacles.Add(new RECT
-                    {
-                        left = currentOffsetX - snapGap,
-                        right = currentOffsetX + WidgetHostWidth + snapGap,
-                        top = 0,
-                        bottom = taskbarRect.bottom,
-                    });
+                    independentObstacles.Add(AxisSpanRect(
+                        currentAxisOffset - snapGap,
+                        currentAxisOffset + WidgetHostWidth + snapGap,
+                        crossLength));
                 }
-                else if (!draggingActivity && activityOffsetX != int.MinValue)
+                else if (!draggingActivity && activityAxisOffset != int.MinValue)
                 {
-                    independentObstacles.Add(new RECT
-                    {
-                        left = activityOffsetX - snapGap,
-                        right = activityOffsetX + ActivityHostWidth + snapGap,
-                        top = 0,
-                        bottom = taskbarRect.bottom,
-                    });
+                    independentObstacles.Add(AxisSpanRect(
+                        activityAxisOffset - snapGap,
+                        activityAxisOffset + ActivityHostWidth + snapGap,
+                        crossLength));
                 }
-                var independentGaps = ComputeFreeGaps(leftBound, rightBound, independentObstacles);
+                var independentGaps = ComputeFreeGaps(leftBound, rightBound, ToAxisSpans(independentObstacles));
                 int settledX = PlaceInFittingGap(droppedX, independentGaps, DragWidth)
                     ?? (DragCurrentOffsetX != int.MinValue
                         ? DragCurrentOffsetX
                         : ClampToSpan(droppedX, leftBound, rightBound, DragWidth));
                 bool activitySnappedToQuota = false;
-                if (activityWasDragged && currentOffsetX != int.MinValue
+                if (activityWasDragged && currentAxisOffset != int.MinValue
                     && TaskbarWidgetPlacement.SnapNextToPartner(
                         droppedX,
                         DragWidth,
-                        currentOffsetX,
+                        currentAxisOffset,
                         WidgetHostWidth,
                         snapGap,
                         (int)Math.Ceiling(PartnerSnapLogicalPx * dpiScale),
@@ -2688,32 +2884,32 @@ namespace TaskbarQuota.Taskbar
                 {
                     settledX = partnerSnapX;
                     activitySnappedToQuota = true;
-                    widgetOrder = settledX < currentOffsetX
+                    widgetOrder = settledX < currentAxisOffset
                         ? TaskbarWidgetOrder.ActivityFirst
                         : TaskbarWidgetOrder.QuotaFirst;
                 }
 
-                DragAppWindow!.Move(new PointInt32(settledX, currentOffsetY));
+                DragAppWindow!.Move(PositionPoint(settledX, currentCrossOffset));
                 if (draggingActivity)
                 {
-                    activityOffsetX = settledX;
+                    activityAxisOffset = settledX;
                 }
                 else
                 {
-                    currentOffsetX = settledX;
+                    currentAxisOffset = settledX;
                 }
-                if (currentOffsetX != int.MinValue)
-                    SaveCustomPosition(currentOffsetX);
+                if (currentAxisOffset != int.MinValue)
+                    SaveCustomPosition(currentAxisOffset);
                 if (activitySnappedToQuota)
                 {
                     ClearManualActivityPosition();
                 }
-                else if (activityOffsetX != int.MinValue
+                else if (activityAxisOffset != int.MinValue
                     && (activityWasDragged || hasManualActivityPosition))
                 {
-                    SaveActivityPosition(activityOffsetX);
+                    SaveActivityPosition(activityAxisOffset);
                 }
-                dragPreviewX = null;
+                dragPreviewAxis = null;
                 activeDragGap = null;
                 pendingSwapDraggedX = null;
                 pendingSwapVisual = null;
@@ -2837,12 +3033,14 @@ namespace TaskbarQuota.Taskbar
                 result.Add(ToTaskbarClientRect(bounds, taskbarScreenRect));
 
             result.AddRange(taskButtonClientRects);
-            int taskbarWidth = taskbarScreenRect.right - taskbarScreenRect.left;
-            result = FilterContainerRects(result, taskbarWidth);
-            if (isCentered)
+            // Container filtering is by span ALONG the bar axis: a vertical bar's icons are as wide as
+            // the bar but short along Y, so measuring width there would discard every real obstacle.
+            int axisLength = AxisLengthOf(taskbarScreenRect);
+            result = FilterContainerRects(result, axisLength, IsVerticalBar);
+            if (isCentered && !IsVerticalBar)
                 ApplyDockClearance(result, dpiScale, widgetsPillClient, tray);
 
-            if (widgetsPillClient is { } pill && pill.right > pill.left && FitsObstacleWidth(pill, taskbarWidth))
+            if (widgetsPillClient is { } pill && pill.right > pill.left && FitsObstacleWidth(pill, axisLength, IsVerticalBar))
                 result.Add(pill);
 
             try
@@ -2855,13 +3053,15 @@ namespace TaskbarQuota.Taskbar
                     if (!User32.IsWindowVisible(wnd))
                         continue;
                     if (User32.GetWindowRect(wnd, out var injectedBounds) && injectedBounds.right > injectedBounds.left
-                        && FitsObstacleWidth(injectedBounds, taskbarWidth))
+                        && FitsObstacleWidth(injectedBounds, axisLength, IsVerticalBar))
                         result.Add(ToTaskbarClientRect(injectedBounds, taskbarScreenRect));
                 }
             }
             catch (Exception ex) { Log.Warning(ex, "overlap scan failed"); }
 
-            return FilterOffBandRects(result, taskbarScreenRect.bottom - taskbarScreenRect.top);
+            return IsVerticalBar
+                ? FilterOffBandRects(result, CrossLengthOf(taskbarScreenRect), vertical: true)
+                : FilterOffBandRects(result, taskbarScreenRect.bottom - taskbarScreenRect.top);
         }
 
         internal static void ApplyDockClearance(List<RECT> buttons, double scale, RECT? pill, RECT? tray)
@@ -2886,7 +3086,7 @@ namespace TaskbarQuota.Taskbar
         /// horizontal ranges, and keeping them erases the free gaps under them — the widget then drags in one
         /// direction only, or not at all.
         /// </summary>
-        internal static List<RECT> FilterOffBandRects(List<RECT> rects, int taskbarHeight)
+        internal static List<RECT> FilterOffBandRects(List<RECT> rects, int taskbarHeight, bool vertical = false)
         {
             if (taskbarHeight <= 0)
                 return rects;
@@ -2894,10 +3094,26 @@ namespace TaskbarQuota.Taskbar
             var kept = new List<RECT>(rects.Count);
             foreach (var r in rects)
             {
-                if (IsInVerticalBand(r, 0, taskbarHeight))
+                // On a vertical bar the cross band is horizontal: popups hang off the bar's inner
+                // edge (to its right on a left bar), outside the bar's client width.
+                bool onBand = vertical
+                    ? IsInHorizontalBand(r, 0, taskbarHeight)
+                    : IsInVerticalBand(r, 0, taskbarHeight);
+                if (onBand)
                     kept.Add(r);
             }
             return kept;
+        }
+
+        /// <summary>Horizontal mirror of <see cref="IsInVerticalBand"/> for left/right bars.</summary>
+        internal static bool IsInHorizontalBand(RECT rect, int bandLeft, int bandRight)
+        {
+            int width = rect.right - rect.left;
+            if (width <= 0)
+                return true;
+
+            int overlap = Math.Min(rect.right, bandRight) - Math.Max(rect.left, bandLeft);
+            return overlap * 2 >= width;
         }
 
         /// <summary>
@@ -2920,21 +3136,32 @@ namespace TaskbarQuota.Taskbar
         /// which is why the widget could get stuck in a narrow band or refuse to move at all (issue #21).
         /// </summary>
         internal static List<RECT> FilterContainerRects(List<RECT> rects, int taskbarWidth)
+            => FilterContainerRects(rects, taskbarWidth, vertical: false);
+
+        internal static List<RECT> FilterContainerRects(List<RECT> rects, int axisLength, bool vertical)
         {
-            if (taskbarWidth <= 0)
+            if (axisLength <= 0)
                 return rects;
 
             var kept = new List<RECT>(rects.Count);
             foreach (var r in rects)
             {
-                if (FitsObstacleWidth(r, taskbarWidth))
+                if (FitsObstacleWidth(r, axisLength, vertical))
                     kept.Add(r);
             }
             return kept;
         }
 
         private static bool FitsObstacleWidth(RECT rect, int taskbarWidth)
-            => taskbarWidth <= 0 || rect.right - rect.left <= taskbarWidth / 2;
+            => FitsObstacleWidth(rect, taskbarWidth, vertical: false);
+
+        private static bool FitsObstacleWidth(RECT rect, int axisLength, bool vertical)
+        {
+            if (axisLength <= 0)
+                return true;
+            int span = vertical ? rect.bottom - rect.top : rect.right - rect.left;
+            return span <= axisLength / 2;
+        }
 
         // Merges the obstacle rects (clipped to [leftBound, rightBound]) and returns the free horizontal
         // gaps between them. Each gap is a [start, end) span the widget could occupy.
@@ -3013,6 +3240,27 @@ namespace TaskbarQuota.Taskbar
             return (leftBound, rightBound);
         }
 
+        /// <summary>
+        /// Vertical-bar mirror of <see cref="ComputeUsableHorizontalBounds"/>: the usable lane runs from
+        /// the top of the bar down to the notification area (clock/tray cluster at the bottom of a
+        /// left/right bar), minus clearance.
+        /// </summary>
+        internal static (int top, int bottom) ComputeUsableVerticalBounds(
+            RECT taskbarRect,
+            RECT? notificationRect,
+            int clearance)
+        {
+            int top = taskbarRect.top;
+            if (notificationRect is not { } tray)
+            {
+                int bottom = Math.Max(top, taskbarRect.bottom - Math.Max(0, clearance));
+                return (top, bottom);
+            }
+
+            int bottomBound = Math.Max(top, Math.Min(taskbarRect.bottom, tray.top - clearance));
+            return (top, bottomBound);
+        }
+
         // The default "far left" X: hugging the left end of the taskbar's item area. On Win11 the Widgets
         // button is pinned far-left, so we sit just right of it; on a left-aligned classic taskbar we sit
         // right of the Start button; otherwise the very left edge. RTL mirrors to the visual start (right).
@@ -3054,12 +3302,15 @@ namespace TaskbarQuota.Taskbar
             RECT trayNotifyRect,
             RECT barRect,
             IntPtr hwndTaskbar,
-            bool hasNotificationArea)
+            bool hasNotificationArea,
+            bool vertical = false)
         {
             IntPtr monitor;
             if (hasNotificationArea)
             {
-                var anchor = new POINT { x = trayNotifyRect.left - 1, y = (barRect.top + barRect.bottom) / 2 };
+                var anchor = vertical
+                    ? new POINT { x = (barRect.left + barRect.right) / 2, y = trayNotifyRect.top - 1 }
+                    : new POINT { x = trayNotifyRect.left - 1, y = (barRect.top + barRect.bottom) / 2 };
                 monitor = User32.MonitorFromPoint(anchor, MonitorFromFlags.MONITOR_DEFAULTTONEAREST);
             }
             else
@@ -3075,12 +3326,40 @@ namespace TaskbarQuota.Taskbar
                 return offsetX;
 
             var m = info.rcMonitor;
+            if (vertical)
+            {
+                if (m.bottom - m.top < widgetHostWidth)
+                    return offsetX;
+                int screenY = taskbarRect.top + offsetX;
+                screenY = Math.Clamp(screenY, m.top, m.bottom - widgetHostWidth);
+                return screenY - taskbarRect.top;
+            }
+
             if (m.right - m.left < widgetHostWidth)
                 return offsetX;
 
             int screenX = taskbarRect.left + offsetX;
             screenX = Math.Clamp(screenX, m.left, m.right - widgetHostWidth);
             return screenX - taskbarRect.left;
+        }
+
+        /// <summary>Live edge of a taskbar window from its current rect vs. its monitor. The enumeration
+        /// snapshot (<see cref="TaskbarWindowTarget.Edge"/>) is taken moments earlier and this agrees
+        /// with it; re-reading here keeps a stale snapshot from building a wrongly oriented widget.</summary>
+        internal static TaskbarEdge DetectEdgeForWindow(IntPtr hwndTaskbar, TaskbarEdge fallback)
+        {
+            if (hwndTaskbar == IntPtr.Zero || !User32.IsWindow(hwndTaskbar)
+                || !User32.GetWindowRect(hwndTaskbar, out var bounds))
+            {
+                return fallback;
+            }
+
+            var monitor = User32.MonitorFromWindow(hwndTaskbar, MonitorFromFlags.MONITOR_DEFAULTTONULL);
+            var info = MONITORINFO.Create();
+            RECT monitorRect = monitor != IntPtr.Zero && User32.GetMonitorInfo(monitor, ref info)
+                ? info.rcMonitor
+                : default;
+            return TaskbarEdgeDetection.Detect(bounds, monitorRect);
         }
 
         private bool TryGetLayoutRects(
@@ -3108,6 +3387,16 @@ namespace TaskbarQuota.Taskbar
             {
                 notificationScreenRect = GetNotificationAreaScreenRect(taskbarScreenRect, trayRect);
                 hasNotificationArea = true;
+            }
+            else if (IsVerticalBar)
+            {
+                notificationScreenRect = new RECT
+                {
+                    left = taskbarScreenRect.left,
+                    top = taskbarScreenRect.bottom,
+                    right = taskbarScreenRect.right,
+                    bottom = taskbarScreenRect.bottom,
+                };
             }
             else
             {
@@ -3241,13 +3530,44 @@ namespace TaskbarQuota.Taskbar
             return true;
         }
 
+        /// <summary>
+        /// Saved axis positions are tagged with the bar orientation they were captured on ("H:x" for
+        /// top/bottom bars, "V:y" for left/right bars) so moving the taskbar to another edge never
+        /// replays an X offset as a Y offset. Untagged legacy values are horizontal X positions.
+        /// </summary>
+        private string FormatAxisPosition(int offset)
+            => (IsVerticalBar ? "V:" : "H:") + offset.ToString(CultureInfo.InvariantCulture);
+
+        internal static bool TryParseAxisPosition(string? text, bool vertical, out int offset)
+        {
+            offset = -1;
+            if (string.IsNullOrWhiteSpace(text))
+                return false;
+
+            string trimmed = text.Trim();
+            if (trimmed.StartsWith("V:", StringComparison.OrdinalIgnoreCase))
+            {
+                return vertical
+                    && int.TryParse(trimmed[2..], NumberStyles.Integer, CultureInfo.InvariantCulture, out offset);
+            }
+            if (trimmed.StartsWith("H:", StringComparison.OrdinalIgnoreCase))
+            {
+                return !vertical
+                    && int.TryParse(trimmed[2..], NumberStyles.Integer, CultureInfo.InvariantCulture, out offset);
+            }
+
+            // Legacy untagged file: a horizontal X offset from before edge support.
+            return !vertical
+                && int.TryParse(trimmed, NumberStyles.Integer, CultureInfo.InvariantCulture, out offset);
+        }
+
         private int LoadCustomPosition()
         {
             try
             {
                 if (!File.Exists(positionPath))
                     return -1;
-                if (!int.TryParse(File.ReadAllText(positionPath), NumberStyles.Integer, CultureInfo.InvariantCulture, out int offset))
+                if (!TryParseAxisPosition(File.ReadAllText(positionPath), IsVerticalBar, out int offset))
                     return -1;
 
                 // Zero is a valid left-edge position. It used to be treated as the default sentinel, which
@@ -3266,7 +3586,7 @@ namespace TaskbarQuota.Taskbar
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(positionPath)!);
-                File.WriteAllText(positionPath, offset.ToString(CultureInfo.InvariantCulture));
+                File.WriteAllText(positionPath, FormatAxisPosition(offset));
             }
             catch (Exception ex)
             {
@@ -3304,15 +3624,17 @@ namespace TaskbarQuota.Taskbar
                 // marker introduced with manual-position ownership are authoritative.
                 if (File.Exists(activityManualPositionPath)
                     && File.Exists(activityPositionPath)
-                    && int.TryParse(File.ReadAllText(activityPositionPath), NumberStyles.Integer,
-                        CultureInfo.InvariantCulture, out var offset))
+                    && TryParseAxisPosition(File.ReadAllText(activityPositionPath), IsVerticalBar, out var offset))
                 {
-                    activityOffsetX = offset;
+                    activityAxisOffset = offset;
                     hasManualActivityPosition = true;
-                    int minimumWidth = (int)Math.Ceiling(AgentActivitySummary.MinimumLogicalWidth * dpiScale);
+                    int minimumWidth = (int)Math.Ceiling(ActivityMinimumLogicalLength * dpiScale);
                     ActivityHostWidth = minimumWidth;
-                    activitySummary?.SetLogicalWidth(AgentActivitySummary.MinimumLogicalWidth);
-                    activityAppWindow?.ResizeClient(new SizeInt32(minimumWidth, activityAppWindow.Size.Height));
+                    activitySummary?.SetLogicalWidth(ActivityMinimumLogicalLength);
+                    int cross = IsVerticalBar
+                        ? activityAppWindow?.Size.Width ?? 0
+                        : activityAppWindow?.Size.Height ?? 0;
+                    activityAppWindow?.ResizeClient(HostSize(minimumWidth, cross));
                 }
             }
             catch (Exception ex) { Log.Warning(ex, "Could not read detached activity position"); }
@@ -3323,7 +3645,7 @@ namespace TaskbarQuota.Taskbar
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(activityPositionPath)!);
-                File.WriteAllText(activityPositionPath, offset.ToString(CultureInfo.InvariantCulture));
+                File.WriteAllText(activityPositionPath, FormatAxisPosition(offset));
                 File.WriteAllText(activityManualPositionPath, "1");
                 hasManualActivityPosition = true;
             }

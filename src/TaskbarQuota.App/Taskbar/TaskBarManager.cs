@@ -783,7 +783,9 @@ namespace TaskbarQuota.Taskbar
                     else if (!pair.Value.IsHostContentReady)
                         recreateReason = "XAML host content unavailable";
                     else if (pair.Value.IsConfirmedTargetMismatch(target))
-                        recreateReason = $"display identity changed ({pair.Value.DisplayKey}->{target.DisplayKey})";
+                        recreateReason = pair.Value.Edge != target.Edge
+                            ? $"taskbar edge changed ({pair.Value.Edge}->{target.Edge})"
+                            : $"display identity changed ({pair.Value.DisplayKey}->{target.DisplayKey})";
 
                     if (targetsByHandle.ContainsKey(pair.Key))
                         MissingTaskbarObservations.Remove(pair.Key);
@@ -838,7 +840,7 @@ namespace TaskbarQuota.Taskbar
                 Widgets[target.Handle] = widget;
                 SyncWidgetState(widget);
                 PrewarmFlyout();
-                Log.Information($"Taskbar widget created: taskbar=0x{target.Handle.ToInt64():X}, primary={target.IsPrimary}");
+                Log.Information($"Taskbar widget created: taskbar=0x{target.Handle.ToInt64():X}, primary={target.IsPrimary}, edge={target.Edge}");
             }
             catch (Exception ex)
             {
@@ -1092,7 +1094,7 @@ namespace TaskbarQuota.Taskbar
 
         private static string GetTopologySignature(IReadOnlyList<TaskbarWindowTarget> targets)
             => string.Join("|", targets.Select(target =>
-                $"{target.Handle.ToInt64():X}:{target.DisplayKey}:{target.GdiDeviceName}:{target.IsPrimary}"));
+                $"{target.Handle.ToInt64():X}:{target.DisplayKey}:{target.GdiDeviceName}:{target.IsPrimary}:{target.Edge}"));
 
         private static AgentActivitySnapshot ActivityForWidget(
             TaskBarWidget widget,
@@ -1237,10 +1239,10 @@ namespace TaskbarQuota.Taskbar
         private static void ToggleFlyout(TaskBarWidget widget, ProviderId provider)
         {
             if (!widget.IsAlive) return;
-            ToggleFlyout(widget.Handle, provider);
+            ToggleFlyout(widget.Handle, provider, widget.Edge);
         }
 
-        private static void ToggleFlyout(IntPtr anchorHandle, ProviderId provider)
+        private static void ToggleFlyout(IntPtr anchorHandle, ProviderId provider, TaskbarEdge? anchorEdge = null)
         {
             if (anchorHandle == IntPtr.Zero) return;
             FlyoutWindow? flyout = null;
@@ -1248,7 +1250,7 @@ namespace TaskbarQuota.Taskbar
             {
                 flyout = _flyout ?? new FlyoutWindow();
                 _flyout = flyout;
-                flyout.ToggleAbove(anchorHandle, provider);
+                flyout.ToggleAbove(anchorHandle, provider, anchorEdge);
             }
             catch (Exception ex)
             {
@@ -1262,22 +1264,34 @@ namespace TaskbarQuota.Taskbar
         {
             if (sourceWidget is { IsAlive: true })
             {
-                ToggleActivityFlyout(sourceWidget.ActivityHandle, selectedActivityId);
+                ToggleActivityFlyout(sourceWidget.ActivityHandle, selectedActivityId, sourceWidget.Edge);
                 return;
             }
 
             ToggleActivityFlyout(anchorHandle: null, selectedActivityId);
         }
 
-        private static void ToggleActivityFlyout(IntPtr? anchorHandle, string? selectedActivityId)
+        private static void ToggleActivityFlyout(IntPtr? anchorHandle, string? selectedActivityId, TaskbarEdge? anchorEdge = null)
         {
-            IntPtr handle = anchorHandle is { } h && h != IntPtr.Zero
-                ? h
-                : IsFloatingSurface
-                    ? _floatingWindow?.Handle ?? IntPtr.Zero
-                    : PrimaryWidget() is { IsAlive: true } primary
-                        ? primary.ActivityHandle
-                        : IntPtr.Zero;
+            IntPtr handle;
+            TaskbarEdge? resolvedEdge = anchorEdge;
+            if (anchorHandle is { } h && h != IntPtr.Zero)
+            {
+                handle = h;
+            }
+            else if (IsFloatingSurface)
+            {
+                handle = _floatingWindow?.Handle ?? IntPtr.Zero;
+            }
+            else if (PrimaryWidget() is { IsAlive: true } primary)
+            {
+                handle = primary.ActivityHandle;
+                resolvedEdge ??= primary.Edge;
+            }
+            else
+            {
+                handle = IntPtr.Zero;
+            }
 
             if (handle == IntPtr.Zero)
             {
@@ -1290,7 +1304,7 @@ namespace TaskbarQuota.Taskbar
             {
                 flyout = _flyout ?? new FlyoutWindow();
                 _flyout = flyout;
-                flyout.ToggleActivityAbove(handle, selectedActivityId);
+                flyout.ToggleActivityAbove(handle, selectedActivityId, resolvedEdge);
             }
             catch (Exception ex)
             {

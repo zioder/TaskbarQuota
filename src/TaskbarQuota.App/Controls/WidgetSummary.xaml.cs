@@ -52,6 +52,19 @@ namespace TaskbarQuota.Controls
         // Slack the width math reserves on top of the measured columns, so a rounding difference between
         // the analytic total and what the Grid actually arranges can never clip the last column.
         private const int WidthSlack = 2;
+        private const double DefaultVerticalColumnWidth = 48;
+        private const double MinVerticalColumnWidth = 36;
+        private const double MaxVerticalColumnWidth = 120;
+        private const int VerticalHeightSlack = 4;
+        private const double VerticalLabelFontSize = 9.5;
+        private const double VerticalValueFontSize = 10.5;
+        private const double VerticalResetFontSize = 8.5;
+        private const double VerticalBarHeight = 4;
+        private const double VerticalBarHeightBarsOnly = 5;
+        private const double VerticalGlyphSize = 10;
+        private const double VerticalMeterHeightNormal = 32;
+        private const double VerticalMeterHeightCompact = 28;
+        private const double VerticalMeterHeightUltraCompact = 24;
 
         /// <summary>Placeholder shown before any usage has been applied. Shared and never mutated, so a
         /// tile that renders on every usage publish does not allocate a list per pass.</summary>
@@ -102,6 +115,42 @@ namespace TaskbarQuota.Controls
         /// </summary>
         public int DesiredLogicalWidth { get; private set; }
 
+        private bool _isVerticalLayout;
+        private double _verticalColumnWidth = DefaultVerticalColumnWidth;
+
+        /// <summary>
+        /// Renders the tile as an upright vertical column (logo on top, stacked usage metrics below)
+        /// for left/right taskbars instead of the horizontal bottom/top bar layout.
+        /// </summary>
+        public bool IsVerticalLayout
+        {
+            get => _isVerticalLayout;
+            set
+            {
+                if (_isVerticalLayout == value)
+                    return;
+                _isVerticalLayout = value;
+                _slideStoryboard = null;
+                _slideAnimation = null;
+                RenderRows();
+            }
+        }
+
+        /// <summary>Logical width of the vertical taskbar column this tile fills when <see cref="IsVerticalLayout"/> is true.</summary>
+        public double VerticalColumnWidth
+        {
+            get => _verticalColumnWidth;
+            set
+            {
+                double clamped = Math.Clamp(value, MinVerticalColumnWidth, MaxVerticalColumnWidth);
+                if (Math.Abs(_verticalColumnWidth - clamped) < 0.5)
+                    return;
+                _verticalColumnWidth = clamped;
+                if (_isVerticalLayout)
+                    RenderRows();
+            }
+        }
+
         private readonly List<RenderedRow> _renderedRows = new();
         private List<WidgetUsageRow> _rows = new();
         private List<WidgetUsageRow>? _rowsWithoutCodexResetCredits;
@@ -151,17 +200,25 @@ namespace TaskbarQuota.Controls
         /// rows and the display mode, are computed directly instead.
         /// </summary>
         public int MeasureDesiredWidth()
-            => CalculateDesiredWidth(
+            => MeasureForRows(
                 CurrentRows(),
                 _forcePercentagesOnly ? WidgetDisplayMode.PercentagesOnly : WidgetSettingsService.Current,
                 WidgetSettingsService.CurrentDensity);
 
         internal int MeasureDesiredWidth(bool hideCodexResetCredits)
             => hideCodexResetCredits == HideCodexResetCredits ? DesiredLogicalWidth
-                : _alternateResetWidth ??= CalculateDesiredWidth(
+                : _alternateResetWidth ??= MeasureForRows(
                     CurrentRows(hideCodexResetCredits),
                     _forcePercentagesOnly ? WidgetDisplayMode.PercentagesOnly : WidgetSettingsService.Current,
                     WidgetSettingsService.CurrentDensity);
+
+        private int MeasureForRows(
+            IReadOnlyList<WidgetUsageRow> rows,
+            WidgetDisplayMode mode,
+            WidgetDensityMode density)
+            => _isVerticalLayout
+                ? CalculateVerticalDesiredHeight(rows, mode, density, _verticalColumnWidth)
+                : CalculateDesiredWidth(rows, mode, density);
 
         internal void SetHideCodexResetCredits(bool hide)
         {
@@ -239,6 +296,22 @@ namespace TaskbarQuota.Controls
                     {
                         if (child is TextBlock tb)
                             tb.Foreground = rowFg;
+                        else if (child is Viewbox vb && vb.Child is Canvas canvas)
+                        {
+                            foreach (var canvasChild in canvas.Children)
+                            {
+                                if (canvasChild is Path path)
+                                    path.Fill = rowFg;
+                            }
+                        }
+                    }
+                }
+                else if (row.Label is Viewbox labelVb && labelVb.Child is Canvas labelCanvas)
+                {
+                    foreach (var canvasChild in labelCanvas.Children)
+                    {
+                        if (canvasChild is Path path)
+                            path.Fill = rowFg;
                     }
                 }
                 if (row.Reset is { } resetBlock)
@@ -1176,14 +1249,17 @@ namespace TaskbarQuota.Controls
                 // its From. Storyboard.Stop reverts a property to its local value, so a slide interrupted by the
                 // next layout pass — which happens constantly, the layout is recomputed on every usage publish —
                 // lands at zero instead of stranding the tile at the offset it started from.
-                RootTranslate.X = 0;
+                if (_isVerticalLayout)
+                    RootTranslate.Y = 0;
+                else
+                    RootTranslate.X = 0;
 
                 // Storyboard and animation are built once and re-aimed, not rebuilt. These run on every layout
                 // pass across every tile, and a fresh Storyboard + DoubleAnimation + CubicEase per pass was
                 // steady garbage for the life of the process.
                 if (_slideStoryboard is null)
                 {
-                    _slideAnimation = CreateDoubleAnimation(RootTranslate, "X", fromOffsetX, 0, SlideMilliseconds);
+                    _slideAnimation = CreateDoubleAnimation(RootTranslate, _isVerticalLayout ? "Y" : "X", fromOffsetX, 0, SlideMilliseconds);
                     _slideStoryboard = new Storyboard();
                     _slideStoryboard.Children.Add(_slideAnimation);
                 }
@@ -1198,7 +1274,14 @@ namespace TaskbarQuota.Controls
                 // its in-flight offset forever.
                 _slideStoryboard = null;
                 _slideAnimation = null;
-                try { RootTranslate.X = 0; } catch { }
+                try
+                {
+                    if (_isVerticalLayout)
+                        RootTranslate.Y = 0;
+                    else
+                        RootTranslate.X = 0;
+                }
+                catch { }
                 TaskbarQuota.Diagnostics.Log.Warning(ex, "[widget] slide animation skipped");
             }
         }
@@ -1401,9 +1484,19 @@ namespace TaskbarQuota.Controls
             var density = WidgetSettingsService.CurrentDensity;
 
             ClearDynamicContent();
-            ConfigureStaticColumns(mode, density);
-
             var rows = CurrentRows();
+
+            if (_isVerticalLayout)
+            {
+                RenderVerticalRows(rows, mode, density);
+                ApplyTaskbarForeground();
+                SetBars();
+                DesiredLogicalWidth = CalculateVerticalDesiredHeight(rows, mode, density, _verticalColumnWidth);
+                DesiredHostWidthChanged?.Invoke(DesiredLogicalWidth);
+                return;
+            }
+
+            ConfigureStaticColumns(mode, density);
 
             bool showBars = mode is WidgetDisplayMode.BarsOnly or WidgetDisplayMode.BarsAndPercentages;
             bool showPercentages = mode is WidgetDisplayMode.PercentagesOnly or WidgetDisplayMode.BarsAndPercentages;
@@ -1481,17 +1574,556 @@ namespace TaskbarQuota.Controls
             bool compact = IsCompactDensity(density);
             Root.Padding = RootPaddingFor(density);
             Panel.ColumnSpacing = ColumnSpacingFor(density);
+            Panel.RowSpacing = 3;
+            Panel.RowDefinitions[0].Height = new GridLength(17);
+            Panel.RowDefinitions[1].Height = new GridLength(17);
             int iconSize = IconHostSizeFor(mode, density);
             double hostBadgeSize = compact ? HostBadgeSizeCompact : HostBadgeSizeNormal;
             IconColumn.Width = new GridLength(iconSize);
             BadgeHost.Width = iconSize;
             BadgeHost.Height = iconSize;
+            BadgeHost.Margin = new Thickness(0);
             BadgeGlyphBox.Width = IconGlyphSize;
             BadgeGlyphBox.Height = IconGlyphSize;
             HostBadgeBox.Width = hostBadgeSize;
             HostBadgeBox.Height = hostBadgeSize;
             HostBadgeBox.CornerRadius = new CornerRadius(hostBadgeSize / 2.0);
+            Grid.SetRow(BadgeHost, 0);
+            Grid.SetRowSpan(BadgeHost, 2);
             Grid.SetColumn(BadgeHost, 0);
+        }
+
+        private static (double HorizontalPad, double VerticalPad, int BadgeSize, double GlyphSize, double BadgeGap, double RowSpacing) VerticalChromeFor(WidgetDensityMode density)
+            => density switch
+            {
+                WidgetDensityMode.UltraCompact => (4, 5, 22, 16, 4, 4),
+                WidgetDensityMode.Compact => (4, 6, 24, 18, 5, 5),
+                _ => (4, 7, 24, 18, 6, 6),
+            };
+
+        private void RenderVerticalRows(
+            IReadOnlyList<WidgetUsageRow> rows,
+            WidgetDisplayMode mode,
+            WidgetDensityMode density)
+        {
+            var (hPad, vPad, badgeSize, glyphSize, badgeGap, rowSpacing) = VerticalChromeFor(density);
+            double innerWidth = Math.Max(28, _verticalColumnWidth - (hPad * 2));
+
+            Root.Padding = new Thickness(hPad, vPad, hPad, vPad);
+            Panel.ColumnSpacing = 0;
+            Panel.RowSpacing = 0;
+            Panel.RowDefinitions[0].Height = GridLength.Auto;
+            Panel.RowDefinitions[1].Height = GridLength.Auto;
+            IconColumn.Width = new GridLength(innerWidth);
+
+            double hostBadgeSize = HostBadgeSizeCompact;
+            BadgeHost.Width = badgeSize;
+            BadgeHost.Height = badgeSize;
+            BadgeHost.Margin = new Thickness(0, 0, 0, badgeGap);
+            BadgeGlyphBox.Width = glyphSize;
+            BadgeGlyphBox.Height = glyphSize;
+            HostBadgeBox.Width = hostBadgeSize;
+            HostBadgeBox.Height = hostBadgeSize;
+            HostBadgeBox.CornerRadius = new CornerRadius(hostBadgeSize / 2.0);
+            Grid.SetRow(BadgeHost, 0);
+            Grid.SetRowSpan(BadgeHost, 1);
+            Grid.SetColumn(BadgeHost, 0);
+
+            if (ShouldUseVerticalBarMeters(rows, mode))
+            {
+                var metersGrid = BuildVerticalBarMetersGrid(rows, density, innerWidth);
+                Grid.SetRow(metersGrid, 1);
+                Grid.SetRowSpan(metersGrid, 1);
+                Grid.SetColumn(metersGrid, 0);
+                Panel.Children.Add(metersGrid);
+                return;
+            }
+
+            bool showBars = mode is WidgetDisplayMode.BarsOnly or WidgetDisplayMode.BarsAndPercentages;
+            bool showPercentages = mode is WidgetDisplayMode.PercentagesOnly or WidgetDisplayMode.BarsAndPercentages;
+            bool showReset = density != WidgetDensityMode.UltraCompact;
+            double barHeight = mode == WidgetDisplayMode.BarsOnly ? VerticalBarHeightBarsOnly : VerticalBarHeight;
+            double barWidth = Math.Max(20, innerWidth - 2);
+
+            var rowsStack = new StackPanel
+            {
+                Orientation = Orientation.Vertical,
+                Spacing = rowSpacing,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+            };
+
+            foreach (var usageRow in rows)
+            {
+                var block = BuildVerticalRowBlock(
+                    usageRow, mode, density, innerWidth, barWidth, barHeight,
+                    showBars, showPercentages, showReset);
+                rowsStack.Children.Add(block);
+            }
+
+            Grid.SetRow(rowsStack, 1);
+            Grid.SetRowSpan(rowsStack, 1);
+            Grid.SetColumn(rowsStack, 0);
+            Panel.Children.Add(rowsStack);
+        }
+
+        private StackPanel BuildVerticalRowBlock(
+            WidgetUsageRow usageRow,
+            WidgetDisplayMode mode,
+            WidgetDensityMode density,
+            double innerWidth,
+            double barWidth,
+            double barHeight,
+            bool showBars,
+            bool showPercentages,
+            bool showReset)
+        {
+            var block = new StackPanel
+            {
+                Orientation = Orientation.Vertical,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                Spacing = 0,
+            };
+
+            string labelText = VerticalLabelText(usageRow.Label, density, usageRow.WindowMinutes);
+            bool hasLabelText = !string.IsNullOrEmpty(labelText);
+            bool hasGlyph = usageRow.GlyphData is not null;
+            bool showLabel = hasLabelText || hasGlyph;
+            bool showValue = showPercentages || !usageRow.HasBar;
+
+            FrameworkElement? labelElement = null;
+            if (showLabel)
+            {
+                if (hasGlyph)
+                {
+                    var icon = CreateNormalizedGlyph(
+                        usageRow.GlyphData!,
+                        VerticalGlyphSize,
+                        Foreground,
+                        hasLabelText ? new Thickness(0, 0, 2, 0) : new Thickness(0));
+                    if (hasLabelText)
+                    {
+                        var labelBlock = CreateVerticalText(labelText, 0.72, TextAlignment.Left, VerticalLabelFontSize);
+                        labelElement = new StackPanel
+                        {
+                            Orientation = Orientation.Horizontal,
+                            HorizontalAlignment = HorizontalAlignment.Center,
+                            VerticalAlignment = VerticalAlignment.Center,
+                            Children = { icon, labelBlock },
+                        };
+                    }
+                    else
+                    {
+                        labelElement = icon;
+                    }
+                }
+                else
+                {
+                    labelElement = CreateVerticalText(labelText, 0.72, TextAlignment.Center, VerticalLabelFontSize);
+                }
+            }
+
+            var valueBlock = CreateVerticalText(
+                usageRow.Value,
+                0.96,
+                TextAlignment.Center,
+                VerticalValueFontSize,
+                Microsoft.UI.Text.FontWeights.SemiBold);
+            valueBlock.Foreground = Foreground;
+
+            bool inlineHeader = showLabel && showValue
+                && VerticalFitsInline(labelText, hasGlyph, usageRow.Value, innerWidth);
+
+            bool hasHeader = false;
+            if (inlineHeader && labelElement is not null)
+            {
+                hasHeader = true;
+                if (labelElement is TextBlock lt)
+                {
+                    lt.TextAlignment = TextAlignment.Left;
+                    lt.HorizontalAlignment = HorizontalAlignment.Left;
+                }
+                else if (labelElement is StackPanel lp)
+                {
+                    lp.HorizontalAlignment = HorizontalAlignment.Left;
+                }
+
+                valueBlock.TextAlignment = TextAlignment.Right;
+                valueBlock.HorizontalAlignment = HorizontalAlignment.Right;
+
+                var headerGrid = new Grid
+                {
+                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    ColumnSpacing = 1,
+                };
+                headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                Grid.SetColumn(labelElement, 0);
+                Grid.SetColumn(valueBlock, 1);
+                headerGrid.Children.Add(labelElement);
+                headerGrid.Children.Add(valueBlock);
+                block.Children.Add(headerGrid);
+            }
+            else
+            {
+                if (showLabel && labelElement is not null)
+                {
+                    hasHeader = true;
+                    labelElement.HorizontalAlignment = HorizontalAlignment.Center;
+                    block.Children.Add(labelElement);
+                }
+
+                if (showValue)
+                {
+                    hasHeader = true;
+                    valueBlock.Margin = showLabel ? new Thickness(0, 1, 0, 0) : new Thickness(0);
+                    block.Children.Add(valueBlock);
+                }
+            }
+
+            var track = new Border { CornerRadius = new CornerRadius(barHeight / 2.0), Opacity = 0.28 };
+            var bar = new Border
+            {
+                Background = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"],
+                CornerRadius = new CornerRadius(barHeight / 2.0),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Width = 0,
+            };
+            if (showBars && usageRow.HasBar)
+            {
+                var barHost = new Grid
+                {
+                    Width = barWidth,
+                    Height = barHeight,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    Margin = hasHeader ? new Thickness(0, 3, 0, 0) : new Thickness(0),
+                };
+                barHost.Children.Add(track);
+                barHost.Children.Add(bar);
+                if (usageRow.PaceTickPercent is { } tickPercent)
+                {
+                    const double tickWidth = 1.5;
+                    double tickLeft = Math.Clamp(tickPercent, 0, 100) / 100d * barWidth - tickWidth / 2;
+                    barHost.Children.Add(new Border
+                    {
+                        Width = tickWidth,
+                        HorizontalAlignment = HorizontalAlignment.Left,
+                        Margin = new Thickness(Math.Clamp(tickLeft, 0, Math.Max(0, barWidth - tickWidth)), 0, 0, 0),
+                        Background = Foreground,
+                        Opacity = 0.9,
+                        IsHitTestVisible = false,
+                    });
+                }
+                block.Children.Add(barHost);
+            }
+
+            TextBlock? resetBlock = null;
+            if (showReset && !string.IsNullOrWhiteSpace(usageRow.ResetDescription))
+            {
+                string resetText = CompactResetDescription(usageRow.ResetDescription);
+                resetBlock = CreateVerticalText(resetText, 0.85, TextAlignment.Center, VerticalResetFontSize);
+                resetBlock.Foreground = ResetBrush(usageRow.ResetDescription);
+                resetBlock.Margin = new Thickness(0, 2.5, 0, 0);
+                block.Children.Add(resetBlock);
+            }
+
+            _renderedRows.Add(new RenderedRow(usageRow, track, bar, barWidth, labelElement, valueBlock, resetBlock));
+            return block;
+        }
+
+        private static TextBlock CreateVerticalText(
+            string text,
+            double opacity,
+            TextAlignment alignment,
+            double fontSize,
+            Windows.UI.Text.FontWeight? weight = null) => new()
+        {
+            Text = text,
+            FontFamily = new FontFamily("Segoe UI Variable Text"),
+            FontSize = fontSize,
+            FontWeight = weight ?? Microsoft.UI.Text.FontWeights.Normal,
+            TextLineBounds = TextLineBounds.Tight,
+            Opacity = opacity,
+            TextAlignment = alignment,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+            HorizontalAlignment = alignment switch
+            {
+                TextAlignment.Right => HorizontalAlignment.Right,
+                TextAlignment.Left => HorizontalAlignment.Left,
+                _ => HorizontalAlignment.Stretch,
+            },
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+
+        internal static string VerticalLabelText(string label, WidgetDensityMode density, int? windowMinutes = null)
+        {
+            if (density == WidgetDensityMode.UltraCompact)
+            {
+                return label switch
+                {
+                    "Session" or "5-hour" or "5h" or "Weekly" => string.Empty,
+                    _ => ShortVerticalLabel(label, windowMinutes),
+                };
+            }
+
+            return ShortVerticalLabel(label, windowMinutes);
+        }
+
+        private static string ShortVerticalLabel(string label, int? windowMinutes) => label switch
+        {
+            "5-hour" or "5h" => "5h",
+            "Weekly" => "7d",
+            "Session" => FormatWindowDurationLabel(windowMinutes) ?? "5h",
+            "Monthly" => "Mo",
+            "Add'l usage" => "Extra",
+            "Auto+Composer" => "Auto",
+            "Spark Session" => "Spark",
+            "Gemini Flash" => "Flash",
+            "Gemini Pro" => "Pro",
+            "Spend limit" => "Spend",
+            _ => label,
+        };
+
+        /// <summary>Pure width check for whether a vertical row's label and value fit side-by-side in one line.</summary>
+        internal static bool VerticalFitsInline(string labelText, bool hasGlyph, string valueText, double innerWidth)
+        {
+            if (string.IsNullOrEmpty(labelText) && !hasGlyph)
+                return false;
+            if (string.IsNullOrEmpty(valueText))
+                return false;
+
+            double labelW = EstimateCompactTextWidth(labelText, VerticalLabelFontSize)
+                + (hasGlyph ? VerticalGlyphSize + (string.IsNullOrEmpty(labelText) ? 0 : 2) : 0);
+            double valueW = EstimateCompactTextWidth(valueText, VerticalValueFontSize);
+            return labelW + valueW + 2 <= innerWidth;
+        }
+
+        private static double EstimateCompactTextWidth(string text, double fontSize)
+        {
+            if (string.IsNullOrEmpty(text))
+                return 0;
+
+            double units = 0;
+            foreach (char ch in text)
+            {
+                units += ch switch
+                {
+                    'i' or 'l' or 'I' or '1' or '.' or ':' or ',' or '\'' or '!' => 0.36,
+                    '%' or 'W' or 'M' or 'm' or 'w' or '$' => 0.80,
+                    '/' or '-' or '+' => 0.45,
+                    ' ' => 0.28,
+                    _ => 0.56,
+                };
+            }
+
+            return units * fontSize;
+        }
+
+        internal static bool ShouldUseVerticalBarMeters(
+            IReadOnlyList<WidgetUsageRow> rows,
+            WidgetDisplayMode mode)
+        {
+            if (mode != WidgetDisplayMode.BarsOnly || rows.Count is < 1 or > 3)
+                return false;
+            for (int i = 0; i < rows.Count; i++)
+            {
+                if (!rows[i].HasBar)
+                    return false;
+            }
+            return true;
+        }
+
+        private static double VerticalMeterHeightFor(WidgetDensityMode density) => density switch
+        {
+            WidgetDensityMode.UltraCompact => VerticalMeterHeightUltraCompact,
+            WidgetDensityMode.Compact => VerticalMeterHeightCompact,
+            _ => VerticalMeterHeightNormal,
+        };
+
+        private Grid BuildVerticalBarMetersGrid(
+            IReadOnlyList<WidgetUsageRow> rows,
+            WidgetDensityMode density,
+            double innerWidth)
+        {
+            double meterHeight = VerticalMeterHeightFor(density);
+            double barThickness = rows.Count switch
+            {
+                1 => 8,
+                2 => 7,
+                _ => 5,
+            };
+            bool showReset = density != WidgetDensityMode.UltraCompact && rows.Count <= 2;
+
+            var grid = new Grid
+            {
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                ColumnSpacing = rows.Count == 3 ? 2 : 4,
+            };
+
+            for (int i = 0; i < rows.Count; i++)
+            {
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+                var usageRow = rows[i];
+                var columnStack = new StackPanel
+                {
+                    Orientation = Orientation.Vertical,
+                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    Spacing = 0,
+                };
+
+                string labelText = VerticalLabelText(usageRow.Label, density, usageRow.WindowMinutes);
+                FrameworkElement? labelElement = null;
+                if (!string.IsNullOrEmpty(labelText))
+                {
+                    var lt = CreateVerticalText(labelText, 0.72, TextAlignment.Center, 8.5);
+                    lt.Margin = new Thickness(0, 0, 0, 2.5);
+                    labelElement = lt;
+                    columnStack.Children.Add(lt);
+                }
+                else if (usageRow.GlyphData is not null)
+                {
+                    var icon = CreateNormalizedGlyph(usageRow.GlyphData, 9, Foreground, new Thickness(0, 0, 0, 2.5));
+                    icon.HorizontalAlignment = HorizontalAlignment.Center;
+                    labelElement = icon;
+                    columnStack.Children.Add(icon);
+                }
+
+                var track = new Border
+                {
+                    CornerRadius = new CornerRadius(barThickness / 2.0),
+                    Opacity = 0.28,
+                };
+                var bar = new Border
+                {
+                    Background = (Brush)Application.Current.Resources["AccentFillColorDefaultBrush"],
+                    CornerRadius = new CornerRadius(barThickness / 2.0),
+                    VerticalAlignment = VerticalAlignment.Bottom,
+                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    Height = 0,
+                };
+
+                var meterHost = new Grid
+                {
+                    Width = barThickness,
+                    Height = meterHeight,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                };
+                meterHost.Children.Add(track);
+                meterHost.Children.Add(bar);
+
+                if (usageRow.PaceTickPercent is { } tickPercent)
+                {
+                    const double tickHeight = 1.5;
+                    double tickBottom = Math.Clamp(tickPercent, 0, 100) / 100d * meterHeight - tickHeight / 2;
+                    meterHost.Children.Add(new Border
+                    {
+                        Height = tickHeight,
+                        HorizontalAlignment = HorizontalAlignment.Stretch,
+                        VerticalAlignment = VerticalAlignment.Bottom,
+                        Margin = new Thickness(0, 0, 0, Math.Clamp(tickBottom, 0, Math.Max(0, meterHeight - tickHeight))),
+                        Background = Foreground,
+                        Opacity = 0.9,
+                        IsHitTestVisible = false,
+                    });
+                }
+
+                columnStack.Children.Add(meterHost);
+
+                TextBlock? resetBlock = null;
+                if (showReset && !string.IsNullOrWhiteSpace(usageRow.ResetDescription))
+                {
+                    string resetText = CompactResetDescription(usageRow.ResetDescription);
+                    resetBlock = CreateVerticalText(resetText, 0.85, TextAlignment.Center, 8);
+                    resetBlock.Foreground = ResetBrush(usageRow.ResetDescription);
+                    resetBlock.Margin = new Thickness(0, 2.5, 0, 0);
+                    columnStack.Children.Add(resetBlock);
+                }
+
+                var hiddenValue = CreateVerticalText(usageRow.Value, 0, TextAlignment.Center, VerticalValueFontSize);
+                _renderedRows.Add(new RenderedRow(usageRow, track, bar, meterHeight, labelElement, hiddenValue, resetBlock, IsVerticalBar: true));
+
+                Grid.SetColumn(columnStack, i);
+                grid.Children.Add(columnStack);
+            }
+
+            return grid;
+        }
+
+        internal static int CalculateVerticalDesiredHeight(
+            IReadOnlyList<WidgetUsageRow> rows,
+            WidgetDisplayMode mode,
+            WidgetDensityMode density,
+            double columnWidth)
+        {
+            var (hPad, vPad, badgeSize, _, badgeGap, rowSpacing) = VerticalChromeFor(density);
+            double innerWidth = Math.Max(28, columnWidth - (hPad * 2));
+
+            if (ShouldUseVerticalBarMeters(rows, mode))
+            {
+                double meterHeight = VerticalMeterHeightFor(density);
+                bool anyLabel = false;
+                bool anyReset = false;
+                bool allowReset = density != WidgetDensityMode.UltraCompact && rows.Count <= 2;
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    if (!string.IsNullOrEmpty(VerticalLabelText(rows[i].Label, density, rows[i].WindowMinutes))
+                        || rows[i].GlyphData is not null)
+                        anyLabel = true;
+                    if (allowReset && !string.IsNullOrWhiteSpace(rows[i].ResetDescription))
+                        anyReset = true;
+                }
+
+                double meterTotal = (vPad * 2) + badgeSize + badgeGap + meterHeight
+                    + (anyLabel ? 12.5 : 0)
+                    + (anyReset ? 11.5 : 0);
+                return (int)Math.Ceiling(meterTotal + VerticalHeightSlack);
+            }
+            bool showBars = mode is WidgetDisplayMode.BarsOnly or WidgetDisplayMode.BarsAndPercentages;
+            bool showPercentages = mode is WidgetDisplayMode.PercentagesOnly or WidgetDisplayMode.BarsAndPercentages;
+            bool showReset = density != WidgetDensityMode.UltraCompact;
+            double barHeight = mode == WidgetDisplayMode.BarsOnly ? VerticalBarHeightBarsOnly : VerticalBarHeight;
+
+            double total = (vPad * 2) + badgeSize + badgeGap;
+            for (int i = 0; i < rows.Count; i++)
+            {
+                if (i > 0)
+                    total += rowSpacing;
+
+                var row = rows[i];
+                string labelText = VerticalLabelText(row.Label, density, row.WindowMinutes);
+                bool hasGlyph = row.GlyphData is not null;
+                bool showLabel = !string.IsNullOrEmpty(labelText) || hasGlyph;
+                bool showValue = showPercentages || !row.HasBar;
+                bool inline = showLabel && showValue && VerticalFitsInline(labelText, hasGlyph, row.Value, innerWidth);
+
+                bool hasHeader = false;
+                if (inline)
+                {
+                    hasHeader = true;
+                    total += 12;
+                }
+                else
+                {
+                    if (showLabel)
+                    {
+                        hasHeader = true;
+                        total += 11;
+                    }
+                    if (showValue)
+                    {
+                        hasHeader = true;
+                        total += (showLabel ? 1 : 0) + 12;
+                    }
+                }
+
+                if (showBars && row.HasBar)
+                    total += (hasHeader ? 3 : 0) + barHeight;
+
+                if (showReset && !string.IsNullOrWhiteSpace(row.ResetDescription))
+                    total += 2.5 + 10;
+            }
+
+            return (int)Math.Ceiling(total + VerticalHeightSlack);
         }
 
         private int AppendGroupColumns(WidgetDisplayMode mode, WidgetDensityMode density, WidgetLayoutMetrics layout)
@@ -1939,12 +2571,16 @@ namespace TaskbarQuota.Controls
         private void SetBars()
         {
             foreach (var row in _renderedRows)
-                SetBar(row.Bar, row.Source.Percent, row.BarWidth, row.Source.Pace);
+                SetBar(row.Bar, row.Source.Percent, row.BarWidth, row.Source.Pace, row.IsVerticalBar);
         }
 
-        private void SetBar(FrameworkElement bar, double percent, double maxWidth, PaceSeverity? pace = null)
+        private void SetBar(FrameworkElement bar, double percent, double maxLength, PaceSeverity? pace = null, bool isVertical = false)
         {
-            bar.Width = Math.Clamp(percent, 0, 100) * (maxWidth / 100d);
+            double filled = Math.Clamp(percent, 0, 100) * (maxLength / 100d);
+            if (isVertical)
+                bar.Height = filled;
+            else
+                bar.Width = filled;
             if (bar is not Border border)
                 return;
 
@@ -2228,7 +2864,7 @@ namespace TaskbarQuota.Controls
 
         public void RaiseDisplayMode(DisplayMode mode) => DisplayModeChanged?.Invoke(mode);
 
-        private sealed record WidgetUsageRow(
+        internal sealed record WidgetUsageRow(
             string Label,
             double Percent,
             string Value,
@@ -2264,7 +2900,8 @@ namespace TaskbarQuota.Controls
             double BarWidth,
             FrameworkElement? Label,
             TextBlock Value,
-            TextBlock? Reset = null);
+            TextBlock? Reset = null,
+            bool IsVerticalBar = false);
 
         private sealed record WidgetLayoutMetrics(
             double LabelWidth,
