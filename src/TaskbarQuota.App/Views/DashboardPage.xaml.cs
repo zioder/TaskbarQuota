@@ -430,8 +430,8 @@ namespace TaskbarQuota.Views
 
         private void OpenUsageDashboard_Click(object sender, RoutedEventArgs e)
         {
-            if (ViewModel.SelectedCard?.UsageDashboardUrl is { Length: > 0 } url)
-                _ = Launcher.LaunchUriAsync(new Uri(url));
+            if (EndpointUrlValidator.TryCreateSafeExternalUri(ViewModel.SelectedCard?.UsageDashboardUrl, out var uri))
+                _ = Launcher.LaunchUriAsync(uri);
         }
 
         private async void ShareProvider_Click(object sender, RoutedEventArgs e)
@@ -589,8 +589,8 @@ namespace TaskbarQuota.Views
                 return;
 
             var url = ProviderSetupInfo.SetupUrl(resolvedId);
-            if (!string.IsNullOrEmpty(url))
-                _ = Launcher.LaunchUriAsync(new Uri(url));
+            if (EndpointUrlValidator.TryCreateSafeExternalUri(url, out var uri))
+                _ = Launcher.LaunchUriAsync(uri);
         }
     }
 }

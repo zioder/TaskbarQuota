@@ -100,7 +100,10 @@ namespace TaskbarQuota.Services
 
         public static void OpenLoginPage(ClaudeLoginRequest request)
         {
-            try { Process.Start(new ProcessStartInfo(request.AuthorizeUrl) { UseShellExecute = true }); }
+            if (!TaskbarQuota.Usage.EndpointUrlValidator.TryCreateSafeExternalUri(request.AuthorizeUrl, out var uri))
+                throw new InvalidOperationException("Refusing to open an invalid Claude login URL.");
+
+            try { Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true }); }
             catch (Exception ex)
             {
                 throw new InvalidOperationException($"Could not open browser for Claude login: {ex.Message}");

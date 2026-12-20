@@ -575,28 +575,79 @@ namespace TaskbarQuota.Usage.Providers
                 ? Path.Combine(codexHome, "config.toml")
                 : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".codex", "config.toml");
 
+            return ResolveBaseUrl(configPath);
+        }
+
+        internal static string ResolveBaseUrl(string configPath)
+        {
             if (File.Exists(configPath))
             {
                 foreach (var raw in File.ReadAllLines(configPath))
                 {
-                    var line = raw.Split('#')[0].Trim();
-                    var eq = line.IndexOf('=');
-                    if (eq <= 0) continue;
-                    if (line[..eq].Trim() != "chatgpt_base_url") continue;
-                    var val = line[(eq + 1)..].Trim().Trim('"', '\'');
-                    var normalized = NormalizeBaseUrl(val);
-                    if (normalized.StartsWith("https://") || normalized.StartsWith("http://127.0.0.1") || normalized.StartsWith("http://localhost"))
-                        return normalized;
+                    if (!TryExtractTomlValue(raw, "chatgpt_base_url", out var val))
+                        continue;
+                    if (string.IsNullOrWhiteSpace(val))
+                        return DefaultBaseUrl;
+                    if (!EndpointUrlValidator.TryValidateProviderBaseUrl(val, EndpointUrlValidator.CodexAllowedHosts, out var validated))
+                    {
+                        Diagnostics.Log.Warning("Rejected untrusted Codex chatgpt_base_url; falling back to default.");
+                        return DefaultBaseUrl;
+                    }
+                    return NormalizeBaseUrl(validated);
                 }
             }
             return DefaultBaseUrl;
+        }
+
+        private static bool TryExtractTomlValue(string rawLine, string expectedKey, out string value)
+        {
+            value = string.Empty;
+            var trimmed = rawLine.Trim();
+            if (trimmed.Length == 0 || trimmed[0] == '#')
+                return false;
+
+            var eq = trimmed.IndexOf('=');
+            if (eq <= 0 || trimmed[..eq].Trim() != expectedKey)
+                return false;
+
+            var rhs = trimmed[(eq + 1)..].TrimStart();
+            if (rhs.Length == 0 || rhs[0] == '#')
+                return true;
+
+            char quote = rhs[0];
+            if (quote is '"' or '\'')
+            {
+                int end = -1;
+                for (int i = 1; i < rhs.Length; i++)
+                {
+                    if (quote == '"' && rhs[i] == '\\' && i + 1 < rhs.Length)
+                    {
+                        i++;
+                        continue;
+                    }
+                    if (rhs[i] == quote)
+                    {
+                        end = i;
+                        break;
+                    }
+                }
+
+                value = end > 0 ? rhs[1..end] : rhs[1..];
+                return true;
+            }
+
+            int comment = rhs.IndexOf('#');
+            value = (comment >= 0 ? rhs[..comment] : rhs).Trim();
+            return true;
         }
 
         private static string NormalizeBaseUrl(string url)
         {
             var trimmed = url.Trim().TrimEnd('/');
             if (trimmed.Length == 0) return DefaultBaseUrl;
-            if ((trimmed.StartsWith("https://chatgpt.com") || trimmed.StartsWith("https://chat.openai.com")) && !trimmed.Contains("/backend-api"))
+            if ((trimmed.StartsWith("https://chatgpt.com", StringComparison.OrdinalIgnoreCase)
+                || trimmed.StartsWith("https://chat.openai.com", StringComparison.OrdinalIgnoreCase))
+                && !trimmed.Contains("/backend-api", StringComparison.OrdinalIgnoreCase))
                 trimmed += "/backend-api";
             return trimmed;
         }
