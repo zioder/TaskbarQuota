@@ -60,7 +60,7 @@ namespace TaskbarQuota.Usage
         {
             ProviderId.Codex => ["ChatGPT ", "Codex ", "OpenAI "],
             ProviderId.Claude => ["Claude "],
-            ProviderId.Cursor => ["Cursor "],
+            ProviderId.Cursor => ["Grok Build ", "Cursor "],
             ProviderId.Copilot => ["GitHub Copilot ", "Copilot "],
             ProviderId.OpenCode => ["OpenCode "],
             ProviderId.OpenCodeGo => ["OpenCode "],

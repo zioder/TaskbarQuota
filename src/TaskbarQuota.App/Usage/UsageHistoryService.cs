@@ -44,7 +44,8 @@ namespace TaskbarQuota.Usage
             TokenBreakdown Tokens,
             double? ReportedCostUsd,
             string SessionId,
-            string? DedupeKey);
+            string? DedupeKey,
+            bool IsGrokBot = false);
 
         public static bool TryLoad(ProviderId providerId, out UsageHistory history)
         {
@@ -251,19 +252,40 @@ namespace TaskbarQuota.Usage
                     || !reported.Contains(item.SessionId)).ToList();
         }
 
+        internal static bool IsGrokBotModel(string? model)
+            => !string.IsNullOrWhiteSpace(model)
+                && (model.Equals("grok-bot", StringComparison.OrdinalIgnoreCase)
+                    || model.StartsWith("grok-bot-", StringComparison.OrdinalIgnoreCase));
+
         internal static UsageHistory BuildFromCursorDashboardEvents(
             IEnumerable<CursorDashboardUsageEvent> dashboardEvents,
             DateTimeOffset now)
         {
             var index = 0;
-            var events = dashboardEvents.Where(item => item.Tokens.TotalTokens > 0).Select(item => new UsageEvent(
-                item.Timestamp,
-                string.IsNullOrWhiteSpace(item.Model) ? "cursor-unknown" : item.Model,
-                item.Tokens,
-                item.ReportedCostUsd,
-                item.SessionId ?? string.Empty,
-                $"cursor-dashboard:{index++}"));
-            return Aggregate(events, now, "Cursor dashboard reported tokens and API-rate costs", ProviderId.Cursor);
+            var events = new List<UsageEvent>();
+            var hasGrokBot = false;
+            foreach (var item in dashboardEvents)
+            {
+                var model = string.IsNullOrWhiteSpace(item.Model) ? "cursor-unknown" : item.Model;
+                var isTokenlessGrokBot = item.Tokens.TotalTokens == 0 && IsGrokBotModel(model);
+                if (item.Tokens.TotalTokens == 0 && !isTokenlessGrokBot)
+                    continue;
+                if (isTokenlessGrokBot)
+                    hasGrokBot = true;
+
+                events.Add(new UsageEvent(
+                    item.Timestamp,
+                    model,
+                    item.Tokens,
+                    isTokenlessGrokBot ? item.MeteredCostUsd : item.ReportedCostUsd,
+                    item.SessionId ?? string.Empty,
+                    $"cursor-dashboard:{index++}",
+                    isTokenlessGrokBot));
+            }
+            var sourceNote = hasGrokBot
+                ? "Cursor dashboard reported tokens, API-rate costs, and Grok Bot charged spend"
+                : "Cursor dashboard reported tokens and API-rate costs";
+            return Aggregate(events, now, sourceNote, ProviderId.Cursor);
         }
 
         private static IEnumerable<UsageEvent> ParseFile(ProviderId providerId, string path, DateTimeOffset now)
@@ -287,7 +309,9 @@ namespace TaskbarQuota.Usage
                     => ParseCodexFile(path).Where(item => !IsOpenCodeGoModel(item.Model)),
                 ProviderId.Grok when Path.GetFileName(path).Equals("updates.jsonl", StringComparison.OrdinalIgnoreCase)
                     => ParseGrokSessionUpdates(ReadSharedLines(path)),
-                ProviderId.Claude or ProviderId.Grok
+                ProviderId.Claude
+                    => ParseClaude(ReadSharedLines(path, MaxClaudeHistoryLineBytes)),
+                ProviderId.Grok
                     => ParseEvents(providerId, ReadSharedLines(path)),
                 _ => Array.Empty<UsageEvent>(),
             };
@@ -615,8 +639,10 @@ namespace TaskbarQuota.Usage
             return 0;
         }
 
-        // Usage records are under 200 KB; longer lines carry embedded images and can reach tens of MB.
+        // Usage records are normally under 200 KB; longer lines carry embedded images or large tool outputs.
         internal const int MaxHistoryLineBytes = 1024 * 1024;
+        // Claude assistant records with large tool outputs or embedded images can exceed 1 MiB.
+        internal const int MaxClaudeHistoryLineBytes = 16 * 1024 * 1024;
 
         private static List<UsageEvent> ParseCodexFile(string path)
         {
@@ -638,14 +664,14 @@ namespace TaskbarQuota.Usage
             catch (InvalidDataException) { return new List<UsageEvent>(); }
         }
 
-        private static IEnumerable<string> ReadSharedLines(string path)
+        private static IEnumerable<string> ReadSharedLines(string path, int maxLineBytes = MaxHistoryLineBytes)
         {
             using var stream = new FileStream(
                 path,
                 FileMode.Open,
                 FileAccess.Read,
                 FileShare.ReadWrite | FileShare.Delete);
-            foreach (var line in ReadBoundedLines(stream, MaxHistoryLineBytes))
+            foreach (var line in ReadBoundedLines(stream, maxLineBytes))
                 yield return line;
         }
 
@@ -663,12 +689,22 @@ namespace TaskbarQuota.Usage
                     if (buffer[i] != (byte)'\n')
                         continue;
 
-                    if (!skipping && line.Length + (i - start) <= maxLineBytes)
+                    int chunkLength = i - start;
+                    if (!skipping && line.Length + chunkLength <= maxLineBytes)
                     {
-                        line.Write(buffer, start, i - start);
-                        yield return DecodeLine(line);
+                        if (line.Length == 0)
+                        {
+                            yield return DecodeLine(buffer.AsSpan(start, chunkLength));
+                        }
+                        else
+                        {
+                            line.Write(buffer, start, chunkLength);
+                            yield return DecodeLine(line.GetBuffer().AsSpan(0, (int)line.Length));
+                        }
                     }
-                    line.SetLength(0);
+
+                    if (line.Length > 0)
+                        ResetLineBuffer(ref line);
                     skipping = false;
                     start = i + 1;
                 }
@@ -677,7 +713,7 @@ namespace TaskbarQuota.Usage
                     continue;
                 if (line.Length + (read - start) > maxLineBytes)
                 {
-                    line.SetLength(0);
+                    ResetLineBuffer(ref line);
                     skipping = true;
                 }
                 else
@@ -687,12 +723,19 @@ namespace TaskbarQuota.Usage
             }
 
             if (!skipping && line.Length > 0)
-                yield return DecodeLine(line);
+                yield return DecodeLine(line.GetBuffer().AsSpan(0, (int)line.Length));
         }
 
-        private static string DecodeLine(MemoryStream line)
+        private static void ResetLineBuffer(ref MemoryStream line)
         {
-            var bytes = line.GetBuffer().AsSpan(0, (int)line.Length);
+            if (line.Capacity > MaxHistoryLineBytes)
+                line = new MemoryStream();
+            else
+                line.SetLength(0);
+        }
+
+        private static string DecodeLine(ReadOnlySpan<byte> bytes)
+        {
             if (bytes.Length > 0 && bytes[^1] == (byte)'\r')
                 bytes = bytes[..^1];
             if (bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF)
@@ -727,8 +770,10 @@ namespace TaskbarQuota.Usage
                     && !line.Contains("thread_settings_applied", StringComparison.OrdinalIgnoreCase))
                     continue;
 
-                if (!TryDocument(line, out var root))
+                using var document = TryParseDocument(line);
+                if (document is null)
                     continue;
+                var root = document.RootElement;
 
                 if (root.TryGetProperty("type", out var type)
                     && type.GetString() == "session_meta"
@@ -816,9 +861,13 @@ namespace TaskbarQuota.Usage
             var events = new List<UsageEvent>();
             foreach (var line in lines)
             {
-                if (!line.Contains("\"usage\"", StringComparison.OrdinalIgnoreCase)
-                    || !TryDocument(line, out var root)
-                    || !TryFindTimestamp(root, out var timestamp)
+                if (!line.Contains("\"usage\"", StringComparison.OrdinalIgnoreCase))
+                    continue;
+                using var document = TryParseDocument(line);
+                if (document is null)
+                    continue;
+                var root = document.RootElement;
+                if (!TryFindTimestamp(root, out var timestamp)
                     || !TryFindProperty(root, "message", out var message)
                     || !TryFindProperty(message, "usage", out var usage))
                     continue;
@@ -872,9 +921,13 @@ namespace TaskbarQuota.Usage
             var events = new List<UsageEvent>();
             foreach (var line in lines)
             {
-                if (!line.Contains("\"turn_completed\"", StringComparison.Ordinal)
-                    || !TryDocument(line, out var root)
-                    || !root.TryGetProperty("params", out var parameters)
+                if (!line.Contains("\"turn_completed\"", StringComparison.Ordinal))
+                    continue;
+                using var document = TryParseDocument(line);
+                if (document is null)
+                    continue;
+                var root = document.RootElement;
+                if (!root.TryGetProperty("params", out var parameters)
                     || parameters.ValueKind != JsonValueKind.Object
                     || !parameters.TryGetProperty("update", out var update)
                     || update.ValueKind != JsonValueKind.Object
@@ -957,7 +1010,11 @@ namespace TaskbarQuota.Usage
             var modelByProcess = new Dictionary<long, string>();
             foreach (var line in lines)
             {
-                if (!TryDocument(line, out var root) || !TryFindTimestamp(root, out var timestamp))
+                using var document = TryParseDocument(line);
+                if (document is null)
+                    continue;
+                var root = document.RootElement;
+                if (!TryFindTimestamp(root, out var timestamp))
                     continue;
 
                 var message = TryFindString(root, "msg") ?? string.Empty;
@@ -1014,8 +1071,11 @@ namespace TaskbarQuota.Usage
             while (reader.Read())
             {
                 var data = reader.GetString(3);
-                if (!TryDocument(data, out var root)
-                    || !string.Equals(ReadDirectString(root, "role"), "assistant", StringComparison.OrdinalIgnoreCase)
+                using var document = TryParseDocument(data);
+                if (document is null)
+                    continue;
+                var root = document.RootElement;
+                if (!string.Equals(ReadDirectString(root, "role"), "assistant", StringComparison.OrdinalIgnoreCase)
                     || !string.Equals(ReadDirectString(root, "providerID"), expectedProvider, StringComparison.OrdinalIgnoreCase)
                     || !root.TryGetProperty("tokens", out var usage)
                     || usage.ValueKind != JsonValueKind.Object)
@@ -1270,7 +1330,8 @@ namespace TaskbarQuota.Usage
                 period.CacheSavingsUsd,
                 period.Records,
                 period.Sessions,
-                period.ModelBreakdown);
+                period.ModelBreakdown,
+                period.GrokBot);
         }
 
         private static UsagePeriod? BuildPeriod(
@@ -1295,19 +1356,45 @@ namespace TaskbarQuota.Usage
                         group.Select(item => item.SessionId).Where(id => id.Length > 0).Distinct(StringComparer.Ordinal).Count());
                 })
                 .OrderByDescending(entry => entry.TotalTokens)
+                .ThenByDescending(entry => entry.CostUsd ?? 0)
+                .ThenByDescending(entry => entry.Records)
                 .ToArray();
             var allTokens = SumTokens(events.Select(item => item.Tokens));
             var pricedEntries = entries.Where(item => item.CostUsd.HasValue).ToArray();
+            var grokBotEvents = events.Where(item => item.IsGrokBot).ToArray();
+            var tokenEvents = events.Where(item => !item.IsGrokBot).ToArray();
+            double? tokenCostUsd = null;
+            if (tokenEvents.Length > 0)
+            {
+                var pricedTokenCosts = tokenEvents
+                    .Select(item => Cost(item))
+                    .Where(cost => cost.HasValue)
+                    .Select(cost => cost!.Value)
+                    .ToArray();
+                if (pricedTokenCosts.Length > 0)
+                    tokenCostUsd = pricedTokenCosts.Sum();
+            }
+            GrokBotUsageSummary? grokBot = null;
+            if (grokBotEvents.Length > 0)
+            {
+                var unpriced = grokBotEvents.Count(item => !item.ReportedCostUsd.HasValue);
+                grokBot = new GrokBotUsageSummary(
+                    unpriced == 0 ? grokBotEvents.Sum(item => item.ReportedCostUsd!.Value) : null,
+                    grokBotEvents.Length,
+                    unpriced);
+            }
             return new UsagePeriod(
                 allTokens.TotalTokens,
                 pricedEntries.Length == 0 ? null : pricedEntries.Sum(item => item.CostUsd!.Value),
-                costEstimated: events.Any(item => !item.ReportedCostUsd.HasValue),
+                costEstimated: events.Any(item => !item.ReportedCostUsd.HasValue && !item.IsGrokBot),
                 estimateComplete: entries.All(item => item.CostUsd.HasValue),
                 modelBreakdown: new ModelUsageBreakdown(entries, sourceNote),
                 tokenBreakdown: allTokens,
                 cacheSavingsUsd: entries.Sum(item => item.CacheSavingsUsd),
                 records: events.Count,
-                sessions: events.Select(item => item.SessionId).Where(id => id.Length > 0).Distinct(StringComparer.Ordinal).Count());
+                sessions: events.Select(item => item.SessionId).Where(id => id.Length > 0).Distinct(StringComparer.Ordinal).Count(),
+                grokBot: grokBot,
+                tokenCostUsd: tokenCostUsd);
         }
 
         private static TokenBreakdown SumTokens(IEnumerable<TokenBreakdown> values)
@@ -1321,8 +1408,12 @@ namespace TaskbarQuota.Usage
         private static double? Cost(UsageEvent item)
             // Grok's local log carries no billed cost, so it is estimated from the bundled pricing
             // supplement (grok-4.5, composer-*, grok-build aliases) rather than left unpriced.
-            => item.ReportedCostUsd
-                ?? PricingEngine.EstimateCostUsd(NormalizeModelName(item.Model), item.Tokens, item.Timestamp);
+            // Grok Bot events are tokenless dashboard rows billed directly via chargedCents;
+            // never fabricate a token-based estimate when chargedCents is omitted.
+            => item.IsGrokBot
+                ? item.ReportedCostUsd
+                : item.ReportedCostUsd
+                    ?? PricingEngine.EstimateCostUsd(NormalizeModelName(item.Model), item.Tokens, item.Timestamp);
 
         /// <summary>
         /// T3 Code / Synara-style transcripts prefix the model id with the underlying provider id
@@ -1337,7 +1428,9 @@ namespace TaskbarQuota.Usage
             => model.StartsWith("opencode-go/", StringComparison.OrdinalIgnoreCase);
 
         private static double CacheSavings(UsageEvent item)
-            => PricingEngine.EstimateCacheSavingsUsd(NormalizeModelName(item.Model), item.Tokens, item.Timestamp) ?? 0;
+            => item.IsGrokBot
+                ? 0
+                : PricingEngine.EstimateCacheSavingsUsd(NormalizeModelName(item.Model), item.Tokens, item.Timestamp) ?? 0;
 
         private static string SourceNote(ProviderId providerId) => providerId switch
         {
@@ -1365,16 +1458,17 @@ namespace TaskbarQuota.Usage
             _ => id.ToString(),
         };
 
-        private static bool TryDocument(string line, out JsonElement root)
+        private static JsonDocument? TryParseDocument(string line)
         {
-            root = default;
             try
             {
-                using var document = JsonDocument.Parse(line);
-                root = document.RootElement.Clone();
-                return root.ValueKind == JsonValueKind.Object;
+                var document = JsonDocument.Parse(line);
+                if (document.RootElement.ValueKind == JsonValueKind.Object)
+                    return document;
+                document.Dispose();
+                return null;
             }
-            catch (JsonException) { return false; }
+            catch (JsonException) { return null; }
         }
 
         private static bool TryFindProperty(JsonElement element, string name, out JsonElement value)
