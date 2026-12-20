@@ -584,11 +584,8 @@ namespace TaskbarQuota.Usage.Providers
             {
                 foreach (var raw in File.ReadAllLines(configPath))
                 {
-                    var line = raw.Split('#')[0].Trim();
-                    var eq = line.IndexOf('=');
-                    if (eq <= 0) continue;
-                    if (line[..eq].Trim() != "chatgpt_base_url") continue;
-                    var val = line[(eq + 1)..].Trim().Trim('"', '\'');
+                    if (!TryExtractTomlValue(raw, "chatgpt_base_url", out var val))
+                        continue;
                     if (string.IsNullOrWhiteSpace(val))
                         return DefaultBaseUrl;
                     if (!EndpointUrlValidator.TryValidateProviderBaseUrl(val, EndpointUrlValidator.CodexAllowedHosts, out var validated))
@@ -600,6 +597,48 @@ namespace TaskbarQuota.Usage.Providers
                 }
             }
             return DefaultBaseUrl;
+        }
+
+        private static bool TryExtractTomlValue(string rawLine, string expectedKey, out string value)
+        {
+            value = string.Empty;
+            var trimmed = rawLine.Trim();
+            if (trimmed.Length == 0 || trimmed[0] == '#')
+                return false;
+
+            var eq = trimmed.IndexOf('=');
+            if (eq <= 0 || trimmed[..eq].Trim() != expectedKey)
+                return false;
+
+            var rhs = trimmed[(eq + 1)..].TrimStart();
+            if (rhs.Length == 0 || rhs[0] == '#')
+                return true;
+
+            char quote = rhs[0];
+            if (quote is '"' or '\'')
+            {
+                int end = -1;
+                for (int i = 1; i < rhs.Length; i++)
+                {
+                    if (quote == '"' && rhs[i] == '\\' && i + 1 < rhs.Length)
+                    {
+                        i++;
+                        continue;
+                    }
+                    if (rhs[i] == quote)
+                    {
+                        end = i;
+                        break;
+                    }
+                }
+
+                value = end > 0 ? rhs[1..end] : rhs[1..];
+                return true;
+            }
+
+            int comment = rhs.IndexOf('#');
+            value = (comment >= 0 ? rhs[..comment] : rhs).Trim();
+            return true;
         }
 
         private static string NormalizeBaseUrl(string url)

@@ -138,6 +138,14 @@ public class EndpointUrlValidatorTests
 
             File.WriteAllText(configPath, """chatgpt_base_url = "https://api.openai.com/v1" """);
             Assert.Equal("https://api.openai.com/v1", CodexProvider.ResolveBaseUrl(configPath));
+
+            // Fragment inside quotes must be preserved for validation and rejected rather than truncated.
+            File.WriteAllText(configPath, """chatgpt_base_url = "https://chatgpt.com/custom#usage" """);
+            Assert.Equal("https://chatgpt.com/backend-api", CodexProvider.ResolveBaseUrl(configPath));
+
+            // Valid quoted URL followed by an inline TOML comment must be accepted.
+            File.WriteAllText(configPath, """chatgpt_base_url = "https://chat.openai.com" # custom override""");
+            Assert.Equal("https://chat.openai.com/backend-api", CodexProvider.ResolveBaseUrl(configPath));
         }
         finally
         {
