@@ -34,7 +34,7 @@ namespace TaskbarQuota.Usage.Providers
         private const string ApiBaseUrl = "https://api.cline.bot";
         private const string WorkOsPrefix = "workos:";
 
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
+        private static readonly HttpClient Http = ProviderHttp.Client15s;
 
         // --- Config file --------------------------------------------------------------------------
 
@@ -315,7 +315,7 @@ namespace TaskbarQuota.Usage.Providers
                     _ => null,
                 };
                 var window = new RateWindow(used, windowMinutes: windowMinutes, resetAt: resetAt,
-                    resetDescription: CodexProvider.FormatResetCountdown(resetAt));
+                    resetDescription: ResetTimeFormatter.FormatCountdown(resetAt));
 
                 switch (type)
                 {
@@ -343,14 +343,7 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         private static DateTimeOffset? ParseDate(JsonElement parent, string name)
-        {
-            if (!parent.TryGetProperty(name, out var v) || v.ValueKind != JsonValueKind.String)
-                return null;
-            return DateTimeOffset.TryParse(v.GetString(), CultureInfo.InvariantCulture,
-                DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var parsed)
-                ? parsed
-                : null;
-        }
+            => ProviderJson.GetDateTimeOffset(parent, name);
 
         // --- Auth token ---------------------------------------------------------------------------
 

@@ -28,7 +28,7 @@ namespace TaskbarQuota.Usage.Providers
         private static readonly TimeSpan GrokBotUsageTimeout = TimeSpan.FromSeconds(2);
         private const string CursorAuthClientId = "KbZUR41cY7W6zRSdpSUJ7I7mLYBKOCmB";
         private static readonly string[] CookieDomains = { "cursor.com", "cursor.sh" };
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
+        private static readonly HttpClient Http = ProviderHttp.Client15s;
 
         public ProviderId Id => ProviderId.Cursor;
         public string DisplayName => "Grok Build";
@@ -287,7 +287,7 @@ namespace TaskbarQuota.Usage.Providers
                 return null;
 
             var resetAt = ParseDateEither(root, "nextResetTimestampUtc", "next_reset_timestamp_utc");
-            var resetDescription = CodexProvider.FormatResetCountdown(resetAt);
+            var resetDescription = ResetTimeFormatter.FormatCountdown(resetAt);
             var window = new RateWindow(
                 DisplayPercent(used),
                 QuotaWindowLength.Weekly,
@@ -397,7 +397,7 @@ namespace TaskbarQuota.Usage.Providers
         {
             var hasPlan = TryGetPlanScope(root, out var usageScope, out var plan);
             var billingEnd = ParseCursorMillis(FindString(root, "billingCycleEnd", "cycleEnd", "renewAt", "renewsAt"));
-            var resetDescription = CodexProvider.FormatResetCountdown(billingEnd);
+            var resetDescription = ResetTimeFormatter.FormatCountdown(billingEnd);
             var cost = FindSpendCost(root, hasPlan ? usageScope : null, billingEnd, "On-demand");
 
             if (!hasPlan && cost is null)
@@ -439,7 +439,7 @@ namespace TaskbarQuota.Usage.Providers
         internal static ProviderFetchResult Build(JsonElement summary, JsonElement? me)
         {
             DateTimeOffset? billingEnd = ParseDate(FindString(summary, "billingCycleEnd", "cycleEnd", "renewAt", "renewsAt"));
-            var resetDescription = CodexProvider.FormatResetCountdown(billingEnd);
+            var resetDescription = ResetTimeFormatter.FormatCountdown(billingEnd);
 
             double percent = 0; RateWindow? secondary = null, model = null; CostSnapshot? cost = null;
 
@@ -703,33 +703,22 @@ namespace TaskbarQuota.Usage.Providers
             return (used, limit, percent);
         }
 
-        private static double? GetNum(JsonElement e, string name)
-        {
-            if (!e.TryGetProperty(name, out var v)) return null;
-            return v.ValueKind switch
-            {
-                JsonValueKind.Number => v.GetDouble(),
-                JsonValueKind.String when double.TryParse(v.GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out var d) => d,
-                _ => null,
-            };
-        }
+        private static double? GetNum(JsonElement e, string name) => ProviderJson.GetDouble(e, name);
 
         /// <summary>Reads a numeric field accepting camelCase or snake_case names.</summary>
         private static double? GetNumEither(JsonElement e, string primary, string alternate)
-            => GetNum(e, primary) ?? GetNum(e, alternate);
+            => ProviderJson.GetDouble(e, primary, alternate);
 
         /// <summary>Reads a boolean field accepting camelCase or snake_case names.</summary>
         private static bool? GetBool(JsonElement e, string primary, string alternate)
-        {
-            if (!TryGetEitherProperty(e, primary, alternate, out var v))
-                return null;
-            return v.ValueKind switch
-            {
-                JsonValueKind.True => true,
-                JsonValueKind.False => false,
-                _ => null,
-            };
-        }
+            => TryGetEitherProperty(e, primary, alternate, out var value)
+                ? value.ValueKind switch
+                {
+                    JsonValueKind.True => true,
+                    JsonValueKind.False => false,
+                    _ => (bool?)null,
+                }
+                : null;
 
         /// <summary>Reads an ISO date string accepting camelCase or snake_case property names.</summary>
         private static DateTimeOffset? ParseDateEither(JsonElement e, string primary, string alternate)
@@ -742,10 +731,13 @@ namespace TaskbarQuota.Usage.Providers
         /// <summary>Resolves a JSON property by primary or alternate name.</summary>
         private static bool TryGetEitherProperty(JsonElement e, string primary, string alternate, out JsonElement value)
         {
-            if (e.TryGetProperty(primary, out value))
-                return true;
-            if (e.TryGetProperty(alternate, out value))
-                return true;
+            if (e.ValueKind == JsonValueKind.Object)
+            {
+                if (e.TryGetProperty(primary, out value))
+                    return true;
+                if (e.TryGetProperty(alternate, out value))
+                    return true;
+            }
             value = default;
             return false;
         }
@@ -753,10 +745,7 @@ namespace TaskbarQuota.Usage.Providers
         // Cursor displays any positive fractional usage as at least 1%.
         private static double DisplayPercent(double value) => value > 0 && value < 1 ? 1 : value;
 
-        private static string? GetStr(JsonElement e, string name)
-            => e.ValueKind == JsonValueKind.Object && e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String
-                ? v.GetString()
-                : null;
+        private static string? GetStr(JsonElement e, string name) => ProviderJson.GetString(e, name);
         private static DateTimeOffset? ParseDate(string? s)
             => s != null && DateTimeOffset.TryParse(s, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var d) ? d : null;
 
@@ -784,12 +773,7 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         private static bool TryGetObject(JsonElement element, string name, out JsonElement obj)
-        {
-            if (element.TryGetProperty(name, out obj) && obj.ValueKind == JsonValueKind.Object)
-                return true;
-            obj = default;
-            return false;
-        }
+            => ProviderJson.TryGetObject(element, name, out obj);
 
         private static bool TryGetPlanObject(JsonElement container, out JsonElement plan)
         {

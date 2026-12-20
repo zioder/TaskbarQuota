@@ -490,7 +490,7 @@ namespace TaskbarQuota.Usage.Providers
 
                 var window = new RateWindow((1 - remaining) * 100,
                     weekly ? QuotaWindowLength.Weekly : QuotaWindowLength.FiveHours, resetAt,
-                    CodexProvider.FormatResetCountdown(resetAt));
+                    ResetTimeFormatter.FormatCountdown(resetAt));
                 string group = id[..^(weekly ? "-weekly".Length : "-5h".Length)];
                 switch (group)
                 {

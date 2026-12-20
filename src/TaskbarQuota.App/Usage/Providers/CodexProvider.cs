@@ -34,10 +34,7 @@ namespace TaskbarQuota.Usage.Providers
         private readonly HttpClient _http;
         private static readonly Regex CodexModelPrefix = new(@"^GPT-[\d.]+-Codex-", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
-        private static readonly HttpClient Http = new(new HttpClientHandler())
-        {
-            Timeout = TimeSpan.FromSeconds(30),
-        };
+        private static readonly HttpClient Http = ProviderHttp.Client30s;
 
         public ProviderId Id => ProviderId.Codex;
         public string DisplayName => "Codex";
@@ -499,54 +496,15 @@ namespace TaskbarQuota.Usage.Providers
             return null;
         }
 
-        private static double? TryF64(JsonElement parent, string name)
-        {
-            if (!parent.TryGetProperty(name, out var el)) return null;
-            return el.ValueKind switch
-            {
-                JsonValueKind.Number => el.GetDouble(),
-                JsonValueKind.String when double.TryParse(el.GetString(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var v) => v,
-                _ => null,
-            };
-        }
+        private static double? TryF64(JsonElement parent, string name) => ProviderJson.GetDouble(parent, name);
 
-        private static int? TryInt32(JsonElement parent, string name)
-        {
-            if (!parent.TryGetProperty(name, out var el)) return null;
-            if (el.ValueKind == JsonValueKind.Number && el.TryGetInt32(out int value)) return value;
-            if (el.ValueKind == JsonValueKind.String && int.TryParse(el.GetString(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out value)) return value;
-            return null;
-        }
+        private static int? TryInt32(JsonElement parent, string name) => ProviderJson.GetInt32(parent, name);
 
         private static DateTimeOffset? TryDateTimeOffset(JsonElement parent, string name)
-        {
-            if (!parent.TryGetProperty(name, out var el) || el.ValueKind != JsonValueKind.String)
-                return null;
-
-            return DateTimeOffset.TryParse(
-                el.GetString(),
-                System.Globalization.CultureInfo.InvariantCulture,
-                System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal,
-                out var parsed)
-                ? parsed
-                : null;
-        }
+            => ProviderJson.GetDateTimeOffset(parent, name);
 
         internal static string? FormatResetCountdown(DateTimeOffset? resetAt)
-        {
-            if (resetAt is not DateTimeOffset dt) return null;
-            var diff = dt - DateTimeOffset.UtcNow;
-            if (diff <= TimeSpan.Zero) return "now";
-            int hours = (int)diff.TotalHours;
-            int mins = diff.Minutes;
-            if (hours >= 24)
-            {
-                int days = hours / 24, remH = hours % 24;
-                return remH == 0 ? $"{days}d" : $"{days}d {remH}h";
-            }
-            if (hours > 0) return mins == 0 ? $"{hours}h" : $"{hours}h {mins}m";
-            return $"{mins}m";
-        }
+            => ResetTimeFormatter.FormatCountdown(resetAt);
 
         private static string PlanDisplay(string pt) => NormalizePlanType(pt) switch
         {

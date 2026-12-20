@@ -313,4 +313,21 @@ public sealed class CursorGrokBotUsageTests
         Assert.Equal(4.00, mixedHistory.Today!.EstimatedCostUsd!.Value, 6);
         Assert.Equal(1.00, mixedHistory.Today.TokenCostUsd!.Value, 6);
     }
+
+    [Fact]
+    public void ParseGrokBotWindow_NonBooleanPrimaryFlag_DoesNotFallBackToAlternateFlag()
+    {
+        using var doc = JsonDocument.Parse(
+            """
+            {
+              "usagePercent": 37,
+              "includedLimitZero": null,
+              "included_limit_zero": true
+            }
+            """);
+
+        var window = CursorProvider.ParseGrokBotWindow(doc.RootElement);
+        Assert.NotNull(window);
+        Assert.Equal(37, window!.Window.UsedPercent, 3);
+    }
 }

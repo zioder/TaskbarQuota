@@ -26,7 +26,7 @@ namespace TaskbarQuota.Usage
         private const string Endpoint = "https://cursor.com/api/dashboard/get-filtered-usage-events";
         private const int PageSize = 1000;
         private const int MaxPages = 200;
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(30) };
+        private static readonly HttpClient Http = ProviderHttp.Client30s;
 
         private sealed record Page(int? TotalCount, IReadOnlyList<CursorDashboardUsageEvent> Events);
 

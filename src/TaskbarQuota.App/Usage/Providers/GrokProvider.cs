@@ -44,7 +44,7 @@ namespace TaskbarQuota.Usage.Providers
         private static readonly TimeSpan BillingRetryDelay = TimeSpan.FromMilliseconds(600);
         private static readonly TimeSpan CliUsageTimeout = TimeSpan.FromSeconds(15);
 
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
+        private static readonly HttpClient Http = ProviderHttp.Client15s;
 
         public ProviderId Id => ProviderId.Grok;
         public string DisplayName => "Grok";
@@ -103,7 +103,7 @@ namespace TaskbarQuota.Usage.Providers
                 billing.UsedPercent,
                 windowMinutes: billing.IsWeekly ? QuotaWindowLength.Weekly : QuotaWindowLength.Monthly(billing.ResetAt),
                 resetAt: billing.ResetAt,
-                resetDescription: CodexProvider.FormatResetCountdown(billing.ResetAt),
+                resetDescription: ResetTimeFormatter.FormatCountdown(billing.ResetAt),
                 label: billing.IsWeekly ? "Weekly" : null);
 
             var usage = new UsageSnapshot(primary)
@@ -486,45 +486,25 @@ namespace TaskbarQuota.Usage.Providers
 
         private static bool TryDate(JsonElement parent, string name, out DateTimeOffset value)
         {
+            if (ProviderJson.GetDateTimeOffset(parent, name) is { } parsed)
+            {
+                value = parsed;
+                return true;
+            }
             value = default;
-            return parent.ValueKind == JsonValueKind.Object
-                && parent.TryGetProperty(name, out var raw) && raw.ValueKind == JsonValueKind.String
-                && DateTimeOffset.TryParse(raw.GetString(), CultureInfo.InvariantCulture,
-                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out value);
+            return false;
         }
 
         private static string? StringValue(JsonElement parent, string name)
-            => parent.ValueKind == JsonValueKind.Object
-                && parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
-                ? value.GetString()?.Trim()
-                : null;
+            => ProviderJson.GetString(parent, name)?.Trim();
 
         private static double? NumberValue(JsonElement parent, string name)
-        {
-            if (parent.ValueKind != JsonValueKind.Object || !parent.TryGetProperty(name, out var value)) return null;
-            return value.ValueKind switch
-            {
-                JsonValueKind.Number => value.GetDouble(),
-                JsonValueKind.String when double.TryParse(value.GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out var parsed) => parsed,
-                _ => null,
-            };
-        }
+            => ProviderJson.GetDouble(parent, name);
 
         private static double? UnitsValue(JsonElement parent, string name)
-        {
-            if (parent.ValueKind != JsonValueKind.Object
-                || !parent.TryGetProperty(name, out var obj)
-                || obj.ValueKind != JsonValueKind.Object)
-                return null;
-            if (!obj.TryGetProperty("val", out var val))
-                return null;
-            return val.ValueKind switch
-            {
-                JsonValueKind.Number => val.GetDouble(),
-                JsonValueKind.String when double.TryParse(val.GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out var v) => v,
-                _ => null,
-            };
-        }
+            => ProviderJson.TryGetObject(parent, name, out var obj)
+                ? ProviderJson.GetDouble(obj, "val")
+                : null;
 
         // --- Plan (/v1/settings JSON) ------------------------------------------------------------
 
