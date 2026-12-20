@@ -1013,6 +1013,12 @@ namespace TaskbarQuota.Tests
                     "{\"timestamp\":\"" + todayIso + "\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
                     "{\"timestamp\":\"" + todayIso + "\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":200,\"output_tokens\":20,\"total_tokens\":220}}}}",
                 }));
+                // Sibling compressed copy of active.jsonl must be skipped so events are not double-counted.
+                WriteZstdFile(Path.Combine(sessionsDir, "active.jsonl.zst"), string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":100,\"output_tokens\":10,\"total_tokens\":110}}}}",
+                }));
                 File.WriteAllBytes(Path.Combine(archivedDir, "broken.jsonl.zst"), new byte[] { 0xFF, 0xFE, 0xFD });
 
                 UsageHistoryService.DiscoverFilesOverrideForTesting = null;

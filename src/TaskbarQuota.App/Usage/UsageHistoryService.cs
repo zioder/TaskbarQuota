@@ -518,15 +518,32 @@ namespace TaskbarQuota.Usage
 
         private static IEnumerable<string> EnumerateCodexLogFiles(string root)
         {
-            foreach (var pattern in new[] { "*.jsonl", "*.jsonl.zst" })
-            {
-                IEnumerable<string> matches;
-                try { matches = Directory.EnumerateFiles(root, pattern, SearchOption.AllDirectories).ToList(); }
-                catch (IOException) { continue; }
-                catch (UnauthorizedAccessException) { continue; }
+            var plainPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-                foreach (var match in matches)
+            IEnumerable<string> plainMatches;
+            try { plainMatches = Directory.EnumerateFiles(root, "*.jsonl", SearchOption.AllDirectories).ToList(); }
+            catch (IOException) { plainMatches = Array.Empty<string>(); }
+            catch (UnauthorizedAccessException) { plainMatches = Array.Empty<string>(); }
+
+            foreach (var match in plainMatches)
+            {
+                if (plainPaths.Add(match))
                     yield return match;
+            }
+
+            IEnumerable<string> compressedMatches;
+            try { compressedMatches = Directory.EnumerateFiles(root, "*.jsonl.zst", SearchOption.AllDirectories).ToList(); }
+            catch (IOException) { yield break; }
+            catch (UnauthorizedAccessException) { yield break; }
+
+            foreach (var match in compressedMatches)
+            {
+                var plainSibling = match.EndsWith(".zst", StringComparison.OrdinalIgnoreCase)
+                    ? match.Substring(0, match.Length - 4)
+                    : match;
+                if (plainPaths.Contains(plainSibling))
+                    continue;
+                yield return match;
             }
         }
 

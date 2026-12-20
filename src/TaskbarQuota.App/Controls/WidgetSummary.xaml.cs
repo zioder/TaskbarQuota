@@ -381,9 +381,11 @@ namespace TaskbarQuota.Controls
             SetBars();
             AnimateRender(isFirstReveal, providerSwitch: providerChanged);
 
-            var tooltipLines = _rows.Select(FormatTooltipLine);
             var plan = FormatPlanLabel(result.Id, widgetName, usage.LoginMethod);
             var costTooltip = WidgetCostTooltipLine(result.Id, usage.Cost);
+            var tooltipLines = _rows
+                .Where(row => !(result.Id == ProviderId.Codex && row.Label == "Credits" && !string.IsNullOrEmpty(costTooltip)))
+                .Select(FormatTooltipLine);
             if (result.Id == ProviderId.Zai && usage.Pricing is { } pricing)
                 costTooltip += $"\n{pricing.Display}";
             var historyTooltip = WidgetUsageHistoryTooltipLine(usage.UsageHistory);
@@ -2074,6 +2076,9 @@ namespace TaskbarQuota.Controls
         {
             if (string.IsNullOrWhiteSpace(row.ResetDescription))
                 return $"{row.Label}: {row.Value}";
+
+            if (row.Label == "Credits" && string.Equals(row.ResetDescription, "No cap", StringComparison.Ordinal))
+                return $"{row.Label}: {row.Value} used (No cap)";
 
             if (row.Label == "Resets")
             {
