@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using TaskbarQuota;
 using TaskbarQuota.AgentActivity;
 using TaskbarQuota.Usage;
@@ -326,6 +327,189 @@ public sealed class AgentActivityLifecycleTests
             var resolver = new CodexThreadNameResolver(path);
 
             Assert.Equal("Useful name", resolver.GetName("thread-1"));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void CodexThreadNameResolver_UnchangedFileSkipsReRead()
+    {
+        var directory = CreateTemporaryDirectory();
+        try
+        {
+            var path = Path.Combine(directory, "session_index.jsonl");
+            File.WriteAllText(path, "{\"id\":\"t1\",\"thread_name\":\"First\"}\n");
+            var now = new DateTimeOffset(2026, 8, 10, 12, 0, 0, TimeSpan.Zero);
+            var resolver = new CodexThreadNameResolver(path, () => now);
+
+            Assert.Equal("First", resolver.GetName("t1"));
+            Assert.Equal(1, resolver.OpenCountForTesting);
+            var initialBytes = resolver.BytesReadForTesting;
+
+            now = now.AddSeconds(15);
+            Assert.Equal("First", resolver.GetName("t1"));
+            Assert.Equal(1, resolver.OpenCountForTesting);
+            Assert.Equal(initialBytes, resolver.BytesReadForTesting);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void CodexThreadNameResolver_ReadsAppendedEntriesIncrementally()
+    {
+        var directory = CreateTemporaryDirectory();
+        try
+        {
+            var path = Path.Combine(directory, "session_index.jsonl");
+            const string firstLine = "{\"id\":\"t1\",\"thread_name\":\"First\"}\n";
+            const string secondLine = "{\"id\":\"t2\",\"thread_name\":\"Second\"}\n";
+            File.WriteAllText(path, firstLine);
+            var baseTime = new DateTime(2026, 8, 10, 12, 0, 0, DateTimeKind.Utc);
+            File.SetLastWriteTimeUtc(path, baseTime);
+
+            var now = new DateTimeOffset(baseTime);
+            var resolver = new CodexThreadNameResolver(path, () => now);
+
+            Assert.Equal("First", resolver.GetName("t1"));
+            Assert.Equal(1, resolver.OpenCountForTesting);
+            var firstBytes = Encoding.UTF8.GetByteCount(firstLine);
+            Assert.Equal(firstBytes, resolver.BytesReadForTesting);
+
+            File.AppendAllText(path, secondLine);
+            File.SetLastWriteTimeUtc(path, baseTime.AddSeconds(20));
+            now = now.AddSeconds(20);
+
+            Assert.Equal("Second", resolver.GetName("t2"));
+            Assert.Equal("First", resolver.GetName("t1"));
+            Assert.Equal(2, resolver.OpenCountForTesting);
+            Assert.Equal(firstBytes + Encoding.UTF8.GetByteCount(secondLine), resolver.BytesReadForTesting);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void CodexThreadNameResolver_HoldsIncompleteTrailingLineUntilCompleted()
+    {
+        var directory = CreateTemporaryDirectory();
+        try
+        {
+            var path = Path.Combine(directory, "session_index.jsonl");
+            var baseTime = new DateTime(2026, 8, 10, 12, 0, 0, DateTimeKind.Utc);
+            File.WriteAllText(path, "{\"id\":\"t1\",\"thread_name\":\"First\"}\n{\"id\":\"t2\",\"thread_na");
+            File.SetLastWriteTimeUtc(path, baseTime);
+
+            var now = new DateTimeOffset(baseTime);
+            var resolver = new CodexThreadNameResolver(path, () => now);
+
+            Assert.Equal("First", resolver.GetName("t1"));
+            Assert.Null(resolver.GetName("t2"));
+
+            File.AppendAllText(path, "me\":\"Completed\"}\n");
+            File.SetLastWriteTimeUtc(path, baseTime.AddSeconds(20));
+            now = now.AddSeconds(20);
+
+            Assert.Equal("Completed", resolver.GetName("t2"));
+            Assert.Equal("First", resolver.GetName("t1"));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void CodexThreadNameResolver_TruncationResetsAndReloadsCleanly()
+    {
+        var directory = CreateTemporaryDirectory();
+        try
+        {
+            var path = Path.Combine(directory, "session_index.jsonl");
+            var baseTime = new DateTime(2026, 8, 10, 12, 0, 0, DateTimeKind.Utc);
+            File.WriteAllText(path, "{\"id\":\"t1\",\"thread_name\":\"Old long name 1\"}\n{\"id\":\"t2\",\"thread_name\":\"Old long name 2\"}\n");
+            File.SetLastWriteTimeUtc(path, baseTime);
+
+            var now = new DateTimeOffset(baseTime);
+            var resolver = new CodexThreadNameResolver(path, () => now);
+
+            Assert.Equal("Old long name 1", resolver.GetName("t1"));
+            Assert.Equal("Old long name 2", resolver.GetName("t2"));
+
+            File.WriteAllText(path, "{\"id\":\"t3\",\"thread_name\":\"New\"}\n");
+            File.SetLastWriteTimeUtc(path, baseTime.AddSeconds(20));
+            now = now.AddSeconds(20);
+
+            Assert.Null(resolver.GetName("t1"));
+            Assert.Null(resolver.GetName("t2"));
+            Assert.Equal("New", resolver.GetName("t3"));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void CodexThreadNameResolver_SameLengthOverwriteResetsAndReloadsCleanly()
+    {
+        var directory = CreateTemporaryDirectory();
+        try
+        {
+            var path = Path.Combine(directory, "session_index.jsonl");
+            var baseTime = new DateTime(2026, 8, 10, 12, 0, 0, DateTimeKind.Utc);
+            File.WriteAllText(path, "{\"id\":\"t1\",\"thread_name\":\"Alpha\"}\n");
+            File.SetLastWriteTimeUtc(path, baseTime);
+
+            var now = new DateTimeOffset(baseTime);
+            var resolver = new CodexThreadNameResolver(path, () => now);
+
+            Assert.Equal("Alpha", resolver.GetName("t1"));
+
+            File.WriteAllText(path, "{\"id\":\"t2\",\"thread_name\":\"Omega\"}\n");
+            File.SetLastWriteTimeUtc(path, baseTime.AddSeconds(20));
+            now = now.AddSeconds(20);
+
+            Assert.Null(resolver.GetName("t1"));
+            Assert.Equal("Omega", resolver.GetName("t2"));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void CodexThreadNameResolver_MissingFileClearsCacheAndResetsOffset()
+    {
+        var directory = CreateTemporaryDirectory();
+        try
+        {
+            var path = Path.Combine(directory, "session_index.jsonl");
+            var baseTime = new DateTime(2026, 8, 10, 12, 0, 0, DateTimeKind.Utc);
+            File.WriteAllText(path, "{\"id\":\"t1\",\"thread_name\":\"First\"}\n");
+            File.SetLastWriteTimeUtc(path, baseTime);
+
+            var now = new DateTimeOffset(baseTime);
+            var resolver = new CodexThreadNameResolver(path, () => now);
+
+            Assert.Equal("First", resolver.GetName("t1"));
+
+            File.Delete(path);
+            now = now.AddSeconds(20);
+            Assert.Null(resolver.GetName("t1"));
+
+            File.WriteAllText(path, "{\"id\":\"t2\",\"thread_name\":\"Recreated\"}\n");
+            File.SetLastWriteTimeUtc(path, baseTime.AddSeconds(40));
+            now = now.AddSeconds(20);
+            Assert.Equal("Recreated", resolver.GetName("t2"));
         }
         finally
         {

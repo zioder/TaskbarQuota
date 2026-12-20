@@ -49,6 +49,8 @@ namespace TaskbarQuota.ViewModels
 
         private IReadOnlyList<UsageResult>? _lastResults;
         private int? _lastSnapshotSignature;
+        private DateTime _lastSnapshotDay;
+        private (ProviderId Id, string DisplayName, UsageHistory? History)[]? _lastHistoryEntries;
 
         partial void OnIsLoadingChanged(bool value) => UpdateSurfaceState();
 
@@ -68,17 +70,26 @@ namespace TaskbarQuota.ViewModels
 
         public void UpdateResults(IReadOnlyList<UsageResult> results, bool force = false)
         {
-            _lastResults = results;
-            var signature = BuildSnapshotSignature(results);
+            var today = DateTime.Today;
+            if (MatchesLastHistoryReferences(results, today))
+                return;
+
+            var signature = BuildSnapshotSignature(results, today);
             if (!ShouldRefreshSnapshot(
                     _lastSnapshotSignature,
                     signature,
                     HasSpendData,
                     force))
+            {
+                _lastResults = results;
                 return;
+            }
 
+            _lastResults = results;
             Recalculate();
             _lastSnapshotSignature = signature;
+            _lastSnapshotDay = today;
+            _lastHistoryEntries = CaptureHistoryEntries(results);
         }
 
         internal static bool ShouldRefreshSnapshot(
@@ -87,13 +98,46 @@ namespace TaskbarQuota.ViewModels
             bool hasSpendData,
             bool force)
         {
-            if (force)
-                return true;
             if (previousSignature == currentSignature)
                 return false;
+            if (force)
+                return true;
             // Once populated, the usage page behaves as a snapshot. Live agent token events keep
             // updating the pending results but do not move the bars; a completed Refresh applies them.
             return !hasSpendData;
+        }
+
+        private bool MatchesLastHistoryReferences(IReadOnlyList<UsageResult> results, DateTime today)
+        {
+            if (!_lastSnapshotSignature.HasValue
+                || _lastSnapshotDay != today
+                || _lastHistoryEntries is not { } previous
+                || previous.Length != results.Count)
+                return false;
+
+            for (int i = 0; i < results.Count; i++)
+            {
+                var current = results[i];
+                var prior = previous[i];
+                if (current.Id != prior.Id
+                    || !string.Equals(current.DisplayName, prior.DisplayName, StringComparison.Ordinal)
+                    || !ReferenceEquals(current.Fetch?.Usage.UsageHistory, prior.History))
+                    return false;
+            }
+
+            return true;
+        }
+
+        private static (ProviderId Id, string DisplayName, UsageHistory? History)[] CaptureHistoryEntries(
+            IReadOnlyList<UsageResult> results)
+        {
+            var entries = new (ProviderId Id, string DisplayName, UsageHistory? History)[results.Count];
+            for (int i = 0; i < results.Count; i++)
+            {
+                var result = results[i];
+                entries[i] = (result.Id, result.DisplayName, result.Fetch?.Usage.UsageHistory);
+            }
+            return entries;
         }
 
         partial void OnSelectedPeriodChanged(string value) => Recalculate();
@@ -291,15 +335,23 @@ namespace TaskbarQuota.ViewModels
             }
         }
 
-        private static int BuildSnapshotSignature(IEnumerable<UsageResult> results)
+        private static int BuildSnapshotSignature(IEnumerable<UsageResult> results, DateTime today)
         {
             var hash = new HashCode();
-            foreach (var result in results.OrderBy(result => result.Id))
+            hash.Add(today);
+            foreach (var result in results)
             {
                 hash.Add(result.Id);
+                hash.Add(result.DisplayName, StringComparer.Ordinal);
                 var history = result.Fetch?.Usage.UsageHistory;
                 if (history is null)
                     continue;
+
+                AddPeriodHash(ref hash, history.Today);
+                AddPeriodHash(ref hash, history.Yesterday);
+                AddPeriodHash(ref hash, history.Last7Days);
+                AddPeriodHash(ref hash, history.Last30Days);
+                AddPeriodHash(ref hash, history.Last90Days);
 
                 foreach (var day in history.Daily)
                 {
@@ -316,6 +368,34 @@ namespace TaskbarQuota.ViewModels
                 }
             }
             return hash.ToHashCode();
+        }
+
+        private static void AddPeriodHash(ref HashCode hash, UsagePeriod? period)
+        {
+            if (period is null)
+            {
+                hash.Add(-1);
+                return;
+            }
+
+            hash.Add(period.Tokens);
+            hash.Add(period.EstimatedCostUsd);
+            hash.Add(period.CostEstimated);
+            hash.Add(period.EstimateComplete);
+            hash.Add(period.CacheSavingsUsd);
+            hash.Add(period.Sessions);
+            hash.Add(period.TokenBreakdown.Input);
+            hash.Add(period.TokenBreakdown.CacheWrite5m);
+            hash.Add(period.TokenBreakdown.CacheWrite1h);
+            hash.Add(period.TokenBreakdown.CacheRead);
+            hash.Add(period.TokenBreakdown.Output);
+            hash.Add(period.TokenBreakdown.Reasoning);
+            foreach (var model in period.ModelBreakdown?.Models ?? Array.Empty<ModelUsageEntry>())
+            {
+                hash.Add(model.Model, StringComparer.OrdinalIgnoreCase);
+                hash.Add(model.TotalTokens);
+                hash.Add(model.CostUsd);
+            }
         }
 
         private static Dictionary<DateTime, List<(UsageResult Result, DailyUsage Usage)>> BuildDayLookup(

@@ -2,12 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using TaskbarQuota.Usage;
 
 namespace TaskbarQuota.ViewModels
 {
     public sealed class ProviderUsageHistoryViewModel
     {
+        private sealed record CachedProjection(DateTime Today, ProviderUsageHistoryViewModel ViewModel);
+
+        private static readonly ConditionalWeakTable<UsageHistory, CachedProjection> ProjectionCache = new();
+
         public static ProviderUsageHistoryViewModel Empty { get; } = Create(null, DateTime.Today);
 
         public bool HasData { get; }
@@ -36,7 +41,21 @@ namespace TaskbarQuota.ViewModels
         }
 
         public static ProviderUsageHistoryViewModel From(UsageHistory? history)
-            => Create(history, DateTime.Today);
+            => From(history, DateTime.Today);
+
+        internal static ProviderUsageHistoryViewModel From(UsageHistory? history, DateTime today)
+        {
+            if (history is null)
+                return Empty;
+
+            var day = today.Date;
+            if (ProjectionCache.TryGetValue(history, out var cached) && cached.Today == day)
+                return cached.ViewModel;
+
+            var viewModel = Create(history, day);
+            ProjectionCache.AddOrUpdate(history, new CachedProjection(day, viewModel));
+            return viewModel;
+        }
 
         internal static ProviderUsageHistoryViewModel CreateForTesting(UsageHistory? history, DateTime today)
             => Create(history, today.Date);

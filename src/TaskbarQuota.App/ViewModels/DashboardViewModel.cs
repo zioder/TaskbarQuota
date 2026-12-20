@@ -23,6 +23,8 @@ namespace TaskbarQuota.ViewModels
         private readonly Dictionary<ProviderId, string> _cardSignatures = new();
         private readonly DashboardProviderSelection _providerSelection = new();
         private string? _widgetCardSignature;
+        private Dictionary<ProviderId, UsageHistory> _lastHistoryOverrideRefs = new();
+        private DateTime _lastHistoryOverrideDay;
 
         public ObservableCollection<ProviderCardViewModel> Cards { get; } = new();
         public ObservableCollection<ProviderCardViewModel> AvailableCards { get; } = new();
@@ -303,7 +305,7 @@ namespace TaskbarQuota.ViewModels
             var historyOverrides = (usageResults ?? Array.Empty<UsageResult>())
                 .Where(result => result.Fetch?.Usage.UsageHistory is not null)
                 .ToDictionary(result => result.Id, result => result.Fetch!.Usage.UsageHistory!);
-            bool refreshProviderHistory = refreshUsageSnapshot && historyOverrides.Count > 0;
+            bool refreshProviderHistory = refreshUsageSnapshot && HasChangedHistoryOverrides(historyOverrides);
             SyncCardCollection(Cards, dashboardResults, active, force || refreshProviderHistory, historyOverrides);
             SyncCardCollection(AvailableCards, availableResults, active: null, force: force || refreshProviderHistory, historyOverrides);
             // Populate the spend snapshot only from a complete usage-history pass. Progressive quota
@@ -326,6 +328,35 @@ namespace TaskbarQuota.ViewModels
                 _lastTopProvider = topProvider;
                 ScrollToTopRequested?.Invoke();
             }
+        }
+
+        private bool HasChangedHistoryOverrides(Dictionary<ProviderId, UsageHistory> current)
+        {
+            var today = DateTime.Today;
+            if (current.Count == 0 && _lastHistoryOverrideRefs.Count == 0)
+                return false;
+
+            bool changed = _lastHistoryOverrideDay != today
+                || current.Count != _lastHistoryOverrideRefs.Count;
+            if (!changed)
+            {
+                foreach (var (id, history) in current)
+                {
+                    if (!_lastHistoryOverrideRefs.TryGetValue(id, out var previous)
+                        || !ReferenceEquals(previous, history))
+                    {
+                        changed = true;
+                        break;
+                    }
+                }
+            }
+
+            if (changed)
+            {
+                _lastHistoryOverrideRefs = current;
+                _lastHistoryOverrideDay = today;
+            }
+            return changed;
         }
 
         private void SyncCardCollection(
