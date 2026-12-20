@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text.Json;
 using Microsoft.Data.Sqlite;
 using TaskbarQuota.Diagnostics;
+using ZstdSharp;
 
 namespace TaskbarQuota.Usage
 {
@@ -92,6 +93,7 @@ namespace TaskbarQuota.Usage
                 catch (JsonException) { }
                 catch (SqliteException) { }
                 catch (InvalidOperationException) { }
+                catch (ZstdException) { }
             }
             PruneFileEvents(providerId, files);
 
@@ -103,11 +105,18 @@ namespace TaskbarQuota.Usage
             return loaded;
         }
 
+        private static bool IsCodexLogPath(string path)
+            => path.EndsWith(".jsonl", StringComparison.OrdinalIgnoreCase)
+                || path.EndsWith(".jsonl.zst", StringComparison.OrdinalIgnoreCase);
+
+        private static bool IsZstdPath(string path)
+            => path.EndsWith(".zst", StringComparison.OrdinalIgnoreCase);
+
         private static UsageEvent[] ParseFileCached(ProviderId providerId, string path, DateTimeOffset now)
         {
             // Codex and OpenCode Go read the same session logs, so both share one unfiltered parse.
             bool codexLog = providerId is ProviderId.Codex or ProviderId.OpenCodeGo
-                && Path.GetExtension(path).Equals(".jsonl", StringComparison.OrdinalIgnoreCase);
+                && IsCodexLogPath(path);
             var events = ReadFileEventsCached(codexLog ? ProviderId.Codex : providerId, path, now, codexLog);
             if (!codexLog)
                 return events;
@@ -131,7 +140,7 @@ namespace TaskbarQuota.Usage
             }
 
             var events = codexLog
-                ? ParseCodex(ReadSharedLines(path)).ToArray()
+                ? ParseCodexFile(path).ToArray()
                 : ParseFile(cacheProvider, path, now).ToArray();
             lock (CacheLock)
                 FileEvents[key] = new FileEventsEntry(DateTime.Today, version, events);
@@ -176,7 +185,7 @@ namespace TaskbarQuota.Usage
                 if (providerId == ProviderId.OpenCodeGo)
                 {
                     foreach (var key in FileEvents.Keys.Where(k => k.Provider == ProviderId.Codex
-                        && Path.GetExtension(k.Path).Equals(".jsonl", StringComparison.OrdinalIgnoreCase)
+                        && IsCodexLogPath(k.Path)
                         && !current.Contains(k.Path)).ToList())
                         FileEvents.Remove(key);
                 }
@@ -287,8 +296,8 @@ namespace TaskbarQuota.Usage
                         item.Timestamp, item.Model, item.Tokens, null, item.SessionId, item.DedupeKey)),
                 ProviderId.OpenCode or ProviderId.OpenCodeGo when Path.GetExtension(path).Equals(".db", StringComparison.OrdinalIgnoreCase)
                     => ParseOpenCodeDatabase(path, providerId, now),
-                ProviderId.OpenCodeGo when Path.GetExtension(path).Equals(".jsonl", StringComparison.OrdinalIgnoreCase)
-                    => ParseCodex(ReadSharedLines(path)).Where(item => IsOpenCodeGoModel(item.Model)),
+                ProviderId.OpenCodeGo when IsCodexLogPath(path)
+                    => ParseCodexFile(path).Where(item => IsOpenCodeGoModel(item.Model)),
                 ProviderId.Cline or ProviderId.ClinePass when path.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
                     && !path.EndsWith(".messages.json", StringComparison.OrdinalIgnoreCase)
                     && !path.EndsWith(".compaction.json", StringComparison.OrdinalIgnoreCase)
@@ -296,8 +305,8 @@ namespace TaskbarQuota.Usage
                 ProviderId.Zai when Path.GetExtension(path).Equals(".sqlite", StringComparison.OrdinalIgnoreCase)
                     || providerId == ProviderId.Zai && Path.GetExtension(path).Equals(".db", StringComparison.OrdinalIgnoreCase)
                     => ParseZaiDatabase(path, now),
-                ProviderId.Codex when Path.GetExtension(path).Equals(".jsonl", StringComparison.OrdinalIgnoreCase)
-                    => ParseCodex(ReadSharedLines(path)).Where(item => !IsOpenCodeGoModel(item.Model)),
+                ProviderId.Codex when IsCodexLogPath(path)
+                    => ParseCodexFile(path).Where(item => !IsOpenCodeGoModel(item.Model)),
                 ProviderId.Grok when Path.GetFileName(path).Equals("updates.jsonl", StringComparison.OrdinalIgnoreCase)
                     => ParseGrokSessionUpdates(ReadSharedLines(path)),
                 ProviderId.Claude
@@ -462,9 +471,16 @@ namespace TaskbarQuota.Usage
                     continue;
 
                 IEnumerable<string> files;
-                try { files = Directory.EnumerateFiles(root, "*.jsonl", SearchOption.AllDirectories); }
-                catch (IOException) { continue; }
-                catch (UnauthorizedAccessException) { continue; }
+                if (providerId == ProviderId.Codex)
+                {
+                    files = EnumerateCodexLogFiles(root);
+                }
+                else
+                {
+                    try { files = Directory.EnumerateFiles(root, "*.jsonl", SearchOption.AllDirectories); }
+                    catch (IOException) { continue; }
+                    catch (UnauthorizedAccessException) { continue; }
+                }
 
                 var oldestUsefulWrite = DateTime.UtcNow.AddDays(-91);
                 foreach (var file in files
@@ -513,19 +529,45 @@ namespace TaskbarQuota.Usage
                 if (!Directory.Exists(root))
                     continue;
 
-                IEnumerable<string> files;
-                try { files = Directory.EnumerateFiles(root, "*.jsonl", SearchOption.AllDirectories); }
-                catch (IOException) { continue; }
-                catch (UnauthorizedAccessException) { continue; }
-
                 var oldestUsefulWrite = DateTime.UtcNow.AddDays(-91);
-                foreach (var file in files
+                foreach (var file in EnumerateCodexLogFiles(root)
                     .Where(path => LastWriteUtc(path) >= oldestUsefulWrite)
                     .OrderBy(path => path, StringComparer.OrdinalIgnoreCase))
                 {
                     if (seen.Add(file))
                         yield return file;
                 }
+            }
+        }
+
+        private static IEnumerable<string> EnumerateCodexLogFiles(string root)
+        {
+            var plainPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            IEnumerable<string> plainMatches;
+            try { plainMatches = Directory.EnumerateFiles(root, "*.jsonl", SearchOption.AllDirectories).ToList(); }
+            catch (IOException) { plainMatches = Array.Empty<string>(); }
+            catch (UnauthorizedAccessException) { plainMatches = Array.Empty<string>(); }
+
+            foreach (var match in plainMatches)
+            {
+                if (plainPaths.Add(match))
+                    yield return match;
+            }
+
+            IEnumerable<string> compressedMatches;
+            try { compressedMatches = Directory.EnumerateFiles(root, "*.jsonl.zst", SearchOption.AllDirectories).ToList(); }
+            catch (IOException) { yield break; }
+            catch (UnauthorizedAccessException) { yield break; }
+
+            foreach (var match in compressedMatches)
+            {
+                var plainSibling = match.EndsWith(".zst", StringComparison.OrdinalIgnoreCase)
+                    ? match.Substring(0, match.Length - 4)
+                    : match;
+                if (plainPaths.Contains(plainSibling))
+                    continue;
+                yield return match;
             }
         }
 
@@ -601,6 +643,26 @@ namespace TaskbarQuota.Usage
         internal const int MaxHistoryLineBytes = 1024 * 1024;
         // Claude assistant records with large tool outputs or embedded images can exceed 1 MiB.
         internal const int MaxClaudeHistoryLineBytes = 16 * 1024 * 1024;
+
+        private static List<UsageEvent> ParseCodexFile(string path)
+        {
+            if (!IsZstdPath(path))
+                return ParseCodex(ReadSharedLines(path));
+
+            try
+            {
+                using var stream = new FileStream(
+                    path,
+                    FileMode.Open,
+                    FileAccess.Read,
+                    FileShare.ReadWrite | FileShare.Delete);
+                using var zstd = new DecompressionStream(stream);
+                return ParseCodex(ReadBoundedLines(zstd, MaxHistoryLineBytes));
+            }
+            catch (ZstdException) { return new List<UsageEvent>(); }
+            catch (EndOfStreamException) { return new List<UsageEvent>(); }
+            catch (InvalidDataException) { return new List<UsageEvent>(); }
+        }
 
         private static IEnumerable<string> ReadSharedLines(string path, int maxLineBytes = MaxHistoryLineBytes)
         {

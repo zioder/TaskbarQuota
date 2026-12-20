@@ -73,6 +73,7 @@ namespace TaskbarQuota.Usage
         public string Label { get; }
         public double? Limit { get; set; }
         public DateTimeOffset? ResetsAt { get; set; }
+        public bool IsUncapped { get; set; }
 
         public CostSnapshot(double amount, string currency, string label)
         {
@@ -87,7 +88,11 @@ namespace TaskbarQuota.Usage
         private string Money(double v) =>
             string.Equals(Currency, "USD", StringComparison.OrdinalIgnoreCase) ? $"${v:0.00}" : $"{v:0.00} {Currency}";
 
-        public string Display => Limit is double lim ? $"{Money(Amount)} / {Money(lim)}" : Money(Amount);
+        public string Display => Limit is double lim
+            ? $"{Money(Amount)} / {Money(lim)}"
+            : IsUncapped
+                ? $"{Money(Amount)} · No cap"
+                : Money(Amount);
     }
 
     /// <summary>Current Z.ai Coding Plan quota coefficient for the active time window.</summary>
