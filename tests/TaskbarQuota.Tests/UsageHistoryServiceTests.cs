@@ -191,6 +191,79 @@ namespace TaskbarQuota.Tests
         }
 
         [Fact]
+        public void ClaudeHistory_CountsAssistantRecordLargerThan1MiB()
+        {
+            var directory = CreateTemporaryDirectory();
+            try
+            {
+                var path = Path.Combine(directory, "session.jsonl");
+                var payload = new string('x', (3 * 1024 * 1024) / 2);
+                var largeLine = "{\"type\":\"assistant\",\"timestamp\":\"2026-08-05T10:00:00Z\",\"sessionId\":\"s-large\",\"requestId\":\"r-large\",\"message\":{\"id\":\"m-large\",\"model\":\"claude-3-7-sonnet\",\"content\":[{\"type\":\"text\",\"text\":\""
+                    + payload
+                    + "\"}],\"usage\":{\"input_tokens\":1000,\"cache_read_input_tokens\":200,\"output_tokens\":300}},\"costUSD\":0.15}";
+                File.WriteAllText(path, largeLine + "\n");
+
+                var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);
+                var history = UsageHistoryService.BuildFromFilesForTesting(ProviderId.Claude, new[] { path }, now);
+
+                Assert.NotNull(history.Today);
+                Assert.Equal(1500UL, history.Today!.Tokens);
+                Assert.Equal(1000UL, history.Today.UncachedInputTokens);
+                Assert.Equal(200UL, history.Today.CachedInputTokens);
+                Assert.Equal(300UL, history.Today.OutputTokens);
+                Assert.Equal(1, history.Today.Records);
+                Assert.Equal(1, history.Today.Sessions);
+                Assert.Equal(0.15, history.Today.EstimatedCostUsd);
+                Assert.Equal("claude-3-7-sonnet", history.Today.ModelBreakdown!.Models[0].Model);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
+        [Fact]
+        public void ClaudeHistory_SkipsRecordOver16MiBAndStillCountsSubsequentRecords()
+        {
+            var directory = CreateTemporaryDirectory();
+            try
+            {
+                var path = Path.Combine(directory, "session.jsonl");
+                using (var stream = File.Create(path))
+                {
+                    var before = System.Text.Encoding.UTF8.GetBytes(
+                        "{\"type\":\"assistant\",\"timestamp\":\"2026-08-05T10:00:00Z\",\"sessionId\":\"s1\",\"requestId\":\"r1\",\"message\":{\"id\":\"m1\",\"model\":\"claude-3-7-sonnet\",\"usage\":{\"input_tokens\":100,\"output_tokens\":20}}}\n");
+                    var prefix = System.Text.Encoding.UTF8.GetBytes(
+                        "{\"type\":\"assistant\",\"timestamp\":\"2026-08-05T10:01:00Z\",\"sessionId\":\"s1\",\"requestId\":\"r2\",\"message\":{\"id\":\"m2\",\"model\":\"claude-3-7-sonnet\",\"content\":[{\"type\":\"text\",\"text\":\"");
+                    var filler = new byte[UsageHistoryService.MaxClaudeHistoryLineBytes];
+                    filler.AsSpan().Fill((byte)'a');
+                    var suffix = System.Text.Encoding.UTF8.GetBytes(
+                        "\"}],\"usage\":{\"input_tokens\":5000,\"output_tokens\":500}}}\n");
+                    var after = System.Text.Encoding.UTF8.GetBytes(
+                        "{\"type\":\"assistant\",\"timestamp\":\"2026-08-05T10:02:00Z\",\"sessionId\":\"s1\",\"requestId\":\"r3\",\"message\":{\"id\":\"m3\",\"model\":\"claude-3-7-sonnet\",\"usage\":{\"input_tokens\":200,\"output_tokens\":30}}}\n");
+
+                    stream.Write(before);
+                    stream.Write(prefix);
+                    stream.Write(filler);
+                    stream.Write(suffix);
+                    stream.Write(after);
+                }
+
+                var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);
+                var history = UsageHistoryService.BuildFromFilesForTesting(ProviderId.Claude, new[] { path }, now);
+
+                Assert.NotNull(history.Today);
+                Assert.Equal(350UL, history.Today!.Tokens);
+                Assert.Equal(2, history.Today.Records);
+                Assert.Equal(1, history.Today.Sessions);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
+        [Fact]
         public void GrokLogs_EstimateCostFromTheSupplement()
         {
             var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);

@@ -38,4 +38,30 @@ public class BoundedLineReaderTests
     [Fact]
     public void Decodes_multibyte_characters()
         => Assert.Equal(new[] { "héllo ✓" }, Read("héllo ✓\n", 100));
+
+    [Fact]
+    public void Reads_line_exceeding_1MiB_up_to_claude_limit_and_keeps_subsequent_line()
+    {
+        string large = new string('a', UsageHistoryService.MaxHistoryLineBytes + 512 * 1024);
+        var lines = Read($"{large}\nafter\n", UsageHistoryService.MaxClaudeHistoryLineBytes);
+        Assert.Equal(new[] { large, "after" }, lines);
+    }
+
+    [Fact]
+    public void Skips_line_exceeding_claude_limit_and_keeps_subsequent_line()
+    {
+        using var stream = new MemoryStream();
+        var prefix = Encoding.UTF8.GetBytes("before\n");
+        var oversized = new byte[UsageHistoryService.MaxClaudeHistoryLineBytes + 1];
+        oversized.AsSpan().Fill((byte)'x');
+        var suffix = Encoding.UTF8.GetBytes("\nafter\n");
+
+        stream.Write(prefix);
+        stream.Write(oversized);
+        stream.Write(suffix);
+        stream.Position = 0;
+
+        var lines = UsageHistoryService.ReadBoundedLines(stream, UsageHistoryService.MaxClaudeHistoryLineBytes).ToArray();
+        Assert.Equal(new[] { "before", "after" }, lines);
+    }
 }
