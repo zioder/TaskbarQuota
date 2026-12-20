@@ -234,5 +234,119 @@ namespace TaskbarQuota.Tests
             Assert.InRange(rates.InputPerMillion, 0.01, 10);
             Assert.InRange(rates.OutputPerMillion, 0.01, 20);
         }
+
+        [Theory]
+        [InlineData("gpt-6-astra", 10.0, 50.0, 1.0, 12.5)]
+        [InlineData("gpt-6-sol", 2.0, 10.0, 0.2, 2.5)]
+        [InlineData("gpt-6-luna", 0.1, 0.5, 0.01, 0.125)]
+        [InlineData("gpt-6.1-sol", 2.0, 10.0, 0.1, 2.5)]
+        [InlineData("gpt-6.3-astra", 10.0, 50.0, 1.0, 12.5)]
+        public void Gpt6Models_UseExpectedRatesAnd272kThreshold(
+            string model, double input, double output, double cacheRead, double cacheWrite)
+        {
+            var rates = PricingEngine.Resolve(model);
+
+            Assert.NotNull(rates);
+            Assert.Equal(input, rates.InputPerMillion, 6);
+            Assert.Equal(output, rates.OutputPerMillion, 6);
+            Assert.Equal(cacheRead, rates.CacheReadPerMillion, 6);
+            Assert.Equal(cacheWrite, rates.CacheWritePerMillion, 6);
+            Assert.Equal(272_000ul, rates.LongContextThreshold);
+        }
+
+        [Theory]
+        [InlineData("gpt-6-astra-high", 10.0, 50.0, 1.0)]
+        [InlineData("gpt-6-astra-high-fast", 20.0, 100.0, 2.0)]
+        [InlineData("gpt-6-sol-xhigh-fast", 4.0, 20.0, 0.4)]
+        [InlineData("gpt-6-luna-low-fast", 0.2, 1.0, 0.02)]
+        [InlineData("gpt-6.1-sol-high", 2.0, 10.0, 0.1)]
+        [InlineData("gpt-6.1-sol-high-fast", 4.0, 20.0, 0.2)]
+        [InlineData("gpt-6.3-astra-high", 10.0, 50.0, 1.0)]
+        [InlineData("gpt-6.3-astra-max", 10.0, 50.0, 1.0)]
+        [InlineData("gpt-6.3-astra-high-fast", 20.0, 100.0, 2.0)]
+        [InlineData("gpt-6.3-astra-ultra-fast", 20.0, 100.0, 2.0)]
+        public void Gpt6AliasesAndFastTiers_ResolveCorrectly(
+            string model, double input, double output, double cacheRead)
+        {
+            var rates = PricingEngine.Resolve(model);
+
+            Assert.NotNull(rates);
+            Assert.Equal(input, rates.InputPerMillion, 6);
+            Assert.Equal(output, rates.OutputPerMillion, 6);
+            Assert.Equal(cacheRead, rates.CacheReadPerMillion, 6);
+            Assert.Equal(272_000ul, rates.LongContextThreshold);
+        }
+
+        [Fact]
+        public void Gpt63Astra_SwitchesAt272kAndBillsFastFlag()
+        {
+            var shortTokens = new TokenBreakdown { Input = 250_000, Output = 1_000, CacheRead = 10_000 };
+            var shortCost = PricingEngine.EstimateCostUsd("gpt-6.3-astra", shortTokens);
+            Assert.Equal((250_000 * 10.0 + 1_000 * 50.0 + 10_000 * 1.0) / 1_000_000d, shortCost!.Value, 6);
+
+            var fastTokens = new TokenBreakdown { Input = 250_000, Output = 1_000, CacheRead = 10_000, IsFast = true };
+            var fastCost = PricingEngine.EstimateCostUsd("gpt-6.3-astra", fastTokens);
+            Assert.Equal((250_000 * 20.0 + 1_000 * 100.0 + 10_000 * 2.0) / 1_000_000d, fastCost!.Value, 6);
+
+            var longTokens = new TokenBreakdown { Input = 300_000, Output = 1_000 };
+            var longCost = PricingEngine.EstimateCostUsd("gpt-6.3-astra", longTokens);
+            Assert.Equal((300_000 * 20.0 + 1_000 * 75.0) / 1_000_000d, longCost!.Value, 6);
+        }
+
+        [Theory]
+        [InlineData("claude-sonnet-5-5", 2.0, 10.0, 0.1)]
+        [InlineData("claude-sonnet-5.5", 2.0, 10.0, 0.1)]
+        [InlineData("claude-sonnet-5.5-low", 2.0, 10.0, 0.1)]
+        [InlineData("claude-sonnet-5.5-thinking-medium", 2.0, 10.0, 0.1)]
+        [InlineData("claude-sonnet-5.5-high", 2.0, 10.0, 0.1)]
+        [InlineData("claude-sonnet-5.5-xhigh", 2.0, 10.0, 0.1)]
+        [InlineData("claude-sonnet-5.5-max", 2.0, 10.0, 0.1)]
+        [InlineData("claude-sonnet-5.5-high-fast", 4.0, 20.0, 0.2)]
+        [InlineData("claude-sonnet-5-5-thinking-max-fast", 4.0, 20.0, 0.2)]
+        [InlineData("claude-opus-5-5", 4.0, 20.0, 0.2)]
+        [InlineData("claude-opus-5.5", 4.0, 20.0, 0.2)]
+        [InlineData("claude-opus-5.5-low", 4.0, 20.0, 0.2)]
+        [InlineData("claude-opus-5.5-thinking-medium", 4.0, 20.0, 0.2)]
+        [InlineData("claude-opus-5.5-high", 4.0, 20.0, 0.2)]
+        [InlineData("claude-opus-5.5-xhigh", 4.0, 20.0, 0.2)]
+        [InlineData("claude-opus-5.5-max", 4.0, 20.0, 0.2)]
+        [InlineData("claude-opus-5.5-high-fast", 8.0, 40.0, 0.4)]
+        [InlineData("claude-opus-5-5-thinking-max-fast", 8.0, 40.0, 0.4)]
+        public void Claude55Aliases_ResolveBaseAndFastRates(
+            string model, double input, double output, double cacheRead)
+        {
+            var rates = PricingEngine.Resolve(model);
+
+            Assert.NotNull(rates);
+            Assert.Equal(input, rates.InputPerMillion, 6);
+            Assert.Equal(output, rates.OutputPerMillion, 6);
+            Assert.Equal(cacheRead, rates.CacheReadPerMillion, 6);
+        }
+
+        [Theory]
+        [InlineData("grok-4.6", 2.0, 6.0, 0.5)]
+        [InlineData("cursor-grok-4.6", 2.0, 6.0, 0.5)]
+        [InlineData("grok-4.6-high", 2.0, 6.0, 0.5)]
+        [InlineData("cursor-grok-4.6-xhigh", 2.0, 6.0, 0.5)]
+        [InlineData("grok-4.6-fast", 3.5, 10.5, 0.875)]
+        [InlineData("cursor-grok-4.6-fast-high", 3.5, 10.5, 0.875)]
+        [InlineData("grok-4.6-medium-fast", 3.5, 10.5, 0.875)]
+        [InlineData("grok-4.7", 2.0, 6.0, 0.5)]
+        [InlineData("cursor-grok-4.7", 2.0, 6.0, 0.5)]
+        [InlineData("grok-4.7-low", 2.0, 6.0, 0.5)]
+        [InlineData("cursor-grok-4.7-high", 2.0, 6.0, 0.5)]
+        [InlineData("grok-4.7-fast", 3.5, 10.5, 0.875)]
+        [InlineData("cursor-grok-4.7-fast-xhigh", 3.5, 10.5, 0.875)]
+        [InlineData("grok-4.7-high-fast", 3.5, 10.5, 0.875)]
+        public void Grok46And47Aliases_ResolveStandardAndFastRates(
+            string model, double input, double output, double cacheRead)
+        {
+            var rates = PricingEngine.Resolve(model);
+
+            Assert.NotNull(rates);
+            Assert.Equal(input, rates.InputPerMillion, 6);
+            Assert.Equal(output, rates.OutputPerMillion, 6);
+            Assert.Equal(cacheRead, rates.CacheReadPerMillion, 6);
+        }
     }
 }

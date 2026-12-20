@@ -511,6 +511,61 @@ namespace TaskbarQuota.Tests
             Assert.Equal("composer-2", history.Today.ModelBreakdown!.Models[0].Model);
         }
 
+        [Theory]
+        [InlineData("grok-4.5")]
+        [InlineData("grok-4.6")]
+        [InlineData("grok-4.7")]
+        [InlineData("composer-2.5")]
+        [InlineData("composer-2.5-fast")]
+        public void CursorDashboardEvents_OmittedTotalCents_EstimatesFromListPrices(string model)
+        {
+            var timestamp = new DateTimeOffset(2026, 8, 5, 10, 0, 0, TimeSpan.Zero).ToUnixTimeMilliseconds();
+            var json = $$"""
+                {"totalUsageEventsCount":"1","usageEventsDisplay":[{
+                  "timestamp":"{{timestamp}}","model":"{{model}}","composerId":"session-1",
+                  "tokenUsage":{"inputTokens":"100000","outputTokens":10000,"cacheReadTokens":50000}
+                }]}
+                """;
+
+            var events = CursorUsageEventsClient.ParsePageForTesting(json, out _);
+            var history = UsageHistoryService.BuildFromCursorDashboardEvents(
+                events, new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero));
+
+            Assert.Null(events[0].ReportedCostUsd);
+            var expected = PricingEngine.EstimateCostUsd(
+                model,
+                new TokenBreakdown { Input = 100_000, Output = 10_000, CacheRead = 50_000 },
+                DateTimeOffset.FromUnixTimeMilliseconds(timestamp));
+            Assert.NotNull(expected);
+            Assert.True(expected.Value > 0);
+            Assert.Equal(expected.Value, history.Today!.EstimatedCostUsd!.Value, 6);
+            Assert.True(history.Today.CostEstimated);
+            Assert.True(history.Today.EstimateComplete);
+        }
+
+        [Theory]
+        [InlineData("grok-4.7", "0")]
+        [InlineData("composer-2.5-fast", "\"0\"")]
+        public void CursorDashboardEvents_ExplicitZeroTotalCents_IsNotOverriddenByListPrices(string model, string totalCentsJson)
+        {
+            var timestamp = new DateTimeOffset(2026, 8, 5, 10, 0, 0, TimeSpan.Zero).ToUnixTimeMilliseconds();
+            var json = $$"""
+                {"totalUsageEventsCount":"1","usageEventsDisplay":[{
+                  "timestamp":"{{timestamp}}","model":"{{model}}","composerId":"session-1",
+                  "tokenUsage":{"inputTokens":"100000","outputTokens":10000,"cacheReadTokens":50000,"totalCents":{{totalCentsJson}}}
+                }]}
+                """;
+
+            var events = CursorUsageEventsClient.ParsePageForTesting(json, out _);
+            var history = UsageHistoryService.BuildFromCursorDashboardEvents(
+                events, new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero));
+
+            Assert.Equal(0.0, events[0].ReportedCostUsd);
+            Assert.Equal(0.0, history.Today!.EstimatedCostUsd!.Value, 6);
+            Assert.False(history.Today.CostEstimated);
+            Assert.True(history.Today.EstimateComplete);
+        }
+
         [Fact]
         public void CursorPagination_RemovesOnlyProvenPageBoundaryOverlap()
         {
