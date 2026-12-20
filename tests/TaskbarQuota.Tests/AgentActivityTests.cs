@@ -93,6 +93,11 @@ public sealed class AgentActivityTests
     [InlineData("OpenCode Beta", ProviderId.OpenCode)]
     [InlineData("opencode", ProviderId.OpenCode)]
     [InlineData("opencode-beta", ProviderId.OpenCode)]
+    [InlineData("OpenCode Dev", ProviderId.OpenCode)]
+    [InlineData("opencode-dev", ProviderId.OpenCode)]
+    [InlineData("opencode-desktop", ProviderId.OpenCode)]
+    [InlineData("opencode-desktop-beta", ProviderId.OpenCode)]
+    [InlineData("opencode-desktop-dev", ProviderId.OpenCode)]
     public void DesktopOpenCodeProcess_IsRecognizedAsLiveProvider(string processName, ProviderId expected)
         => Assert.Equal(expected, AgentActivityScanner.DetectDesktopProviderForTesting(processName));
 

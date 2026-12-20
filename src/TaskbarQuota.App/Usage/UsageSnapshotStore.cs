@@ -170,7 +170,7 @@ namespace TaskbarQuota.Usage
             Email = usage.Email,
             UsageDashboardUrl = usage.UsageDashboardUrl,
             Cost = usage.Cost is { } c
-                ? new StoredCost { Amount = c.Amount, Currency = c.Currency, Label = c.Label, Limit = c.Limit, ResetsAt = c.ResetsAt }
+                ? new StoredCost { Amount = c.Amount, Currency = c.Currency, Label = c.Label, Limit = c.Limit, ResetsAt = c.ResetsAt, IsUncapped = c.IsUncapped }
                 : null,
             Pricing = usage.Pricing is { } pricing
                 ? new StoredPricing { Period = pricing.Period, Multiplier = pricing.Multiplier }
@@ -221,6 +221,7 @@ namespace TaskbarQuota.Usage
             var cost = new CostSnapshot(stored.Amount, stored.Currency ?? "USD", stored.Label ?? string.Empty)
             {
                 ResetsAt = stored.ResetsAt,
+                IsUncapped = stored.IsUncapped,
             };
             if (stored.Limit is { } limit)
                 cost.Limit = limit;
@@ -288,6 +289,7 @@ namespace TaskbarQuota.Usage
             public string? Label { get; set; }
             public double? Limit { get; set; }
             public DateTimeOffset? ResetsAt { get; set; }
+            public bool IsUncapped { get; set; }
         }
 
         private sealed class StoredPricing

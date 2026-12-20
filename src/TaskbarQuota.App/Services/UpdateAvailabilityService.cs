@@ -171,7 +171,8 @@ public sealed class UpdateAvailabilityService
             return;
         }
 
-        if (AvailableUpdate?.ReleaseUrl is { } releaseUrl)
+        if (AvailableUpdate?.ReleaseUrl is { } releaseUrl
+            && TaskbarQuota.Usage.EndpointUrlValidator.IsSafeExternalUri(releaseUrl))
             _ = Windows.System.Launcher.LaunchUriAsync(releaseUrl);
     }
 

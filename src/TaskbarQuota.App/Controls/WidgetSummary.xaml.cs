@@ -454,9 +454,11 @@ namespace TaskbarQuota.Controls
             SetBars();
             AnimateRender(isFirstReveal, providerSwitch: providerChanged);
 
-            var tooltipLines = _rows.Select(FormatTooltipLine);
             var plan = FormatPlanLabel(result.Id, widgetName, usage.LoginMethod);
             var costTooltip = WidgetCostTooltipLine(result.Id, usage.Cost);
+            var tooltipLines = _rows
+                .Where(row => !(result.Id == ProviderId.Codex && row.Label == "Credits" && !string.IsNullOrEmpty(costTooltip)))
+                .Select(FormatTooltipLine);
             if (result.Id == ProviderId.Zai && usage.Pricing is { } pricing)
                 costTooltip += $"\n{pricing.Display}";
             var historyTooltip = WidgetUsageHistoryTooltipLine(usage.UsageHistory);
@@ -657,7 +659,16 @@ namespace TaskbarQuota.Controls
                 // Business plans surface credits in the widget — the only meter they have. See issue #12.
                 if (usage.Cost is { Label: "Credits" } codexCredits && ShouldShowCodexCredits(usage, codexCredits))
                 {
-                    if (codexCredits.Limit is { } creditLimit && creditLimit > 0)
+                    if (codexCredits.IsUncapped)
+                    {
+                        rows.Add(new WidgetUsageRow(
+                            "Credits",
+                            0,
+                            FormatCreditCount(codexCredits.Amount),
+                            "No cap",
+                            HasBar: false));
+                    }
+                    else if (codexCredits.Limit is { } creditLimit && creditLimit > 0)
                     {
                         double creditUsed = Math.Max(0, creditLimit - codexCredits.Amount);
                         rows.Add(new WidgetUsageRow(
@@ -672,7 +683,7 @@ namespace TaskbarQuota.Controls
                 }
                 if (usage.ResetCredits is { AvailableCount: > 0 } resetCredits && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowResetCredits))
                 {
-                    string? expiresIn = CodexProvider.FormatResetCountdown(resetCredits.EarliestExpiresAt);
+                    string? expiresIn = ResetTimeFormatter.FormatCountdown(resetCredits.EarliestExpiresAt);
                     rows.Add(new WidgetUsageRow(
                         "Resets",
                         0,
@@ -826,7 +837,7 @@ namespace TaskbarQuota.Controls
             bool hasNonGeminiRows =
                 (usage.Secondary != null && WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowSecondary))
                 || (usage.Monthly != null && WidgetSettingsService.IsRowVisible(ProviderId.Antigravity, WidgetSettingsService.RowMonthly));
-            // Only prefix Gemini rows with the Gemini glyph when Non-Gemini rows are also displayed.
+            // Only prefix Gemini rows with the Gemini glyph when Other rows are also displayed.
             string? geminiGlyph = hasNonGeminiRows ? ProviderGlyphs.Gemini : null;
 
             // Keep short-window (5h) above Weekly to match Codex and Gemini taskbar ordering.
@@ -866,7 +877,7 @@ namespace TaskbarQuota.Controls
             if (WidgetSettingsService.TryGetRowVisibilityOverride(ProviderId.Codex, WidgetSettingsService.RowCredits, out bool userVisible))
                 return userVisible;
 
-            return credits.Amount > 0 || !IsNormalCodexPlan(usage.LoginMethod);
+            return credits.IsUncapped || credits.Amount > 0 || !IsNormalCodexPlan(usage.LoginMethod);
         }
 
         private static bool IsNormalCodexPlan(string? plan)
@@ -935,7 +946,7 @@ namespace TaskbarQuota.Controls
             var rows = new List<WidgetUsageRow>();
 
             if (usage.Secondary != null && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowSecondary))
-                rows.Add(WindowRow(result.Provider?.WeeklyLabel ?? "Auto + Composer Usage", usage.Secondary));
+                rows.Add(WindowRow(result.Provider?.WeeklyLabel ?? "Build Models", usage.Secondary));
 
             if (usage.ModelSpecific != null && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowModelSpecific))
                 rows.Add(WindowRow(ModelSpecificLabel(result.Id), usage.ModelSpecific));
@@ -1102,6 +1113,9 @@ namespace TaskbarQuota.Controls
 
             if (id == ProviderId.Codex && cost.Label == "Credits")
             {
+                if (cost.IsUncapped)
+                    return $"\nCredits: {FormatCreditCount(cost.Amount)} used (No cap)";
+
                 if (cost.Amount <= 0)
                     return string.Empty;
 
@@ -1196,9 +1210,9 @@ namespace TaskbarQuota.Controls
             if (usage.HasPrimaryWindow)
                 lines.Add(FormatWindow("Gemini Weekly", usage.Primary));
             if (usage.Monthly is { } monthly)
-                lines.Add(FormatWindow("Non-Gemini 5h", monthly));
+                lines.Add(FormatWindow("Other 5h", monthly));
             if (usage.Secondary is { } secondary)
-                lines.Add(FormatWindow("Non-Gemini Weekly", secondary));
+                lines.Add(FormatWindow("Other Weekly", secondary));
             if (showExtras)
             {
                 foreach (var extra in usage.ExtraRateWindows)
@@ -2699,6 +2713,9 @@ namespace TaskbarQuota.Controls
             if (string.IsNullOrWhiteSpace(row.ResetDescription))
                 return $"{row.Label}: {row.Value}";
 
+            if (row.Label == "Credits" && string.Equals(row.ResetDescription, "No cap", StringComparison.Ordinal))
+                return $"{row.Label}: {row.Value} used (No cap)";
+
             if (row.Label == "Resets")
             {
                 string expiry = row.ResetDescription == "now"
@@ -2850,7 +2867,8 @@ namespace TaskbarQuota.Controls
             return label switch
             {
                 "Total usage" => "Total",
-                "Auto + Composer Usage" => "Auto+Composer",
+                "Build Models" => "Build",
+                "Auto + Composer Usage" => "Build",
                 "API Usage" => "API",
                 "Session" => "Session",
                 "Spark Session" => "Spark Session",

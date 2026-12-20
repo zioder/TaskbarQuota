@@ -171,12 +171,14 @@ public sealed partial class UpdateActionBar : UserControl
     {
       case UpdateAvailabilityUiState.UpdateAvailable:
         if (_updates.AvailableUpdate?.DeliveryChannel == UpdateDeliveryChannel.MicrosoftStore
-            && _updates.AvailableUpdate.ReleaseUrl is { } storeUrl)
+            && _updates.AvailableUpdate.ReleaseUrl is { IsAbsoluteUri: true } storeUrl
+            && string.Equals(storeUrl.Scheme, "ms-windows-store", StringComparison.OrdinalIgnoreCase))
         {
           _ = Launcher.LaunchUriAsync(storeUrl);
         }
         else if (_updates.AvailableUpdate?.DownloadUrl is null
-            && _updates.AvailableUpdate?.ReleaseUrl is { } releaseUrl)
+            && _updates.AvailableUpdate?.ReleaseUrl is { } releaseUrl
+            && TaskbarQuota.Usage.EndpointUrlValidator.IsSafeExternalUri(releaseUrl))
         {
           _ = Launcher.LaunchUriAsync(releaseUrl);
         }
