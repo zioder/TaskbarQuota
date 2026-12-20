@@ -1,8 +1,10 @@
 using System;
 using System.IO;
+using System.Text;
 using Microsoft.Data.Sqlite;
 using TaskbarQuota.Usage;
 using Xunit;
+using ZstdSharp;
 
 namespace TaskbarQuota.Tests
 {
@@ -44,7 +46,7 @@ namespace TaskbarQuota.Tests
             public ProviderId Id => ProviderId.Antigravity;
             public string DisplayName => "Antigravity";
             public string SessionLabel => "Gemini";
-            public string WeeklyLabel => "Non-Gemini";
+            public string WeeklyLabel => "Other";
             public BillingKind Billing => BillingKind.Subscription;
 
             public Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
@@ -188,6 +190,79 @@ namespace TaskbarQuota.Tests
             Assert.Equal(1, history.Today.Records);
             Assert.Equal(1, history.Today.Sessions);
             Assert.Equal(0.42, history.Today.EstimatedCostUsd);
+        }
+
+        [Fact]
+        public void ClaudeHistory_CountsAssistantRecordLargerThan1MiB()
+        {
+            var directory = CreateTemporaryDirectory();
+            try
+            {
+                var path = Path.Combine(directory, "session.jsonl");
+                var payload = new string('x', (3 * 1024 * 1024) / 2);
+                var largeLine = "{\"type\":\"assistant\",\"timestamp\":\"2026-08-05T10:00:00Z\",\"sessionId\":\"s-large\",\"requestId\":\"r-large\",\"message\":{\"id\":\"m-large\",\"model\":\"claude-3-7-sonnet\",\"content\":[{\"type\":\"text\",\"text\":\""
+                    + payload
+                    + "\"}],\"usage\":{\"input_tokens\":1000,\"cache_read_input_tokens\":200,\"output_tokens\":300}},\"costUSD\":0.15}";
+                File.WriteAllText(path, largeLine + "\n");
+
+                var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);
+                var history = UsageHistoryService.BuildFromFilesForTesting(ProviderId.Claude, new[] { path }, now);
+
+                Assert.NotNull(history.Today);
+                Assert.Equal(1500UL, history.Today!.Tokens);
+                Assert.Equal(1000UL, history.Today.UncachedInputTokens);
+                Assert.Equal(200UL, history.Today.CachedInputTokens);
+                Assert.Equal(300UL, history.Today.OutputTokens);
+                Assert.Equal(1, history.Today.Records);
+                Assert.Equal(1, history.Today.Sessions);
+                Assert.Equal(0.15, history.Today.EstimatedCostUsd);
+                Assert.Equal("claude-3-7-sonnet", history.Today.ModelBreakdown!.Models[0].Model);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
+        [Fact]
+        public void ClaudeHistory_SkipsRecordOver16MiBAndStillCountsSubsequentRecords()
+        {
+            var directory = CreateTemporaryDirectory();
+            try
+            {
+                var path = Path.Combine(directory, "session.jsonl");
+                using (var stream = File.Create(path))
+                {
+                    var before = System.Text.Encoding.UTF8.GetBytes(
+                        "{\"type\":\"assistant\",\"timestamp\":\"2026-08-05T10:00:00Z\",\"sessionId\":\"s1\",\"requestId\":\"r1\",\"message\":{\"id\":\"m1\",\"model\":\"claude-3-7-sonnet\",\"usage\":{\"input_tokens\":100,\"output_tokens\":20}}}\n");
+                    var prefix = System.Text.Encoding.UTF8.GetBytes(
+                        "{\"type\":\"assistant\",\"timestamp\":\"2026-08-05T10:01:00Z\",\"sessionId\":\"s1\",\"requestId\":\"r2\",\"message\":{\"id\":\"m2\",\"model\":\"claude-3-7-sonnet\",\"content\":[{\"type\":\"text\",\"text\":\"");
+                    var filler = new byte[UsageHistoryService.MaxClaudeHistoryLineBytes];
+                    filler.AsSpan().Fill((byte)'a');
+                    var suffix = System.Text.Encoding.UTF8.GetBytes(
+                        "\"}],\"usage\":{\"input_tokens\":5000,\"output_tokens\":500}}}\n");
+                    var after = System.Text.Encoding.UTF8.GetBytes(
+                        "{\"type\":\"assistant\",\"timestamp\":\"2026-08-05T10:02:00Z\",\"sessionId\":\"s1\",\"requestId\":\"r3\",\"message\":{\"id\":\"m3\",\"model\":\"claude-3-7-sonnet\",\"usage\":{\"input_tokens\":200,\"output_tokens\":30}}}\n");
+
+                    stream.Write(before);
+                    stream.Write(prefix);
+                    stream.Write(filler);
+                    stream.Write(suffix);
+                    stream.Write(after);
+                }
+
+                var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);
+                var history = UsageHistoryService.BuildFromFilesForTesting(ProviderId.Claude, new[] { path }, now);
+
+                Assert.NotNull(history.Today);
+                Assert.Equal(350UL, history.Today!.Tokens);
+                Assert.Equal(2, history.Today.Records);
+                Assert.Equal(1, history.Today.Sessions);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
         }
 
         [Fact]
@@ -509,6 +584,61 @@ namespace TaskbarQuota.Tests
             Assert.False(history.Today.CostEstimated);
             Assert.Equal(1, history.Today.Records);
             Assert.Equal("composer-2", history.Today.ModelBreakdown!.Models[0].Model);
+        }
+
+        [Theory]
+        [InlineData("grok-4.5")]
+        [InlineData("grok-4.6")]
+        [InlineData("grok-4.7")]
+        [InlineData("composer-2.5")]
+        [InlineData("composer-2.5-fast")]
+        public void CursorDashboardEvents_OmittedTotalCents_EstimatesFromListPrices(string model)
+        {
+            var timestamp = new DateTimeOffset(2026, 8, 5, 10, 0, 0, TimeSpan.Zero).ToUnixTimeMilliseconds();
+            var json = $$"""
+                {"totalUsageEventsCount":"1","usageEventsDisplay":[{
+                  "timestamp":"{{timestamp}}","model":"{{model}}","composerId":"session-1",
+                  "tokenUsage":{"inputTokens":"100000","outputTokens":10000,"cacheReadTokens":50000}
+                }]}
+                """;
+
+            var events = CursorUsageEventsClient.ParsePageForTesting(json, out _);
+            var history = UsageHistoryService.BuildFromCursorDashboardEvents(
+                events, new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero));
+
+            Assert.Null(events[0].ReportedCostUsd);
+            var expected = PricingEngine.EstimateCostUsd(
+                model,
+                new TokenBreakdown { Input = 100_000, Output = 10_000, CacheRead = 50_000 },
+                DateTimeOffset.FromUnixTimeMilliseconds(timestamp));
+            Assert.NotNull(expected);
+            Assert.True(expected.Value > 0);
+            Assert.Equal(expected.Value, history.Today!.EstimatedCostUsd!.Value, 6);
+            Assert.True(history.Today.CostEstimated);
+            Assert.True(history.Today.EstimateComplete);
+        }
+
+        [Theory]
+        [InlineData("grok-4.7", "0")]
+        [InlineData("composer-2.5-fast", "\"0\"")]
+        public void CursorDashboardEvents_ExplicitZeroTotalCents_IsNotOverriddenByListPrices(string model, string totalCentsJson)
+        {
+            var timestamp = new DateTimeOffset(2026, 8, 5, 10, 0, 0, TimeSpan.Zero).ToUnixTimeMilliseconds();
+            var json = $$"""
+                {"totalUsageEventsCount":"1","usageEventsDisplay":[{
+                  "timestamp":"{{timestamp}}","model":"{{model}}","composerId":"session-1",
+                  "tokenUsage":{"inputTokens":"100000","outputTokens":10000,"cacheReadTokens":50000,"totalCents":{{totalCentsJson}}}
+                }]}
+                """;
+
+            var events = CursorUsageEventsClient.ParsePageForTesting(json, out _);
+            var history = UsageHistoryService.BuildFromCursorDashboardEvents(
+                events, new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero));
+
+            Assert.Equal(0.0, events[0].ReportedCostUsd);
+            Assert.Equal(0.0, history.Today!.EstimatedCostUsd!.Value, 6);
+            Assert.False(history.Today.CostEstimated);
+            Assert.True(history.Today.EstimateComplete);
         }
 
         [Fact]
@@ -883,6 +1013,166 @@ namespace TaskbarQuota.Tests
                 value >>= 7;
             }
             output.Add((byte)value);
+        }
+
+        [Fact]
+        public void CodexArchivedZstdTranscript_IsParsedAlongsideJsonl()
+        {
+            var directory = CreateTemporaryDirectory();
+            try
+            {
+                var plain = Path.Combine(directory, "active.jsonl");
+                File.WriteAllText(plain, string.Join(Environment.NewLine, new[]
+                {
+                    "{\"timestamp\":\"2026-08-05T10:00:00Z\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-4o\"}}",
+                    "{\"timestamp\":\"2026-08-05T10:01:00Z\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":100,\"output_tokens\":20,\"total_tokens\":120}}}}",
+                }));
+                var archived = Path.Combine(directory, "archived.jsonl.zst");
+                WriteZstdFile(archived, string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"2026-08-05T11:00:00Z\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"2026-08-05T11:01:00Z\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":200,\"output_tokens\":50,\"total_tokens\":250}}}}",
+                }));
+
+                var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);
+                var history = UsageHistoryService.BuildFromFilesForTesting(ProviderId.Codex, new[] { plain, archived }, now);
+
+                Assert.NotNull(history.Today);
+                Assert.Equal(370UL, history.Today!.Tokens);
+                Assert.Equal(2, history.Today.ModelBreakdown!.Models.Count);
+                Assert.Equal(120UL, history.Today.ModelBreakdown.Models.Single(m => m.Model == "gpt-4o").TotalTokens);
+                Assert.Equal(250UL, history.Today.ModelBreakdown.Models.Single(m => m.Model == "gpt-5").TotalTokens);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
+        [Fact]
+        public void CodexArchivedZstdTranscript_CorruptedAndTruncatedFiles_AreSkippedGracefully()
+        {
+            var directory = CreateTemporaryDirectory();
+            try
+            {
+                var corrupt = Path.Combine(directory, "corrupt.jsonl.zst");
+                File.WriteAllBytes(corrupt, new byte[] { 0x00, 0x01, 0x02, 0xDE, 0xAD, 0xBE, 0xEF });
+
+                var validBytes = CompressZstd(string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"2026-08-05T10:00:00Z\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"2026-08-05T10:01:00Z\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":500,\"output_tokens\":100,\"total_tokens\":600}}}}",
+                }));
+                var truncated = Path.Combine(directory, "truncated.jsonl.zst");
+                File.WriteAllBytes(truncated, validBytes[..(validBytes.Length / 2)]);
+
+                var valid = Path.Combine(directory, "valid.jsonl.zst");
+                File.WriteAllBytes(valid, validBytes);
+
+                var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);
+                var history = UsageHistoryService.BuildFromFilesForTesting(
+                    ProviderId.Codex,
+                    new[] { corrupt, truncated, valid },
+                    now);
+
+                Assert.NotNull(history.Today);
+                Assert.Equal(600UL, history.Today!.Tokens);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
+        [Fact]
+        public void CodexZstdTranscript_OpenCodeGoModels_AreRoutedToOpenCodeGo()
+        {
+            var directory = CreateTemporaryDirectory();
+            try
+            {
+                var archived = Path.Combine(directory, "mixed.jsonl.zst");
+                WriteZstdFile(archived, string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"2026-08-05T10:00:00Z\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"2026-08-05T10:01:00Z\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":100,\"output_tokens\":30,\"total_tokens\":130}}}}",
+                    "{\"timestamp\":\"2026-08-05T10:02:00Z\",\"type\":\"turn_context\",\"payload\":{\"model\":\"opencode-go/kimi-k2.7-code\"}}",
+                    "{\"timestamp\":\"2026-08-05T10:03:00Z\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":200,\"output_tokens\":50,\"total_tokens\":250}}}}",
+                }));
+
+                var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);
+                var codex = UsageHistoryService.BuildFromFilesForTesting(ProviderId.Codex, new[] { archived }, now);
+                var go = UsageHistoryService.BuildFromFilesForTesting(ProviderId.OpenCodeGo, new[] { archived }, now);
+
+                var codexModel = Assert.Single(codex.Today!.ModelBreakdown!.Models);
+                Assert.Equal("gpt-5", codexModel.Model);
+                Assert.Equal(130UL, codexModel.TotalTokens);
+
+                var goModel = Assert.Single(go.Today!.ModelBreakdown!.Models);
+                Assert.Equal("kimi-k2.7-code", goModel.Model);
+                Assert.Equal(250UL, goModel.TotalTokens);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
+        [Fact]
+        public void CodexDiscovery_FindsArchivedJsonlZstFilesUnderCodexHome()
+        {
+            var codexHome = CreateTemporaryDirectory();
+            var originalCodexHome = Environment.GetEnvironmentVariable("CODEX_HOME");
+            var originalDiscovery = UsageHistoryService.DiscoverFilesOverrideForTesting;
+            try
+            {
+                var sessionsDir = Path.Combine(codexHome, "sessions");
+                var archivedDir = Path.Combine(codexHome, "archived_sessions");
+                Directory.CreateDirectory(sessionsDir);
+                Directory.CreateDirectory(archivedDir);
+
+                var todayIso = DateTimeOffset.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
+                File.WriteAllText(Path.Combine(sessionsDir, "active.jsonl"), string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":100,\"output_tokens\":10,\"total_tokens\":110}}}}",
+                }));
+                WriteZstdFile(Path.Combine(archivedDir, "old.jsonl.zst"), string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":200,\"output_tokens\":20,\"total_tokens\":220}}}}",
+                }));
+                // Sibling compressed copy of active.jsonl must be skipped so events are not double-counted.
+                WriteZstdFile(Path.Combine(sessionsDir, "active.jsonl.zst"), string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":100,\"output_tokens\":10,\"total_tokens\":110}}}}",
+                }));
+                File.WriteAllBytes(Path.Combine(archivedDir, "broken.jsonl.zst"), new byte[] { 0xFF, 0xFE, 0xFD });
+
+                UsageHistoryService.DiscoverFilesOverrideForTesting = null;
+                Environment.SetEnvironmentVariable("CODEX_HOME", codexHome);
+
+                var loaded = UsageHistoryService.TryLoad(ProviderId.Codex, out var history);
+
+                Assert.True(loaded);
+                Assert.NotNull(history.Today);
+                Assert.Equal(330UL, history.Today!.Tokens);
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("CODEX_HOME", originalCodexHome);
+                UsageHistoryService.DiscoverFilesOverrideForTesting = originalDiscovery;
+                Directory.Delete(codexHome, recursive: true);
+            }
+        }
+
+        private static void WriteZstdFile(string path, string content)
+            => File.WriteAllBytes(path, CompressZstd(content));
+
+        private static byte[] CompressZstd(string content)
+        {
+            using var compressor = new Compressor();
+            return compressor.Wrap(Encoding.UTF8.GetBytes(content)).ToArray();
         }
 
         private static string CreateTemporaryDirectory()

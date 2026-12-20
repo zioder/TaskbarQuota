@@ -22,17 +22,17 @@ public sealed class CursorWidgetRowsTests
             var result = UsageResult.Success(ProviderId.Cursor, new CursorProvider(), new ProviderFetchResult(usage, "api"));
 
             var defaultLabels = WidgetSummary.BuildRowLabelsForTesting(result, usage);
-            Assert.Equal(new[] { "Auto+Composer", "API", "Total", "Grok Bot" }, defaultLabels);
+            Assert.Equal(new[] { "Build", "API", "Total", "Grok Bot" }, defaultLabels);
 
             WidgetSettingsService.SetRowVisibleForTesting(ProviderId.Cursor, WidgetSettingsService.RowCursorGrokBot, false);
             Assert.Equal(
-                new[] { "Auto+Composer", "API", "Total" },
+                new[] { "Build", "API", "Total" },
                 WidgetSummary.BuildRowLabelsForTesting(result, usage));
 
             WidgetSettingsService.SetRowVisibleForTesting(ProviderId.Cursor, WidgetSettingsService.RowCursorGrokBot, true);
             WidgetSettingsService.SetRowVisibleForTesting(ProviderId.Cursor, WidgetSettingsService.RowPrimary, false);
             Assert.Equal(
-                new[] { "Auto+Composer", "API", "Grok Bot" },
+                new[] { "Build", "API", "Grok Bot" },
                 WidgetSummary.BuildRowLabelsForTesting(result, usage));
         }
         finally
@@ -52,7 +52,7 @@ public sealed class CursorWidgetRowsTests
             var result = UsageResult.Success(ProviderId.Cursor, new CursorProvider(), new ProviderFetchResult(usage, "api"));
 
             var labels = WidgetSummary.BuildRowLabelsForTesting(result, usage);
-            Assert.Equal(new[] { "Auto+Composer", "Total" }, labels);
+            Assert.Equal(new[] { "Build", "Total" }, labels);
             Assert.DoesNotContain("Grok Bot", labels);
         }
         finally

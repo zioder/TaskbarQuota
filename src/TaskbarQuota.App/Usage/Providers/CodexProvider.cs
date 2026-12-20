@@ -34,10 +34,7 @@ namespace TaskbarQuota.Usage.Providers
         private readonly HttpClient _http;
         private static readonly Regex CodexModelPrefix = new(@"^GPT-[\d.]+-Codex-", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
-        private static readonly HttpClient Http = new(new HttpClientHandler())
-        {
-            Timeout = TimeSpan.FromSeconds(30),
-        };
+        private static readonly HttpClient Http = ProviderHttp.Client30s;
 
         public ProviderId Id => ProviderId.Codex;
         public string DisplayName => "Codex";
@@ -257,11 +254,8 @@ namespace TaskbarQuota.Usage.Providers
 
         private static RateWindow? ParseSpendControlWindow(JsonElement json)
         {
-            if (!json.TryGetProperty("spend_control", out var spend) || spend.ValueKind != JsonValueKind.Object ||
-                !spend.TryGetProperty("individual_limit", out var limit) || limit.ValueKind != JsonValueKind.Object)
-            {
+            if (!TryGetSpendControlIndividualLimit(json, out var limit))
                 return null;
-            }
 
             double? used = TryF64(limit, "used_percent");
             if (used is null)
@@ -274,16 +268,33 @@ namespace TaskbarQuota.Usage.Providers
             if (used is null)
                 return null;
 
-            DateTimeOffset? resetAt = null;
-            if (limit.TryGetProperty("reset_at", out var ra) && ra.ValueKind == JsonValueKind.Number && ra.TryGetInt64(out var ts))
-                resetAt = DateTimeOffset.FromUnixTimeSeconds(ts);
-            else if (limit.TryGetProperty("reset_at", out var raStr) && raStr.ValueKind == JsonValueKind.String && long.TryParse(raStr.GetString(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var tsStr))
-                resetAt = DateTimeOffset.FromUnixTimeSeconds(tsStr);
-            else if (TryF64(limit, "reset_after_seconds") is double after)
-                resetAt = DateTimeOffset.UtcNow.AddSeconds(after);
+            var resetAt = ParseResetAt(limit);
 
             // The cap is a monthly allowance; a ~30-day window makes BuildResult label it "Monthly".
             return new RateWindow(Math.Clamp(used.Value, 0, 100), 30 * 1440, resetAt, FormatResetCountdown(resetAt));
+        }
+
+        private static bool TryGetSpendControlIndividualLimit(JsonElement json, out JsonElement limit)
+        {
+            if (json.TryGetProperty("spend_control", out var spend) && spend.ValueKind == JsonValueKind.Object &&
+                spend.TryGetProperty("individual_limit", out limit) && limit.ValueKind == JsonValueKind.Object)
+            {
+                return true;
+            }
+
+            limit = default;
+            return false;
+        }
+
+        private static DateTimeOffset? ParseResetAt(JsonElement element)
+        {
+            if (element.TryGetProperty("reset_at", out var ra) && ra.ValueKind == JsonValueKind.Number && ra.TryGetInt64(out var ts))
+                return DateTimeOffset.FromUnixTimeSeconds(ts);
+            if (element.TryGetProperty("reset_at", out var raStr) && raStr.ValueKind == JsonValueKind.String && long.TryParse(raStr.GetString(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var tsStr))
+                return DateTimeOffset.FromUnixTimeSeconds(tsStr);
+            if (TryF64(element, "reset_after_seconds") is double after && double.IsFinite(after))
+                return DateTimeOffset.UtcNow.AddSeconds(after);
+            return null;
         }
 
         private static void AddAdditionalRateLimits(JsonElement json, UsageSnapshot usage, string? planType)
@@ -386,9 +397,8 @@ namespace TaskbarQuota.Usage.Providers
 
             if (json.TryGetProperty("credits", out var credits) && credits.ValueKind == JsonValueKind.Object)
             {
-                // Unlimited orgs have no meaningful credit balance to show.
                 if (credits.TryGetProperty("unlimited", out var un) && un.ValueKind == JsonValueKind.True)
-                    return null;
+                    return ExtractUncappedMonthlyCredits(json, credits);
 
                 bool hasCredits = credits.TryGetProperty("has_credits", out var hc) && hc.ValueKind == JsonValueKind.True;
                 balance ??= TryF64(credits, "balance") ?? (hasCredits ? 0 : null);
@@ -406,6 +416,40 @@ namespace TaskbarQuota.Usage.Providers
                 snapshot.WithLimit(lim);
             return snapshot;
         }
+
+        private static CostSnapshot? ExtractUncappedMonthlyCredits(JsonElement json, JsonElement credits)
+        {
+            double? used = null;
+            DateTimeOffset? resetAt = null;
+
+            if (TryGetSpendControlIndividualLimit(json, out var individualLimit))
+            {
+                bool hasActiveCap = (TryF64(individualLimit, "limit") is double cap && double.IsFinite(cap) && cap > 0)
+                    || (TryF64(individualLimit, "used_percent") is double pct && double.IsFinite(pct));
+                if (hasActiveCap)
+                    return null;
+
+                used = TryNonNegativeFiniteF64(individualLimit, "used");
+                resetAt = ParseResetAt(individualLimit);
+            }
+
+            used ??= TryNonNegativeFiniteF64(credits, "monthly_used")
+                ?? TryNonNegativeFiniteF64(credits, "used")
+                ?? TryNonNegativeFiniteF64(credits, "credits_used");
+
+            if (used is not double monthlyUsed)
+                return null;
+
+            var snapshot = new CostSnapshot(monthlyUsed, "credits", "Credits") { IsUncapped = true };
+            if (resetAt is { } dt)
+                snapshot.WithResetsAt(dt);
+            return snapshot;
+        }
+
+        private static double? TryNonNegativeFiniteF64(JsonElement parent, string name)
+            => TryF64(parent, name) is double value && double.IsFinite(value) && value >= 0
+                ? value
+                : null;
 
         private static ResetCreditsSnapshot? ExtractResetCredits(JsonElement? maybeJson)
         {
@@ -452,54 +496,15 @@ namespace TaskbarQuota.Usage.Providers
             return null;
         }
 
-        private static double? TryF64(JsonElement parent, string name)
-        {
-            if (!parent.TryGetProperty(name, out var el)) return null;
-            return el.ValueKind switch
-            {
-                JsonValueKind.Number => el.GetDouble(),
-                JsonValueKind.String when double.TryParse(el.GetString(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var v) => v,
-                _ => null,
-            };
-        }
+        private static double? TryF64(JsonElement parent, string name) => ProviderJson.GetDouble(parent, name);
 
-        private static int? TryInt32(JsonElement parent, string name)
-        {
-            if (!parent.TryGetProperty(name, out var el)) return null;
-            if (el.ValueKind == JsonValueKind.Number && el.TryGetInt32(out int value)) return value;
-            if (el.ValueKind == JsonValueKind.String && int.TryParse(el.GetString(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out value)) return value;
-            return null;
-        }
+        private static int? TryInt32(JsonElement parent, string name) => ProviderJson.GetInt32(parent, name);
 
         private static DateTimeOffset? TryDateTimeOffset(JsonElement parent, string name)
-        {
-            if (!parent.TryGetProperty(name, out var el) || el.ValueKind != JsonValueKind.String)
-                return null;
-
-            return DateTimeOffset.TryParse(
-                el.GetString(),
-                System.Globalization.CultureInfo.InvariantCulture,
-                System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal,
-                out var parsed)
-                ? parsed
-                : null;
-        }
+            => ProviderJson.GetDateTimeOffset(parent, name);
 
         internal static string? FormatResetCountdown(DateTimeOffset? resetAt)
-        {
-            if (resetAt is not DateTimeOffset dt) return null;
-            var diff = dt - DateTimeOffset.UtcNow;
-            if (diff <= TimeSpan.Zero) return "now";
-            int hours = (int)diff.TotalHours;
-            int mins = diff.Minutes;
-            if (hours >= 24)
-            {
-                int days = hours / 24, remH = hours % 24;
-                return remH == 0 ? $"{days}d" : $"{days}d {remH}h";
-            }
-            if (hours > 0) return mins == 0 ? $"{hours}h" : $"{hours}h {mins}m";
-            return $"{mins}m";
-        }
+            => ResetTimeFormatter.FormatCountdown(resetAt);
 
         private static string PlanDisplay(string pt) => NormalizePlanType(pt) switch
         {
@@ -507,13 +512,13 @@ namespace TaskbarQuota.Usage.Providers
             "free" => "Free",
             "go" => "Go",
             "plus" => "Plus",
-            "pro" => "Pro 20x",
-            "pro_lite" or "prolite" or "pro-lite" => "Pro 5x",
+            "pro" => "Pro",
+            "pro_lite" or "prolite" or "pro-lite" => "Pro Lite",
             "team" => "Team",
             "business" => "Business",
             "enterprise" => "Enterprise",
             "education" or "edu" => "Education",
-            _ => Capitalize(pt),
+            _ => Capitalize(pt.Trim()),
         };
 
         private static string NormalizePlanType(string? pt) => (pt ?? string.Empty).Trim().ToLowerInvariant();

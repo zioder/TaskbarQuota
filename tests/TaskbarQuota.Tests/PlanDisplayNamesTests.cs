@@ -9,6 +9,7 @@ public class PlanDisplayNamesTests
     [InlineData(ProviderId.Claude, "Claude Pro", "Pro")]
     [InlineData(ProviderId.Copilot, "Copilot Student", "Student")]
     [InlineData(ProviderId.OpenCodeGo, "OpenCode Go", "Go")]
+    [InlineData(ProviderId.Cursor, "Grok Build Pro", "Pro")]
     [InlineData(ProviderId.Cursor, "Cursor Pro", "Pro")]
     public void Shorten_StripsProviderPrefix(ProviderId id, string input, string expected)
         => Assert.Equal(expected, PlanDisplayNames.Shorten(id, input));
