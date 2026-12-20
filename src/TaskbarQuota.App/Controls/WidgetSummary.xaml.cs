@@ -584,7 +584,16 @@ namespace TaskbarQuota.Controls
                 // Business plans surface credits in the widget — the only meter they have. See issue #12.
                 if (usage.Cost is { Label: "Credits" } codexCredits && ShouldShowCodexCredits(usage, codexCredits))
                 {
-                    if (codexCredits.Limit is { } creditLimit && creditLimit > 0)
+                    if (codexCredits.IsUncapped)
+                    {
+                        rows.Add(new WidgetUsageRow(
+                            "Credits",
+                            0,
+                            FormatCreditCount(codexCredits.Amount),
+                            "No cap",
+                            HasBar: false));
+                    }
+                    else if (codexCredits.Limit is { } creditLimit && creditLimit > 0)
                     {
                         double creditUsed = Math.Max(0, creditLimit - codexCredits.Amount);
                         rows.Add(new WidgetUsageRow(
@@ -793,7 +802,7 @@ namespace TaskbarQuota.Controls
             if (WidgetSettingsService.TryGetRowVisibilityOverride(ProviderId.Codex, WidgetSettingsService.RowCredits, out bool userVisible))
                 return userVisible;
 
-            return credits.Amount > 0 || !IsNormalCodexPlan(usage.LoginMethod);
+            return credits.IsUncapped || credits.Amount > 0 || !IsNormalCodexPlan(usage.LoginMethod);
         }
 
         private static bool IsNormalCodexPlan(string? plan)
@@ -1029,6 +1038,9 @@ namespace TaskbarQuota.Controls
 
             if (id == ProviderId.Codex && cost.Label == "Credits")
             {
+                if (cost.IsUncapped)
+                    return $"\nCredits: {FormatCreditCount(cost.Amount)} used (No cap)";
+
                 if (cost.Amount <= 0)
                     return string.Empty;
 

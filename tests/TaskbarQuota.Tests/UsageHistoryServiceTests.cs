@@ -1,8 +1,10 @@
 using System;
 using System.IO;
+using System.Text;
 using Microsoft.Data.Sqlite;
 using TaskbarQuota.Usage;
 using Xunit;
+using ZstdSharp;
 
 namespace TaskbarQuota.Tests
 {
@@ -883,6 +885,160 @@ namespace TaskbarQuota.Tests
                 value >>= 7;
             }
             output.Add((byte)value);
+        }
+
+        [Fact]
+        public void CodexArchivedZstdTranscript_IsParsedAlongsideJsonl()
+        {
+            var directory = CreateTemporaryDirectory();
+            try
+            {
+                var plain = Path.Combine(directory, "active.jsonl");
+                File.WriteAllText(plain, string.Join(Environment.NewLine, new[]
+                {
+                    "{\"timestamp\":\"2026-08-05T10:00:00Z\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-4o\"}}",
+                    "{\"timestamp\":\"2026-08-05T10:01:00Z\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":100,\"output_tokens\":20,\"total_tokens\":120}}}}",
+                }));
+                var archived = Path.Combine(directory, "archived.jsonl.zst");
+                WriteZstdFile(archived, string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"2026-08-05T11:00:00Z\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"2026-08-05T11:01:00Z\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":200,\"output_tokens\":50,\"total_tokens\":250}}}}",
+                }));
+
+                var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);
+                var history = UsageHistoryService.BuildFromFilesForTesting(ProviderId.Codex, new[] { plain, archived }, now);
+
+                Assert.NotNull(history.Today);
+                Assert.Equal(370UL, history.Today!.Tokens);
+                Assert.Equal(2, history.Today.ModelBreakdown!.Models.Count);
+                Assert.Equal(120UL, history.Today.ModelBreakdown.Models.Single(m => m.Model == "gpt-4o").TotalTokens);
+                Assert.Equal(250UL, history.Today.ModelBreakdown.Models.Single(m => m.Model == "gpt-5").TotalTokens);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
+        [Fact]
+        public void CodexArchivedZstdTranscript_CorruptedAndTruncatedFiles_AreSkippedGracefully()
+        {
+            var directory = CreateTemporaryDirectory();
+            try
+            {
+                var corrupt = Path.Combine(directory, "corrupt.jsonl.zst");
+                File.WriteAllBytes(corrupt, new byte[] { 0x00, 0x01, 0x02, 0xDE, 0xAD, 0xBE, 0xEF });
+
+                var validBytes = CompressZstd(string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"2026-08-05T10:00:00Z\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"2026-08-05T10:01:00Z\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":500,\"output_tokens\":100,\"total_tokens\":600}}}}",
+                }));
+                var truncated = Path.Combine(directory, "truncated.jsonl.zst");
+                File.WriteAllBytes(truncated, validBytes[..(validBytes.Length / 2)]);
+
+                var valid = Path.Combine(directory, "valid.jsonl.zst");
+                File.WriteAllBytes(valid, validBytes);
+
+                var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);
+                var history = UsageHistoryService.BuildFromFilesForTesting(
+                    ProviderId.Codex,
+                    new[] { corrupt, truncated, valid },
+                    now);
+
+                Assert.NotNull(history.Today);
+                Assert.Equal(600UL, history.Today!.Tokens);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
+        [Fact]
+        public void CodexZstdTranscript_OpenCodeGoModels_AreRoutedToOpenCodeGo()
+        {
+            var directory = CreateTemporaryDirectory();
+            try
+            {
+                var archived = Path.Combine(directory, "mixed.jsonl.zst");
+                WriteZstdFile(archived, string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"2026-08-05T10:00:00Z\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"2026-08-05T10:01:00Z\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":100,\"output_tokens\":30,\"total_tokens\":130}}}}",
+                    "{\"timestamp\":\"2026-08-05T10:02:00Z\",\"type\":\"turn_context\",\"payload\":{\"model\":\"opencode-go/kimi-k2.7-code\"}}",
+                    "{\"timestamp\":\"2026-08-05T10:03:00Z\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":200,\"output_tokens\":50,\"total_tokens\":250}}}}",
+                }));
+
+                var now = new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero);
+                var codex = UsageHistoryService.BuildFromFilesForTesting(ProviderId.Codex, new[] { archived }, now);
+                var go = UsageHistoryService.BuildFromFilesForTesting(ProviderId.OpenCodeGo, new[] { archived }, now);
+
+                var codexModel = Assert.Single(codex.Today!.ModelBreakdown!.Models);
+                Assert.Equal("gpt-5", codexModel.Model);
+                Assert.Equal(130UL, codexModel.TotalTokens);
+
+                var goModel = Assert.Single(go.Today!.ModelBreakdown!.Models);
+                Assert.Equal("kimi-k2.7-code", goModel.Model);
+                Assert.Equal(250UL, goModel.TotalTokens);
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+        }
+
+        [Fact]
+        public void CodexDiscovery_FindsArchivedJsonlZstFilesUnderCodexHome()
+        {
+            var codexHome = CreateTemporaryDirectory();
+            var originalCodexHome = Environment.GetEnvironmentVariable("CODEX_HOME");
+            var originalDiscovery = UsageHistoryService.DiscoverFilesOverrideForTesting;
+            try
+            {
+                var sessionsDir = Path.Combine(codexHome, "sessions");
+                var archivedDir = Path.Combine(codexHome, "archived_sessions");
+                Directory.CreateDirectory(sessionsDir);
+                Directory.CreateDirectory(archivedDir);
+
+                var todayIso = DateTimeOffset.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
+                File.WriteAllText(Path.Combine(sessionsDir, "active.jsonl"), string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":100,\"output_tokens\":10,\"total_tokens\":110}}}}",
+                }));
+                WriteZstdFile(Path.Combine(archivedDir, "old.jsonl.zst"), string.Join("\n", new[]
+                {
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"turn_context\",\"payload\":{\"model\":\"gpt-5\"}}",
+                    "{\"timestamp\":\"" + todayIso + "\",\"type\":\"event_msg\",\"payload\":{\"type\":\"token_count\",\"info\":{\"last_token_usage\":{\"input_tokens\":200,\"output_tokens\":20,\"total_tokens\":220}}}}",
+                }));
+                File.WriteAllBytes(Path.Combine(archivedDir, "broken.jsonl.zst"), new byte[] { 0xFF, 0xFE, 0xFD });
+
+                UsageHistoryService.DiscoverFilesOverrideForTesting = null;
+                Environment.SetEnvironmentVariable("CODEX_HOME", codexHome);
+
+                var loaded = UsageHistoryService.TryLoad(ProviderId.Codex, out var history);
+
+                Assert.True(loaded);
+                Assert.NotNull(history.Today);
+                Assert.Equal(330UL, history.Today!.Tokens);
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("CODEX_HOME", originalCodexHome);
+                UsageHistoryService.DiscoverFilesOverrideForTesting = originalDiscovery;
+                Directory.Delete(codexHome, recursive: true);
+            }
+        }
+
+        private static void WriteZstdFile(string path, string content)
+            => File.WriteAllBytes(path, CompressZstd(content));
+
+        private static byte[] CompressZstd(string content)
+        {
+            using var compressor = new Compressor();
+            return compressor.Wrap(Encoding.UTF8.GetBytes(content)).ToArray();
         }
 
         private static string CreateTemporaryDirectory()

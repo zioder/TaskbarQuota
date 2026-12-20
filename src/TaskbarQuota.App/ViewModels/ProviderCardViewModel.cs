@@ -357,22 +357,29 @@ namespace TaskbarQuota.ViewModels
                     if (u.Cost is { Label: "Credits" } credits)
                     {
                         var remaining = credits.Amount;
-                        if (credits.Limit is { } limit && limit > 0)
+                        if (credits.IsUncapped)
+                        {
+                            CreditPercent = 0;
+                            CreditLeftText = $"{FormatCount(credits.Amount)} Credits used";
+                            CreditLimitText = FormatUncappedCreditDetail(credits.ResetsAt, u.Primary.ResetDescription);
+                        }
+                        else if (credits.Limit is { } limit && limit > 0)
                         {
                             var used = System.Math.Max(0, limit - remaining);
                             CreditPercent = System.Math.Clamp(used / limit * 100, 0, 100);
                             CreditLeftText = $"{FormatCount(used)}/{FormatCount(limit)} Credits";
+                            CreditLimitText = FormatCreditReset(credits.ResetsAt, u.Primary.ResetDescription);
                         }
                         else
                         {
                             // No cap reported (e.g. Codex Business/Enterprise): show the raw balance
-                            // on its own instead of a fabricated "N / N" — matches CodexBar.
+                            // on its own instead of a fabricated "N / N".
                             CreditPercent = 0;
                             CreditLeftText = $"{FormatCount(remaining)} Credits";
+                            CreditLimitText = FormatCreditReset(credits.ResetsAt, u.Primary.ResetDescription);
                         }
                         CreditBrush = Ui.ConsumedUsageBrush(CreditPercent);
-                        CreditLimitText = FormatCreditReset(credits.ResetsAt, u.Primary.ResetDescription);
-                        CreditOpacity = r.Id == ProviderId.Codex && remaining <= 0 ? 0.55 : 1.0;
+                        CreditOpacity = r.Id == ProviderId.Codex && !credits.IsUncapped && remaining <= 0 ? 0.55 : 1.0;
                         CostText = string.Empty;
                     }
                     else
@@ -540,6 +547,12 @@ namespace TaskbarQuota.ViewModels
             }
 
             return resetCountdown is { Length: > 0 } countdown ? $"resets in {countdown}" : string.Empty;
+        }
+
+        private static string FormatUncappedCreditDetail(DateTimeOffset? resetsAt, string? resetCountdown)
+        {
+            var reset = FormatCreditReset(resetsAt, resetCountdown);
+            return reset.Length > 0 ? $"No cap · {reset}" : "No cap";
         }
 
         private static string FormatAvailableResetCredits(int count)
