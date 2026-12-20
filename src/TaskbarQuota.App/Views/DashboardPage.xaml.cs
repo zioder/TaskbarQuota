@@ -27,6 +27,7 @@ namespace TaskbarQuota.Views
         private TranslateTransform? _dashboardTranslate;
         private ProviderId? _lastAnimatedProvider;
         private string _pinHereDisplayKey = string.Empty;
+        private bool _eventsAttached;
 
         public DashboardViewModel ViewModel { get; }
         public static DashboardViewModel? SharedViewModel { get; set; }
@@ -54,13 +55,10 @@ namespace TaskbarQuota.Views
             InitializeComponent();
             _dashboardTranslate = new TranslateTransform();
             DashboardContent.RenderTransform = _dashboardTranslate;
-            ViewModel.ScrollToTopRequested += OnScrollToTopRequested;
-            ViewModel.SelectedCardChanged += OnSelectedCardChanged;
-            ViewModel.DetailContentWidthChanged += OnDetailContentWidthChanged;
-            DashboardContent.SizeChanged += DashboardContent_SizeChanged;
-            WidgetSettingsService.Changed += OnWidgetSettingsChanged;
+            AttachEvents();
             Loaded += (_, _) =>
             {
+                AttachEvents();
                 _lastAnimatedProvider = ViewModel.SelectedCard?.ProviderId;
                 ApplyLayoutState();
                 UpdatePinPresentation(ViewModel.SelectedCard);
@@ -69,24 +67,54 @@ namespace TaskbarQuota.Views
             };
             Unloaded += (_, _) =>
             {
-                ViewModel.ScrollToTopRequested -= OnScrollToTopRequested;
-                ViewModel.SelectedCardChanged -= OnSelectedCardChanged;
-                ViewModel.DetailContentWidthChanged -= OnDetailContentWidthChanged;
-                DashboardContent.SizeChanged -= DashboardContent_SizeChanged;
-                WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
+                DetachEvents();
                 if (_ownsViewModel)
                     ViewModel.Dispose();
             };
         }
 
+        private void AttachEvents()
+        {
+            if (_eventsAttached)
+                return;
+
+            _eventsAttached = true;
+            ViewModel.ScrollToTopRequested += OnScrollToTopRequested;
+            ViewModel.SelectedCardChanged += OnSelectedCardChanged;
+            ViewModel.DetailContentWidthChanged += OnDetailContentWidthChanged;
+            DashboardContent.SizeChanged += DashboardContent_SizeChanged;
+            WidgetSettingsService.Changed += OnWidgetSettingsChanged;
+        }
+
+        private void DetachEvents()
+        {
+            if (!_eventsAttached)
+                return;
+
+            _eventsAttached = false;
+            _selectionStoryboard?.Stop();
+            ViewModel.ScrollToTopRequested -= OnScrollToTopRequested;
+            ViewModel.SelectedCardChanged -= OnSelectedCardChanged;
+            ViewModel.DetailContentWidthChanged -= OnDetailContentWidthChanged;
+            DashboardContent.SizeChanged -= DashboardContent_SizeChanged;
+            WidgetSettingsService.Changed -= OnWidgetSettingsChanged;
+        }
+
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
+            AttachEvents();
             if (e.Parameter is bool compact)
             {
                 _useCompactLayout = compact;
                 ApplyLayoutState();
             }
+        }
+
+        protected override void OnNavigatedFrom(NavigationEventArgs e)
+        {
+            DetachEvents();
+            base.OnNavigatedFrom(e);
         }
 
         private void OnDetailContentWidthChanged(double width)
@@ -115,7 +143,11 @@ namespace TaskbarQuota.Views
             => QueueMeasuredHeightReport();
 
         private void OnWidgetSettingsChanged(object? sender, EventArgs e)
-            => DispatcherQueue.TryEnqueue(() => UpdatePinPresentation(ViewModel.SelectedCard));
+            => DispatcherQueue.TryEnqueue(() =>
+            {
+                if (IsLoaded)
+                    UpdatePinPresentation(ViewModel.SelectedCard);
+            });
 
         private void OnSelectedCardChanged(ProviderCardViewModel? card)
         {
@@ -378,7 +410,7 @@ namespace TaskbarQuota.Views
             ProviderId.Copilot => new ProviderCredentialViewModel(id, "GitHub Copilot",
                 "Paste a GitHub token if `gh auth login` is not available.",
                 CredentialKind.ApiKey, "GITHUB_TOKEN / GH_TOKEN"),
-            ProviderId.Cursor => new ProviderCredentialViewModel(id, "Cursor",
+            ProviderId.Cursor => new ProviderCredentialViewModel(id, "Grok Build",
                 "Paste a cursor.com Cookie header to override browser detection.",
                 CredentialKind.Cookie),
             ProviderId.OpenCode => new ProviderCredentialViewModel(id, "OpenCode",
@@ -398,8 +430,8 @@ namespace TaskbarQuota.Views
 
         private void OpenUsageDashboard_Click(object sender, RoutedEventArgs e)
         {
-            if (ViewModel.SelectedCard?.UsageDashboardUrl is { Length: > 0 } url)
-                _ = Launcher.LaunchUriAsync(new Uri(url));
+            if (EndpointUrlValidator.TryCreateSafeExternalUri(ViewModel.SelectedCard?.UsageDashboardUrl, out var uri))
+                _ = Launcher.LaunchUriAsync(uri);
         }
 
         private async void ShareProvider_Click(object sender, RoutedEventArgs e)
@@ -557,8 +589,8 @@ namespace TaskbarQuota.Views
                 return;
 
             var url = ProviderSetupInfo.SetupUrl(resolvedId);
-            if (!string.IsNullOrEmpty(url))
-                _ = Launcher.LaunchUriAsync(new Uri(url));
+            if (EndpointUrlValidator.TryCreateSafeExternalUri(url, out var uri))
+                _ = Launcher.LaunchUriAsync(uri);
         }
     }
 }

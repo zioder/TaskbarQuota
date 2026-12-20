@@ -29,7 +29,7 @@ namespace TaskbarQuota.Usage.Providers
         private const string CloudCompatVersion = "1.108.2";
         private const string UsageDashboardUrl = "https://app.devin.ai";
 
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
+        private static readonly HttpClient Http = ProviderHttp.Client15s;
 
         public ProviderId Id => ProviderId.Devin;
         public string DisplayName => "Devin";
@@ -184,19 +184,10 @@ namespace TaskbarQuota.Usage.Providers
         {
             double used = Math.Clamp(100 - remainingPercent, 0, 100);
             return new RateWindow(used, windowMinutes: windowMinutes, resetAt: resetAt,
-                resetDescription: CodexProvider.FormatResetCountdown(resetAt));
+                resetDescription: ResetTimeFormatter.FormatCountdown(resetAt));
         }
 
-        private static double? Number(JsonElement parent, string name)
-        {
-            if (!parent.TryGetProperty(name, out var v)) return null;
-            return v.ValueKind switch
-            {
-                JsonValueKind.Number => v.GetDouble(),
-                JsonValueKind.String when double.TryParse(v.GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out var n) => n,
-                _ => null,
-            };
-        }
+        private static double? Number(JsonElement parent, string name) => ProviderJson.GetDouble(parent, name);
 
         private static DateTimeOffset? UnixToOffset(double? seconds)
         {
@@ -321,11 +312,13 @@ namespace TaskbarQuota.Usage.Providers
             return null;
         }
 
-        private static string? CleanApiServerUrl(string? value)
+        internal static string? CleanApiServerUrl(string? value)
         {
             if (string.IsNullOrWhiteSpace(value)) return null;
-            var trimmed = value.Trim().TrimEnd('/');
-            return trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ? trimmed : null;
+            if (EndpointUrlValidator.TryValidateProviderBaseUrl(value, EndpointUrlValidator.DevinAllowedHosts, out var validated))
+                return validated;
+            Diagnostics.Log.Warning("Rejected untrusted Devin api_server_url; falling back to default.");
+            return null;
         }
 
         /// <summary>

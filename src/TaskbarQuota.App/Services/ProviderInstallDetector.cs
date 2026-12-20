@@ -53,7 +53,7 @@ internal static class ProviderInstallDetector
     {
         ProviderId.Antigravity => IsAntigravityInstalled(),
         ProviderId.Codex => IsCliAvailable("codex") || File.Exists(CodexAuthPath()),
-        ProviderId.Grok => IsCliAvailable("grok") || File.Exists(GrokAuthPath()),
+        ProviderId.Grok => IsCliAvailable("grok") || File.Exists(GrokAuthPath()) || GrokProvider.FindCli() is not null,
         ProviderId.Claude => IsCliAvailable("claude")
             || IsClaudeInstalledWithoutCli(),
         ProviderId.Devin => IsCliAvailable("devin")
@@ -77,7 +77,7 @@ internal static class ProviderInstallDetector
     {
         ProviderId.Antigravity => IsAntigravityInstalledWithoutCli(),
         ProviderId.Codex => File.Exists(CodexAuthPath()) || HasCachedCli("codex"),
-        ProviderId.Grok => File.Exists(GrokAuthPath()) || HasCachedCli("grok"),
+        ProviderId.Grok => File.Exists(GrokAuthPath()) || HasCachedCli("grok") || GrokProvider.FindCli() is not null,
         ProviderId.Claude => IsClaudeInstalledWithoutCli()
             || HasCachedCli("claude"),
         ProviderId.Devin => File.Exists(DevinCredentialsPath())
@@ -108,7 +108,7 @@ internal static class ProviderInstallDetector
         ProviderId.Antigravity => "Waiting for Antigravity CLI quota.",
         ProviderId.Devin => "Waiting for the Devin app to be open.",
         ProviderId.Claude => "Waiting for Claude to be open.",
-        ProviderId.Cursor => "Waiting for Cursor to be open.",
+        ProviderId.Cursor => "Waiting for Grok Build to be open.",
         _ => "Waiting for the app to be open.",
     };
 
@@ -120,7 +120,7 @@ internal static class ProviderInstallDetector
         ProviderId.Codex => "Install the Codex CLI and run codex login.",
         ProviderId.Claude => "Open Claude in your browser, or install the Claude CLI/app and sign in.",
         ProviderId.Copilot => "Install the GitHub CLI or add a token in Settings.",
-        ProviderId.Cursor => "Install Cursor and sign in.",
+        ProviderId.Cursor => "Install Grok Build and sign in.",
         ProviderId.OpenCode => "Sign in at opencode.ai or paste cookies via Fix.",
         ProviderId.OpenCodeGo => "Sign in to OpenCode Go or set OPENCODE_API_KEY.",
         ProviderId.Cline or ProviderId.ClinePass => "Install the Cline CLI (npm i -g cline) and sign in.",

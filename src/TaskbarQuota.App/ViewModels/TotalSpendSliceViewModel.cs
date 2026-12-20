@@ -23,7 +23,8 @@ namespace TaskbarQuota.ViewModels
         public string ShareText => $"{SharePercent:0.#}%";
 
         /// <summary>Distinct brand-ish dot color so each provider is scannable in the breakdown.</summary>
-        public Brush DotBrush { get; }
+        private Brush? _dotBrush;
+        public Brush DotBrush => _dotBrush ??= new SolidColorBrush(ProviderColor(ProviderId));
 
         public TotalSpendSliceViewModel(
             ProviderId providerId,
@@ -41,7 +42,6 @@ namespace TaskbarQuota.ViewModels
             CostUsd = costUsd;
             SharePercent = sharePercent;
             SummaryValueText = selectedMetric == "tokens" ? $"{tokens:N0} tokens" : CostText;
-            DotBrush = new SolidColorBrush(ProviderColor(providerId));
         }
 
         internal static Color ProviderColor(ProviderId id) => id switch

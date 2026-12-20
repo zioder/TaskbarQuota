@@ -23,7 +23,7 @@ internal sealed class PricingCatalogStore
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromHours(24);
     private static readonly TimeSpan RetryInterval = TimeSpan.FromMinutes(30);
     private readonly object _gate = new();
-    private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(30) };
+    private readonly HttpClient _http = ProviderHttp.Client30s;
     private Catalog _catalog;
     private bool _refreshStarted;
     private readonly bool _bundledOnly;

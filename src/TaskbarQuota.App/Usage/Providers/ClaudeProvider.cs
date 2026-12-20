@@ -37,7 +37,7 @@ namespace TaskbarQuota.Usage.Providers
         public const string PreferWebEnvironmentVariable = "TASKBARQUOTA_CLAUDE_PREFER_WEB";
         public const string ForceLoginEnvironmentVariable = "TASKBARQUOTA_CLAUDE_FORCE_LOGIN";
 
-        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
+        private static readonly HttpClient Http = ProviderHttp.Client15s;
         private static readonly object RateLimitLock = new();
         private static readonly DateTimeOffset ProcessStartedAt = DateTimeOffset.UtcNow;
         private static DateTimeOffset? _oauthRateLimitedUntil;
@@ -57,6 +57,8 @@ namespace TaskbarQuota.Usage.Providers
         private static readonly TimeSpan RateLimitBaseCooldown = TimeSpan.FromMinutes(5);
         private static readonly TimeSpan RateLimitMaxCooldown = TimeSpan.FromMinutes(30);
         private static readonly TimeSpan WebFallbackRetryDelay = TimeSpan.FromMinutes(15);
+        private const int MaxOrganizationFallbackAttempts = 4;
+        private static readonly TimeSpan OrganizationFallbackBudget = TimeSpan.FromSeconds(5);
         // How long to leave an expired CLI token for a running Claude Code to refresh before refreshing it here.
         private static readonly TimeSpan CliRefreshDeferral = TimeSpan.FromMinutes(30);
 
@@ -286,8 +288,9 @@ namespace TaskbarQuota.Usage.Providers
             return result;
         }
 
-        private static ProviderFetchResult BuildResult(JsonElement json, Credentials creds)
+        private static ProviderFetchResult BuildResult(JsonElement json, Credentials creds, DateTimeOffset? now = null)
         {
+            var effectiveNow = now ?? DateTimeOffset.UtcNow;
             var sessionWindow = ParseWindow(json, 300, "five_hour", "fiveHour");
             var secondary = ParseWindow(json, 10080, "seven_day", "sevenDay");
             var modelSpecific =
@@ -297,6 +300,7 @@ namespace TaskbarQuota.Usage.Providers
                         ? WithLabel(sonnet, "Sonnet")
                         : null;
             var fableWeekly = ParseScopedWeeklyLimit(json, "Fable");
+            var duet = ParseDuetCredit(json, effectiveNow);
 
             bool hasExtra = TryParseExtraUsage(json, out var cost, out var additional);
             string plan = ResolvePlan(creds.SubscriptionType, creds.RateLimitTier);
@@ -325,6 +329,8 @@ namespace TaskbarQuota.Usage.Providers
 
             if (fableWeekly is { } fable)
                 usage.ExtraRateWindows.Add(new NamedRateWindow("claude-fable", "Fable", fable));
+            if (duet?.Window is { } duetWindow)
+                usage.ExtraRateWindows.Add(new NamedRateWindow("claude-duet", "Duet", duetWindow));
             AddExtraWindow(usage, json, "claude-oauth-apps", "OAuth apps", "seven_day_oauth_apps", "seven_day_claude_oauth_apps", "oauth_apps", "oauth", "sevenDayOauthApps");
             AddExtraWindow(usage, json, "claude-design", "Claude Design", "seven_day_design", "seven_day_claude_design", "claude_design", "design", "seven_day_omelette", "omelette", "sevenDayDesign");
             AddExtraWindow(usage, json, "claude-routines", "Daily Routines", "seven_day_routines", "seven_day_claude_routines", "claude_routines", "routines", "routine", "seven_day_cowork", "cowork", "sevenDayRoutines");
@@ -334,6 +340,10 @@ namespace TaskbarQuota.Usage.Providers
                 // CodexBar wording: spend-limit plans read "Spend limit", others "Monthly cap".
                 usage.Cost = RelabelCostPeriod(cost, isSpendLimit ? "Spend limit" : "Monthly cap");
                 usage.AdditionalUsage = additional;
+            }
+            else if (duet?.Cost is { } duetCost)
+            {
+                usage.Cost = duetCost;
             }
 
             usage.LoginMethod = plan;
@@ -369,11 +379,18 @@ namespace TaskbarQuota.Usage.Providers
             return new ResetCreditsSnapshot(grants.Count, grants);
         }
 
-        private static DateTimeOffset? ParseDateTimeOffset(JsonElement parent, string name)
-            => parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String &&
-                DateTimeOffset.TryParse(value.GetString(), CultureInfo.InvariantCulture,
-                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var parsed)
-                ? parsed : null;
+        private static DateTimeOffset? ParseDateTimeOffset(JsonElement parent, params string[] names)
+        {
+            foreach (var name in names)
+            {
+                if (parent.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String &&
+                    DateTimeOffset.TryParse(value.GetString(), CultureInfo.InvariantCulture,
+                        DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var parsed))
+                    return parsed;
+            }
+
+            return null;
+        }
 
         private static CostSnapshot RelabelCostPeriod(CostSnapshot cost, string period)
         {
@@ -401,8 +418,8 @@ namespace TaskbarQuota.Usage.Providers
                 IsIncluded = window.IsIncluded,
             };
 
-        internal static ProviderFetchResult BuildResultForTesting(JsonElement json, Credentials creds)
-            => BuildResult(json, creds);
+        internal static ProviderFetchResult BuildResultForTesting(JsonElement json, Credentials creds, DateTimeOffset? now = null)
+            => BuildResult(json, creds, now);
 
         private static string ResolvePlan(string? subscriptionType, string? rateLimitTier)
         {
@@ -458,7 +475,7 @@ namespace TaskbarQuota.Usage.Providers
                 DateTimeOffset.TryParse(ra.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var dt))
             {
                 resetAt = dt;
-                resetDesc = CodexProvider.FormatResetCountdown(dt);
+                resetDesc = ResetTimeFormatter.FormatCountdown(dt);
             }
 
             return new RateWindow(util, windowMinutes, resetAt, resetDesc);
@@ -491,7 +508,7 @@ namespace TaskbarQuota.Usage.Providers
                     DateTimeOffset.TryParse(ra.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var dt))
                 {
                     resetAt = dt;
-                    resetDesc = CodexProvider.FormatResetCountdown(dt);
+                    resetDesc = ResetTimeFormatter.FormatCountdown(dt);
                 }
 
                 return new RateWindow(percent, 10080, resetAt, resetDesc);
@@ -500,17 +517,88 @@ namespace TaskbarQuota.Usage.Providers
             return null;
         }
 
-        private static bool TryGetFirstProperty(JsonElement root, out JsonElement value, params string[] names)
+        private sealed record DuetCreditResult(RateWindow? Window, CostSnapshot? Cost);
+
+        private static DuetCreditResult? ParseDuetCredit(JsonElement root, DateTimeOffset now)
         {
-            foreach (var name in names)
+            if (!TryGetFirstProperty(root, out var block, "maple_sundial", "mapleSundial") || block.ValueKind != JsonValueKind.Object)
+                return null;
+
+            if (Bool(block, "is_enabled", "isEnabled", "eligible", "active") == false)
+                return null;
+
+            var resetsAt = ParseDateTimeOffset(block, "resets_at", "resetsAt", "reset_at", "resetAt");
+            var expiresAt = ParseDateTimeOffset(block, "expires_at", "expiresAt", "ends_at", "endsAt", "promotion_ends_at", "promotionEndsAt");
+            DateTimeOffset? effectiveDeadline = (resetsAt, expiresAt) switch
             {
-                if (root.TryGetProperty(name, out value) && value.ValueKind != JsonValueKind.Null)
-                    return true;
+                ({ } r, { } e) => r < e ? r : e,
+                ({ } r, null) => r,
+                (null, { } e) => e,
+                _ => null,
+            };
+
+            if (effectiveDeadline is { } deadline && deadline <= now)
+                return null;
+
+            var currency = Str(block, "currency") ?? "USD";
+            var utilization = Num(block, "utilization", "percent", "used_percent", "usedPercent");
+
+            var used = ReadMoneyValue(block,
+                centsKeys: new[] { "used_credits", "usedCredits", "spent_credits", "spentCredits", "used_cents", "usedCents" },
+                unitKeys: new[] { "used_usd", "usedUsd", "spent_usd", "spentUsd", "used", "spent" });
+            var remaining = ReadMoneyValue(block,
+                centsKeys: new[] { "remaining_credits", "remainingCredits", "balance_credits", "balanceCredits", "remaining_cents", "remainingCents" },
+                unitKeys: new[] { "remaining_usd", "remainingUsd", "balance_usd", "balanceUsd", "remaining", "balance" });
+            var limit = ReadMoneyValue(block,
+                centsKeys: new[] { "weekly_limit", "weeklyLimit", "monthly_limit", "monthlyLimit", "limit_credits", "limitCredits", "total_credits", "totalCredits", "limit_cents", "limitCents" },
+                unitKeys: new[] { "limit_usd", "limitUsd", "allowance_usd", "allowanceUsd", "limit", "allowance", "total" });
+
+            double? usedPercent = utilization;
+            if (usedPercent is null && limit is > 0)
+            {
+                if (used is { } u)
+                    usedPercent = u / limit.Value * 100.0;
+                else if (remaining is { } r)
+                    usedPercent = (limit.Value - r) / limit.Value * 100.0;
             }
 
-            value = default;
-            return false;
+            RateWindow? window = null;
+            if (usedPercent is { } pct)
+            {
+                string? resetDesc = effectiveDeadline is { } target ? CodexProvider.FormatResetCountdown(target) : null;
+                window = new RateWindow(pct, 10080, effectiveDeadline, resetDesc, "Duet");
+            }
+
+            CostSnapshot? cost = null;
+            if (limit is > 0 && (used is not null || remaining is not null || usedPercent is not null))
+            {
+                double spentAmount = used ?? (remaining is { } rem ? Math.Max(0, limit.Value - rem) : Math.Clamp(usedPercent!.Value / 100.0, 0, 1) * limit.Value);
+                cost = new CostSnapshot(spentAmount, currency, "Duet").WithLimit(limit.Value);
+                if (effectiveDeadline is { } dl)
+                    cost.WithResetsAt(dl);
+            }
+            else if (remaining is { } remOnly)
+            {
+                cost = new CostSnapshot(remOnly, currency, "Duet left");
+                if (effectiveDeadline is { } dl)
+                    cost.WithResetsAt(dl);
+            }
+
+            if (window is null && cost is null)
+                return null;
+
+            return new DuetCreditResult(window, cost);
         }
+
+        private static double? ReadMoneyValue(JsonElement obj, string[] centsKeys, string[] unitKeys)
+        {
+            if (Num(obj, centsKeys) is { } cents)
+                return cents / 100.0;
+            return Num(obj, unitKeys);
+        }
+
+        private static bool TryGetFirstProperty(JsonElement root, out JsonElement value, params string[] names)
+            => ProviderJson.TryGetFirstProperty(root, out value, names);
 
         private static bool TryParseExtraUsage(JsonElement root, out CostSnapshot? cost, out AdditionalUsageSnapshot? additional)
         {
@@ -552,29 +640,10 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         private static string? Str(JsonElement obj, params string[] keys)
-        {
-            foreach (var key in keys)
-            {
-                if (obj.TryGetProperty(key, out var value) && value.ValueKind == JsonValueKind.String)
-                    return value.GetString();
-            }
-
-            return null;
-        }
+            => ProviderJson.GetString(obj, keys);
 
         private static bool? Bool(JsonElement obj, params string[] keys)
-        {
-            foreach (var key in keys)
-            {
-                if (obj.TryGetProperty(key, out var value))
-                {
-                    if (value.ValueKind == JsonValueKind.True) return true;
-                    if (value.ValueKind == JsonValueKind.False) return false;
-                }
-            }
-
-            return null;
-        }
+            => ProviderJson.GetBool(obj, keys);
 
         /// <summary>
         /// When the OAuth usage endpoint is cooling down for this token, returns the time it may be asked again.
@@ -750,33 +819,7 @@ namespace TaskbarQuota.Usage.Providers
             try
             {
                 var cookie = ResolveClaudeWebCookie();
-                var headers = BuildWebHeaders(cookie);
-                var orgId = await GetWebOrganizationId(cookie, headers, ct).ConfigureAwait(false);
-                using var usageDoc = await GetWebJson($"{WebApiBaseUrl}/organizations/{orgId}/usage", headers, "Claude web usage", ct).ConfigureAwait(false);
-
-                var result = BuildResult(usageDoc.RootElement, new Credentials(string.Empty, null, null));
-                if (string.IsNullOrWhiteSpace(result.Usage.LoginMethod))
-                    result.Usage.LoginMethod = "Claude";
-                result.Usage.UsageDashboardUrl = "https://claude.ai/new#settings/usage";
-
-                using var extraDoc = await TryGetWebJson($"{WebApiBaseUrl}/organizations/{orgId}/overage_spend_limit", headers, ct).ConfigureAwait(false);
-                if (extraDoc != null && TryParseExtraUsage(extraDoc.RootElement, out var cost, out var additional))
-                {
-                    result.Usage.Cost = cost;
-                    result.Usage.AdditionalUsage = additional;
-                }
-
-                using var accountDoc = await TryGetWebJson($"{WebApiBaseUrl}/account", headers, ct).ConfigureAwait(false);
-                if (accountDoc != null)
-                {
-                    var account = accountDoc.RootElement;
-                    result.Usage.Email = Str(account, "email_address", "email");
-                    var plan = ResolvePlan(null, Str(account, "rate_limit_tier", "rateLimitTier"));
-                    if (!string.IsNullOrWhiteSpace(plan))
-                        result.Usage.LoginMethod = plan;
-                }
-
-                return new ProviderFetchResult(result.Usage, "web");
+                return await FetchWebUsageAsync(cookie, Http, () => DateTimeOffset.UtcNow, ct).ConfigureAwait(false);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
@@ -799,6 +842,176 @@ namespace TaskbarQuota.Usage.Providers
                 return null;
             }
         }
+
+        internal static Task<ProviderFetchResult?> FetchWebUsageForTestingAsync(
+            string cookie,
+            HttpClient httpClient,
+            Func<DateTimeOffset>? utcNow = null,
+            CancellationToken ct = default,
+            TimeSpan? fallbackBudget = null)
+            => FetchWebUsageAsync(cookie, httpClient, utcNow ?? (() => DateTimeOffset.UtcNow), ct, fallbackBudget ?? OrganizationFallbackBudget);
+
+        private static async Task<ProviderFetchResult?> FetchWebUsageAsync(
+            string cookie,
+            HttpClient httpClient,
+            Func<DateTimeOffset> getNow,
+            CancellationToken ct,
+            TimeSpan? fallbackBudgetOverride = null)
+        {
+            var headers = BuildWebHeaders(cookie);
+            var lastActiveOrg = CookieValue(cookie, "lastActiveOrg");
+            var fallbackBudget = fallbackBudgetOverride ?? OrganizationFallbackBudget;
+
+            using var accountDoc = await TryGetWebJson(httpClient, $"{WebApiBaseUrl}/account", headers, ct, ct).ConfigureAwait(false);
+            string? email = null;
+            List<WebOrganizationCandidate> candidates;
+
+            if (accountDoc != null)
+            {
+                var account = accountDoc.RootElement;
+                email = Str(account, "email_address", "email");
+                candidates = lastActiveOrg != null
+                    ? new List<WebOrganizationCandidate> { ResolveCandidateForOrgId(account, lastActiveOrg) }
+                    : FindOrganizationCandidates(account);
+            }
+            else
+            {
+                candidates = lastActiveOrg != null
+                    ? new List<WebOrganizationCandidate> { new(lastActiveOrg, null) }
+                    : new List<WebOrganizationCandidate>();
+            }
+
+            if (candidates.Count == 0)
+            {
+                using var orgsDoc = await GetWebJson(httpClient, $"{WebApiBaseUrl}/organizations", headers, "Claude web organizations", ct).ConfigureAwait(false);
+                if (orgsDoc.RootElement.ValueKind == JsonValueKind.Array)
+                    candidates = PickOrganizationCandidates(orgsDoc.RootElement.EnumerateArray());
+            }
+
+            if (candidates.Count == 0)
+                throw new ProviderException(ProviderErrorKind.Parse, "Claude web API did not return an organization id.");
+
+            ProviderFetchResult? firstResult = null;
+            CancellationTokenSource? fallbackCts = null;
+            int fallbackAttempts = 0;
+
+            try
+            {
+                for (int i = 0; i < candidates.Count; i++)
+                {
+                    var candidate = candidates[i];
+                    if (i > 0)
+                    {
+                        if (fallbackCts is null)
+                        {
+                            fallbackCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                            if (fallbackBudget <= TimeSpan.Zero)
+                                fallbackCts.Cancel();
+                            else
+                                fallbackCts.CancelAfter(fallbackBudget);
+                        }
+
+                        if (fallbackAttempts >= MaxOrganizationFallbackAttempts || fallbackCts.IsCancellationRequested)
+                            break;
+                        fallbackAttempts++;
+                    }
+
+                    var requestCt = fallbackCts?.Token ?? ct;
+                    (ProviderFetchResult? Result, bool RateLimited) probe;
+                    try
+                    {
+                        probe = await TryFetchOrganizationUsageAsync(
+                            httpClient,
+                            candidate,
+                            headers,
+                            email,
+                            getNow,
+                            requestCt,
+                            ct).ConfigureAwait(false);
+                    }
+                    catch (OperationCanceledException) when (fallbackCts is not null && !ct.IsCancellationRequested)
+                    {
+                        break;
+                    }
+
+                    var (result, rateLimited) = probe;
+                    if (rateLimited)
+                    {
+                        if (firstResult != null)
+                            return firstResult;
+                        throw new ProviderException(ProviderErrorKind.RateLimited, "Claude web usage rate limited (429).");
+                    }
+
+                    if (result == null)
+                        continue;
+
+                    if (HasAnyWebUsage(result.Usage))
+                        return result;
+
+                    firstResult ??= result;
+                }
+            }
+            finally
+            {
+                fallbackCts?.Dispose();
+            }
+
+            return firstResult;
+        }
+
+        private static async Task<(ProviderFetchResult? Result, bool RateLimited)> TryFetchOrganizationUsageAsync(
+            HttpClient httpClient,
+            WebOrganizationCandidate candidate,
+            Dictionary<string, string> headers,
+            string? email,
+            Func<DateTimeOffset> getNow,
+            CancellationToken requestCt,
+            CancellationToken outerCt)
+        {
+            var now = getNow();
+            using var usageResponse = await SendWebGetResponseAsync(httpClient, $"{WebApiBaseUrl}/organizations/{candidate.Id}/usage", headers, requestCt).ConfigureAwait(false);
+            if (usageResponse.StatusCode == HttpStatusCode.TooManyRequests)
+                return (null, true);
+            if (usageResponse.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+                throw new ProviderException(ProviderErrorKind.AuthRequired, "Claude web cookies expired.");
+            if (!usageResponse.IsSuccessStatusCode)
+                throw new ProviderException(ProviderErrorKind.Other, $"Claude web usage returned {(int)usageResponse.StatusCode}");
+
+            var usageText = await usageResponse.Content.ReadAsStringAsync(requestCt).ConfigureAwait(false);
+            using var usageDoc = JsonDocument.Parse(usageText);
+
+            var result = BuildResult(usageDoc.RootElement, new Credentials(string.Empty, null, null), now);
+            result.Usage.LoginMethod = !string.IsNullOrWhiteSpace(candidate.Plan) ? candidate.Plan : "Claude";
+            result.Usage.Email = email;
+            result.Usage.UsageDashboardUrl = "https://claude.ai/new#settings/usage";
+
+            if (!requestCt.IsCancellationRequested)
+            {
+                using var extraDoc = await TryGetWebJson(
+                    httpClient,
+                    $"{WebApiBaseUrl}/organizations/{candidate.Id}/overage_spend_limit",
+                    headers,
+                    requestCt,
+                    outerCt).ConfigureAwait(false);
+                if (extraDoc != null && TryParseExtraUsage(extraDoc.RootElement, out var cost, out var additional))
+                {
+                    result.Usage.Cost = cost;
+                    result.Usage.AdditionalUsage = additional;
+                }
+            }
+
+            return (new ProviderFetchResult(result.Usage, "web", now), false);
+        }
+
+        internal static bool HasAnyWebUsage(UsageSnapshot usage)
+            => usage.HasPrimaryWindow
+               || usage.Secondary != null
+               || usage.ModelSpecific != null
+               || usage.Monthly != null
+               || usage.ExtraRateWindows.Count > 0
+               || usage.Cost != null
+               || usage.AdditionalUsage != null
+               || usage.ResetCredits is { AvailableCount: > 0 };
 
         private static string ResolveClaudeWebCookie()
         {
@@ -838,67 +1051,159 @@ namespace TaskbarQuota.Usage.Providers
             ["anthropic-client-platform"] = "web_claude_ai",
         };
 
-        private static async Task<string> GetWebOrganizationId(string cookie, Dictionary<string, string> headers, CancellationToken ct)
-        {
-            if (CookieValue(cookie, "lastActiveOrg") is { } orgFromCookie)
-                return orgFromCookie;
-
-            using (var accountDoc = await TryGetWebJson($"{WebApiBaseUrl}/account", headers, ct).ConfigureAwait(false))
-            {
-                if (accountDoc != null && FindOrganizationId(accountDoc.RootElement) is { } orgFromAccount)
-                    return orgFromAccount;
-            }
-
-            using var orgsDoc = await GetWebJson($"{WebApiBaseUrl}/organizations", headers, "Claude web organizations", ct).ConfigureAwait(false);
-            if (orgsDoc.RootElement.ValueKind == JsonValueKind.Array
-                && PickOrganizationId(orgsDoc.RootElement.EnumerateArray()) is { } id)
-                return id;
-
-            throw new ProviderException(ProviderErrorKind.Parse, "Claude web API did not return an organization id.");
-        }
+        internal sealed record WebOrganizationCandidate(string Id, string? Plan);
 
         internal static string? FindOrganizationId(JsonElement account)
+            => FindOrganizationCandidates(account).FirstOrDefault()?.Id;
+
+        internal static List<WebOrganizationCandidate> FindOrganizationCandidates(JsonElement account)
         {
             if (!account.TryGetProperty("memberships", out var memberships) || memberships.ValueKind != JsonValueKind.Array)
-                return null;
+                return new List<WebOrganizationCandidate>();
 
-            return PickOrganizationId(memberships.EnumerateArray()
-                .Select(membership => membership.ValueKind == JsonValueKind.Object
-                    && membership.TryGetProperty("organization", out var org)
-                    && org.ValueKind == JsonValueKind.Object
-                    && Str(org, "uuid", "id") is not null
-                        ? org
-                        : membership));
+            var pairs = new List<(JsonElement Org, JsonElement Membership)>();
+            foreach (var membership in memberships.EnumerateArray())
+            {
+                if (membership.ValueKind != JsonValueKind.Object)
+                    continue;
+                var org = membership.TryGetProperty("organization", out var orgEl)
+                    && orgEl.ValueKind == JsonValueKind.Object
+                    && Str(orgEl, "uuid", "id") is not null
+                        ? orgEl
+                        : membership;
+                pairs.Add((org, membership));
+            }
+
+            return PickOrganizationCandidates(pairs);
+        }
+
+        internal static WebOrganizationCandidate ResolveCandidateForOrgId(JsonElement account, string orgId)
+        {
+            if (account.TryGetProperty("memberships", out var memberships) && memberships.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var membership in memberships.EnumerateArray())
+                {
+                    if (membership.ValueKind != JsonValueKind.Object)
+                        continue;
+                    var org = membership.TryGetProperty("organization", out var orgEl)
+                        && orgEl.ValueKind == JsonValueKind.Object
+                        && Str(orgEl, "uuid", "id") is not null
+                            ? orgEl
+                            : membership;
+                    if (string.Equals(Str(org, "uuid", "id"), orgId, StringComparison.OrdinalIgnoreCase))
+                        return new WebOrganizationCandidate(orgId, ResolveOrganizationPlan(org, membership));
+                }
+            }
+
+            return new WebOrganizationCandidate(orgId, null);
         }
 
         /// <summary>
-        /// The chat organization, else the first one. An account with Console API access also belongs to an
-        /// "api" organization, listed first, whose claude.ai /usage answers 403 (read as expired cookies).
+        /// The chat organization, else the first non-API-only one. An account with Console API access also
+        /// belongs to an "api" organization, listed first, whose claude.ai /usage answers 403.
         /// </summary>
         internal static string? PickOrganizationId(IEnumerable<JsonElement> organizations)
+            => PickOrganizationCandidates(organizations).FirstOrDefault()?.Id;
+
+        internal static List<WebOrganizationCandidate> PickOrganizationCandidates(IEnumerable<JsonElement> organizations)
+            => PickOrganizationCandidates(organizations.Select(org => (org, default(JsonElement))));
+
+        private static List<WebOrganizationCandidate> PickOrganizationCandidates(IEnumerable<(JsonElement Org, JsonElement Membership)> entries)
         {
-            string? first = null;
-            foreach (var org in organizations)
+            var chatCandidates = new List<WebOrganizationCandidate>();
+            var unknownCapCandidates = new List<WebOrganizationCandidate>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var (org, membership) in entries)
             {
                 if (org.ValueKind != JsonValueKind.Object || Str(org, "uuid", "id") is not { } id)
                     continue;
-                first ??= id;
-                if (org.TryGetProperty("capabilities", out var capabilities)
-                    && capabilities.ValueKind == JsonValueKind.Array
-                    && capabilities.EnumerateArray().Any(c => c.ValueKind == JsonValueKind.String && c.GetString() == "chat"))
-                    return id;
+                if (!seen.Add(id))
+                    continue;
+
+                var candidate = new WebOrganizationCandidate(id, ResolveOrganizationPlan(org, membership));
+                if (TryGetCapabilities(org, membership, out var hasChat))
+                {
+                    if (hasChat)
+                        chatCandidates.Add(candidate);
+                }
+                else
+                {
+                    unknownCapCandidates.Add(candidate);
+                }
             }
 
-            return first;
+            return chatCandidates.Count > 0 ? chatCandidates : unknownCapCandidates;
         }
 
-        private static async Task<JsonDocument> GetWebJson(string url, Dictionary<string, string> headers, string label, CancellationToken ct)
+        private static bool TryGetCapabilities(JsonElement org, JsonElement membership, out bool hasChat)
+        {
+            hasChat = false;
+            JsonElement capabilities = default;
+            bool found = (org.TryGetProperty("capabilities", out capabilities) && capabilities.ValueKind == JsonValueKind.Array)
+                || (membership.ValueKind == JsonValueKind.Object
+                    && membership.TryGetProperty("capabilities", out capabilities)
+                    && capabilities.ValueKind == JsonValueKind.Array);
+
+            if (!found)
+                return false;
+
+            foreach (var cap in capabilities.EnumerateArray())
+            {
+                if (cap.ValueKind == JsonValueKind.String && string.Equals(cap.GetString(), "chat", StringComparison.OrdinalIgnoreCase))
+                {
+                    hasChat = true;
+                    break;
+                }
+            }
+
+            return true;
+        }
+
+        private static string? ResolveOrganizationPlan(JsonElement org, JsonElement membership)
+        {
+            var sub = Str(org, "subscription_type", "subscriptionType", "plan_type", "planType", "billing_type", "billingType")
+                ?? (membership.ValueKind == JsonValueKind.Object
+                    ? Str(membership, "subscription_type", "subscriptionType", "plan_type", "planType", "billing_type", "billingType")
+                    : null);
+            var tier = Str(org, "rate_limit_tier", "rateLimitTier")
+                ?? (membership.ValueKind == JsonValueKind.Object
+                    ? Str(membership, "rate_limit_tier", "rateLimitTier")
+                    : null);
+
+            var plan = ResolvePlan(sub, tier);
+            if (!string.IsNullOrWhiteSpace(plan))
+                return plan;
+
+            if (org.TryGetProperty("capabilities", out var caps) && caps.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var cap in caps.EnumerateArray())
+                {
+                    if (cap.ValueKind != JsonValueKind.String)
+                        continue;
+                    var value = cap.GetString();
+                    if (string.Equals(value, "raven", StringComparison.OrdinalIgnoreCase))
+                        return "Team";
+                    var capPlan = ResolvePlan(value, null);
+                    if (!string.IsNullOrWhiteSpace(capPlan))
+                        return capPlan;
+                }
+            }
+
+            return null;
+        }
+
+        private static async Task<HttpResponseMessage> SendWebGetResponseAsync(HttpClient httpClient, string url, Dictionary<string, string> headers, CancellationToken ct)
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, url);
             foreach (var header in headers)
                 request.Headers.TryAddWithoutValidation(header.Key, header.Value);
+            return await httpClient.SendAsync(request, ct).ConfigureAwait(false);
+        }
 
-            using var response = await Http.SendAsync(request, ct).ConfigureAwait(false);
+        private static async Task<JsonDocument> GetWebJson(HttpClient httpClient, string url, Dictionary<string, string> headers, string label, CancellationToken ct)
+        {
+            using var response = await SendWebGetResponseAsync(httpClient, url, headers, ct).ConfigureAwait(false);
             if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
                 throw new ProviderException(ProviderErrorKind.AuthRequired, "Claude web cookies expired.");
             if (!response.IsSuccessStatusCode)
@@ -908,10 +1213,10 @@ namespace TaskbarQuota.Usage.Providers
             return JsonDocument.Parse(text);
         }
 
-        private static async Task<JsonDocument?> TryGetWebJson(string url, Dictionary<string, string> headers, CancellationToken ct)
+        private static async Task<JsonDocument?> TryGetWebJson(HttpClient httpClient, string url, Dictionary<string, string> headers, CancellationToken ct, CancellationToken outerCt = default)
         {
-            try { return await GetWebJson(url, headers, "Claude web API", ct).ConfigureAwait(false); }
-            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+            try { return await GetWebJson(httpClient, url, headers, "Claude web API", ct).ConfigureAwait(false); }
+            catch (OperationCanceledException) when (outerCt.IsCancellationRequested) { throw; }
             catch { return null; }
         }
 
