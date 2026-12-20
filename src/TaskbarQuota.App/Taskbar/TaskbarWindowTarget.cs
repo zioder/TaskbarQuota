@@ -11,6 +11,64 @@ using TaskbarQuota.Interop;
 
 namespace TaskbarQuota.Taskbar
 {
+    /// <summary>Which monitor edge a taskbar is docked to. Windows terminal taskbars can sit on any
+    /// edge; the widget's whole layout (axis, tile orientation, flyout side) follows from this.</summary>
+    public enum TaskbarEdge
+    {
+        Bottom,
+        Top,
+        Left,
+        Right,
+    }
+
+    internal static class TaskbarEdgeDetection
+    {
+        public static bool IsVertical(this TaskbarEdge edge)
+            => edge is TaskbarEdge.Left or TaskbarEdge.Right;
+
+        /// <summary>
+        /// Classifies a taskbar rect against its monitor rect. Returns false when the taskbar or monitor
+        /// rectangle is invalid so callers can avoid misclassifying a right-edge bar as Left during
+        /// transient topology updates.
+        /// </summary>
+        internal static bool TryDetect(RECT taskbar, RECT monitor, out TaskbarEdge edge)
+        {
+            int width = taskbar.right - taskbar.left;
+            int height = taskbar.bottom - taskbar.top;
+            if (width <= 0 || height <= 0)
+            {
+                edge = TaskbarEdge.Bottom;
+                return false;
+            }
+
+            bool monitorValid = monitor.right > monitor.left && monitor.bottom > monitor.top;
+            if (!monitorValid)
+            {
+                edge = width >= height ? TaskbarEdge.Bottom : TaskbarEdge.Left;
+                return false;
+            }
+
+            if (width >= height)
+            {
+                int distBottom = Math.Abs(monitor.bottom - taskbar.bottom);
+                int distTop = Math.Abs(taskbar.top - monitor.top);
+                edge = distTop < distBottom ? TaskbarEdge.Top : TaskbarEdge.Bottom;
+                return true;
+            }
+
+            int distLeft = Math.Abs(taskbar.left - monitor.left);
+            int distRight = Math.Abs(monitor.right - taskbar.right);
+            edge = distRight < distLeft ? TaskbarEdge.Right : TaskbarEdge.Left;
+            return true;
+        }
+
+        internal static TaskbarEdge Detect(RECT taskbar, RECT monitor)
+        {
+            TryDetect(taskbar, monitor, out var edge);
+            return edge;
+        }
+    }
+
     internal readonly record struct DisplayIdentity(
         string DisplayKey, string GdiDeviceName, bool IsPrimary,
         string LegacyDisplayKey = "", string LegacySuffixedDisplayKey = "");
@@ -23,7 +81,9 @@ namespace TaskbarQuota.Taskbar
         IntPtr Monitor = default,
         RECT Bounds = default,
         string LegacyDisplayKey = "",
-        string LegacySuffixedDisplayKey = "")
+        string LegacySuffixedDisplayKey = "",
+        TaskbarEdge Edge = TaskbarEdge.Bottom,
+        bool EdgeKnown = true)
     {
         internal const string PrimaryClassName = "Shell_TrayWnd";
         internal const string SecondaryClassName = "Shell_SecondaryTrayWnd";
@@ -66,7 +126,15 @@ namespace TaskbarQuota.Taskbar
 
         internal string GetPositionPath(string directory)
         {
-            string path = Path.Combine(directory, BuildPositionFileName(DisplayKey));
+            string baseFileName = BuildPositionFileName(DisplayKey);
+            if (Edge.IsVertical())
+            {
+                // Keep vertical layouts in a dedicated file set so dragging or resetting on a
+                // left/right taskbar never overwrites the user's saved horizontal positions/order.
+                return Path.Combine(directory, baseFileName + ".vertical");
+            }
+
+            string path = Path.Combine(directory, baseFileName);
 
             // Prefer layouts saved by earlier PR builds over the original GDI-keyed layout.
             foreach (string legacyKey in new[] { LegacySuffixedDisplayKey, LegacyDisplayKey })
@@ -396,6 +464,7 @@ namespace TaskbarQuota.Taskbar
                 && User32.EnumDisplayDevices(gdiDevice, 0, ref legacyDevice, 0)
                     ? SanitizeDisplayToken(legacyDevice.DeviceID)
                     : string.Empty;
+            bool edgeKnown = TaskbarEdgeDetection.TryDetect(bounds, info.rcMonitor, out var edge);
             targets.Add(new TaskbarWindowTarget(
                 hwnd,
                 isPrimary,
@@ -404,7 +473,9 @@ namespace TaskbarQuota.Taskbar
                 monitor,
                 bounds,
                 legacyKey,
-                legacyKey.Length > 0 && gdiKey.Length > 0 ? $"{legacyKey}_{gdiKey}" : string.Empty));
+                legacyKey.Length > 0 && gdiKey.Length > 0 ? $"{legacyKey}_{gdiKey}" : string.Empty,
+                edge,
+                edgeKnown));
             return true;
         }
 

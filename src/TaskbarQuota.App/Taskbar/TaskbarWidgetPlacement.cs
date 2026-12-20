@@ -27,10 +27,16 @@ internal static class TaskbarWidgetPlacement
 {
     internal static AdaptiveWidgetPairPlacement? PlaceActivityBesideQuota(
         int quotaX, int quotaWidth, int manualActivityX, double scale, TaskbarWidgetOrder order,
-        IReadOnlyList<(int start, int end)> gaps)
+        IReadOnlyList<(int start, int end)> gaps, bool isVertical = false)
     {
-        int minimumActivityWidth = (int)Math.Ceiling(Controls.AgentActivitySummary.MinimumLogicalWidth * scale);
-        int maximumActivityWidth = (int)Math.Ceiling(Controls.AgentActivitySummary.DesiredLogicalWidth * scale);
+        int minLogical = isVertical
+            ? Controls.AgentActivitySummary.VerticalMinimumLogicalHeight
+            : Controls.AgentActivitySummary.MinimumLogicalWidth;
+        int maxLogical = isVertical
+            ? Controls.AgentActivitySummary.VerticalDesiredLogicalHeight
+            : Controls.AgentActivitySummary.DesiredLogicalWidth;
+        int minimumActivityWidth = (int)Math.Ceiling(minLogical * scale);
+        int maximumActivityWidth = (int)Math.Ceiling(maxLogical * scale);
         int separation = (int)Math.Ceiling(TaskBarWidget.ActivitySummaryMarginLogicalPx * scale);
         if (manualActivityX != int.MinValue
             && TaskBarWidget.PlaceInFittingGap(quotaX, gaps, quotaWidth) is { } detachedQuotaX)
@@ -48,23 +54,26 @@ internal static class TaskbarWidgetPlacement
 
     internal static bool CanFitQuotaRow(int rowWidth, int availableLogicalWidth,
         int quotaX, int manualActivityX, double scale, bool showActivity, TaskbarWidgetOrder order,
-        IReadOnlyList<(int start, int end)>? gaps)
+        IReadOnlyList<(int start, int end)>? gaps, bool isVertical = false)
     {
         if (showActivity && gaps is not null)
         {
             int physicalWidth = (int)Math.Ceiling(rowWidth * scale);
-            return PlaceActivityBesideQuota(quotaX, physicalWidth, manualActivityX, scale, order, gaps) is not null;
+            return PlaceActivityBesideQuota(quotaX, physicalWidth, manualActivityX, scale, order, gaps, isVertical) is not null;
         }
 
+        int minLogical = isVertical
+            ? Controls.AgentActivitySummary.VerticalMinimumLogicalHeight
+            : Controls.AgentActivitySummary.MinimumLogicalWidth;
         int reservedWidth = showActivity
-            ? Controls.AgentActivitySummary.MinimumLogicalWidth + TaskBarWidget.ActivitySummaryMarginLogicalPx
+            ? minLogical + TaskBarWidget.ActivitySummaryMarginLogicalPx
             : 0;
         return rowWidth + reservedWidth <= availableLogicalWidth;
     }
 
     internal static bool ShouldHideCodexResetCredits(int fullRow, int compactRow, bool wasHidden,
         double scale, int quotaX, int manualActivityX, bool showActivity, TaskbarWidgetOrder order,
-        IReadOnlyList<(int start, int end)> gaps)
+        IReadOnlyList<(int start, int end)> gaps, bool isVertical = false)
     {
         if (compactRow >= fullRow)
             return false;
@@ -77,8 +86,8 @@ internal static class TaskbarWidgetPlacement
             && OccupyDifferentGaps(fullX, fullWidth, compactX, compactWidth, gaps);
         if (showActivity)
         {
-            var full = PlaceActivityBesideQuota(quotaX, fullWidth, manualActivityX, scale, order, gaps);
-            var compact = PlaceActivityBesideQuota(quotaX, compactWidth, manualActivityX, scale, order, gaps);
+            var full = PlaceActivityBesideQuota(quotaX, fullWidth, manualActivityX, scale, order, gaps, isVertical);
+            var compact = PlaceActivityBesideQuota(quotaX, compactWidth, manualActivityX, scale, order, gaps, isVertical);
             if (compact is { } fit)
                 return full is null || fit.ActivityWidth > full.Value.ActivityWidth
                     || CompactKeepsCloserLane(full.Value.QuotaX, fit.QuotaX);
