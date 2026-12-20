@@ -65,8 +65,13 @@ public sealed class UpdateCheckerService
 
         return UpdateCheckResult.UpdateAvailable(
             latest,
-            Uri.TryCreate(release.HtmlUrl, UriKind.Absolute, out var releaseUri) ? releaseUri : null,
-            asset?.BrowserDownloadUrl is { } download && Uri.TryCreate(download, UriKind.Absolute, out var downloadUri)
+            TaskbarQuota.Usage.EndpointUrlValidator.TryCreateSafeExternalUri(release.HtmlUrl, out var releaseUri)
+                ? releaseUri
+                : null,
+            asset?.BrowserDownloadUrl is { } download
+                && TaskbarQuota.Usage.EndpointUrlValidator.TryCreateSafeExternalUri(download, out var downloadUri)
+                && TaskbarQuota.Usage.EndpointUrlValidator.IsAllowedHost(
+                    downloadUri.Host, TaskbarQuota.Usage.EndpointUrlValidator.GitHubDownloadAllowedHosts)
                 ? downloadUri
                 : null,
             UpdateDeliveryChannel.GitHubUnsigned);

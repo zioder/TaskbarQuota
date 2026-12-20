@@ -505,8 +505,8 @@ namespace TaskbarQuota.ViewModels
             if (r.Ok && r.Fetch is { } f)
             {
                 var url = fromSnapshot(f.Usage);
-                if (!string.IsNullOrEmpty(url))
-                    return url;
+                if (EndpointUrlValidator.TryCreateSafeExternalUri(url, out var uri))
+                    return uri.AbsoluteUri;
             }
             return fallback(r.Id);
         }

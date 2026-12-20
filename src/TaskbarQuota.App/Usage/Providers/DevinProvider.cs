@@ -321,11 +321,13 @@ namespace TaskbarQuota.Usage.Providers
             return null;
         }
 
-        private static string? CleanApiServerUrl(string? value)
+        internal static string? CleanApiServerUrl(string? value)
         {
             if (string.IsNullOrWhiteSpace(value)) return null;
-            var trimmed = value.Trim().TrimEnd('/');
-            return trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ? trimmed : null;
+            if (EndpointUrlValidator.TryValidateProviderBaseUrl(value, EndpointUrlValidator.DevinAllowedHosts, out var validated))
+                return validated;
+            Diagnostics.Log.Warning("Rejected untrusted Devin api_server_url; falling back to default.");
+            return null;
         }
 
         /// <summary>

@@ -417,11 +417,18 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         private static string ResolveBaseUrl()
+            => ResolveBaseUrl(
+                Environment.GetEnvironmentVariable("Z_AI_QUOTA_URL"),
+                Environment.GetEnvironmentVariable("Z_AI_API_HOST"));
+
+        internal static string ResolveBaseUrl(string? quotaUrl, string? apiHost)
         {
-            var quotaUrl = Environment.GetEnvironmentVariable("Z_AI_QUOTA_URL")?.Trim();
-            if (!string.IsNullOrEmpty(quotaUrl)) return quotaUrl!;
-            var apiHost = Environment.GetEnvironmentVariable("Z_AI_API_HOST")?.Trim();
-            if (!string.IsNullOrEmpty(apiHost)) return apiHost!.TrimEnd('/');
+            if (!string.IsNullOrWhiteSpace(quotaUrl))
+                return EndpointUrlValidator.ResolveProviderBaseUrl(
+                    quotaUrl, DefaultGlobalBaseUrl, EndpointUrlValidator.ZaiAllowedHosts, "Z.ai");
+            if (!string.IsNullOrWhiteSpace(apiHost))
+                return EndpointUrlValidator.ResolveProviderBaseUrl(
+                    apiHost, DefaultGlobalBaseUrl, EndpointUrlValidator.ZaiAllowedHosts, "Z.ai");
             return DefaultGlobalBaseUrl;
         }
 

@@ -570,6 +570,11 @@ namespace TaskbarQuota.Usage.Providers
                 ? Path.Combine(codexHome, "config.toml")
                 : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".codex", "config.toml");
 
+            return ResolveBaseUrl(configPath);
+        }
+
+        internal static string ResolveBaseUrl(string configPath)
+        {
             if (File.Exists(configPath))
             {
                 foreach (var raw in File.ReadAllLines(configPath))
@@ -579,9 +584,14 @@ namespace TaskbarQuota.Usage.Providers
                     if (eq <= 0) continue;
                     if (line[..eq].Trim() != "chatgpt_base_url") continue;
                     var val = line[(eq + 1)..].Trim().Trim('"', '\'');
-                    var normalized = NormalizeBaseUrl(val);
-                    if (normalized.StartsWith("https://") || normalized.StartsWith("http://127.0.0.1") || normalized.StartsWith("http://localhost"))
-                        return normalized;
+                    if (string.IsNullOrWhiteSpace(val))
+                        return DefaultBaseUrl;
+                    if (!EndpointUrlValidator.TryValidateProviderBaseUrl(val, EndpointUrlValidator.CodexAllowedHosts, out var validated))
+                    {
+                        Diagnostics.Log.Warning("Rejected untrusted Codex chatgpt_base_url; falling back to default.");
+                        return DefaultBaseUrl;
+                    }
+                    return NormalizeBaseUrl(validated);
                 }
             }
             return DefaultBaseUrl;
@@ -591,7 +601,9 @@ namespace TaskbarQuota.Usage.Providers
         {
             var trimmed = url.Trim().TrimEnd('/');
             if (trimmed.Length == 0) return DefaultBaseUrl;
-            if ((trimmed.StartsWith("https://chatgpt.com") || trimmed.StartsWith("https://chat.openai.com")) && !trimmed.Contains("/backend-api"))
+            if ((trimmed.StartsWith("https://chatgpt.com", StringComparison.OrdinalIgnoreCase)
+                || trimmed.StartsWith("https://chat.openai.com", StringComparison.OrdinalIgnoreCase))
+                && !trimmed.Contains("/backend-api", StringComparison.OrdinalIgnoreCase))
                 trimmed += "/backend-api";
             return trimmed;
         }
