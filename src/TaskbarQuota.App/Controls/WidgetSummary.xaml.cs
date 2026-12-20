@@ -862,7 +862,7 @@ namespace TaskbarQuota.Controls
             var rows = new List<WidgetUsageRow>();
 
             if (usage.Secondary != null && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowSecondary))
-                rows.Add(WindowRow(result.Provider?.WeeklyLabel ?? "Auto + Composer Usage", usage.Secondary));
+                rows.Add(WindowRow(result.Provider?.WeeklyLabel ?? "Build Models", usage.Secondary));
 
             if (usage.ModelSpecific != null && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowModelSpecific))
                 rows.Add(WindowRow(ModelSpecificLabel(result.Id), usage.ModelSpecific));
@@ -2214,7 +2214,8 @@ namespace TaskbarQuota.Controls
             return label switch
             {
                 "Total usage" => "Total",
-                "Auto + Composer Usage" => "Auto+Composer",
+                "Build Models" => "Build",
+                "Auto + Composer Usage" => "Build",
                 "API Usage" => "API",
                 "Session" => "Session",
                 "Spark Session" => "Spark Session",
