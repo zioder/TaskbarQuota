@@ -26,6 +26,132 @@ public class KimiProviderTests
     }
 
     [Fact]
+    public void TryLoadCliAccessToken_ReadsEnvNamedCredentialAndPicksLatestExpiry()
+    {
+        var home = Path.Combine(Path.GetTempPath(), $"kimi-code-test-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(Path.Combine(home, "credentials"));
+        try
+        {
+            File.WriteAllText(Path.Combine(home, "credentials", "kimi-code-env-aaaa.json"),
+                "{\"access_token\":\"older\",\"expires_at\":1950000000}");
+            File.WriteAllText(Path.Combine(home, "credentials", "kimi-code-env-bbbb.json"),
+                "{\"access_token\":\"newer\",\"expires_at\":2000000000}");
+            File.WriteAllText(Path.Combine(home, "credentials", "kimi-code-env-cccc.json"), "not json");
+            Assert.Equal("newer", KimiProvider.TryLoadCliAccessToken(home, DateTimeOffset.FromUnixTimeSeconds(1900000000)));
+        }
+        finally
+        {
+            Directory.Delete(home, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void TryLoadCliAccessToken_SkipsExpiredAndMalformedCredentials()
+    {
+        var home = Path.Combine(Path.GetTempPath(), $"kimi-code-test-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(Path.Combine(home, "credentials"));
+        try
+        {
+            File.WriteAllText(Path.Combine(home, "credentials", "kimi-code-env-expired.json"),
+                "{\"access_token\":\"expired\",\"expires_at\":1900000030}");
+            File.WriteAllText(Path.Combine(home, "credentials", "kimi-code-env-numeric-token.json"),
+                "{\"access_token\":123,\"expires_at\":2000000000}");
+            Assert.Null(KimiProvider.TryLoadCliAccessToken(home, DateTimeOffset.FromUnixTimeSeconds(1900000000)));
+
+            File.WriteAllText(Path.Combine(home, "credentials", "kimi-code-env-string-expiry.json"),
+                "{\"access_token\":\"string-expiry\",\"expires_at\":\"2000000000\"}");
+            Assert.Equal("string-expiry", KimiProvider.TryLoadCliAccessToken(home, DateTimeOffset.FromUnixTimeSeconds(1900000000)));
+        }
+        finally
+        {
+            Directory.Delete(home, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void BuildCodeAPIResult_ToleratesNonIntegerMonthlyResetTime()
+    {
+        const string json = """
+        {
+          "limits": [ { "window": { "duration": 300 }, "detail": { "limit": "100", "used": "20" } } ],
+          "usages": { "limit_month_total": { "used_ratio": 0.2, "reset_time": 1.5 } }
+        }
+        """;
+        using var doc = JsonDocument.Parse(json);
+        var result = KimiProvider.BuildCodeAPIResult(doc.RootElement);
+        Assert.InRange(result.Usage.Primary.UsedPercent, 19.9, 20.1);
+        Assert.NotNull(result.Usage.Monthly);
+        Assert.Null(result.Usage.Monthly!.ResetAt);
+    }
+
+    [Fact]
+    public void HasUsageWindow_FalseForEmptyResponse()
+    {
+        using var empty = JsonDocument.Parse("""{ "limits": [], "usages": null }""");
+        Assert.False(KimiProvider.HasUsageWindow(KimiProvider.BuildCodeAPIResult(empty.RootElement)));
+
+        using var rate = JsonDocument.Parse("""{ "limits": [ { "window": { "duration": 300 }, "detail": { "limit": "100", "used": "1" } } ] }""");
+        Assert.True(KimiProvider.HasUsageWindow(KimiProvider.BuildCodeAPIResult(rate.RootElement)));
+    }
+
+    [Fact]
+    public void TryLoadCliAccessToken_ReturnsNullWithoutCredentialsDirectory()
+    {
+        var home = Path.Combine(Path.GetTempPath(), $"kimi-code-test-{Guid.NewGuid():N}");
+        Assert.Null(KimiProvider.TryLoadCliAccessToken(home));
+    }
+
+    [Fact]
+    public void BuildCodeAPIResult_ParsesRateLimitAndMonthlyRatio()
+    {
+        const string json = """
+        {
+          "limits": [
+            {
+              "window": { "duration": 300, "timeUnit": "TIME_UNIT_MINUTE" },
+              "detail": { "limit": "100", "used": "36", "remaining": "64", "resetTime": "2026-12-14T15:31:49.184150Z" }
+            }
+          ],
+          "usages": {
+            "limit_5h": { "used_ratio": 0.3556, "reset_time": "2026-12-14T15:31:49Z" },
+            "limit_month_total": { "used_ratio": 0.0611, "reset_time": "2027-01-15T00:00:00Z" },
+            "limit_month_code": { "used_ratio": 0.0438, "reset_time": "2027-01-15T00:00:00Z" }
+          }
+        }
+        """;
+        using var doc = JsonDocument.Parse(json);
+        var result = KimiProvider.BuildCodeAPIResult(doc.RootElement);
+        Assert.InRange(result.Usage.Primary.UsedPercent, 35.9, 36.1);
+        Assert.Equal(300, result.Usage.Primary.WindowMinutes);
+        Assert.Null(result.Usage.Secondary);
+        Assert.NotNull(result.Usage.Monthly);
+        Assert.InRange(result.Usage.Monthly!.UsedPercent, 6.0, 6.2);
+        Assert.Equal(DateTimeOffset.Parse("2027-01-15T00:00:00Z"), result.Usage.Monthly.ResetAt);
+        Assert.False(string.IsNullOrEmpty(result.Usage.Monthly.ResetDescription));
+    }
+
+    [Fact]
+    public void BuildCodeAPIResult_ApiKeyShapeHasOnlySessionRow()
+    {
+        const string json = """
+        {
+          "limits": [
+            {
+              "window": { "duration": 300, "timeUnit": "TIME_UNIT_MINUTE" },
+              "detail": { "limit": "100", "used": "43", "remaining": "57" }
+            }
+          ],
+          "usages": { "limit_5h": { "used_ratio": 0 } }
+        }
+        """;
+        using var doc = JsonDocument.Parse(json);
+        var result = KimiProvider.BuildCodeAPIResult(doc.RootElement);
+        Assert.InRange(result.Usage.Primary.UsedPercent, 42.9, 43.1);
+        Assert.Null(result.Usage.Secondary);
+        Assert.Null(result.Usage.Monthly);
+    }
+
+    [Fact]
     public void BuildCodeAPIResult_ParsesWeeklyAndRateLimit()
     {
         const string json = """

@@ -73,6 +73,7 @@ namespace TaskbarQuota.Usage
         public string Label { get; }
         public double? Limit { get; set; }
         public DateTimeOffset? ResetsAt { get; set; }
+        public bool IsUncapped { get; set; }
 
         public CostSnapshot(double amount, string currency, string label)
         {
@@ -87,7 +88,11 @@ namespace TaskbarQuota.Usage
         private string Money(double v) =>
             string.Equals(Currency, "USD", StringComparison.OrdinalIgnoreCase) ? $"${v:0.00}" : $"{v:0.00} {Currency}";
 
-        public string Display => Limit is double lim ? $"{Money(Amount)} / {Money(lim)}" : Money(Amount);
+        public string Display => Limit is double lim
+            ? $"{Money(Amount)} / {Money(lim)}"
+            : IsUncapped
+                ? $"{Money(Amount)} · No cap"
+                : Money(Amount);
     }
 
     /// <summary>Current Z.ai Coding Plan quota coefficient for the active time window.</summary>
@@ -311,6 +316,41 @@ namespace TaskbarQuota.Usage
         }
     }
 
+    /// <summary>Metered spend and request count for tokenless Grok Bot dashboard events.</summary>
+    public sealed class GrokBotUsageSummary
+    {
+        public double? ChargedUsd { get; }
+        public int Requests { get; }
+        public int UnpricedRequests { get; }
+        public bool HasCompleteCost => UnpricedRequests == 0;
+
+        public GrokBotUsageSummary(double? chargedUsd, int requests, int unpricedRequests = 0)
+        {
+            ChargedUsd = chargedUsd;
+            Requests = requests;
+            UnpricedRequests = unpricedRequests;
+        }
+
+        public static string FormatRequests(int count)
+            => $"{count:N0} {(count == 1 ? "request" : "requests")}";
+
+        public static string FormatCompactRequests(int count)
+            => $"{count:N0} {(count == 1 ? "req" : "reqs")}";
+
+        public string FormatSummary()
+        {
+            var requestsText = FormatRequests(Requests);
+            if (ChargedUsd is { } usd)
+            {
+                return usd == 0
+                    ? $"Grok Bot: ${usd:N2} · {requestsText} (included)"
+                    : $"Grok Bot: ${usd:N2} · {requestsText}";
+            }
+
+            return $"Grok Bot: {requestsText} · cost unavailable";
+        }
+    }
+
     public sealed class UsagePeriod
     {
         public ulong Tokens { get; }
@@ -327,6 +367,8 @@ namespace TaskbarQuota.Usage
         public double CacheSavingsUsd { get; }
         public int Records { get; }
         public int Sessions { get; }
+        public GrokBotUsageSummary? GrokBot { get; }
+        public double? TokenCostUsd { get; }
 
         public UsagePeriod(
             ulong tokens,
@@ -337,7 +379,9 @@ namespace TaskbarQuota.Usage
             TokenBreakdown? tokenBreakdown = null,
             double cacheSavingsUsd = 0,
             int records = 0,
-            int sessions = 0)
+            int sessions = 0,
+            GrokBotUsageSummary? grokBot = null,
+            double? tokenCostUsd = null)
         {
             TokenBreakdown = tokenBreakdown ?? new TokenBreakdown { Input = tokens };
             Tokens = TokenBreakdown.TotalTokens;
@@ -348,6 +392,8 @@ namespace TaskbarQuota.Usage
             CacheSavingsUsd = cacheSavingsUsd;
             Records = records;
             Sessions = sessions;
+            GrokBot = grokBot;
+            TokenCostUsd = tokenCostUsd ?? (grokBot is null ? estimatedCostUsd : null);
         }
     }
 
@@ -362,6 +408,7 @@ namespace TaskbarQuota.Usage
         public int Records { get; }
         public int Sessions { get; }
         public ModelUsageBreakdown? ModelBreakdown { get; }
+        public GrokBotUsageSummary? GrokBot { get; }
 
         public DailyUsage(
             string date,
@@ -372,7 +419,8 @@ namespace TaskbarQuota.Usage
             double cacheSavingsUsd = 0,
             int records = 0,
             int sessions = 0,
-            ModelUsageBreakdown? modelBreakdown = null)
+            ModelUsageBreakdown? modelBreakdown = null,
+            GrokBotUsageSummary? grokBot = null)
         {
             Date = date;
             TokenBreakdown = tokenBreakdown ?? new TokenBreakdown { Input = tokens };
@@ -383,6 +431,7 @@ namespace TaskbarQuota.Usage
             Records = records;
             Sessions = sessions;
             ModelBreakdown = modelBreakdown;
+            GrokBot = grokBot;
         }
     }
 
@@ -394,6 +443,7 @@ namespace TaskbarQuota.Usage
         public UsagePeriod? Last30Days { get; set; }
         public UsagePeriod? Last90Days { get; set; }
         public IReadOnlyList<DailyUsage> Daily { get; set; } = Array.Empty<DailyUsage>();
+        public GrokBotUsageSummary? GrokBot => Last90Days?.GrokBot;
     }
 
     public sealed class ProviderFetchResult

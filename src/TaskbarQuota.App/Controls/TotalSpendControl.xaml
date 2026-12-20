@@ -130,6 +130,12 @@
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="{x:Bind ViewModel.HeadlineDetail, Mode=OneWay}"
                             TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Text="{x:Bind ViewModel.GrokBotSummaryText, Mode=OneWay}"
+                            TextWrapping="Wrap"
+                            Visibility="{x:Bind ViewModel.GrokBotSummaryVisibility, Mode=OneWay}" />
                         <ItemsControl ItemsSource="{x:Bind ViewModel.ProviderSlices, Mode=OneWay}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:TotalSpendSliceViewModel">

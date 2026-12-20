@@ -254,11 +254,8 @@ namespace TaskbarQuota.Usage.Providers
 
         private static RateWindow? ParseSpendControlWindow(JsonElement json)
         {
-            if (!json.TryGetProperty("spend_control", out var spend) || spend.ValueKind != JsonValueKind.Object ||
-                !spend.TryGetProperty("individual_limit", out var limit) || limit.ValueKind != JsonValueKind.Object)
-            {
+            if (!TryGetSpendControlIndividualLimit(json, out var limit))
                 return null;
-            }
 
             double? used = TryF64(limit, "used_percent");
             if (used is null)
@@ -271,16 +268,33 @@ namespace TaskbarQuota.Usage.Providers
             if (used is null)
                 return null;
 
-            DateTimeOffset? resetAt = null;
-            if (limit.TryGetProperty("reset_at", out var ra) && ra.ValueKind == JsonValueKind.Number && ra.TryGetInt64(out var ts))
-                resetAt = DateTimeOffset.FromUnixTimeSeconds(ts);
-            else if (limit.TryGetProperty("reset_at", out var raStr) && raStr.ValueKind == JsonValueKind.String && long.TryParse(raStr.GetString(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var tsStr))
-                resetAt = DateTimeOffset.FromUnixTimeSeconds(tsStr);
-            else if (TryF64(limit, "reset_after_seconds") is double after)
-                resetAt = DateTimeOffset.UtcNow.AddSeconds(after);
+            var resetAt = ParseResetAt(limit);
 
             // The cap is a monthly allowance; a ~30-day window makes BuildResult label it "Monthly".
             return new RateWindow(Math.Clamp(used.Value, 0, 100), 30 * 1440, resetAt, FormatResetCountdown(resetAt));
+        }
+
+        private static bool TryGetSpendControlIndividualLimit(JsonElement json, out JsonElement limit)
+        {
+            if (json.TryGetProperty("spend_control", out var spend) && spend.ValueKind == JsonValueKind.Object &&
+                spend.TryGetProperty("individual_limit", out limit) && limit.ValueKind == JsonValueKind.Object)
+            {
+                return true;
+            }
+
+            limit = default;
+            return false;
+        }
+
+        private static DateTimeOffset? ParseResetAt(JsonElement element)
+        {
+            if (element.TryGetProperty("reset_at", out var ra) && ra.ValueKind == JsonValueKind.Number && ra.TryGetInt64(out var ts))
+                return DateTimeOffset.FromUnixTimeSeconds(ts);
+            if (element.TryGetProperty("reset_at", out var raStr) && raStr.ValueKind == JsonValueKind.String && long.TryParse(raStr.GetString(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var tsStr))
+                return DateTimeOffset.FromUnixTimeSeconds(tsStr);
+            if (TryF64(element, "reset_after_seconds") is double after && double.IsFinite(after))
+                return DateTimeOffset.UtcNow.AddSeconds(after);
+            return null;
         }
 
         private static void AddAdditionalRateLimits(JsonElement json, UsageSnapshot usage, string? planType)
@@ -383,9 +397,8 @@ namespace TaskbarQuota.Usage.Providers
 
             if (json.TryGetProperty("credits", out var credits) && credits.ValueKind == JsonValueKind.Object)
             {
-                // Unlimited orgs have no meaningful credit balance to show.
                 if (credits.TryGetProperty("unlimited", out var un) && un.ValueKind == JsonValueKind.True)
-                    return null;
+                    return ExtractUncappedMonthlyCredits(json, credits);
 
                 bool hasCredits = credits.TryGetProperty("has_credits", out var hc) && hc.ValueKind == JsonValueKind.True;
                 balance ??= TryF64(credits, "balance") ?? (hasCredits ? 0 : null);
@@ -403,6 +416,40 @@ namespace TaskbarQuota.Usage.Providers
                 snapshot.WithLimit(lim);
             return snapshot;
         }
+
+        private static CostSnapshot? ExtractUncappedMonthlyCredits(JsonElement json, JsonElement credits)
+        {
+            double? used = null;
+            DateTimeOffset? resetAt = null;
+
+            if (TryGetSpendControlIndividualLimit(json, out var individualLimit))
+            {
+                bool hasActiveCap = (TryF64(individualLimit, "limit") is double cap && double.IsFinite(cap) && cap > 0)
+                    || (TryF64(individualLimit, "used_percent") is double pct && double.IsFinite(pct));
+                if (hasActiveCap)
+                    return null;
+
+                used = TryNonNegativeFiniteF64(individualLimit, "used");
+                resetAt = ParseResetAt(individualLimit);
+            }
+
+            used ??= TryNonNegativeFiniteF64(credits, "monthly_used")
+                ?? TryNonNegativeFiniteF64(credits, "used")
+                ?? TryNonNegativeFiniteF64(credits, "credits_used");
+
+            if (used is not double monthlyUsed)
+                return null;
+
+            var snapshot = new CostSnapshot(monthlyUsed, "credits", "Credits") { IsUncapped = true };
+            if (resetAt is { } dt)
+                snapshot.WithResetsAt(dt);
+            return snapshot;
+        }
+
+        private static double? TryNonNegativeFiniteF64(JsonElement parent, string name)
+            => TryF64(parent, name) is double value && double.IsFinite(value) && value >= 0
+                ? value
+                : null;
 
         private static ResetCreditsSnapshot? ExtractResetCredits(JsonElement? maybeJson)
         {
@@ -465,13 +512,13 @@ namespace TaskbarQuota.Usage.Providers
             "free" => "Free",
             "go" => "Go",
             "plus" => "Plus",
-            "pro" => "Pro 20x",
-            "pro_lite" or "prolite" or "pro-lite" => "Pro 5x",
+            "pro" => "Pro",
+            "pro_lite" or "prolite" or "pro-lite" => "Pro Lite",
             "team" => "Team",
             "business" => "Business",
             "enterprise" => "Enterprise",
             "education" or "edu" => "Education",
-            _ => Capitalize(pt),
+            _ => Capitalize(pt.Trim()),
         };
 
         private static string NormalizePlanType(string? pt) => (pt ?? string.Empty).Trim().ToLowerInvariant();

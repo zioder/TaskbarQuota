@@ -11,10 +11,13 @@ namespace TaskbarQuota.Usage
     {
         public static bool TryGetFirstProperty(JsonElement obj, out JsonElement value, params string[] names)
         {
-            foreach (var name in names)
+            if (obj.ValueKind == JsonValueKind.Object)
             {
-                if (obj.TryGetProperty(name, out value) && value.ValueKind != JsonValueKind.Null)
-                    return true;
+                foreach (var name in names)
+                {
+                    if (obj.TryGetProperty(name, out value) && value.ValueKind != JsonValueKind.Null)
+                        return true;
+                }
             }
 
             value = default;
@@ -23,7 +26,7 @@ namespace TaskbarQuota.Usage
 
         public static bool TryGetObject(JsonElement obj, string name, out JsonElement result)
         {
-            if (obj.TryGetProperty(name, out result) && result.ValueKind == JsonValueKind.Object)
+            if (obj.ValueKind == JsonValueKind.Object && obj.TryGetProperty(name, out result) && result.ValueKind == JsonValueKind.Object)
                 return true;
 
             result = default;
@@ -31,12 +34,13 @@ namespace TaskbarQuota.Usage
         }
 
         public static string? GetString(JsonElement obj, string name)
-            => obj.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
+            => obj.ValueKind == JsonValueKind.Object && obj.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
                 ? value.GetString()
                 : null;
 
         public static string? GetString(JsonElement obj, params string[] names)
         {
+            if (obj.ValueKind != JsonValueKind.Object) return null;
             foreach (var name in names)
             {
                 if (obj.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String)
@@ -48,7 +52,7 @@ namespace TaskbarQuota.Usage
 
         public static double? GetDouble(JsonElement obj, string name)
         {
-            if (!obj.TryGetProperty(name, out var value)) return null;
+            if (obj.ValueKind != JsonValueKind.Object || !obj.TryGetProperty(name, out var value)) return null;
             return value.ValueKind switch
             {
                 JsonValueKind.Number => value.GetDouble(),
@@ -59,6 +63,7 @@ namespace TaskbarQuota.Usage
 
         public static double? GetDouble(JsonElement obj, params string[] names)
         {
+            if (obj.ValueKind != JsonValueKind.Object) return null;
             foreach (var name in names)
             {
                 if (GetDouble(obj, name) is { } value)
@@ -70,7 +75,7 @@ namespace TaskbarQuota.Usage
 
         public static int? GetInt32(JsonElement obj, string name)
         {
-            if (!obj.TryGetProperty(name, out var value)) return null;
+            if (obj.ValueKind != JsonValueKind.Object || !obj.TryGetProperty(name, out var value)) return null;
             if (value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out int number)) return number;
             if (value.ValueKind == JsonValueKind.String && int.TryParse(value.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out number)) return number;
             return null;
@@ -78,6 +83,7 @@ namespace TaskbarQuota.Usage
 
         public static bool? GetBool(JsonElement obj, params string[] names)
         {
+            if (obj.ValueKind != JsonValueKind.Object) return null;
             foreach (var name in names)
             {
                 if (obj.TryGetProperty(name, out var value))
@@ -95,7 +101,7 @@ namespace TaskbarQuota.Usage
             string name,
             DateTimeStyles styles = DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal)
         {
-            if (!obj.TryGetProperty(name, out var value) || value.ValueKind != JsonValueKind.String)
+            if (obj.ValueKind != JsonValueKind.Object || !obj.TryGetProperty(name, out var value) || value.ValueKind != JsonValueKind.String)
                 return null;
 
             return DateTimeOffset.TryParse(value.GetString(), CultureInfo.InvariantCulture, styles, out var parsed)
