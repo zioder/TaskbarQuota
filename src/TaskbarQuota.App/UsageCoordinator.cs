@@ -665,10 +665,10 @@ namespace TaskbarQuota
         {
             var foreground = _detector.Detect();
             var foregroundSource = _detector.ActiveSource;
-            var modelProvider = ActiveAppDetector.DetectOpenCodeProviderFromModelState();
 
             if (!ShouldReactToOpenCodeModelChange(foreground))
             {
+                var modelProvider = ActiveAppDetector.DetectOpenCodeProviderFromModelState();
                 if (modelProvider is ProviderId backgroundProvider
                     && ShouldRefreshOpenCodeProvider(backgroundProvider))
                 {
@@ -682,7 +682,7 @@ namespace TaskbarQuota
                 return;
             }
 
-            var target = modelProvider ?? foreground!.Value;
+            var target = foreground!.Value;
             if (!IsOpenCodeProvider(target))
                 return;
 
