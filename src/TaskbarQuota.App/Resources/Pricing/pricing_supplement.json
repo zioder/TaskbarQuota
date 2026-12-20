@@ -64,7 +64,7 @@
       "output_per_million": 18.0
     },
     "grok-4.6": {
-      "$comment": "Fallback matching LiteLLM xai/grok-4.6 list rates.",
+      "$comment": "Fallback matching LiteLLM xai/grok-4.6 list rates and flat priority tier.",
       "input_per_million": 2.0,
       "cache_write_per_million": 2.0,
       "cache_read_per_million": 0.5,
@@ -73,7 +73,10 @@
       "cache_write_above_200k_per_million": 4.0,
       "cache_read_above_200k_per_million": 1.0,
       "output_above_200k_per_million": 12.0,
-      "fast": 1.75
+      "fi": 3.5,
+      "fcw": 3.5,
+      "fcr": 0.875,
+      "fo": 10.5
     },
     "grok-4.6-fast": {
       "$comment": "Matches LiteLLM global.xai.grok-4.6 priority tier (1.75x).",
@@ -83,7 +86,7 @@
       "output_per_million": 10.5
     },
     "grok-4.7": {
-      "$comment": "Fallback matching LiteLLM xai/grok-4.7 list rates.",
+      "$comment": "Fallback matching LiteLLM xai/grok-4.7 list rates and flat priority tier.",
       "input_per_million": 2.0,
       "cache_write_per_million": 2.0,
       "cache_read_per_million": 0.5,
@@ -92,7 +95,10 @@
       "cache_write_above_200k_per_million": 4.0,
       "cache_read_above_200k_per_million": 1.0,
       "output_above_200k_per_million": 12.0,
-      "fast": 1.75
+      "fi": 3.5,
+      "fcw": 3.5,
+      "fcr": 0.875,
+      "fo": 10.5
     },
     "grok-4.7-fast": {
       "$comment": "Matches LiteLLM global.xai.grok-4.7 priority tier (1.75x).",

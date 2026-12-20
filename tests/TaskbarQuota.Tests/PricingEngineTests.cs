@@ -348,5 +348,19 @@ namespace TaskbarQuota.Tests
             Assert.Equal(output, rates.OutputPerMillion, 6);
             Assert.Equal(cacheRead, rates.CacheReadPerMillion, 6);
         }
+
+        [Theory]
+        [InlineData("grok-4.6", "grok-4.6-fast")]
+        [InlineData("grok-4.7", "grok-4.7-fast")]
+        public void Grok46And47_IsFastAbove200k_MatchesDirectFastRates(string standardModel, string fastModel)
+        {
+            var longFastTokens = new TokenBreakdown { Input = 250_000, Output = 10_000, IsFast = true };
+            var viaFlag = PricingEngine.EstimateCostUsd(standardModel, longFastTokens);
+            var viaAlias = PricingEngine.EstimateCostUsd(fastModel, longFastTokens);
+
+            Assert.NotNull(viaFlag);
+            Assert.NotNull(viaAlias);
+            Assert.Equal(viaAlias!.Value, viaFlag!.Value, 6);
+        }
     }
 }
