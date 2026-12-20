@@ -146,21 +146,61 @@ public class AntigravityProviderTests
             File.SetLastWriteTimeUtc(recentLog, Now.AddHours(-1).UtcDateTime);
 
             var activeLink = Path.Combine(tempRoot, "cli.log");
-            File.CreateSymbolicLink(activeLink, Path.Combine("log", "cli-20261220_100000.log"));
+            bool symlinkCreated = false;
+            try
+            {
+                File.CreateSymbolicLink(activeLink, Path.Combine("log", "cli-20261220_100000.log"));
+                symlinkCreated = true;
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+            {
+            }
 
             int deleted = AntigravityProvider.CleanupOldLogs(
                 rootDirectory: tempRoot,
                 isProcessRunning: () => false,
                 maxAge: TimeSpan.FromHours(24),
                 maxRetained: 10,
-                now: Now);
+                now: Now,
+                resolveActiveTarget: symlinkCreated ? null : (_, _) => (true, Path.GetFullPath(activeLog)));
 
             Assert.Equal(1, deleted);
-            Assert.True(File.Exists(activeLink));
+            if (symlinkCreated)
+                Assert.True(File.Exists(activeLink));
             Assert.True(File.Exists(activeLog));
             Assert.False(File.Exists(oldLog));
             Assert.True(File.Exists(recentLog));
             Assert.True(File.Exists(unrelatedFile));
+        }
+        finally
+        {
+            DeleteTempDirectory(tempRoot);
+        }
+    }
+
+    [Fact]
+    public void CleanupOldLogs_SkipsWhenActiveLinkTargetResolutionFails()
+    {
+        var tempRoot = CreateTempDirectory();
+        try
+        {
+            var logDir = Path.Combine(tempRoot, "log");
+            Directory.CreateDirectory(logDir);
+
+            var oldLog = Path.Combine(logDir, "cli-20261210_100000.log");
+            File.WriteAllText(oldLog, "old");
+            File.SetLastWriteTimeUtc(oldLog, Now.AddDays(-5).UtcDateTime);
+
+            int deleted = AntigravityProvider.CleanupOldLogs(
+                rootDirectory: tempRoot,
+                isProcessRunning: () => false,
+                maxAge: TimeSpan.FromHours(24),
+                maxRetained: 0,
+                now: Now,
+                resolveActiveTarget: (_, _) => (false, null));
+
+            Assert.Equal(0, deleted);
+            Assert.True(File.Exists(oldLog));
         }
         finally
         {
@@ -286,6 +326,62 @@ public class AntigravityProviderTests
         finally
         {
             AntigravityProvider.ResetVersionCacheForTesting();
+            DeleteTempDirectory(tempRoot);
+        }
+    }
+
+    [Fact]
+    public async Task EnsureSupportedVersionAsync_DoesNotCacheMiseShimVersion()
+    {
+        AntigravityProvider.ResetVersionCacheForTesting();
+        var tempRoot = CreateTempDirectory();
+        try
+        {
+            var shimCli = Path.Combine(tempRoot, "mise", "shims", "agy.exe");
+            Directory.CreateDirectory(Path.GetDirectoryName(shimCli)!);
+            File.WriteAllText(shimCli, "shim-launcher");
+
+            string reportedVersion = "1.5.30";
+            int calls = 0;
+            Task<string> RunVersion(string exe, string args, CancellationToken ct)
+            {
+                calls++;
+                return Task.FromResult(reportedVersion);
+            }
+
+            await AntigravityProvider.EnsureSupportedVersionAsync(shimCli, RunVersion, CancellationToken.None);
+            reportedVersion = "1.5.21";
+
+            await Assert.ThrowsAsync<ProviderException>(
+                () => AntigravityProvider.EnsureSupportedVersionAsync(shimCli, RunVersion, CancellationToken.None));
+            Assert.Equal(2, calls);
+        }
+        finally
+        {
+            AntigravityProvider.ResetVersionCacheForTesting();
+            DeleteTempDirectory(tempRoot);
+        }
+    }
+
+    [Fact]
+    public void FindCli_PrefersReleaseVersionOverPrereleaseInMiseInstalls()
+    {
+        var tempRoot = CreateTempDirectory();
+        try
+        {
+            var localAppData = Path.Combine(tempRoot, "local");
+            var userProfile = Path.Combine(tempRoot, "home");
+            var prereleaseExe = Path.Combine(userProfile, ".local", "share", "mise", "installs", "antigravity-cli", "1.5.30-beta.1", "bin", "agy.exe");
+            var releaseExe = Path.Combine(userProfile, ".local", "share", "mise", "installs", "antigravity-cli", "1.5.30", "bin", "agy.exe");
+            Directory.CreateDirectory(Path.GetDirectoryName(prereleaseExe)!);
+            Directory.CreateDirectory(Path.GetDirectoryName(releaseExe)!);
+            File.WriteAllText(prereleaseExe, "beta");
+            File.WriteAllText(releaseExe, "release");
+
+            Assert.Equal(releaseExe, AntigravityProvider.FindCli(null, localAppData, userProfile));
+        }
+        finally
+        {
             DeleteTempDirectory(tempRoot);
         }
     }

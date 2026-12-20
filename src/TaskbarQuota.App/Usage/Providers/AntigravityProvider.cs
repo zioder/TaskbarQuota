@@ -95,6 +95,7 @@ namespace TaskbarQuota.Usage.Providers
             try
             {
                 var fullPath = Path.GetFullPath(executablePath);
+                if (IsShimPath(fullPath)) return null;
                 var info = new FileInfo(fullPath);
                 if (!info.Exists) return null;
                 return new CliVersionCacheKey(fullPath, info.LastWriteTimeUtc, info.Length);
@@ -103,6 +104,25 @@ namespace TaskbarQuota.Usage.Providers
             {
                 return null;
             }
+        }
+
+        private static bool IsShimPath(string fullPath)
+        {
+            var ext = Path.GetExtension(fullPath);
+            if (ext.Equals(".cmd", StringComparison.OrdinalIgnoreCase)
+                || ext.Equals(".bat", StringComparison.OrdinalIgnoreCase)
+                || ext.Equals(".ps1", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            foreach (var segment in fullPath.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))
+            {
+                if (segment.Equals("shims", StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+
+            return false;
         }
 
         internal static string? FindCli() => FindCli(
@@ -187,7 +207,7 @@ namespace TaskbarQuota.Usage.Providers
             {
                 var versionDirs = new DirectoryInfo(toolDirectory)
                     .EnumerateDirectories()
-                    .OrderByDescending(d => TryParseMiseVersion(d.Name))
+                    .OrderByDescending(d => ParseMiseSemVer(d.Name))
                     .ThenByDescending(d => d.Name, StringComparer.OrdinalIgnoreCase);
 
                 foreach (var dir in versionDirs)
@@ -205,10 +225,51 @@ namespace TaskbarQuota.Usage.Providers
             return null;
         }
 
-        private static Version TryParseMiseVersion(string name)
+        private readonly struct MiseSemVer(Version core, string? prerelease) : IComparable<MiseSemVer>
         {
-            var trimmed = name.TrimStart('v', 'V').Split('-')[0];
-            return Version.TryParse(trimmed, out var version) ? version : new Version(0, 0);
+            public Version Core { get; } = core;
+            public string? Prerelease { get; } = prerelease;
+
+            public int CompareTo(MiseSemVer other)
+            {
+                int coreCmp = Core.CompareTo(other.Core);
+                if (coreCmp != 0) return coreCmp;
+
+                bool thisRelease = string.IsNullOrEmpty(Prerelease);
+                bool otherRelease = string.IsNullOrEmpty(other.Prerelease);
+                if (thisRelease && otherRelease) return 0;
+                if (thisRelease) return 1;
+                if (otherRelease) return -1;
+
+                var a = Prerelease!.Split('.');
+                var b = other.Prerelease!.Split('.');
+                int len = Math.Min(a.Length, b.Length);
+                for (int i = 0; i < len; i++)
+                {
+                    bool aNum = long.TryParse(a[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out long av);
+                    bool bNum = long.TryParse(b[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out long bv);
+                    int cmp = (aNum, bNum) switch
+                    {
+                        (true, true) => av.CompareTo(bv),
+                        (true, false) => -1,
+                        (false, true) => 1,
+                        _ => StringComparer.OrdinalIgnoreCase.Compare(a[i], b[i]),
+                    };
+                    if (cmp != 0) return cmp;
+                }
+                return a.Length.CompareTo(b.Length);
+            }
+        }
+
+        private static MiseSemVer ParseMiseSemVer(string name)
+        {
+            var trimmed = name.TrimStart('v', 'V').Split('+', 2)[0];
+            var dash = trimmed.IndexOf('-');
+            var corePart = dash >= 0 ? trimmed[..dash] : trimmed;
+            var prerelease = dash >= 0 ? trimmed[(dash + 1)..] : null;
+            return Version.TryParse(corePart, out var version)
+                ? new MiseSemVer(version, prerelease)
+                : new MiseSemVer(new Version(0, 0), prerelease);
         }
 
         private static bool IsRegularFile(string path)
@@ -232,7 +293,8 @@ namespace TaskbarQuota.Usage.Providers
             Func<bool>? isProcessRunning = null,
             TimeSpan? maxAge = null,
             int? maxRetained = null,
-            DateTimeOffset? now = null)
+            DateTimeOffset? now = null,
+            Func<string, string, (bool Ok, string? Target)>? resolveActiveTarget = null)
         {
             if ((isProcessRunning ?? IsAnotherAgyProcessRunning)())
                 return 0;
@@ -243,7 +305,9 @@ namespace TaskbarQuota.Usage.Providers
                 return 0;
 
             var activeLinkPath = Path.Combine(root, "cli.log");
-            var activeTarget = ResolveActiveLogTarget(activeLinkPath, root);
+            var (resolvedOk, activeTarget) = (resolveActiveTarget ?? TryResolveActiveLogTarget)(activeLinkPath, root);
+            if (!resolvedOk)
+                return 0;
             var cutoff = (now ?? DateTimeOffset.UtcNow) - (maxAge ?? DefaultLogMaxAge);
             var keepCount = Math.Max(0, maxRetained ?? DefaultMaxRetainedLogs);
 
@@ -290,19 +354,21 @@ namespace TaskbarQuota.Usage.Providers
             return deleted;
         }
 
-        private static string? ResolveActiveLogTarget(string linkPath, string rootDirectory)
+        private static (bool Ok, string? Target) TryResolveActiveLogTarget(string linkPath, string rootDirectory)
         {
             try
             {
                 var info = new FileInfo(linkPath);
+                if (!info.Exists && info.LinkTarget is null)
+                    return (true, null);
                 if (info.LinkTarget is { Length: > 0 } target)
-                    return Path.GetFullPath(target, rootDirectory);
+                    return (true, Path.GetFullPath(target, rootDirectory));
+                return (true, null);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
             {
+                return (false, null);
             }
-
-            return null;
         }
 
         private static bool IsAnotherAgyProcessRunning()
