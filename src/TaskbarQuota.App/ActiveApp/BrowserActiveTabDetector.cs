@@ -32,6 +32,7 @@ namespace TaskbarQuota.ActiveApp
         ];
 
         private static readonly TimeSpan CacheTtl = TimeSpan.FromMilliseconds(350);
+        private static readonly TimeSpan MissCacheTtl = TimeSpan.FromSeconds(5);
 
         private readonly object _cacheGate = new();
         private readonly object _automationGate = new();
@@ -75,7 +76,9 @@ namespace TaskbarQuota.ActiveApp
 
             var url = TryReadActiveTabUrl(hwnd, windowTitle);
             var provider = TryResolveProviderFromUrl(url)
-                ?? TryResolveProviderFromUrl(FirefoxSessionStoreReader.TryReadSelectedTabUrl(processName))
+                ?? (string.IsNullOrWhiteSpace(url)
+                    ? TryResolveProviderFromUrl(FirefoxSessionStoreReader.TryReadSelectedTabUrl(processName))
+                    : null)
                 ?? TryResolveProviderFromTitle(windowTitle);
 
             return provider is { } p
@@ -91,9 +94,10 @@ namespace TaskbarQuota.ActiveApp
             lock (_cacheGate)
             {
                 var now = DateTime.UtcNow;
+                var effectiveTtl = _cachedUrl is null ? MissCacheTtl : CacheTtl;
                 if (hwnd == _cachedHwnd
                     && windowTitle == _cachedWindowTitle
-                    && now - _cachedAtUtc < CacheTtl)
+                    && now - _cachedAtUtc < effectiveTtl)
                     return _cachedUrl;
             }
 
