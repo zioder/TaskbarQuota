@@ -22,7 +22,7 @@ namespace TaskbarQuota.ActiveApp
 
         private sealed record CachedSessionState(
             DateTime CheckedAtUtc,
-            SessionFileCandidate? PrimaryStamp,
+            SessionFileCandidate[]? CandidateStamps,
             string? Url);
 
         internal static string? TryReadSelectedTabUrl(string? processName)
@@ -49,9 +49,8 @@ namespace TaskbarQuota.ActiveApp
             }
 
             var candidates = EnumerateSessionCandidatesInRoot(profilesRoot);
-            SessionFileCandidate? primaryStamp = candidates.Count > 0 ? candidates[0] : null;
 
-            if (cached is not null && cached.PrimaryStamp == primaryStamp)
+            if (cached is not null && CandidatesMatch(cached.CandidateStamps, candidates))
             {
                 lock (CacheLock)
                 {
@@ -61,6 +60,7 @@ namespace TaskbarQuota.ActiveApp
             }
 
             string? url = null;
+            bool hadTransientReadError = false;
             foreach (var candidate in candidates)
             {
                 try
@@ -75,17 +75,37 @@ namespace TaskbarQuota.ActiveApp
                         break;
                     }
                 }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    hadTransientReadError = true;
+                    Diagnostics.Log.Debug($"[browser] Firefox session read failed ({candidate.Path}): {ex.Message}");
+                }
                 catch (Exception ex)
                 {
                     Diagnostics.Log.Debug($"[browser] Firefox session read failed ({candidate.Path}): {ex.Message}");
                 }
             }
 
+            var cachedStamps = hadTransientReadError ? null : candidates.ToArray();
             lock (CacheLock)
             {
-                CacheByProcess[cacheKey] = new CachedSessionState(now, primaryStamp, url);
+                CacheByProcess[cacheKey] = new CachedSessionState(now, cachedStamps, url);
             }
             return url;
+        }
+
+        private static bool CandidatesMatch(SessionFileCandidate[]? cachedStamps, List<SessionFileCandidate> current)
+        {
+            if (cachedStamps is null || cachedStamps.Length != current.Count)
+                return false;
+
+            for (var i = 0; i < cachedStamps.Length; i++)
+            {
+                if (cachedStamps[i] != current[i])
+                    return false;
+            }
+
+            return true;
         }
 
         internal static void ResetCacheForTesting()
@@ -117,20 +137,17 @@ namespace TaskbarQuota.ActiveApp
             if (string.IsNullOrWhiteSpace(root) || !Directory.Exists(root))
                 return results;
 
-            IEnumerable<string> profileDirs;
             try
             {
-                profileDirs = Directory.EnumerateDirectories(root);
+                foreach (var profileDir in Directory.EnumerateDirectories(root))
+                {
+                    TryAddCandidate(results, Path.Combine(profileDir, "sessionstore-backups", "recovery.jsonlz4"));
+                    TryAddCandidate(results, Path.Combine(profileDir, "sessionstore.jsonlz4"));
+                }
             }
             catch
             {
                 return results;
-            }
-
-            foreach (var profileDir in profileDirs)
-            {
-                TryAddCandidate(results, Path.Combine(profileDir, "sessionstore-backups", "recovery.jsonlz4"));
-                TryAddCandidate(results, Path.Combine(profileDir, "sessionstore.jsonlz4"));
             }
 
             if (results.Count > 1)

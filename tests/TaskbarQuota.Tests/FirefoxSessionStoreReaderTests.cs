@@ -175,6 +175,74 @@ public class FirefoxSessionStoreReaderTests
         }
     }
 
+    [Fact]
+    public void TryReadSelectedTabUrlFromRoot_InvalidatesCacheWhenFallbackCandidateRemoved()
+    {
+        FirefoxSessionStoreReader.ResetCacheForTesting();
+        var root = CreateTempDir();
+        try
+        {
+            var profile = Path.Combine(root, "p1.default");
+            var backupsDir = Path.Combine(profile, "sessionstore-backups");
+            Directory.CreateDirectory(backupsDir);
+
+            var recovery = Path.Combine(backupsDir, "recovery.jsonlz4");
+            var sessionStore = Path.Combine(profile, "sessionstore.jsonlz4");
+
+            File.WriteAllBytes(recovery, BuildMozLz4LiteralOnly("""{"windows":[]}"""));
+            File.WriteAllBytes(sessionStore, BuildMozLz4LiteralOnly("""{"windows":[{"selected":1,"tabs":[{"index":1,"entries":[{"url":"https://claude.ai/new"}]}]}]}"""));
+
+            var tFile = new DateTime(2026, 12, 21, 10, 0, 0, DateTimeKind.Utc);
+            File.SetLastWriteTimeUtc(sessionStore, tFile.AddMinutes(-2));
+            File.SetLastWriteTimeUtc(recovery, tFile);
+
+            var cacheKey = $"test-{Guid.NewGuid():N}";
+            var tNow = new DateTime(2026, 12, 21, 10, 0, 10, DateTimeKind.Utc);
+            Assert.Equal("https://claude.ai/new", FirefoxSessionStoreReader.TryReadSelectedTabUrlFromRoot(cacheKey, root, tNow));
+
+            File.Delete(sessionStore);
+            Assert.Null(FirefoxSessionStoreReader.TryReadSelectedTabUrlFromRoot(cacheKey, root, tNow.AddSeconds(2)));
+        }
+        finally
+        {
+            FirefoxSessionStoreReader.ResetCacheForTesting();
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void TryReadSelectedTabUrlFromRoot_RetriesAfterTransientIoErrorWhenStampUnchanged()
+    {
+        FirefoxSessionStoreReader.ResetCacheForTesting();
+        var root = CreateTempDir();
+        try
+        {
+            var backupsDir = Path.Combine(root, "p1.default", "sessionstore-backups");
+            Directory.CreateDirectory(backupsDir);
+            var recovery = Path.Combine(backupsDir, "recovery.jsonlz4");
+
+            var json = """{"windows":[{"selected":1,"tabs":[{"index":1,"entries":[{"url":"https://claude.ai/chat/retry"}]}]}]}""";
+            File.WriteAllBytes(recovery, BuildMozLz4LiteralOnly(json));
+            var tFile = new DateTime(2026, 12, 21, 10, 0, 0, DateTimeKind.Utc);
+            File.SetLastWriteTimeUtc(recovery, tFile);
+
+            var cacheKey = $"test-{Guid.NewGuid():N}";
+            var tNow = new DateTime(2026, 12, 21, 10, 0, 10, DateTimeKind.Utc);
+
+            using (var exclusiveLock = new FileStream(recovery, FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                Assert.Null(FirefoxSessionStoreReader.TryReadSelectedTabUrlFromRoot(cacheKey, root, tNow));
+            }
+
+            Assert.Equal("https://claude.ai/chat/retry", FirefoxSessionStoreReader.TryReadSelectedTabUrlFromRoot(cacheKey, root, tNow.AddSeconds(2)));
+        }
+        finally
+        {
+            FirefoxSessionStoreReader.ResetCacheForTesting();
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     private static string CreateTempDir()
     {
         var path = Path.Combine(Path.GetTempPath(), $"tbq-ff-test-{Guid.NewGuid():N}");
