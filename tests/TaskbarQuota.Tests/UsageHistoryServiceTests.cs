@@ -25,7 +25,7 @@ namespace TaskbarQuota.Tests
                 UsageHistoryService.DiscoverFilesOverrideForTesting = id => id == ProviderId.Antigravity
                     ? new[] { path } : Array.Empty<string>();
                 var service = new UsageService();
-                service.Register(new UnavailableAntigravityProvider());
+                service.Register(new TestAntigravityProvider());
 
                 var result = await service.FetchAsync(ProviderId.Antigravity);
 
@@ -41,7 +41,81 @@ namespace TaskbarQuota.Tests
             }
         }
 
-        private sealed class UnavailableAntigravityProvider : IUsageProvider
+        [Fact]
+        public async Task Antigravity_RetainsQuotaDuringRefreshAndRecoversAfterTimeout()
+        {
+            var now = DateTimeOffset.UtcNow;
+            var service = new UsageService { AntigravityNow = () => now };
+            var provider = new TestAntigravityProvider { Failure = null };
+            service.Register(provider);
+            var live = await service.FetchAsync(provider.Id);
+            Assert.True(service.TryGetCached(provider.Id, out _));
+            now = now.AddSeconds(61);
+            Assert.False(service.TryGetCached(provider.Id, out _));
+            Assert.True(service.TryGetLastSuccessfulLiveResult(provider.Id, out var snapshot));
+            Assert.False(snapshot.IsStale);
+            Assert.Equal(live.LastConfirmedAt, snapshot.LastConfirmedAt);
+            Assert.Same(live.Fetch, snapshot.Fetch);
+
+            provider.Failure = ProviderErrorKind.Timeout;
+            var fallback = await service.FetchAsync(provider.Id, force: true);
+            Assert.True(fallback.IsStale);
+            Assert.Equal("CLI unavailable", fallback.StaleReason);
+            Assert.Equal(live.LastConfirmedAt, fallback.LastConfirmedAt);
+            Assert.Same(live.Fetch, fallback.Fetch);
+            Assert.Equal(UsageObservationOrigin.FailureFallback, fallback.ObservationOrigin);
+            provider.Failure = null;
+            Assert.True((await service.FetchAsync(provider.Id)).IsStale);
+            var recovered = await service.FetchAsync(provider.Id, force: true);
+            Assert.True(recovered.Ok);
+            Assert.False(recovered.IsStale);
+            Assert.Null(recovered.StaleReason);
+            Assert.NotSame(live.Fetch, recovered.Fetch);
+        }
+
+        [Theory]
+        [InlineData(ProviderErrorKind.Other)]
+        [InlineData(ProviderErrorKind.Parse)]
+        [InlineData(ProviderErrorKind.NotInstalled)]
+        [InlineData(ProviderErrorKind.AuthRequired)]
+        [InlineData(null)]
+        public async Task Antigravity_DropsQuotaOnNonTimeoutFailure(ProviderErrorKind? failure)
+        {
+            var service = new UsageService();
+            var provider = new TestAntigravityProvider { Failure = null };
+            service.Register(provider);
+            Assert.True((await service.FetchAsync(provider.Id)).Ok);
+            provider.Failure = failure;
+            provider.ThrowUnexpected = failure is null;
+            Assert.False((await service.FetchAsync(provider.Id, force: true)).Ok);
+            Assert.False(service.TryGetLastSuccessfulLiveResult(provider.Id, out _));
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task Antigravity_CachedTimeoutExpiresAtResetOrConfirmationAge(bool hasReset)
+        {
+            var now = DateTimeOffset.UtcNow;
+            var service = new UsageService { AntigravityNow = () => now };
+            var provider = new TestAntigravityProvider
+            {
+                Failure = null,
+                ResetAt = hasReset ? now.AddMinutes(1) : null
+            };
+            service.Register(provider);
+            var live = await service.FetchAsync(provider.Id);
+            var deadline = provider.ResetAt ?? live.LastConfirmedAt!.Value + UsageResult.FailureFallbackStaleAfter;
+            now = deadline.AddTicks(-1);
+            provider.Failure = ProviderErrorKind.Timeout;
+            Assert.True((await service.FetchAsync(provider.Id, force: true)).IsStale);
+            Assert.True(service.TryGetLastSuccessfulLiveResult(provider.Id, out _));
+            now = deadline;
+            Assert.False(service.TryGetLastSuccessfulLiveResult(provider.Id, out _));
+            Assert.False((await service.FetchAsync(provider.Id)).Ok);
+        }
+
+        private sealed class TestAntigravityProvider : IUsageProvider
         {
             public ProviderId Id => ProviderId.Antigravity;
             public string DisplayName => "Antigravity";
@@ -49,8 +123,13 @@ namespace TaskbarQuota.Tests
             public string WeeklyLabel => "Other";
             public BillingKind Billing => BillingKind.Subscription;
 
+            public ProviderErrorKind? Failure { get; set; } = ProviderErrorKind.NotInstalled;
+            public bool ThrowUnexpected { get; set; }
+            public DateTimeOffset? ResetAt { get; init; }
             public Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
-                => throw new ProviderException(ProviderErrorKind.NotInstalled, "CLI unavailable");
+                => ThrowUnexpected ? throw new InvalidOperationException()
+                    : Failure is { } kind ? throw new ProviderException(kind, "CLI unavailable")
+                    : Task.FromResult(new ProviderFetchResult(new UsageSnapshot(new RateWindow(25, resetAt: ResetAt)), "CLI"));
         }
 
         [Fact]

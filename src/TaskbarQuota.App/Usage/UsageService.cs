@@ -147,7 +147,7 @@ namespace TaskbarQuota.Usage
                     return lastSuccess;
                 }
 
-                if (TryGetLastSuccessfulLiveResult(id, out lastSuccess) && SameUsage(lastSuccess, result))
+                if (id != ProviderId.Antigravity && TryGetLastSuccessfulLiveResult(id, out lastSuccess) && SameUsage(lastSuccess, result))
                 {
                     lastSuccess = lastSuccess.AsFresh()
                         .AsLiveObservation(observationSequence, observedAt);
@@ -163,7 +163,7 @@ namespace TaskbarQuota.Usage
             catch (ProviderException pe)
             {
                 if (id == ProviderId.Antigravity)
-                    return StoreAntigravityFailure(provider, pe.Kind, pe.Message);
+                    return StoreAntigravityFailure(provider, pe.Kind, pe.Message, observationSequence);
 
                 if (ShouldReuseLastSuccessfulResult(pe.Kind) && TryGetLastSuccessfulLiveResult(id, out var lastSuccess))
                 {
@@ -192,7 +192,7 @@ namespace TaskbarQuota.Usage
             catch (Exception ex)
             {
                 if (id == ProviderId.Antigravity)
-                    return StoreAntigravityFailure(provider, null, "Could not read Antigravity quota.");
+                    return StoreAntigravityFailure(provider, null, "Could not read Antigravity quota.", observationSequence);
 
                 if (TryCreateLocalHistoryResult(id, provider, out var localResult))
                 {
@@ -207,8 +207,17 @@ namespace TaskbarQuota.Usage
         }
 
         private UsageResult StoreAntigravityFailure(
-            IUsageProvider provider, ProviderErrorKind? kind, string message)
+            IUsageProvider provider, ProviderErrorKind? kind, string message, long sequence)
         {
+            // Other and parse failures can also mean the user signed out.
+            if (kind == ProviderErrorKind.Timeout &&
+                TryGetLastSuccessfulLiveResult(provider.Id, out var previous))
+            {
+                var fallback = previous.AsFailureFallback(sequence, DateTimeOffset.Now, message);
+                Store(provider.Id, fallback, FetchCachePolicy.TtlForFailure(kind));
+                return fallback;
+            }
+
             var history = UsageHistoryService.TryLoad(provider.Id, out var localHistory) ? localHistory : null;
             var result = UsageResult.QuotaUnavailable(provider, message, kind, history);
             Store(provider.Id, result, FetchCachePolicy.TtlForFailure(kind));
@@ -257,7 +266,7 @@ namespace TaskbarQuota.Usage
         {
             lock (_lock)
             {
-                _cache[id] = new CacheEntry(DateTimeOffset.Now, result, ttl);
+                _cache[id] = new CacheEntry(CacheNow(id), result, ttl);
             }
         }
 
@@ -339,6 +348,15 @@ namespace TaskbarQuota.Usage
         {
             lock (_lock)
             {
+                // The poll TTL can expire while the last confirmed quota is still usable.
+                if (id == ProviderId.Antigravity && _cache.TryGetValue(id, out var entry) &&
+                    ReferenceEquals(entry.Result.Provider, _providers[id]) &&
+                    CanReuseAntigravityQuota(entry.Result))
+                {
+                    result = entry.Result.AsMemoryCache();
+                    return true;
+                }
+
                 if (_lastSuccessfulLiveResults.TryGetValue(id, out var stored))
                 {
                     result = stored.AsMemoryCache();
@@ -350,11 +368,24 @@ namespace TaskbarQuota.Usage
             return false;
         }
 
+        internal Func<DateTimeOffset> AntigravityNow { get; init; } = () => DateTimeOffset.UtcNow;
+
+        private DateTimeOffset CacheNow(ProviderId id)
+            => id == ProviderId.Antigravity ? AntigravityNow() : DateTimeOffset.Now;
+
+        private bool CanReuseAntigravityQuota(UsageResult result)
+        {
+            var now = AntigravityNow();
+            return result.Fetch is { } fetch &&
+                now - (result.LastConfirmedAt ?? fetch.FetchedAt) < UsageResult.FailureFallbackStaleAfter &&
+                !AntigravityProvider.HasExpiredQuota(fetch.Usage, now);
+        }
+
         private bool TryGetValidEntry(ProviderId id, out CacheEntry entry)
         {
-            if (_cache.TryGetValue(id, out entry!) && entry.IsValid &&
-                (id != ProviderId.Antigravity || entry.Result.Fetch is not { } fetch ||
-                    !AntigravityProvider.HasExpiredQuota(fetch.Usage, DateTimeOffset.UtcNow)))
+            if (_cache.TryGetValue(id, out entry!) && entry.IsValid(CacheNow(id)) &&
+                (id != ProviderId.Antigravity || entry.Result.Fetch is null ||
+                    CanReuseAntigravityQuota(entry.Result)))
                 return true;
 
             entry = default;
@@ -584,7 +615,7 @@ namespace TaskbarQuota.Usage
 
         private readonly record struct CacheEntry(DateTimeOffset At, UsageResult Result, TimeSpan Ttl)
         {
-            public bool IsValid => DateTimeOffset.Now - At < Ttl;
+            public bool IsValid(DateTimeOffset now) => now - At < Ttl;
         }
     }
 
@@ -725,12 +756,12 @@ namespace TaskbarQuota.Usage
         /// <summary>
         /// Last good values kept after a failed fetch. Marked stale, so the widget dims them instead of passing
         /// hours-old numbers off as live, once a rate limit makes the outage long or the values outlive
-        /// <see cref="FailureFallbackStaleAfter"/>; a single transient failure leaves them undimmed.
+        /// <see cref="FailureFallbackStaleAfter"/>. Antigravity has no account identity, so flag even the first failure.
         /// </summary>
         internal UsageResult AsFailureFallback(long sequence, DateTimeOffset observedAt, string? reason = null, bool rateLimited = false)
         {
             var confirmedAt = LastConfirmedAt ?? Fetch?.FetchedAt ?? observedAt;
-            bool isStale = IsStale || rateLimited || observedAt - confirmedAt >= FailureFallbackStaleAfter;
+            bool isStale = IsStale || rateLimited || Id == ProviderId.Antigravity || observedAt - confirmedAt >= FailureFallbackStaleAfter;
             return WithObservation(UsageObservationOrigin.FailureFallback, sequence, observedAt, isStale, reason);
         }
 
