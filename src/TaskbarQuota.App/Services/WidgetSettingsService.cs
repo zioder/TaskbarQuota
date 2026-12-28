@@ -849,10 +849,10 @@ public static class WidgetSettingsService
         {
             ProviderId.Antigravity =>
             [
-                new(RowPrimary, "Gemini Weekly"),
                 new(RowModelSpecific, "Gemini 5h"),
-                new(RowSecondary, "Other Weekly"),
+                new(RowPrimary, "Gemini Weekly"),
                 new(RowMonthly, "Other 5h"),
+                new(RowSecondary, "Other Weekly"),
                 new(RowExtra, "Argon / extra rows"),
             ],
             ProviderId.OpenCode =>
