@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Tidak dapat memuat semula kredit tetapan semula. Disahkan terakhir {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Tetapan semula {0}: diberi {1}, tamat {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} lagi kredit tetapan semula</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sesi</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Mingguan</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Bulanan</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Harian</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Bergulir</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Sembang</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Kredit</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Kredit Tetapan Semula</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Penggunaan</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Baki</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Penggunaan API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Pelengkapan</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Jumlah penggunaan</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Model Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Had perbelanjaan</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Penggunaan tambahan</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kuota {1} {0} pada {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Ambang {0} dilepasi ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Tetapan semula dalam {0}.</value></data>

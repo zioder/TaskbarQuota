@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Sıfırlama kredileri yenilenemedi. Son doğrulama: {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Sıfırlama {0}: verildi {1}, bitiş {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} sıfırlama kredisi daha</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Oturum</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Haftalık</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Aylık</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Günlük</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Kayan</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Sohbet</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Krediler</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Sıfırlama</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Kullanım</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Bakiye</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API Kullanımı</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Tamamlamalar</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Toplam kullanım</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build modelleri</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Harcama limiti</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Ek kullanım</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kotası %{2} seviyesinde</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} eşiği aşıldı (%{1}).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} sonra sıfırlanır.</value></data>

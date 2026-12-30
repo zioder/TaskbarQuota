@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Kāore i taea te tāmata i ngā nama tautuhi anō. Whakaū whakamutunga {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Tautuhi anō {0}: tukua {1}, pau {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} anō nama tautuhi anō</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Wātū</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Ia wiki</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Ia marama</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Ia rā</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Huringa</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Kōrero</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Ngā nama</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Nama tautuhi anō</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Whakamahi</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Toenga</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Tauira</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Whakamahi API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Whakaotinga</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Whakamahinga katoa</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Tauira Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Tepe whakapaunga</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Whakamahi tāpiri</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kua eke te rohe {1} o {0} ki {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Kua hipa te paepae {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Ka tautuhi anō ā {0}.</value></data>

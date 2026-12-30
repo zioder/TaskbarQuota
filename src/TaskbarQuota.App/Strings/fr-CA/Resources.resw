@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Impossible d'actualiser les crédits de réinitialisation. Dernière confirmation à {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Réinitialisation {0} : accordé {1}, expire {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} crédits de réinitialisation supplémentaires</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Session</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Hebdomadaire</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Mensuel</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Quotidien</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Glissant</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Crédits</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Réinitialisations</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Utilisation</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Solde</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Modèle</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Utilisation API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Complétions</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Utilisation totale</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Modèles Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Limite de dépense</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Utilisation suppl.</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Le quota {1} de {0} est à {2} %</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Seuil {0} franchi ({1} %).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Réinitialisation dans {0}.</value></data>

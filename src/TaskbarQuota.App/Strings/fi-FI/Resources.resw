@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nollauskrediittejä ei voitu päivittää. Viimeksi vahvistettu klo {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Nollaus {0}: myönnetty {1}, vanhenee {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} lisää nollauskrediittiä</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Istunto</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Viikoittainen</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Kuukausittainen</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Päivittäinen</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Liukuva</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Keskustelu</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Krediitit</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Nollaukset</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Käyttö</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Malli</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API-käyttö</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Täydennykset</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Kokonaiskäyttö</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build-mallit</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Kulutusraja</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Lisäkäyttö</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} -kiintiö on {2} %</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-raja ylitetty ({1} %).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Nollautuu {0} kuluttua.</value></data>

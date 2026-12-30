@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Жаңыртуу кредиттери жаңыртылган жок. Акыркы ырастоо {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Жаңыруу {0}: берилди {1}, бүтөт {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} дагы жаңыртуу кредити</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Сеанс</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Апталык</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Айлык</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Күнүмдүк</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Жылып туруучу</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Чат</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Кредиттер</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Жаңыртуу кредиттери</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Колдонуу</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Баланс</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Модель</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API колдонуу</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Толуктоолор</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Жалпы колдонуу</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build моделдери</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Чыгым чеги</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Кошумча колдонуу</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} квотасы {2}% жетти</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} чеги ашты ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} кийин жаңырат.</value></data>

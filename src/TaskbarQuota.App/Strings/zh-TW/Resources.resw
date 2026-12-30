@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>無法重新整理重設點數。上次確認時間：{0}。</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>重設 {0}：發放於 {1}，到期於 {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>還有 {0} 個重設點數</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>工作階段</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>每週</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>每月</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>每日</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>滾動</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>聊天</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>點數</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>重設</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>用量</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>餘額</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>模型</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API 用量</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>自動完成</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>總用量</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build 模型</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>花費上限</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>額外用量</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} 配額已達 {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>已超過 {0} 門檻（{1}%）。{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value>將於 {0} 後重設。</value></data>

@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>ರೀಸೆಟ್ ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಕೊನೆಯ ದೃಢೀಕರಣ {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>ರೀಸೆಟ್ {0}: ನೀಡಿದ್ದು {1}, ಮುಕ್ತಾಯ {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} ಇನ್ನಷ್ಟು ರೀಸೆಟ್ ಕ್ರೆಡಿಟ್‌ಗಳು</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>ಸೆಷನ್</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>ವಾರದ</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>ತಿಂಗಳ</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>ದೈನಂದಿನ</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>ರೋಲಿಂಗ್</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>ಚಾಟ್</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>ಕ್ರೆಡಿಟ್‌ಗಳು</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>ರೀಸೆಟ್</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>ಬಳಕೆ</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>ಶೇಷ</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>ಮಾದರಿ</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API ಬಳಕೆ</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>ಪೂರ್ಣಗೊಳಿಸುವಿಕೆಗಳು</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>ಒಟ್ಟು ಬಳಕೆ</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build ಮಾಡೆಲ್‌ಗಳು</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>ವೆಚ್ಚದ ಮಿತಿ</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>ಹೆಚ್ಚುವರಿ ಬಳಕೆ</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} ಕೋಟಾ {2}% ತಲುಪಿದೆ</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} ಮಿತಿ ಮೀರಿದೆ ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} ರಲ್ಲಿ ರೀಸೆಟ್ ಆಗುತ್ತದೆ.</value></data>

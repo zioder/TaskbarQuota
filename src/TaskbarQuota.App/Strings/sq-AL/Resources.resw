@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nuk u rifreskuan dot kreditet e rivendosjes. Konfirmuar së fundi {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Rivendosja {0}: dhënë {1}, skadon {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} kredite rivendosjeje të tjera</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sesioni</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Javore</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Mujore</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Ditore</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Rrëshqitës</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Bisedë</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Kredite</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Rivendosje</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Përdorimi</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Bilanci</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Modeli</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Përdorimi i API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Plotësime</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Përdorim total</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Modele Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Kufi shpenzimesh</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Përd. shtesë</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kuota {1} e {0} është në {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Pragu {0} u kalua ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Rivendoset pas {0}.</value></data>

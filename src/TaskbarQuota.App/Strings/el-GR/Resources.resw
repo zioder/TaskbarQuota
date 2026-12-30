@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Αδυναμία ανανέωσης μονάδων επαναφοράς. Τελευταία επιβεβαίωση: {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Επαναφορά {0}: χορηγήθηκε {1}, λήγει {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} ακόμα μονάδες επαναφοράς</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Συνεδρία</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Εβδομαδιαίο</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Μηνιαίο</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Ημερήσιο</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Κυλιόμενο</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Συνομιλία</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Μονάδες</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Μονάδες επαναφοράς</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Χρήση</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Υπόλοιπο</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Μοντέλο</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Χρήση API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Συμπληρώσεις</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Συνολική χρήση</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Μοντέλα Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Όριο δαπάνης</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Επιπλέον χρήση</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Το όριο {1} του {0} είναι στο {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Ξεπεράστηκε το όριο {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Επαναφορά σε {0}.</value></data>

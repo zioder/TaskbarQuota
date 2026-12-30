@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>تعذر تحديث أرصدة التصفير. آخر تأكيد: {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>تصفير {0}: مُنح {1}، ينتهي {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} أرصدة تصفير إضافية</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>الجلسة</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>أسبوعي</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>شهري</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>يومي</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>متدحرج</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>الدردشة</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>الأرصدة</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>أرصدة التصفير</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>الاستخدام</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>الرصيد</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>النموذج</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>استخدام API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>الإكمالات</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>إجمالي الاستخدام</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>نماذج Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>حد الإنفاق</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>استخ. إضافي</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>حصة {1} لدى {0} وصلت إلى {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>تم تجاوز حد {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> تتجدد خلال {0}.</value></data>

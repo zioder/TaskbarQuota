@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Kunde inte uppdatera återställningskrediter. Senast bekräftad {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Återställning {0}: given {1}, går ut {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} fler återställningskrediter</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Session</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Veckovis</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Månadsvis</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Dagligen</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Glidande</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chatt</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Krediter</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Återställningar</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Användning</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API-användning</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Kompletteringar</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Total användning</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build-modeller</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Utgiftsgräns</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Extra anv.</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1}-kvot är på {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-tröskel passerad ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Återställs om {0}.</value></data>

@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>மீட்டமைப்பு கிரெடிட்களைப் புதுப்பிக்க முடியவில்லை. கடைசி உறுதி {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>மீட்டமைப்பு {0}: வழங்கியது {1}, முடிவு {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} மேலும் மீட்டமைப்பு கிரெடிட்கள்</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>அமர்வு</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>வாராந்திரம்</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>மாதாந்திரம்</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>தினசரி</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>நகரும்</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>அரட்டை</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>கிரெடிட்கள்</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>மீட்டமைப்புகள்</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>பயன்பாடு</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>இருப்பு</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>மாதிரி</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API பயன்பாடு</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>நிறைவுகள்</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>மொத்த பயன்பாடு</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build மாதிரிகள்</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>செலவு வரம்பு</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>கூடுதல் பயன்பாடு</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} ஒதுக்கீடு {2}% எட்டியது</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} வரம்பு தாண்டப்பட்டது ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0}-இல் மீட்டமைக்கும்.</value></data>

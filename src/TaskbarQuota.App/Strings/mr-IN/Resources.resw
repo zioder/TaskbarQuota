@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>रीसेट क्रेडिट्स रिफ्रेश करता आले नाहीत. शेवटची खात्री {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>रीसेट {0}: दिलेले {1}, मुदत {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} अधिक रीसेट क्रेडिट्स</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>सत्र</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>साप्ताहिक</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>मासिक</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>दैनिक</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>रोलिंग</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>चॅट</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>क्रेडिट्स</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>रीसेट क्रेडिट्स</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>वापर</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>शिल्लक</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>मॉडेल</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API वापर</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>पूर्णता</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>एकूण वापर</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build मॉडेल्स</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>खर्च मर्यादा</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>अतिरिक्त वापर</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} कोटा {2}% वर पोहोचला</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} मर्यादा ओलांडली ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} मध्ये रीसेट होईल.</value></data>

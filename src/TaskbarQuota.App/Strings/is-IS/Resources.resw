@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Ekki tókst að endurhlaða endurstillingarinneign. Síðast staðfest {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Endurstilling {0}: veitt {1}, rennur út {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} fleiri endurstillingarinneignir</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Lota</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Vikulegt</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Mánaðarlegt</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Daglegt</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Rúllandi</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Spjall</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Inneign</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Endurstillingar</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Notkun</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Staða</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Líkan</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API notkun</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Útfyllingar</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Heildarnotkun</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build-líkön</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Eyðslumark</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Viðbótarnotkun</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{1} kvóti {0} er í {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} mörk yfirstigin ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Endurstillist eftir {0}.</value></data>

@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Musuqyachiy kreditukunataqa mana musuqyachiyta atikunchu. Qhipa chiqaqchay {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Musuqyachiy {0}: qusqa {1}, tukukun {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} aswan musuqyachiy kreditukuna</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Tiyakuy</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Sapa simana</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Sapa killa</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Sapa p'unchaw</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Kuyuykuq</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Rimanakuy</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Kreditukuna</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Musuqyachiykuna</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Llamk'ay</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Puchuq</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Mudilu</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API llamk'ay</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Hunt'achiykuna</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Llapan llamk'ay</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build modelokuna</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Qullqi tukuy límite</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Yapasqa llamk'ay</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kuota {2}%-man chayan</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} saywa llallisqa ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0}-pi musuqyachikun.</value></data>

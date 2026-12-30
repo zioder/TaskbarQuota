@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Cha b' urrainn creideasan ath-shuidheachaidh ùrachadh. Dearbhte mu dheireadh {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Ath-shuidheachadh {0}: air a thoirt {1}, a' tighinn gu crìch {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} creideas ath-shuidheachaidh eile</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Seisean</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Seachdaineil</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Mìosail</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Làitheil</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Gluasadach</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Còmhradh</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Creideasan</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Ath-shuidheachaidhean</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Cleachdadh</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Cothromachadh</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Modail</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Cleachdadh API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Coileanaidhean</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Cleachdadh iomlan</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Modailean Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Crìoch caiteachais</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Cleachdadh a bharrachd</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Cuòta {1} aig {0} air {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Chaidh thairis air crìoch {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Ath-shuidhichidh ann an {0}.</value></data>

@@ -760,6 +760,14 @@ namespace TaskbarQuota.Controls
                 .Select(row => row.Label).ToList();
         }
 
+        internal static IReadOnlyList<string> BuildRowDisplayLabelsForTesting(UsageResult result, UsageSnapshot usage,
+            bool hideCodexResetCredits = false)
+        {
+            var rows = BuildRows(result, usage);
+            return ((hideCodexResetCredits ? WithoutCodexResetCredits(rows) : null) ?? rows)
+                .Select(row => LocalizeWidgetLabel(row.Label)).ToList();
+        }
+
         private static string? FormatResetGrantCountdown(DateTimeOffset? resetAt)
         {
             if (resetAt is not DateTimeOffset date) return null;
@@ -1118,7 +1126,7 @@ namespace TaskbarQuota.Controls
             if (id == ProviderId.Codex && cost.Label == "Credits")
             {
                 if (cost.IsUncapped)
-                    return $"\nCredits: {FormatCreditCount(cost.Amount)} used (No cap)";
+                    return $"\n{Loc.Get("Widget_Credits")}: {FormatCreditCount(cost.Amount)} used (No cap)";
 
                 if (cost.Amount <= 0)
                     return string.Empty;
@@ -1126,7 +1134,7 @@ namespace TaskbarQuota.Controls
                 return $"\n{Loc.Get("Dashboard_Credits")}: {Loc.Format("Card_CreditsRemaining", FormatCreditCount(cost.Amount))}";
             }
 
-            return $"\n{cost.Label}: {cost.Display}";
+            return $"\n{LocalizeWidgetLabel(cost.Label)}: {cost.Display}";
         }
 
         internal static string WidgetUsageHistoryTooltipLine(UsageHistory? history)
@@ -1702,7 +1710,7 @@ namespace TaskbarQuota.Controls
                 Spacing = 0,
             };
 
-            string labelText = VerticalLabelText(usageRow.Label, density, usageRow.WindowMinutes);
+            string labelText = VerticalLabelText(usageRow, density);
             bool hasLabelText = !string.IsNullOrEmpty(labelText);
             bool hasGlyph = usageRow.GlyphData is not null;
             bool showLabel = hasLabelText || hasGlyph;
@@ -1873,20 +1881,27 @@ namespace TaskbarQuota.Controls
         };
 
         internal static string VerticalLabelText(string label, WidgetDensityMode density, int? windowMinutes = null)
+            => VerticalLabelText(label, density, windowMinutes, localize: false);
+
+        private static string VerticalLabelText(WidgetUsageRow row, WidgetDensityMode density)
+            => VerticalLabelText(row.Label, density, row.WindowMinutes, localize: true);
+
+        private static string VerticalLabelText(string label, WidgetDensityMode density, int? windowMinutes, bool localize)
         {
+            string displayLabel = localize ? LocalizeWidgetLabel(label) : label;
             if (density == WidgetDensityMode.UltraCompact)
             {
                 return label switch
                 {
                     "Session" or "5-hour" or "5h" or "Weekly" => string.Empty,
-                    _ => ShortVerticalLabel(label, windowMinutes),
+                    _ => ShortVerticalLabel(label, windowMinutes, displayLabel),
                 };
             }
 
-            return ShortVerticalLabel(label, windowMinutes);
+            return ShortVerticalLabel(label, windowMinutes, displayLabel);
         }
 
-        private static string ShortVerticalLabel(string label, int? windowMinutes) => label switch
+        private static string ShortVerticalLabel(string label, int? windowMinutes, string displayLabel) => label switch
         {
             "5-hour" or "5h" => "5h",
             "Weekly" => "7d",
@@ -1898,7 +1913,7 @@ namespace TaskbarQuota.Controls
             "Gemini Flash" => "Flash",
             "Gemini Pro" => "Pro",
             "Spend limit" => "Spend",
-            _ => label,
+            _ => displayLabel,
         };
 
         /// <summary>Pure width check for whether a vertical row's label and value fit side-by-side in one line.</summary>
@@ -1989,7 +2004,7 @@ namespace TaskbarQuota.Controls
                     Spacing = 0,
                 };
 
-                string labelText = VerticalLabelText(usageRow.Label, density, usageRow.WindowMinutes);
+                string labelText = VerticalLabelText(usageRow, density);
                 FrameworkElement? labelElement = null;
                 if (usageRow.GlyphData is not null && !string.IsNullOrEmpty(labelText))
                 {
@@ -2103,7 +2118,7 @@ namespace TaskbarQuota.Controls
                 bool allowReset = density != WidgetDensityMode.UltraCompact && rows.Count <= 2;
                 for (int i = 0; i < rows.Count; i++)
                 {
-                    if (!string.IsNullOrEmpty(VerticalLabelText(rows[i].Label, density, rows[i].WindowMinutes))
+                    if (!string.IsNullOrEmpty(VerticalLabelText(rows[i], density))
                         || rows[i].GlyphData is not null)
                         anyLabel = true;
                     if (allowReset && !string.IsNullOrWhiteSpace(rows[i].ResetDescription))
@@ -2127,7 +2142,7 @@ namespace TaskbarQuota.Controls
                     total += rowSpacing;
 
                 var row = rows[i];
-                string labelText = VerticalLabelText(row.Label, density, row.WindowMinutes);
+                string labelText = VerticalLabelText(row, density);
                 bool hasGlyph = row.GlyphData is not null;
                 bool showLabel = !string.IsNullOrEmpty(labelText) || hasGlyph;
                 bool showValue = showPercentages || !row.HasBar;
@@ -2733,24 +2748,25 @@ namespace TaskbarQuota.Controls
 
         private static string FormatTooltipBase(WidgetUsageRow row)
         {
+            string label = LocalizeWidgetLabel(row.Label);
             if (string.IsNullOrWhiteSpace(row.ResetDescription))
-                return $"{row.Label}: {row.Value}";
+                return $"{label}: {row.Value}";
 
             if (row.Label == "Credits" && string.Equals(row.ResetDescription, "No cap", StringComparison.Ordinal))
-                return $"{row.Label}: {row.Value} used (No cap)";
+                return $"{label}: {row.Value} used (No cap)";
 
             if (row.Label == "Resets")
             {
                 string expiry = row.ResetDescription == "now"
-                    ? "oldest expires now"
-                    : $"oldest expires in {row.ResetDescription}";
-                return $"{row.Label}: {row.Value} - {expiry}";
+                    ? Loc.Get("Widget_OldestExpiresNow")
+                    : Loc.Format("Widget_OldestExpiresIn", row.ResetDescription);
+                return $"{label}: {row.Value} - {expiry}";
             }
 
             string reset = row.ResetDescription == "now"
-                ? "resets now"
-                : $"resets in {row.ResetDescription}";
-            return $"{row.Label}: {row.Value} - {reset}";
+                ? Loc.Get("Card_ResetsNow")
+                : Loc.Format("Card_ResetsIn", row.ResetDescription);
+            return $"{label}: {row.Value} - {reset}";
         }
 
         internal static string BaseLabelText(
@@ -2758,26 +2774,35 @@ namespace TaskbarQuota.Controls
             WidgetDisplayMode mode,
             WidgetDensityMode density,
             int? windowMinutes = null)
+            => BaseLabelText(label, mode, density, windowMinutes, localize: false);
+
+        private static string BaseLabelText(
+            string label,
+            WidgetDisplayMode mode,
+            WidgetDensityMode density,
+            int? windowMinutes,
+            bool localize)
         {
+            string displayLabel = localize ? LocalizeWidgetLabel(label) : label;
             return density switch
             {
-                WidgetDensityMode.Normal => mode == WidgetDisplayMode.PercentagesOnly ? label + ":" : label,
-                WidgetDensityMode.Compact => CompactWindowLabel(label, windowMinutes),
+                WidgetDensityMode.Normal => mode == WidgetDisplayMode.PercentagesOnly ? displayLabel + ":" : displayLabel,
+                WidgetDensityMode.Compact => CompactWindowLabel(label, windowMinutes, displayLabel),
                 WidgetDensityMode.UltraCompact => label switch
                 {
                     "Session" or "5-hour" or "5h" or "Weekly" => string.Empty,
-                    _ => label,
+                    _ => displayLabel,
                 },
-                _ => label,
+                _ => displayLabel,
             };
         }
 
-        private static string CompactWindowLabel(string label, int? windowMinutes) => label switch
+        private static string CompactWindowLabel(string label, int? windowMinutes, string displayLabel) => label switch
         {
             "5-hour" or "5h" => "5h",
             "Weekly" => "7d",
-            "Session" => FormatWindowDurationLabel(windowMinutes) ?? "Session",
-            _ => label,
+            "Session" => FormatWindowDurationLabel(windowMinutes) ?? displayLabel,
+            _ => displayLabel,
         };
 
         private static string? FormatWindowDurationLabel(int? windowMinutes)
@@ -2792,7 +2817,55 @@ namespace TaskbarQuota.Controls
         }
 
         private static string BaseLabelText(WidgetUsageRow row, WidgetDisplayMode mode, WidgetDensityMode density)
-            => BaseLabelText(row.Label, mode, density, row.WindowMinutes);
+            => BaseLabelText(row.Label, mode, density, row.WindowMinutes, localize: true);
+
+        private static string? WidgetLabelKey(string label) => label switch
+        {
+            "Session" => "Widget_Session",
+            "Weekly" => "Widget_Weekly",
+            "Monthly" => "Widget_Monthly",
+            "Daily" => "Widget_Daily",
+            "Rolling" => "Widget_Rolling",
+            "Chat" => "Widget_Chat",
+            "Credits" => "Widget_Credits",
+            "Resets" => "Widget_Resets",
+            "Usage" => "Widget_Usage",
+            "Balance" => "Widget_Balance",
+            "Model" => "Widget_Model",
+            "API Usage" => "Widget_ApiUsage",
+            "Completions" => "Widget_Completions",
+            "Total usage" => "Widget_TotalUsage",
+            "Build Models" => "Widget_BuildModels",
+            "Spend limit" => "Widget_SpendLimit",
+            "Add'l usage" => "Widget_AddlUsage",
+            _ => null,
+        };
+
+        /// <summary>
+        /// Maps the widget's canonical row labels (which providers and settings logic key off) to the
+        /// selected UI language for display. Unknown or brand-specific labels pass through unchanged;
+        /// compound window titles such as "Spark Weekly" only localize their trailing window word.
+        /// </summary>
+        internal static string LocalizeWidgetLabel(string label)
+        {
+            if (string.IsNullOrEmpty(label))
+                return label;
+
+            if (WidgetLabelKey(label) is { } key)
+                return Loc.Get(key);
+
+            const string sessionSuffix = " Session";
+            if (label.EndsWith(sessionSuffix, StringComparison.Ordinal) && label.Length > sessionSuffix.Length)
+                return label[..^sessionSuffix.Length] + " " + Loc.Get("Widget_Session");
+
+            const string weeklySuffix = " Weekly";
+            if (label.EndsWith(weeklySuffix, StringComparison.Ordinal) && label.Length > weeklySuffix.Length)
+                return label[..^weeklySuffix.Length] + " " + Loc.Get("Widget_Weekly");
+
+            return label;
+        }
+
+        internal static string LocalizeWidgetLabelForTesting(string label) => LocalizeWidgetLabel(label);
 
         internal static string FormatResetText(string? resetDescription, WidgetDensityMode density)
         {

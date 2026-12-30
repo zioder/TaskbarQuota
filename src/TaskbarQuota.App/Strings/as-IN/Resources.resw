@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>ৰিছেট ক্ৰেডিট ৰিফ্ৰেছ কৰিব পৰা নগ'ল। শেষ নিশ্চিতি {0}।</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>ৰিছেট {0}: প্ৰদত্ত {1}, ম্যাদ {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} অধিক ৰিছেট ক্ৰেডিট</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>ছেছন</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>সাপ্তাহিক</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>মাহেকীয়া</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>দৈনিক</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>ৰোলিং</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>চেট</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>ক্ৰেডিট</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>ৰিছেট ক্ৰেডিট</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>ব্যৱহাৰ</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>বেলেন্স</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>মডেল</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API ব্যৱহাৰ</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>সম্পূৰ্ণতা</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>মুঠ ব্যৱহাৰ</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build মডেল</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>খৰচৰ সীমা</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>অতিৰি. ব্যৱহাৰ</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} কোটা {2}% হ'ল</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} সীমা অতিক্ৰম ({1}%)।{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0}-ত ৰিছেট হ'ব।</value></data>

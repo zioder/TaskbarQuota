@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using Microsoft.UI.Xaml;
 using TaskbarQuota.AgentActivity;
+using TaskbarQuota.Controls;
 using TaskbarQuota.Localization;
 using TaskbarQuota.Services;
 using TaskbarQuota.Usage;
@@ -305,5 +306,86 @@ public sealed class LocalizationTests : IDisposable
         Assert.Equal(string.Empty, Loc.Get(string.Empty));
         Assert.Equal("NonExistent_Localization_Key", Loc.Get("NonExistent_Localization_Key"));
         Assert.Equal("NonExistent_Localization_Key", Loc.Format("NonExistent_Localization_Key", 42));
+    }
+
+    [Fact]
+    public void Widget_labels_resolve_in_every_supported_language()
+    {
+        var mappedLabels = new (string Label, string Key)[]
+        {
+            ("Session", "Widget_Session"),
+            ("Weekly", "Widget_Weekly"),
+            ("Monthly", "Widget_Monthly"),
+            ("Daily", "Widget_Daily"),
+            ("Rolling", "Widget_Rolling"),
+            ("Chat", "Widget_Chat"),
+            ("Credits", "Widget_Credits"),
+            ("Resets", "Widget_Resets"),
+            ("Usage", "Widget_Usage"),
+            ("Balance", "Widget_Balance"),
+            ("Model", "Widget_Model"),
+            ("API Usage", "Widget_ApiUsage"),
+            ("Completions", "Widget_Completions"),
+            ("Total usage", "Widget_TotalUsage"),
+            ("Build Models", "Widget_BuildModels"),
+            ("Spend limit", "Widget_SpendLimit"),
+            ("Add'l usage", "Widget_AddlUsage"),
+        };
+
+        foreach (var lang in SupportedLanguages.All)
+        {
+            LocalizationService.SetLanguageForTesting(lang.Code);
+            var catalog = LocalizationService.LoadCatalogForTesting(lang.Code);
+            foreach (var (label, key) in mappedLabels)
+            {
+                Assert.True(catalog.TryGetValue(key, out var expected) && !string.IsNullOrWhiteSpace(expected),
+                    $"{lang.Code}: missing widget label key {key}");
+                Assert.Equal(expected, WidgetSummary.LocalizeWidgetLabelForTesting(label));
+            }
+        }
+    }
+
+    [Fact]
+    public void Codex_widget_labels_follow_simplified_chinese_language_selection()
+    {
+        LocalizationService.SetLanguageForTesting("zh-CN");
+        WidgetSettingsService.ResetRowVisibilityForTesting();
+        try
+        {
+            var result = UsageResult.Success(ProviderId.Codex, new CodexLabelTestProvider(), new ProviderFetchResult(
+                new UsageSnapshot(new RateWindow(10))
+                {
+                    Secondary = new RateWindow(20),
+                    LoginMethod = "Plus",
+                    Cost = new CostSnapshot(250, "credits", "Credits").WithLimit(1000),
+                    ResetCredits = new ResetCreditsSnapshot(2,
+                    [
+                        new ResetCreditGrant("available", DateTimeOffset.Parse("2026-06-12T03:43:26Z"), DateTimeOffset.Parse("2026-07-12T03:43:26Z")),
+                    ]),
+                },
+                "oauth"));
+
+            var displayLabels = WidgetSummary.BuildRowDisplayLabelsForTesting(result, result.Fetch!.Usage);
+
+            Assert.Equal(new[] { "会话", "每周", "额度", "重置" }, displayLabels);
+            Assert.Equal("Spark 每周", WidgetSummary.LocalizeWidgetLabelForTesting("Spark Weekly"));
+            Assert.Equal("未知标签", WidgetSummary.LocalizeWidgetLabelForTesting("未知标签"));
+        }
+        finally
+        {
+            WidgetSettingsService.ResetRowVisibilityForTesting();
+        }
+    }
+
+    private sealed class CodexLabelTestProvider : IUsageProvider
+    {
+        public ProviderId Id => ProviderId.Codex;
+        public string DisplayName => "Codex";
+        public string SessionLabel => "Session";
+        public string WeeklyLabel => "Weekly";
+        public BillingKind Billing => BillingKind.Subscription;
+
+        public Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
+            => throw new NotSupportedException();
     }
 }

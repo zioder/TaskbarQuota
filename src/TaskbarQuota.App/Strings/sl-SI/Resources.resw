@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Kreditov za ponastavitev ni bilo mogoče osvežiti. Nazadnje potrjeno {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Ponastavitev {0}: dodeljeno {1}, poteče {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} več kreditov za ponastavitev</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Seja</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Tedensko</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Mesečno</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Dnevno</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Drseče</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Klepet</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Dobroimetje</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Ponastavitve</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Uporaba</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Stanje</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Uporaba API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Dopolnjevanja</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Skupna uporaba</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Modeli Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Omejitev porabe</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Dod. uporaba</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kvota {1} za {0} je na {2} %</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Presežen prag {0} ({1} %).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Ponastavitev čez {0}.</value></data>

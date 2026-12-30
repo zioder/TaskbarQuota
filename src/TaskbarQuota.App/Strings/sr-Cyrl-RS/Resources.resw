@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Није могуће освежити кредите ресета. Последње потврђено {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Ресет {0}: додељено {1}, истиче {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} више кредита ресета</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Сесија</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Недељно</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Месечно</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Дневно</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Клизни</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Ћаскање</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Кредити</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Ресети</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Потрошња</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Стање</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Модел</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API потрошња</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Допуњавања</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Укупна потрошња</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Модели Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Ограничење потрошње</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Дод. потрошња</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Квота {1} за {0} је на {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Прекорачен праг {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Ресет за {0}.</value></data>

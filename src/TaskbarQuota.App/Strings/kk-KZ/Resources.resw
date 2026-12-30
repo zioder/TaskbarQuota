@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Қалпына келтіру кредиттерін жаңарту мүмкін болмады. Соңғы растау {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Жаңару {0}: берілді {1}, мерзімі {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} тағы қалпына келтіру кредиті</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Сеанс</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Апталық</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Айлық</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Күндік</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Жылжымалы</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Чат</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Кредиттер</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Қалпына келтіру</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Пайдалану</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Теңгерім</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Модель</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API пайдалануы</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Толықтырулар</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Жалпы пайдалану</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build модельдері</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Шығын шегі</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Қос. пайдалану</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} квотасы {2}% жетті</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} шегі асырылды ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} кейін жаңарады.</value></data>

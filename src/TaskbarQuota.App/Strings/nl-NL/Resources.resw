@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Kan reset-tegoed niet vernieuwen. Laatst bevestigd om {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: toegekend {1}, verloopt {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} meer reset-tegoeden</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sessie</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Wekelijks</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Maandelijks</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Dagelijks</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Rollend</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Tegoed</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Reset-tegoed</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Gebruik</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API-gebruik</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Aanvullingen</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Totaal gebruik</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build-modellen</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Uitgavenlimiet</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Extra gebruik</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1}-quotum staat op {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-drempel overschreden ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Reset over {0}.</value></data>

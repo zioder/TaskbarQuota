@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Resetovací kredity se nepodařilo obnovit. Naposledy potvrzeno v {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: uděleno {1}, vyprší {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} dalších resetovacích kreditů</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Relace</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Týdenní</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Měsíční</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Denní</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Klouzavé</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Kredity</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Resetovací kredity</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Využití</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Zůstatek</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Využití API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Doplňování</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Celkové využití</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Modely Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Limit útraty</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Dodat. využití</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kvóta {1} pro {0} je na {2} %</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Překročena hranice {0} ({1} %).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Reset za {0}.</value></data>

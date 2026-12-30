@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>รีเฟรชเครดิตรีเซ็ตไม่ได้ ยืนยันล่าสุดเมื่อ {0}</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>รีเซ็ต {0}: ได้รับ {1}, หมดอายุ {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} เครดิตรีเซ็ตเพิ่มเติม</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>เซสชัน</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>รายสัปดาห์</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>รายเดือน</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>รายวัน</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>แบบเลื่อน</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>แชต</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>เครดิต</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>เครดิตรีเซ็ต</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>การใช้งาน</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>ยอดคงเหลือ</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>โมเดล</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>การใช้งาน API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>การเติมคำอัตโนมัติ</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>การใช้งานทั้งหมด</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>โมเดล Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>วงเงินใช้จ่าย</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>ใช้งานเพิ่มเติม</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>โควตา {1} ของ {0} ถึง {2}% แล้ว</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>เกินเกณฑ์ {0} ({1}%) แล้ว{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> รีเซ็ตใน {0}</value></data>

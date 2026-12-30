@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Ꮭ ᏱᏰᎵ ᎢᏤ ᏗᏓᏁᎳ ᎢᏤ ᏘᏲᎯ. ᎣᏂ {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>ᎢᏤ {0}: {1}, ᎠᏍᏆᏗ {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} ᎤᏟ ᎢᏤ ᏗᏓᏁᎳ</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>ᎠᏛᏁᎵᏓᏍᏗ</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>ᏑᎾᏙᏓᏆᏍᏗ</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>ᏏᏅᏙ</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>ᏂᎪᎯᎸ</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>ᎠᏟᏅᎯ</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>ᎠᎾᎵᏃᎮᏗ</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>ᏗᏓᏁᎳ</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>ᎢᏤ ᏗᏓᏁᎳ</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>ᎬᏔᏂᏓᏍᏗ</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>ᎤᏘᏴᎯ</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>ᎤᏠᏯᏍᏗ</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API ᎬᏔᏂᏓᏍᏗ</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>ᏗᏍᏆᏗᏍᏗ</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>ᏂᎦᏓ ᎬᏔᏂᏓᏍᏗ</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build ᏗᏟᎶᏍᏙᏗ</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>ᎠᏕᎳ ᎬᏔᏅᎯ ᎠᏍᏚᏗ</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>ᎤᏟ ᎬᏔᏂᏓᏍᏗ</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} ᎠᏠᏯᏍᏗ {2}% ᎤᎷᏨ</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} ᎢᎦᎢ ᎤᎶᏒ ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} ᎢᏤ ᏂᎦᎵᏍᏗ.</value></data>

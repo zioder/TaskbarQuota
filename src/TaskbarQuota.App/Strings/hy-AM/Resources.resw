@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Չհաջողվեց թարմացնել վերակայման կրեդիտները։ Վերջին հաստատում՝ {0}։</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Վերակայում {0}՝ տրված {1}, լրանում է {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} այլ վերակայման կրեդիտ</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Նստաշրջան</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Շաբաթական</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Ամսական</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Օրական</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Սահող</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Զրույց</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Կրեդիտներ</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Վերակայումներ</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Օգտագործում</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Մնացորդ</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Մոդել</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API օգտագործում</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Լրացումներ</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Ընդհանուր օգտագործում</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build մոդելներ</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Ծախսի սահման</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Լրաց. օգտագործում</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0}-ի {1} քվոտան {2}% է</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Գերազանցված է {0} շեմը ({1}%)։{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Վերակայում {0}-ից։</value></data>

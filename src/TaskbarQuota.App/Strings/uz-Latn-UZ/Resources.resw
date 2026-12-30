@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Yangilash kreditlarini yangilab bo'lmadi. Oxirgi tasdiq {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Yangilanish {0}: berilgan {1}, tugaydi {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} boshqa yangilash kreditlari</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Seans</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Haftalik</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Oylik</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Kunlik</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Siljuvchi</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Kreditlar</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Yangilash</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Foydalanish</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Balans</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API foydalanishi</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>To'ldirishlar</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Jami foydalanish</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build modellari</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Sarflash chegarasi</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Qo'shimcha foydalanish</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvotasi {2}% ga yetdi</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} chegarasi oshildi ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} dan so'ng yangilanadi.</value></data>

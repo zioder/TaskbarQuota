@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Неуспешно обновяване на кредитите за нулиране. Последно потвърдено {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Нулиране {0}: даден {1}, изтича {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} още кредити за нулиране</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Сесия</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Седмично</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Месечно</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Дневно</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Подвижно</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Чат</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Кредити</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Кредити за нулиране</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Потребление</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Баланс</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Модел</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API потребление</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Довършвания</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Общо потребление</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Модели Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Лимит на разходите</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Доп. потребление</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Квотата {1} на {0} е на {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Превишен праг {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Нулира се след {0}.</value></data>

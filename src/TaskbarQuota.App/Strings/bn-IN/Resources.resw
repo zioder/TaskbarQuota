@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>রিসেট ক্রেডিট রিফ্রেশ করা যায়নি। শেষ নিশ্চিত {0}।</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>রিসেট {0}: প্রদত্ত {1}, মেয়াদ {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} আরও রিসেট ক্রেডিট</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>সেশন</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>সাপ্তাহিক</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>মাসিক</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>দৈনিক</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>রোলিং</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>চ্যাট</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>ক্রেডিট</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>রিসেট ক্রেডিট</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>ব্যবহার</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>ব্যালেন্স</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>মডেল</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API ব্যবহার</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>সম্পূর্ণতা</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>মোট ব্যবহার</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build মডেল</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>ব্যয়ের সীমা</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>অতিরি. ব্যবহার</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0}-এর {1} কোটা {2}%-এ পৌঁছেছে</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} সীমা অতিক্রম করেছে ({1}%)।{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} পরে রিসেট হবে।</value></data>

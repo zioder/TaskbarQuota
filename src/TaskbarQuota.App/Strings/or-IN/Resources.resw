@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>ରିସେଟ୍ କ୍ରେଡିଟ୍ ରିଫ୍ରେଶ୍ ହୋଇପାରିଲା ନାହିଁ। ଶେଷ ନିଶ୍ଚିତ {0}।</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>ରିସେଟ୍ {0}: ପ୍ରଦତ୍ତ {1}, ମିଆଦ {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} ଅଧିକ ରିସେଟ୍ କ୍ରେଡିଟ୍</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>ସେସନ୍</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>ସାପ୍ତାହିକ</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>ମାସିକ</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>ଦୈନିକ</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>ରୋଲିଂ</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>ଚାଟ୍</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>କ୍ରେଡିଟ୍</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>ରିସେଟ୍ କ୍ରେଡିଟ୍</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>ବ୍ୟବହାର</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>ବାଲାନ୍ସ</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>ମଡେଲ୍</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API ବ୍ୟବହାର</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>ସମ୍ପୂର୍ଣ୍ଣତା</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>ମୋଟ ବ୍ୟବହାର</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build ମଡେଲ୍</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>ଖର୍ଚ୍ଚ ସୀମା</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>ଅତିରିକ୍ତ ବ୍ୟବହାର</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} କୋଟା {2}% ହେଲା</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} ସୀମା ଅତିକ୍ରମ ({1}%)।{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} ରେ ରିସେଟ୍ ହେବ।</value></data>

@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>განულების კრედიტების განახლება ვერ მოხერხდა. ბოლოს დადასტურდა {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>განულება {0}: გაიცა {1}, იწურება {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} მეტი განულების კრედიტი</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>სესია</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>ყოველკვირეული</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>ყოველთვიური</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>დღიური</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>მოძრავი</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>ჩატი</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>კრედიტები</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>განულებები</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>გამოყენება</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>ბალანსი</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>მოდელი</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API გამოყენება</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>შევსებები</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>მთლიანი გამოყენება</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build მოდელები</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>ხარჯის ლიმიტი</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>დამატ. გამოყენება</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0}-ის {1} კვოტა {2}%-ზეა</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>გადაჭარბებულია {0} ზღვარი ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> განულდება {0}-ში.</value></data>

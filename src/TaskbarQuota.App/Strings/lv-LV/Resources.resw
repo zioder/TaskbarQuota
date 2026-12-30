@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Neizdevās atsvaidzināt atiestatīšanas kredītus. Pēdējo reizi apstiprināts {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Atiestatīšana {0}: piešķirts {1}, beidzas {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} citi atiestatīšanas kredīti</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sesija</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Nedēļas</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Mēneša</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Dienas</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Slīdošs</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Tērzēšana</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Kredīti</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Atiestatīšanas kredīti</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Lietojums</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Bilance</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Modelis</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API lietojums</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Pabeigumi</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Kopējais lietojums</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build modeļi</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Tēriņu limits</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Papildu lietojums</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvota ir {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Pārsniegts slieksnis {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Atiestatīsies pēc {0}.</value></data>

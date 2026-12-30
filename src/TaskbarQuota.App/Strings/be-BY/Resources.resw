@@ -383,6 +383,23 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Не ўдалося абнавіць крэдыты скіду. Апошняе пацвярджэнне {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Скід {0}: выдадзена {1}, мінае {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} яшчэ крэдытаў скіду</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Сесія</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Тыднёвая</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Месячная</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Дзённая</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Рухомая</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Чат</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Крэдыты</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Крэдыты скіду</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Выкарыстанне</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Баланс</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Мадэль</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Выкарыстанне API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Дапаўненні</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Агульнае выкарыстанне</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Мадэлі Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Ліміт выдаткаў</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Дадатк. выкарыстанне</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Квота {1} для {0} дасягнула {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Перавышаны парог {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Скід праз {0}.</value></data>
