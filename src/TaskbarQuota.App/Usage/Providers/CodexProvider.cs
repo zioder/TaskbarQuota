@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -23,7 +24,11 @@ namespace TaskbarQuota.Usage.Providers
     {
         private const string DefaultBaseUrl = "https://chatgpt.com/backend-api";
         private const string UsagePath = "/wham/usage";
+        private const string AccountsPath = "/accounts";
         private const string ResetCreditsPath = "/wham/rate-limit-reset-credits";
+        private static readonly TimeSpan WorkspaceRequestTimeout = TimeSpan.FromSeconds(6);
+        /// <summary>Prefix for extra windows that belong to another ChatGPT workspace of the same login.</summary>
+        internal const string WorkspaceWindowIdPrefix = "workspace:";
         private static readonly TimeSpan ResetCreditsTimeout = TimeSpan.FromSeconds(3);
         private readonly object _resetCreditsLock = new();
         private ResetCreditsSnapshot? _lastResetCredits;
@@ -51,7 +56,26 @@ namespace TaskbarQuota.Usage.Providers
 
         internal async Task<ProviderFetchResult> FetchUsageAsync(Credentials creds, string baseUrl, CancellationToken ct = default)
         {
-            long sequence = Interlocked.Increment(ref _nextRequestSequence);
+            var result = await FetchWorkspaceUsageAsync(creds, baseUrl, includeResetCredits: true, ct).ConfigureAwait(false);
+
+            // The same ChatGPT login can hold several workspaces (for example Personal and Business).
+            // auth.json names only the currently selected one; /accounts lists the rest of the logins'
+            // workspaces, and /wham/usage scopes a read to one workspace through ChatGPT-Account-Id.
+            // Extra workspaces are additive and best-effort: any failure leaves the primary card as-is.
+            if (creds.IsOAuth && !string.IsNullOrWhiteSpace(creds.AccountId))
+            {
+                var workspaces = await FetchWorkspacesAsync(creds, baseUrl, ct).ConfigureAwait(false);
+                if (workspaces.Count > 1)
+                    await AttachAdditionalWorkspacesAsync(result.Usage, creds, baseUrl, workspaces, ct).ConfigureAwait(false);
+            }
+
+            return result;
+        }
+
+        private async Task<ProviderFetchResult> FetchWorkspaceUsageAsync(
+            Credentials creds, string baseUrl, bool includeResetCredits, CancellationToken ct)
+        {
+            long sequence = includeResetCredits ? Interlocked.Increment(ref _nextRequestSequence) : 0;
             using var request = CreateRequest(creds, UsagePath, baseUrl);
             using var response = await _http.SendAsync(request, ct).ConfigureAwait(false);
 
@@ -67,17 +91,177 @@ namespace TaskbarQuota.Usage.Providers
 
             using var stream = await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
             using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: ct).ConfigureAwait(false);
-            using var resetCreditsDoc = await FetchResetCreditsAsync(creds, baseUrl, ct).ConfigureAwait(false);
+            using var resetCreditsDoc = includeResetCredits
+                ? await FetchResetCreditsAsync(creds, baseUrl, ct).ConfigureAwait(false)
+                : null;
 
             var result = BuildResult(doc.RootElement, headerPrimary, headerSecondary, headerCredits, resetCreditsDoc?.RootElement);
-            // Exact credential matching is deliberately conservative: a token rotation drops the fallback
-            // rather than risk carrying another account's credits across an ambiguous identity change.
-            string identity = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
-                $"{baseUrl}\n{creds.AccountId}\n{creds.AccessToken}")));
-            result.Usage.ResetCredits = ResolveResetCredits(
-                result.Usage.ResetCredits, resetCreditsDoc is not null, identity, DateTimeOffset.UtcNow, sequence);
+            if (includeResetCredits)
+            {
+                // Exact credential matching is deliberately conservative: a token rotation drops the fallback
+                // rather than risk carrying another account's credits across an ambiguous identity change.
+                string identity = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
+                    $"{baseUrl}\n{creds.AccountId}\n{creds.AccessToken}")));
+                result.Usage.ResetCredits = ResolveResetCredits(
+                    result.Usage.ResetCredits, resetCreditsDoc is not null, identity, DateTimeOffset.UtcNow, sequence);
+            }
             return result;
         }
+
+        internal sealed record Workspace(string AccountId, string Label);
+
+        private async Task<List<Workspace>> FetchWorkspacesAsync(Credentials creds, string baseUrl, CancellationToken ct)
+        {
+            try
+            {
+                using var request = new HttpRequestMessage(HttpMethod.Get, baseUrl + AccountsPath);
+                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", creds.AccessToken);
+                request.Headers.UserAgent.ParseAdd("codex-cli");
+                request.Headers.Accept.ParseAdd("application/json");
+                if (!string.IsNullOrWhiteSpace(creds.AccountId))
+                    request.Headers.TryAddWithoutValidation("ChatGPT-Account-Id", creds.AccountId);
+
+                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                timeout.CancelAfter(WorkspaceRequestTimeout);
+                using var response = await _http.SendAsync(request, timeout.Token).ConfigureAwait(false);
+                if (!response.IsSuccessStatusCode)
+                    return new List<Workspace>();
+
+                using var stream = await response.Content.ReadAsStreamAsync(timeout.Token).ConfigureAwait(false);
+                using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: timeout.Token).ConfigureAwait(false);
+                return ParseWorkspaces(doc.RootElement);
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch
+            {
+                // Workspace discovery is optional; the selected workspace keeps working without it.
+                return new List<Workspace>();
+            }
+        }
+
+        internal static List<Workspace> ParseWorkspaces(JsonElement root)
+        {
+            var workspaces = new List<Workspace>();
+            if (root.ValueKind != JsonValueKind.Object
+                || !root.TryGetProperty("items", out var items)
+                || items.ValueKind != JsonValueKind.Array)
+            {
+                return workspaces;
+            }
+
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var item in items.EnumerateArray())
+            {
+                if (item.ValueKind != JsonValueKind.Object)
+                    continue;
+                string? id = item.TryGetProperty("id", out var idEl) && idEl.ValueKind == JsonValueKind.String
+                    ? idEl.GetString()?.Trim()
+                    : null;
+                if (string.IsNullOrEmpty(id) || !seen.Add(id))
+                    continue;
+                string? name = item.TryGetProperty("name", out var nameEl) && nameEl.ValueKind == JsonValueKind.String
+                    ? nameEl.GetString()?.Trim()
+                    : null;
+                workspaces.Add(new Workspace(id, string.IsNullOrEmpty(name) ? "Personal" : name));
+            }
+            return workspaces;
+        }
+
+        private async Task AttachAdditionalWorkspacesAsync(
+            UsageSnapshot primaryUsage, Credentials creds, string baseUrl, List<Workspace> workspaces, CancellationToken ct)
+        {
+            string currentId = creds.AccountId!.Trim();
+            var current = workspaces.FirstOrDefault(w =>
+                string.Equals(w.AccountId, currentId, StringComparison.OrdinalIgnoreCase));
+            var additional = new List<(Workspace Workspace, UsageSnapshot Usage)>();
+            foreach (var workspace in workspaces)
+            {
+                if (string.Equals(workspace.AccountId, currentId, StringComparison.OrdinalIgnoreCase))
+                    continue;
+                try
+                {
+                    using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                    timeout.CancelAfter(WorkspaceRequestTimeout);
+                    var fetch = await FetchWorkspaceUsageAsync(
+                        creds with { AccountId = workspace.AccountId }, baseUrl, includeResetCredits: false, timeout.Token)
+                        .ConfigureAwait(false);
+                    if (HasQuotaWindow(fetch.Usage))
+                        additional.Add((workspace, fetch.Usage));
+                }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch
+                {
+                    // One inaccessible or temporary-failing workspace must never hide the selected one.
+                }
+            }
+
+            if (additional.Count == 0)
+                return;
+
+            // Label the selected workspace too once there is another workspace to tell it apart from.
+            PrefixWorkspaceLabels(primaryUsage, current?.Label ?? "Current");
+            foreach (var (workspace, usage) in additional)
+                AppendWorkspaceWindows(primaryUsage, workspace.Label, workspace.AccountId, usage);
+        }
+
+        private static bool HasQuotaWindow(UsageSnapshot usage)
+            => usage.HasPrimaryWindow
+                || usage.Secondary is not null
+                || usage.ModelSpecific is not null
+                || usage.Monthly is not null
+                || usage.ExtraRateWindows.Count > 0;
+
+        private static void PrefixWorkspaceLabels(UsageSnapshot usage, string workspaceLabel)
+        {
+            usage.Primary = Relabel(usage.Primary, CombineWorkspaceLabel(workspaceLabel, usage.Primary.Label ?? "Session"));
+            if (usage.Secondary != null)
+                usage.Secondary = Relabel(usage.Secondary, CombineWorkspaceLabel(workspaceLabel, usage.Secondary.Label ?? "Weekly"));
+            if (usage.ModelSpecific != null)
+                usage.ModelSpecific = Relabel(usage.ModelSpecific, CombineWorkspaceLabel(workspaceLabel, usage.ModelSpecific.Label ?? "Model"));
+            if (usage.Monthly != null)
+                usage.Monthly = Relabel(usage.Monthly, CombineWorkspaceLabel(workspaceLabel, usage.Monthly.Label ?? "Monthly"));
+        }
+
+        private static void AppendWorkspaceWindows(
+            UsageSnapshot target, string workspaceLabel, string workspaceAccountId, UsageSnapshot source)
+        {
+            string prefix = $"{WorkspaceWindowIdPrefix}{workspaceAccountId.Trim().ToLowerInvariant()}:";
+            void Add(string slot, string windowLabel, RateWindow window)
+                => target.ExtraRateWindows.Add(new NamedRateWindow(
+                    prefix + slot,
+                    CombineWorkspaceLabel(workspaceLabel, windowLabel),
+                    window));
+
+            if (source.HasPrimaryWindow)
+                Add("primary", source.Primary.Label ?? "Session", source.Primary);
+            if (source.Secondary != null)
+                Add("secondary", source.Secondary.Label ?? "Weekly", source.Secondary);
+            if (source.ModelSpecific != null)
+                Add("model", source.ModelSpecific.Label ?? "Model", source.ModelSpecific);
+            if (source.Monthly != null)
+                Add("monthly", source.Monthly.Label ?? "Monthly", source.Monthly);
+            for (int i = 0; i < source.ExtraRateWindows.Count; i++)
+            {
+                var extra = source.ExtraRateWindows[i];
+                Add($"extra-{i}", extra.Title, extra.Window);
+            }
+        }
+
+        private static string CombineWorkspaceLabel(string workspaceLabel, string windowLabel)
+            => $"{workspaceLabel} · {windowLabel}";
+
+        private static RateWindow Relabel(RateWindow window, string label)
+            => new(window.UsedPercent, window.WindowMinutes, window.ResetAt, window.ResetDescription, label)
+            {
+                IsIncluded = window.IsIncluded,
+                ShowCostValue = window.ShowCostValue,
+            };
 
         internal ResetCreditsSnapshot? ResolveResetCredits(
             ResetCreditsSnapshot? fetched, bool requestSucceeded, string identity, DateTimeOffset now, long sequence = 0)
@@ -525,7 +709,7 @@ namespace TaskbarQuota.Usage.Providers
 
         private static string Capitalize(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s[1..];
 
-        internal sealed record Credentials(string AccessToken, string? AccountId);
+        internal sealed record Credentials(string AccessToken, string? AccountId, bool IsOAuth = true);
 
         private static Credentials LoadCredentials()
         {
@@ -547,14 +731,14 @@ namespace TaskbarQuota.Usage.Providers
                 if (!string.IsNullOrEmpty(access))
                 {
                     string? acct = tokens.TryGetProperty("account_id", out var ac) ? ac.GetString() : null;
-                    return new Credentials(access!, acct);
+                    return new Credentials(access!, acct, IsOAuth: true);
                 }
             }
 
             if (root.TryGetProperty("OPENAI_API_KEY", out var key) && key.ValueKind == JsonValueKind.String)
             {
                 var k = key.GetString()?.Trim();
-                if (!string.IsNullOrEmpty(k)) return new Credentials(k!, null);
+                if (!string.IsNullOrEmpty(k)) return new Credentials(k!, null, IsOAuth: false);
             }
 
             throw new ProviderException(ProviderErrorKind.Parse, "Codex auth.json contains no usable token.");

@@ -524,7 +524,9 @@ namespace TaskbarQuota.Usage
                     && l.IsIncluded == r.IsIncluded
                     && l.WindowMinutes == r.WindowMinutes
                     && l.ResetAt == r.ResetAt
-                    && l.ResetDescription == r.ResetDescription,
+                    && l.ResetDescription == r.ResetDescription
+                    && l.Label == r.Label
+                    && l.ShowCostValue == r.ShowCostValue,
                 _ => false,
             };
 

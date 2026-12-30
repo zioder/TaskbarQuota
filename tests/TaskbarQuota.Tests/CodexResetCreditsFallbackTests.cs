@@ -262,6 +262,8 @@ public class CodexResetCreditsFallbackTests
         {
             if (request.RequestUri!.AbsolutePath.EndsWith("/usage", StringComparison.Ordinal))
                 return Json("""{"rate_limit":{"primary_window":{"used_percent":34}}} """);
+            if (request.RequestUri.AbsolutePath.EndsWith("/accounts", StringComparison.Ordinal))
+                return new HttpResponseMessage(HttpStatusCode.NotFound);
             switch (Interlocked.Increment(ref _resetRequests))
             {
                 case 1:
@@ -292,7 +294,9 @@ public class CodexResetCreditsFallbackTests
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
-            if (request.RequestUri!.AbsolutePath.EndsWith("/usage", StringComparison.Ordinal))
+            if (request.RequestUri!.AbsolutePath.EndsWith("/accounts", StringComparison.Ordinal))
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
+            if (request.RequestUri.AbsolutePath.EndsWith("/usage", StringComparison.Ordinal))
             {
                 _usageRequests++;
                 return Task.FromResult(Json(JsonSerializer.Serialize(new

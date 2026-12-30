@@ -644,7 +644,9 @@ namespace TaskbarQuota.ViewModels
               .Append('|').Append(window.IsIncluded)
               .Append('|').Append(window.ResetDescription)
               .Append('|').Append(window.WindowMinutes)
-              .Append('|').Append(window.ResetAt);
+              .Append('|').Append(window.ResetAt)
+              .Append('|').Append(window.Label)
+              .Append('|').Append(window.ShowCostValue);
         }
 
         public void Dispose()

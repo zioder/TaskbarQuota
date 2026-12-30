@@ -207,7 +207,7 @@ namespace TaskbarQuota.Usage
     /// <summary>Normalized usage data for a provider (session / weekly / model-specific windows).</summary>
     public sealed class UsageSnapshot
     {
-        public RateWindow Primary { get; }            // session
+        public RateWindow Primary { get; internal set; }            // session
         /// <summary>False when the provider reported no session window at all (e.g. Codex org/Business
         /// plans that only expose credits): the card skips the primary bar instead of showing "0%".</summary>
         public bool HasPrimaryWindow { get; set; } = true;
