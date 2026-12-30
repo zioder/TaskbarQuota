@@ -344,6 +344,19 @@ namespace TaskbarQuota.Tests
         }
 
         [Theory]
+        [InlineData("claude-haiku-5-5", 100_000, 0.0125)]
+        [InlineData("claude-haiku-5-5", 100_001, 0.0625005)]
+        [InlineData("claude-haiku-5.5", 100_001, 0.0625005)]
+        [InlineData("claude-haiku-4-5", 100_001, 0.125001)]
+        public void ClaudeHaiku55_BillsPromptsAbove100kAtTheHigherRates(string model, ulong input, double expected)
+        {
+            var cost = PricingEngine.EstimateCostUsd(model, new TokenBreakdown { Input = input, Output = 5_000 });
+
+            Assert.NotNull(cost);
+            Assert.Equal(expected, cost.Value, 9);
+        }
+
+        [Theory]
         [InlineData("grok-4.6", 2.0, 6.0, 0.5)]
         [InlineData("cursor-grok-4.6", 2.0, 6.0, 0.5)]
         [InlineData("grok-4.6-high", 2.0, 6.0, 0.5)]

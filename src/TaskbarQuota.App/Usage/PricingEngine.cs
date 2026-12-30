@@ -107,6 +107,9 @@ public static class PricingEngine
     /// <summary>Input-token boundary above which OpenAI bills a request at long-context rates (272K, not 200K).</summary>
     private const ulong OpenAiLongContextThreshold = 272_000;
 
+    /// <summary>Prompt-token boundary above which Claude Haiku 5.5 bills a request at its higher rates.</summary>
+    private const ulong Haiku55LongContextThreshold = 100_000;
+
     private static bool _bundledOnlyForTesting;
     private static readonly Lazy<PricingCatalogStore> Store = new(() => new(bundledOnly: _bundledOnlyForTesting));
     private static readonly Dictionary<string, ModelRates> CompatibilityRates = new(StringComparer.OrdinalIgnoreCase)
@@ -175,12 +178,27 @@ public static class PricingEngine
         if (modelName.Contains("xai-grok-3", StringComparison.OrdinalIgnoreCase)) return CompatibilityRates["grok-3"];
         var storeRates = Store.Value.Current().Resolve(modelName);
         if (storeRates is null) return null;
-        var withOverrides = ApplyOverrides(modelName, storeRates);
+        var withOverrides = ApplyOverrides(modelName, ApplyHaiku55LongContext(modelName, storeRates));
         return ApplyOpenAiThreshold(modelName, withOverrides);
     }
 
     private static ModelRates ApplyOverrides(string modelName, ModelRates rates)
         => OverrideRates.Value.TryGetValue(modelName, out var overrideRates) ? overrideRates : rates;
+
+    /// <summary>
+    /// Claude Haiku 5.5 bills a request with a prompt above 100K tokens at five times its base rates.
+    /// The catalogs only carry the base rates.
+    /// </summary>
+    private static ModelRates ApplyHaiku55LongContext(string modelName, ModelRates rates)
+    {
+        if (rates.InputAbove200kPerMillion is not null
+            || !(modelName.Contains("haiku-5-5", StringComparison.OrdinalIgnoreCase)
+                || modelName.Contains("haiku-5.5", StringComparison.OrdinalIgnoreCase)))
+            return rates;
+        return new ModelRates(rates.InputPerMillion, rates.OutputPerMillion, rates.CacheWritePerMillion, rates.CacheReadPerMillion,
+            rates.InputPerMillion * 5, rates.OutputPerMillion * 5, rates.CacheWritePerMillion * 5, rates.CacheReadPerMillion * 5,
+            Haiku55LongContextThreshold) { Fast = rates.Fast };
+    }
 
     private static ModelRates ApplyOpenAiThreshold(string modelName, ModelRates rates)
     {
