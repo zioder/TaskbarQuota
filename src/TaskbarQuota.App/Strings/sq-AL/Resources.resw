@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Modele Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Kufi shpenzimesh</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Përd. shtesë</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Pa kufi</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>Përdorur: {0} (pa kufi)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Bilanci i krediteve</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Tjetër</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(rivendoset pas {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kuota {1} e {0} është në {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Pragu {0} u kalua ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Rivendoset pas {0}.</value></data>

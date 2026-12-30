@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Buildi mudelid</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Kulutuse piir</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Lisakasutus</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Piiranguta</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} kasutatud (piiranguta)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Krediidisaldo</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Muu</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(lähtestub {0} pärast)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvoot on {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Lävend {0} ületatud ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Lähtestub {0} pärast.</value></data>

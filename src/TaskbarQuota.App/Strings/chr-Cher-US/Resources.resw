@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build ᏗᏟᎶᏍᏙᏗ</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>ᎠᏕᎳ ᎬᏔᏅᎯ ᎠᏍᏚᏗ</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>ᎤᏟ ᎬᏔᏂᏓᏍᏗ</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Ꮭ ᎠᏍᏂᎩᏍᏗ</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} ᎠᏍᏓᏴᏗ (Ꮭ ᎠᏍᏂᎩᏍᏗ)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>ᏗᏓᏁᎳ ᎤᏘᏴᎯ</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>ᎤᏬᏗ</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} ᎢᏤ ᏂᎦᎵᏍᏗ)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} ᎠᏠᏯᏍᏗ {2}% ᎤᎷᏨ</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} ᎢᎦᎢ ᎤᎶᏒ ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} ᎢᏤ ᏂᎦᎵᏍᏗ.</value></data>

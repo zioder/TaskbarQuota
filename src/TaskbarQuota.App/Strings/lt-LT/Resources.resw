@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build modeliai</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Išlaidų limitas</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Papild. naudojimas</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Be limito</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} panaudota (be limito)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Kreditų likutis</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Kita</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(atsistatys po {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvota pasiekė {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Viršytas slenkstis {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Atsistatys po {0}.</value></data>

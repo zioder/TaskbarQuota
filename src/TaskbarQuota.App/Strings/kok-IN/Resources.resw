@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build मॉडेल्स</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>खर्च मर्यादा</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>अतिरि. वापर</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>मर्यादा ना</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} वापरलें (मर्यादा ना)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>क्रेडिट्स शिल्लक</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>इतर</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} भितर रीसेट जातलें)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} कोटा {2}% पावला</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} मर्यादा हुपली ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} भितर रीसेट जातलें.</value></data>

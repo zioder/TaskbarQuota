@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Samhlacha Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Teorainn caiteachais</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Úsáid bhreise</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Gan uasteorainn</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} úsáidte (Gan uasteorainn)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Iarmhéid creidmheasanna</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Eile</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(athshocraíonn i {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Cuóta {1} de {0} ag {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Sáraíodh tairseach {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Athshocraíonn i {0}.</value></data>

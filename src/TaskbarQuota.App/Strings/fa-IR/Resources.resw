@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>مدل‌های Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>سقف هزینه</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>مصرف اضافی</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>بدون سقف</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} مصرف‌شده (بدون سقف)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>موجودی اعتبار</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>سایر</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(بازنشانی در {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>سهمیه {1} در {0} به {2}٪ رسید</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>عبور از آستانه {0} ({1}٪).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> بازنشانی در {0}.</value></data>

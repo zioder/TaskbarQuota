@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Modelli Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Limite di spesa</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Utilizzo agg.</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Nessun limite</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} utilizzati (nessun limite)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Saldo crediti</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Altro</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(ripristino tra {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>La quota {1} di {0} è al {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Soglia {0} superata ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Ripristino tra {0}.</value></data>

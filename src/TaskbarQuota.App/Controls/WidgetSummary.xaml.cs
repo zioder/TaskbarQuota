@@ -999,8 +999,8 @@ namespace TaskbarQuota.Controls
 
             ToolTipService.SetToolTip(this,
                 $"{WidgetTooltipTitle(result.DisplayName, result.Source)} · {usage.LoginMethod}\n" +
-                $"Usage: {usage.Cost?.Display ?? "--"}\n" +
-                $"Balance: {(balanceText != null ? "$" + balanceText.Split(' ')[0] : "--")}" +
+                $"{Loc.Get("Widget_Usage")}: {usage.Cost?.Display ?? "--"}\n" +
+                $"{Loc.Get("Widget_Balance")}: {(balanceText != null ? "$" + balanceText.Split(' ')[0] : "--")}" +
                 WidgetUsageHistoryTooltipLine(usage.UsageHistory) +
                 StaleTooltipLine(result));
         }
@@ -1023,7 +1023,7 @@ namespace TaskbarQuota.Controls
 
             ToolTipService.SetToolTip(this,
                 $"{WidgetTooltipTitle(result.DisplayName, result.Source)} · {usage.LoginMethod}\n" +
-                $"Credit balance: {usage.Cost?.Display ?? "--"}" +
+                $"{Loc.Get("Widget_CreditBalance")}: {usage.Cost?.Display ?? "--"}" +
                 WidgetUsageHistoryTooltipLine(usage.UsageHistory) +
                 StaleTooltipLine(result));
         }
@@ -1126,7 +1126,7 @@ namespace TaskbarQuota.Controls
             if (id == ProviderId.Codex && cost.Label == "Credits")
             {
                 if (cost.IsUncapped)
-                    return $"\n{Loc.Get("Widget_Credits")}: {FormatCreditCount(cost.Amount)} used (No cap)";
+                    return $"\n{Loc.Get("Widget_Credits")}: {Loc.Format("Widget_CreditsUsedNoCap", FormatCreditCount(cost.Amount))}";
 
                 if (cost.Amount <= 0)
                     return string.Empty;
@@ -1217,14 +1217,16 @@ namespace TaskbarQuota.Controls
         internal static string BuildAntigravityQuotaTooltip(UsageSnapshot usage, bool showExtras)
         {
             var lines = new List<string>();
+            string weekly = Loc.Get("Widget_Weekly");
+            string other = Loc.Get("Widget_Other");
             if (usage.ModelSpecific is { } model)
                 lines.Add(FormatWindow("Gemini 5h", model));
             if (usage.HasPrimaryWindow)
-                lines.Add(FormatWindow("Gemini Weekly", usage.Primary));
+                lines.Add(FormatWindow($"Gemini {weekly}", usage.Primary));
             if (usage.Monthly is { } monthly)
-                lines.Add(FormatWindow("Other 5h", monthly));
+                lines.Add(FormatWindow($"{other} 5h", monthly));
             if (usage.Secondary is { } secondary)
-                lines.Add(FormatWindow("Other Weekly", secondary));
+                lines.Add(FormatWindow($"{other} {weekly}", secondary));
             if (showExtras)
             {
                 foreach (var extra in usage.ExtraRateWindows)
@@ -1235,7 +1237,9 @@ namespace TaskbarQuota.Controls
 
             static string FormatWindow(string title, RateWindow window)
                 => $"{title}: {WindowDisplayValue(window)}" +
-                   (window.IsIncluded && window.ResetDescription is { } reset ? $" (resets {reset})" : "");
+                   (window.IsIncluded && window.ResetDescription is { } reset
+                       ? " " + Loc.Format("Widget_ResetsParenthetical", reset)
+                       : "");
         }
 
         private void OnWidgetSettingsChanged(object? sender, EventArgs e)
@@ -1845,7 +1849,7 @@ namespace TaskbarQuota.Controls
             TextBlock? resetBlock = null;
             if (showReset && !string.IsNullOrWhiteSpace(usageRow.ResetDescription))
             {
-                string resetText = CompactResetDescription(usageRow.ResetDescription);
+                string resetText = CompactResetDescription(LocalizeResetDescription(usageRow.ResetDescription)!);
                 resetBlock = CreateVerticalText(resetText, 0.85, TextAlignment.Center, VerticalResetFontSize);
                 resetBlock.Foreground = ResetBrush(usageRow.ResetDescription);
                 resetBlock.Margin = new Thickness(0, 2.5, 0, 0);
@@ -2084,7 +2088,7 @@ namespace TaskbarQuota.Controls
                 TextBlock? resetBlock = null;
                 if (showReset && !string.IsNullOrWhiteSpace(usageRow.ResetDescription))
                 {
-                    string resetText = CompactResetDescription(usageRow.ResetDescription);
+                    string resetText = CompactResetDescription(LocalizeResetDescription(usageRow.ResetDescription)!);
                     resetBlock = CreateVerticalText(resetText, 0.85, TextAlignment.Center, 8);
                     resetBlock.Foreground = ResetBrush(usageRow.ResetDescription);
                     resetBlock.Margin = new Thickness(0, 2.5, 0, 0);
@@ -2753,7 +2757,7 @@ namespace TaskbarQuota.Controls
                 return $"{label}: {row.Value}";
 
             if (row.Label == "Credits" && string.Equals(row.ResetDescription, "No cap", StringComparison.Ordinal))
-                return $"{label}: {row.Value} used (No cap)";
+                return $"{label}: {Loc.Format("Widget_CreditsUsedNoCap", row.Value)}";
 
             if (row.Label == "Resets")
             {
@@ -2877,7 +2881,12 @@ namespace TaskbarQuota.Controls
         }
 
         private static string FormatResetText(WidgetUsageRow row, WidgetDensityMode density)
-            => FormatResetText(row.ResetDescription, density);
+            => FormatResetText(LocalizeResetDescription(row.ResetDescription), density);
+
+        private static string? LocalizeResetDescription(string? resetDescription)
+            => string.Equals(resetDescription, "No cap", StringComparison.Ordinal)
+                ? Loc.Get("Widget_NoCap")
+                : resetDescription;
 
         private static double MeasureTextWidth(string text, int fontSize = WidgetFontSize)
         {

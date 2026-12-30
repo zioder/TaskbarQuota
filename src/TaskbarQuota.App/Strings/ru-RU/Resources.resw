@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Модели Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Лимит затрат</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Доп. расход</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Без лимита</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>Использовано: {0} (без лимита)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Баланс кредитов</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Другое</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(сброс через {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Квота {1} у {0} достигла {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Превышен порог {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Сброс через {0}.</value></data>

@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Mô hình Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Giới hạn chi tiêu</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Mức dùng bổ sung</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Không giới hạn</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>Đã dùng {0} (không giới hạn)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Số dư tín dụng</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Khác</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(đặt lại sau {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Hạn mức {1} của {0} đạt {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Đã vượt ngưỡng {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Đặt lại sau {0}.</value></data>

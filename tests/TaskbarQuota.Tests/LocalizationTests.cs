@@ -377,6 +377,33 @@ public sealed class LocalizationTests : IDisposable
         }
     }
 
+    [Fact]
+    public void Widget_auxiliary_tooltip_strings_follow_simplified_chinese_language_selection()
+    {
+        LocalizationService.SetLanguageForTesting("zh-CN");
+
+        Assert.Equal("无上限", Loc.Get("Widget_NoCap"));
+        Assert.Equal("已用 250（无上限）", Loc.Format("Widget_CreditsUsedNoCap", "250"));
+        Assert.Equal("额度余额", Loc.Get("Widget_CreditBalance"));
+        Assert.Equal("其他", Loc.Get("Widget_Other"));
+        Assert.Equal("（2h 后重置）", Loc.Format("Widget_ResetsParenthetical", "2h"));
+        Assert.Equal("用量", Loc.Get("Widget_Usage"));
+        Assert.Equal("余额", Loc.Get("Widget_Balance"));
+
+        var usage = new UsageSnapshot(new RateWindow(25))
+        {
+            HasPrimaryWindow = true,
+            ModelSpecific = new RateWindow(50, 300, DateTimeOffset.UtcNow.AddHours(2), "2h"),
+            Monthly = new RateWindow(10, 300),
+            Secondary = new RateWindow(20, 10080),
+        };
+        var lines = WidgetSummary.BuildAntigravityQuotaTooltip(usage, false).Split('\n');
+        Assert.Contains("Gemini 5h: 50% （2h 后重置）", lines);
+        Assert.Contains("Gemini 每周: 25%", lines);
+        Assert.Contains("其他 5h: 10%", lines);
+        Assert.Contains("其他 每周: 20%", lines);
+    }
+
     private sealed class CodexLabelTestProvider : IUsageProvider
     {
         public ProviderId Id => ProviderId.Codex;

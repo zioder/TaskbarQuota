@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>نماذج Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>حد الإنفاق</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>استخ. إضافي</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>بلا حد</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} مستخدم (بلا حد)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>رصيد الأرصدة</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>أخرى</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(يتجدد خلال {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>حصة {1} لدى {0} وصلت إلى {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>تم تجاوز حد {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> تتجدد خلال {0}.</value></data>

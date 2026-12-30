@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>बिल्ड मॉडल</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>खर्च सीमा</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>अतिरिक्त उपयोग</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>कोई सीमा नहीं</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} उपयोग किया गया (कोई सीमा नहीं)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>क्रेडिट शेष राशि</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>अन्य</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} में रीसेट)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} कोटा {2}% पर है</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} सीमा पार हो गई ({1}%)।{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} में रीसेट होगा।</value></data>

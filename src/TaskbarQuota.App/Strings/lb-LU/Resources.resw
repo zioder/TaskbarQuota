@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build-Modeller</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Ausgabegrenz</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Zousätzl. Notzung</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Keng Limitt</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} benotzt (Keng Limitt)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Guthaben-Saldo</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Aner</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(Reset an {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1}-Kontingent bei {2} %</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-Schwell iwwerschratt ({1} %).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Reset an {0}.</value></data>

@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build модели</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Лимит на потрошувачка</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Доп. користење</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Без ограничување</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} искористено (без ограничување)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Салдо на кредити</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Друго</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(се ресетира за {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Квотата {1} на {0} е на {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Надминат праг {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Се ресетира за {0}.</value></data>

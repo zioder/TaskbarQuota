@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Μοντέλα Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Όριο δαπάνης</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Επιπλέον χρήση</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Χωρίς όριο</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} σε χρήση (χωρίς όριο)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Υπόλοιπο μονάδων</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Άλλα</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(επαναφορά σε {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Το όριο {1} του {0} είναι στο {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Ξεπεράστηκε το όριο {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Επαναφορά σε {0}.</value></data>

@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build ආකෘති</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>වියදම් සීමාව</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>අමතර භාවිතය</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>සීමාවක් නැත</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} භාවිත කර ඇත (සීමාවක් නැත)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>ණය ශේෂය</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>වෙනත්</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} කින් යළි පිහිටුවේ)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} කෝටාව {2}% ට ළඟා විය</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} සීමාව ඉක්මවීය ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} කින් යළි පිහිටුවේ.</value></data>

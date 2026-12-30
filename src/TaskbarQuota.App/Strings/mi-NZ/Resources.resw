@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Tauira Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Tepe whakapaunga</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Whakamahi tāpiri</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Kāore he tepe</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} kua whakamahia (Kāore he tepe)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Toenga nama</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Ētahi atu</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(Ka tautuhi anō ā {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kua eke te rohe {1} o {0} ki {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Kua hipa te paepae {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Ka tautuhi anō ā {0}.</value></data>

@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build-mallit</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Kulutusraja</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Lisäkäyttö</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Ei rajaa</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} käytetty (Ei rajaa)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Krediittisaldo</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Muu</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(nollautuu {0} kuluttua)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} -kiintiö on {2} %</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-raja ylitetty ({1} %).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Nollautuu {0} kuluttua.</value></data>

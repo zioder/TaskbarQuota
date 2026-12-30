@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Model Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Batas pengeluaran</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Penggunaan tamb.</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Tanpa batas</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} digunakan (tanpa batas)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Saldo kredit</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Lainnya</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(reset dalam {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kuota {1} {0} mencapai {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Ambang {0} terlampaui ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Reset dalam {0}.</value></data>

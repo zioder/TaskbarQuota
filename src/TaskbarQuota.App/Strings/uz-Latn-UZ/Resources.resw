@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build modellari</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Sarflash chegarasi</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Qo'shimcha foydalanish</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Cheklov yo'q</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} ishlatildi (cheklov yo'q)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Kredit balansi</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Boshqa</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} dan so'ng yangilanadi)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvotasi {2}% ga yetdi</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} chegarasi oshildi ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} dan so'ng yangilanadi.</value></data>

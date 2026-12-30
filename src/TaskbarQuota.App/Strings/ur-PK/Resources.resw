@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build ماڈلز</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>خرچ کی حد</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>اضافی استعمال</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>کوئی حد نہیں</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} استعمال ہوئے (کوئی حد نہیں)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>کریڈٹ بیلنس</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>دیگر</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} میں ری سیٹ)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} کوٹہ {2}% تک پہنچ گیا</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} حد عبور ہو گئی ({1}%)۔{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} میں ری سیٹ ہو گا۔</value></data>

@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build-modellar</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Forbruksgrense</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Tilleggsbruk</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Ingen grense</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} brukt (Ingen grense)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Kredittsaldo</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Anna</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(nullstiller om {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{1}-kvoten til {0} er på {2} %</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-grense kryssa ({1} %).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Nullstiller om {0}.</value></data>

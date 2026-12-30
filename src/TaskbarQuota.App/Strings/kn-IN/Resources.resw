@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build ಮಾಡೆಲ್‌ಗಳು</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>ವೆಚ್ಚದ ಮಿತಿ</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>ಹೆಚ್ಚುವರಿ ಬಳಕೆ</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>ಮಿತಿ ಇಲ್ಲ</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} ಬಳಸಲಾಗಿದೆ (ಮಿತಿ ಇಲ್ಲ)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>ಕ್ರೆಡಿಟ್ ಶೇಷ</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>ಇತರೆ</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} ರಲ್ಲಿ ರೀಸೆಟ್ ಆಗುತ್ತದೆ)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} ಕೋಟಾ {2}% ತಲುಪಿದೆ</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} ಮಿತಿ ಮೀರಿದೆ ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} ರಲ್ಲಿ ರೀಸೆಟ್ ಆಗುತ್ತದೆ.</value></data>

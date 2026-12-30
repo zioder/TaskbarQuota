@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>ແບບຈຳລອງ Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>ຂີດຈຳກັດໃຊ້ຈ່າຍ</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>ການໃຊ້ເພີ່ມເຕີມ</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>ບໍ່ມີຂີດຈຳກັດ</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} ໃຊ້ແລ້ວ (ບໍ່ມີຂີດຈຳກັດ)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>ຍອດເຄຣດິດຄົງເຫຼືອ</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>ອື່ນໆ</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(ຣີເຊັດໃນ {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>ໂຄຕ້າ {0} {1} ຮອດ {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>ເກີນຂີດຈຳກັດ {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> ຣີເຊັດໃນ {0}.</value></data>

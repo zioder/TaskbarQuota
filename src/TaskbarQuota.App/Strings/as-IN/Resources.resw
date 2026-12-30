@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build মডেল</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>খৰচৰ সীমা</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>অতিৰি. ব্যৱহাৰ</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>সীমা নাই</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} ব্যৱহৃত (সীমা নাই)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>ক্ৰেডিট বেলেন্স</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>অন্যান্য</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0}-ত ৰিছেট হ'ব)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} কোটা {2}% হ'ল</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} সীমা অতিক্ৰম ({1}%)।{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0}-ত ৰিছেট হ'ব।</value></data>

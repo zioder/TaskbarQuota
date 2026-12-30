@@ -416,6 +416,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build Models</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Spend limit</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Add'l usage</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>No cap</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} used (No cap)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Credit balance</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(resets {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} quota is at {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} threshold crossed ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Resets in {0}.</value></data>

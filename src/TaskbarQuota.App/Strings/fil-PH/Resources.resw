@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Mga Modelo sa Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Limitasyon sa gastos</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Dagdag na gamit</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Walang limitasyon</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} ang nagamit (Walang limitasyon)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Balanse ng Mga Credit</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Iba pa</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(mare-reset sa {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Nasa {2}% na ang {1} quota ng {0}</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Lumampas sa {0} limit ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Mare-reset sa {0}.</value></data>

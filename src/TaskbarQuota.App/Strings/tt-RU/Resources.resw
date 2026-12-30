@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build модельләре</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Чыгым чиге</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Өстәмә куллану</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Чикләү юк</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} кулланылды (чикләү юк)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Кредит балансы</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Башка</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} соң яңара)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} квотасы {2}% җитте</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} чиге узылды ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} соң яңара.</value></data>

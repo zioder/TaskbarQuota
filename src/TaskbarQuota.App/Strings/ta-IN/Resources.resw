@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build மாதிரிகள்</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>செலவு வரம்பு</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>கூடுதல் பயன்பாடு</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>வரம்பு இல்லை</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} பயன்படுத்தப்பட்டது (வரம்பு இல்லை)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>கிரெடிட் இருப்பு</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>மற்றவை</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0}-இல் மீட்டமைக்கும்)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} ஒதுக்கீடு {2}% எட்டியது</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} வரம்பு தாண்டப்பட்டது ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0}-இல் மீட்டமைக்கும்.</value></data>

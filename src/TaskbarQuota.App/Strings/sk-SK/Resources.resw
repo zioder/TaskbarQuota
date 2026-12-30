@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Modely Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Limit útraty</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Ďalšie využitie</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Bez limitu</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>Použité: {0} (bez limitu)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Zostatok kreditov</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Iné</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(obnoví sa o {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kvóta {1} pre {0} je na {2} %</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Prekročená hranica {0} ({1} %).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Obnoví sa o {0}.</value></data>

@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build-modelle</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Uitgawelimiet</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Bykom. gebruik</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Geen limiet</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} gebruik (Geen limiet)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Kredietsaldo</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Ander</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(herstel oor {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1}-kwota op {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-drempel oorskry ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Herstel oor {0}.</value></data>

@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build modellek</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Költési korlát</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>További használat</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Korlát nélkül</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} felhasználva (Korlát nélkül)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Kreditegyenleg</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Egyéb</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(megújul {0} múlva)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvóta: {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} küszöb átlépve ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Megújul {0} múlva.</value></data>

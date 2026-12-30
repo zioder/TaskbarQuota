@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build 모델</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>지출 한도</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>추가 사용</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>한도 없음</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} 사용됨 (한도 없음)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>크레딧 잔액</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>기타</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} 후 초기화)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} 할당량이 {2}%에 도달함</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} 임계값({1}%)을 초과했습니다.{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} 후 초기화됩니다.</value></data>

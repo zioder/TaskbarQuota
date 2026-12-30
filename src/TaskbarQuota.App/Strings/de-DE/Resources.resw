@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build-Modelle</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Ausgabenlimit</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Zusatznutzung</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Kein Limit</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} verbraucht (kein Limit)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Guthabenstand</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Sonstige</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(Zurücksetzung in {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1}-Kontingent bei {2} %</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-Schwelle überschritten ({1} %).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Zurücksetzung in {0}.</value></data>

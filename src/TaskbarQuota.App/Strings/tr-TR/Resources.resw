@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>Build modelleri</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>Harcama limiti</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>Ek kullanım</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Üst sınır yok</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} kullanıldı (üst sınır yok)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Kredi bakiyesi</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Diğer</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} sonra sıfırlanır)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kotası %{2} seviyesinde</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} eşiği aşıldı (%{1}).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} sonra sıfırlanır.</value></data>

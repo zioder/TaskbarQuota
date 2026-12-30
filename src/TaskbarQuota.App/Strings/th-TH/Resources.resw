@@ -400,6 +400,11 @@
   <data name="Widget_BuildModels" xml:space="preserve"><value>โมเดล Build</value></data>
   <data name="Widget_SpendLimit" xml:space="preserve"><value>วงเงินใช้จ่าย</value></data>
   <data name="Widget_AddlUsage" xml:space="preserve"><value>ใช้งานเพิ่มเติม</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>ไม่จำกัด</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>ใช้ไป {0} (ไม่จำกัด)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>ยอดคงเหลือเครดิต</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>อื่นๆ</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(รีเซ็ตใน {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>โควตา {1} ของ {0} ถึง {2}% แล้ว</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>เกินเกณฑ์ {0} ({1}%) แล้ว{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> รีเซ็ตใน {0}</value></data>
