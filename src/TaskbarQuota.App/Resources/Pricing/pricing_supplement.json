@@ -249,6 +249,8 @@
     { "pattern": "^kimi-k2\\.7(?:-code)?$", "canonical": "kimi-k2.7-code" },
     { "pattern": "^kimi-k2p7(?:-code)?$", "canonical": "kimi-k2.7-code" },
     { "pattern": "^claude-4\\.5-haiku(?:-thinking)?$", "canonical": "claude-haiku-4-5" },
+    { "pattern": "^claude-haiku-4[.-]5(?:-thinking)?$", "canonical": "claude-haiku-4-5" },
+    { "pattern": "^claude-haiku-5[.-]5(?:-thinking)?(?:-(?:low|medium|high|xhigh|max))?$", "canonical": "claude-haiku-5-5" },
     { "pattern": "^claude-4\\.5-opus-(?:low|medium|high)(?:-thinking)?$", "canonical": "claude-opus-4-5" },
     { "pattern": "^claude-4-sonnet-1m(?:-thinking)?$", "canonical": "claude-4-sonnet-1m" },
     { "pattern": "^claude-4-sonnet(?:-thinking)?$", "canonical": "claude-sonnet-4-20250514" },

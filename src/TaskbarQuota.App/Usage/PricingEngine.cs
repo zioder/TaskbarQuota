@@ -172,7 +172,6 @@ public static class PricingEngine
     {
         if (CompatibilityRates.TryGetValue(modelName, out var compatibility)) return ApplyOpenAiThreshold(modelName, compatibility);
         if (modelName.Contains("claude-3-7-sonnet", StringComparison.OrdinalIgnoreCase)) return CompatibilityRates["claude-3-7-sonnet"];
-        if (modelName.Contains("claude-haiku", StringComparison.OrdinalIgnoreCase)) return CompatibilityRates["claude-3-5-haiku"];
         if (modelName.Contains("xai-grok-3", StringComparison.OrdinalIgnoreCase)) return CompatibilityRates["grok-3"];
         var storeRates = Store.Value.Current().Resolve(modelName);
         if (storeRates is null) return null;
