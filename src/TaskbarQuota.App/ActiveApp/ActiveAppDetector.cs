@@ -447,7 +447,7 @@ namespace TaskbarQuota.ActiveApp
                 return _lastForegroundResult; // treat it as "provider present"; tick has the accurate value
 
             // Known GUI provider process (Cursor, Claude, Codex, OpenCode …).
-            if (TryResolveGuiProcess(procName) is { } gui)
+            if (TryResolveGuiProcess(procName, string.Equals(procName, "opencode-desktop", StringComparison.OrdinalIgnoreCase) ? TryGetWindowTitle(hwnd) : null) is { } gui)
                 return gui;
 
             // Browser: use the cached URL only — never issue a new UIA address-bar scan here.
@@ -560,7 +560,7 @@ namespace TaskbarQuota.ActiveApp
             }
 
             // Fast path: GUI desktop apps resolve from the foreground process name (~instant).
-            if (TryResolveGuiProcess(procName) is { } gui)
+            if (TryResolveGuiProcess(procName, string.Equals(procName, "opencode-desktop", StringComparison.OrdinalIgnoreCase) ? WindowTitle() : null) is { } gui)
             {
                 _activeSource = ResolveDesktopSource(procName);
                 return _lastForegroundResult = gui;
@@ -931,12 +931,12 @@ namespace TaskbarQuota.ActiveApp
             RuneDesktopDev,
         }
 
-        internal static ProviderId? TryResolveGuiProcess(string? processName)
+        internal static ProviderId? TryResolveGuiProcess(string? processName, string? windowTitle = null)
         {
             if (string.IsNullOrWhiteSpace(processName))
                 return null;
 
-            if (TryResolveOpenCodeGuiClient(processName) is { } openCodeClient)
+            if (TryResolveOpenCodeGuiClient(processName, windowTitle) is { } openCodeClient)
                 return DetectOpenCodeProviderFromModelState(openCodeClient) ?? ProviderId.OpenCode;
 
             return GuiApps.TryGetValue(processName, out var gui) ? gui : null;
@@ -950,10 +950,17 @@ namespace TaskbarQuota.ActiveApp
             return IsOpenCodeGuiProcessName(processName) || GuiApps.ContainsKey(processName);
         }
 
-        private static OpenCodeClientKind? TryResolveOpenCodeGuiClient(string processName)
+        private static OpenCodeClientKind? TryResolveOpenCodeGuiClient(string processName, string? windowTitle = null)
         {
             if (processName.Equals("opencode-desktop", StringComparison.OrdinalIgnoreCase))
+            {
+                // Rune channels ship the same executable name on Windows.
+                if (string.Equals(windowTitle, "OpenCode Dev", StringComparison.OrdinalIgnoreCase))
+                    return OpenCodeClientKind.RuneDesktopDev;
+                if (string.Equals(windowTitle, "OpenCode Beta", StringComparison.OrdinalIgnoreCase))
+                    return OpenCodeClientKind.RuneDesktopBeta;
                 return OpenCodeClientKind.RuneDesktopStable;
+            }
             if (processName.Equals("opencode-desktop-beta", StringComparison.OrdinalIgnoreCase))
                 return OpenCodeClientKind.RuneDesktopBeta;
             if (processName.Equals("opencode-desktop-dev", StringComparison.OrdinalIgnoreCase))

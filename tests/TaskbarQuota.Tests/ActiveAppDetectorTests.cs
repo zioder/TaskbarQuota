@@ -637,6 +637,18 @@ public class ActiveAppDetectorTests : IDisposable
     }
 
     [Fact]
+    public void RuneSharedExecutable_UsesWindowChannel()
+    {
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        WriteRuneSqlite("rune-opencode.stable", ("model", """{"recent":[{"providerID":"opencode"}]}""", now));
+        WriteRuneSqlite("rune-opencode", ("model", """{"recent":[{"providerID":"opencode-go"}]}""", now));
+        WriteRuneSqlite("rune-opencode.beta", ("model", """{"recent":[{"providerID":"opencode-go"}]}""", now));
+        Assert.Equal(ProviderId.OpenCodeGo, ActiveAppDetector.TryResolveGuiProcess("opencode-desktop", "OpenCode Dev"));
+        Assert.Equal(ProviderId.OpenCodeGo, ActiveAppDetector.TryResolveGuiProcess("opencode-desktop", "OpenCode Beta"));
+        Assert.Equal(ProviderId.OpenCode, ActiveAppDetector.TryResolveGuiProcess("opencode-desktop", "OpenCode"));
+    }
+
+    [Fact]
     public void DetectFromRuneSqlite_WalReuseWithUnchangedMetadata_RecoversOnInvalidationAndTtl()
     {
         var dir = Path.Combine(_tempDir, "rune-opencode.stable");
