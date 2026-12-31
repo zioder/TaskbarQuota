@@ -29,8 +29,8 @@ namespace TaskbarQuota.Usage
         // on disk, while unchanged polls still avoid a write on almost every tick.
         private static readonly TimeSpan SnapshotRefreshInterval = TimeSpan.FromHours(1);
 
-        // Serializes snapshot writes; see QueueSnapshotSave.
-        private static readonly SemaphoreSlim SnapshotWriteGate = new(1, 1);
+        private static readonly object SnapshotQueueLock = new();
+        private static Task _snapshotWriteTail = Task.CompletedTask;
 
         /// <param name="snapshotDirectory">
         /// Where the last-good snapshots are persisted so the widget can render real numbers at boot
@@ -62,8 +62,7 @@ namespace TaskbarQuota.Usage
             // instead of a placeholder while the first fetch runs (issue #21).
             if (_snapshotDirectory is { } directory)
                 foreach (var (id, result) in UsageSnapshotStore.Load(directory, Get))
-                    if (id != ProviderId.Antigravity)
-                        _lastSuccessfulLiveResults[id] = result;
+                    _lastSuccessfulLiveResults[id] = result;
         }
 
         public void Register(IUsageProvider provider) => _providers[provider.Id] = provider;
@@ -147,7 +146,7 @@ namespace TaskbarQuota.Usage
                     return lastSuccess;
                 }
 
-                if (TryGetLastSuccessfulLiveResult(id, out lastSuccess) && SameUsage(lastSuccess, result))
+                if (id != ProviderId.Antigravity && TryGetLastSuccessfulLiveResult(id, out lastSuccess) && SameUsage(lastSuccess, result))
                 {
                     lastSuccess = lastSuccess.AsFresh()
                         .AsLiveObservation(observationSequence, observedAt);
@@ -163,7 +162,7 @@ namespace TaskbarQuota.Usage
             catch (ProviderException pe)
             {
                 if (id == ProviderId.Antigravity)
-                    return StoreAntigravityFailure(provider, pe.Kind, pe.Message);
+                    return await StoreAntigravityFailureAsync(provider, pe.Kind, pe.Message, observationSequence).ConfigureAwait(false);
 
                 if (ShouldReuseLastSuccessfulResult(pe.Kind) && TryGetLastSuccessfulLiveResult(id, out var lastSuccess))
                 {
@@ -192,7 +191,7 @@ namespace TaskbarQuota.Usage
             catch (Exception ex)
             {
                 if (id == ProviderId.Antigravity)
-                    return StoreAntigravityFailure(provider, null, "Could not read Antigravity quota.");
+                    return await StoreAntigravityFailureAsync(provider, null, "Could not read Antigravity quota.", observationSequence).ConfigureAwait(false);
 
                 if (TryCreateLocalHistoryResult(id, provider, out var localResult))
                 {
@@ -206,9 +205,20 @@ namespace TaskbarQuota.Usage
             }
         }
 
-        private UsageResult StoreAntigravityFailure(
-            IUsageProvider provider, ProviderErrorKind? kind, string message)
+        private async Task<UsageResult> StoreAntigravityFailureAsync(
+            IUsageProvider provider, ProviderErrorKind? kind, string message, long sequence)
         {
+            // Other and parse failures can also mean the user signed out.
+            if (kind == ProviderErrorKind.Timeout &&
+                TryGetLastSuccessfulLiveResult(provider.Id, out var previous))
+            {
+                var fallback = previous.AsFailureFallback(sequence, DateTimeOffset.Now, message);
+                Store(provider.Id, fallback, FetchCachePolicy.TtlForFailure(kind));
+                UpdateLastSuccessfulLiveFallback(provider.Id, fallback);
+                return fallback;
+            }
+
+            await ForgetLastSuccessfulLiveResultAsync(provider.Id).ConfigureAwait(false);
             var history = UsageHistoryService.TryLoad(provider.Id, out var localHistory) ? localHistory : null;
             var result = UsageResult.QuotaUnavailable(provider, message, kind, history);
             Store(provider.Id, result, FetchCachePolicy.TtlForFailure(kind));
@@ -257,16 +267,12 @@ namespace TaskbarQuota.Usage
         {
             lock (_lock)
             {
-                _cache[id] = new CacheEntry(DateTimeOffset.Now, result, ttl);
+                _cache[id] = new CacheEntry(CacheNow(id), result, ttl);
             }
         }
 
         private void StoreLastSuccessfulLiveResult(ProviderId id, UsageResult result)
         {
-            if (id == ProviderId.Antigravity)
-                return;
-
-            Dictionary<ProviderId, UsageResult> toPersist;
             lock (_lock)
             {
                 if (_snapshotDirectory is null)
@@ -280,7 +286,9 @@ namespace TaskbarQuota.Usage
                 // stamp that UsageSnapshotStore expiry reads. Skipping forever would let a continuously
                 // confirmed entry age past MaxRestoreAge and be discarded on the next boot. The older
                 // instance stays as the comparison baseline: its age is what triggers the next rewrite.
-                if (_lastSuccessfulLiveResults.TryGetValue(id, out var existing)
+                // Antigravity results never keep that baseline, so they are written on every live fetch.
+                if (id != ProviderId.Antigravity
+                    && _lastSuccessfulLiveResults.TryGetValue(id, out var existing)
                     && SameUsage(existing, result)
                     && existing.Fetch is { } existingFetch
                     && DateTimeOffset.Now - existingFetch.FetchedAt < SnapshotRefreshInterval)
@@ -290,44 +298,25 @@ namespace TaskbarQuota.Usage
                 }
 
                 _lastSuccessfulLiveResults[id] = result;
-                toPersist = new Dictionary<ProviderId, UsageResult>(_lastSuccessfulLiveResults);
+                _ = QueueSnapshotSaveLocked(_snapshotDirectory);
             }
-
-            // Off the fetch path: persistence is best-effort and must never delay a usage update. Writes
-            // are serialized because Save stages through a single shared temp path — two providers
-            // persisting concurrently would otherwise interleave the write/move and could leave a
-            // truncated file or let an older snapshot land on top of a newer one.
-            QueueSnapshotSave(_snapshotDirectory, toPersist);
         }
 
-        /// <summary>
-        /// Persists a snapshot set on a background thread, one write at a time. Callers hand off and
-        /// return immediately; failures are logged rather than surfaced, since losing a snapshot only
-        /// costs the next boot its restored values.
-        /// </summary>
-        private static void QueueSnapshotSave(string directory, IReadOnlyDictionary<ProviderId, UsageResult> toPersist)
-            => _ = Task.Run(async () =>
+        // Capture and enqueue under _lock so writes follow the order of cache changes.
+        private Task QueueSnapshotSaveLocked(string directory)
+        {
+            var snapshot = new Dictionary<ProviderId, UsageResult>(_lastSuccessfulLiveResults);
+            lock (SnapshotQueueLock)
             {
-                await SnapshotWriteGate.WaitAsync().ConfigureAwait(false);
-                try
-                {
-                    UsageSnapshotStore.Save(directory, toPersist);
-                }
-                catch (Exception ex)
-                {
-                    Log.Warning(ex, "Failed to persist the usage snapshot");
-                }
-                finally
-                {
-                    SnapshotWriteGate.Release();
-                }
-            });
+                _snapshotWriteTail = _snapshotWriteTail.ContinueWith(
+                    _ => UsageSnapshotStore.Save(directory, snapshot),
+                    CancellationToken.None, TaskContinuationOptions.None, TaskScheduler.Default);
+                return _snapshotWriteTail;
+            }
+        }
 
         private void UpdateLastSuccessfulLiveFallback(ProviderId id, UsageResult fallback)
         {
-            if (id == ProviderId.Antigravity)
-                return;
-
             lock (_lock)
             {
                 if (_lastSuccessfulLiveResults.ContainsKey(id))
@@ -335,13 +324,26 @@ namespace TaskbarQuota.Usage
             }
         }
 
+        /// <summary>Drops the kept values from memory and disk, so they can't come back after a restart.</summary>
+        private Task ForgetLastSuccessfulLiveResultAsync(ProviderId id)
+        {
+            lock (_lock)
+            {
+                if (!_lastSuccessfulLiveResults.Remove(id) || _snapshotDirectory is null)
+                    return Task.CompletedTask;
+
+                return QueueSnapshotSaveLocked(_snapshotDirectory);
+            }
+        }
+
         public bool TryGetLastSuccessfulLiveResult(ProviderId id, out UsageResult result)
         {
             lock (_lock)
             {
-                if (_lastSuccessfulLiveResults.TryGetValue(id, out var stored))
+                if (_lastSuccessfulLiveResults.TryGetValue(id, out var stored) &&
+                    (id == ProviderId.Antigravity ? ReusableAntigravityQuota(stored) : stored.AsMemoryCache()) is { } usable)
                 {
-                    result = stored.AsMemoryCache();
+                    result = usable;
                     return true;
                 }
             }
@@ -350,11 +352,34 @@ namespace TaskbarQuota.Usage
             return false;
         }
 
+        internal Func<DateTimeOffset> AntigravityNow { get; init; } = () => DateTimeOffset.UtcNow;
+
+        private DateTimeOffset CacheNow(ProviderId id)
+            => id == ProviderId.Antigravity ? AntigravityNow() : DateTimeOffset.Now;
+
+        /// <summary>
+        /// Last confirmed Antigravity quota for the seconds the CLI needs to answer, so the tile never falls
+        /// back to "--". The CLI reports no account, so older values come back stale (dimmed) until a live
+        /// fetch confirms them.
+        /// </summary>
+        private UsageResult? ReusableAntigravityQuota(UsageResult stored)
+        {
+            var now = AntigravityNow();
+            return stored.Fetch is { } fetch && IsRecentAntigravityQuota(stored, fetch, now) &&
+                AntigravityProvider.CurrentQuota(fetch.Usage, now) is { } current
+                    ? stored.AsMemoryCache(now, new ProviderFetchResult(current, fetch.SourceLabel, fetch.FetchedAt))
+                    : null;
+        }
+
+        private static bool IsRecentAntigravityQuota(UsageResult result, ProviderFetchResult fetch, DateTimeOffset now)
+            => now - (result.LastConfirmedAt ?? fetch.FetchedAt) < UsageSnapshotStore.MaxRestoreAge;
+
         private bool TryGetValidEntry(ProviderId id, out CacheEntry entry)
         {
-            if (_cache.TryGetValue(id, out entry!) && entry.IsValid &&
+            if (_cache.TryGetValue(id, out entry!) && entry.IsValid(CacheNow(id)) &&
                 (id != ProviderId.Antigravity || entry.Result.Fetch is not { } fetch ||
-                    !AntigravityProvider.HasExpiredQuota(fetch.Usage, DateTimeOffset.UtcNow)))
+                    (IsRecentAntigravityQuota(entry.Result, fetch, AntigravityNow()) &&
+                        !AntigravityProvider.HasExpiredQuota(fetch.Usage, AntigravityNow()))))
                 return true;
 
             entry = default;
@@ -584,7 +609,7 @@ namespace TaskbarQuota.Usage
 
         private readonly record struct CacheEntry(DateTimeOffset At, UsageResult Result, TimeSpan Ttl)
         {
-            public bool IsValid => DateTimeOffset.Now - At < Ttl;
+            public bool IsValid(DateTimeOffset now) => now - At < Ttl;
         }
     }
 
@@ -695,11 +720,11 @@ namespace TaskbarQuota.Usage
         internal UsageResult AsLiveObservation(long sequence, DateTimeOffset observedAt)
             => WithObservation(UsageObservationOrigin.Live, sequence, observedAt, isStale: false);
 
-        internal UsageResult AsMemoryCache(DateTimeOffset? now = null)
+        internal UsageResult AsMemoryCache(DateTimeOffset? now = null, ProviderFetchResult? fetch = null)
         {
             bool isStale = IsStale;
             string? staleReason = StaleReason;
-            if (!isStale && ObservationOrigin == UsageObservationOrigin.FailureFallback)
+            if (!isStale && (ObservationOrigin == UsageObservationOrigin.FailureFallback || Id == ProviderId.Antigravity))
             {
                 var confirmedAt = LastConfirmedAt ?? Fetch?.FetchedAt;
                 if (confirmedAt.HasValue && (now ?? DateTimeOffset.Now) - confirmedAt.Value >= FailureFallbackStaleAfter)
@@ -719,18 +744,19 @@ namespace TaskbarQuota.Usage
                 ObservationSequence,
                 ObservedAt,
                 isStale,
-                staleReason);
+                staleReason,
+                fetch);
         }
 
         /// <summary>
         /// Last good values kept after a failed fetch. Marked stale, so the widget dims them instead of passing
         /// hours-old numbers off as live, once a rate limit makes the outage long or the values outlive
-        /// <see cref="FailureFallbackStaleAfter"/>; a single transient failure leaves them undimmed.
+        /// <see cref="FailureFallbackStaleAfter"/>. Antigravity has no account identity, so flag even the first failure.
         /// </summary>
         internal UsageResult AsFailureFallback(long sequence, DateTimeOffset observedAt, string? reason = null, bool rateLimited = false)
         {
             var confirmedAt = LastConfirmedAt ?? Fetch?.FetchedAt ?? observedAt;
-            bool isStale = IsStale || rateLimited || observedAt - confirmedAt >= FailureFallbackStaleAfter;
+            bool isStale = IsStale || rateLimited || Id == ProviderId.Antigravity || observedAt - confirmedAt >= FailureFallbackStaleAfter;
             return WithObservation(UsageObservationOrigin.FailureFallback, sequence, observedAt, isStale, reason);
         }
 
@@ -744,12 +770,13 @@ namespace TaskbarQuota.Usage
             long sequence,
             DateTimeOffset? observedAt,
             bool isStale,
-            string? staleReason = null)
+            string? staleReason = null,
+            ProviderFetchResult? fetch = null)
             => new()
             {
                 Id = Id,
                 Provider = Provider,
-                Fetch = CurrentFetch(Fetch),
+                Fetch = CurrentFetch(fetch ?? Fetch),
                 Error = Error,
                 ErrorKind = ErrorKind,
                 LocalHistory = LocalHistory,
