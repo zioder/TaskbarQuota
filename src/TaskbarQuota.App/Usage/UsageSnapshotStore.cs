@@ -63,7 +63,9 @@ namespace TaskbarQuota.Usage
                         continue;
                     if (entry.Usage is not { } usage)
                         continue;
-                    if (HasResetWindow(usage, now))
+                    // Antigravity's 5h window usually resets between sessions while the weekly one still holds,
+                    // so UsageService drops its reset windows one by one instead.
+                    if (id != ProviderId.Antigravity && HasResetWindow(usage, now))
                         continue;
 
                     var fetch = new ProviderFetchResult(ToSnapshot(usage), entry.SourceLabel ?? string.Empty, entry.FetchedAt);

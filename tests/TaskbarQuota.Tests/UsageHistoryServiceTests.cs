@@ -55,14 +55,14 @@ namespace TaskbarQuota.Tests
             Assert.True(service.TryGetLastSuccessfulLiveResult(provider.Id, out var snapshot));
             Assert.False(snapshot.IsStale);
             Assert.Equal(live.LastConfirmedAt, snapshot.LastConfirmedAt);
-            Assert.Same(live.Fetch, snapshot.Fetch);
+            Assert.Equal(live.Fetch!.FetchedAt, snapshot.Fetch!.FetchedAt);
 
             provider.Failure = ProviderErrorKind.Timeout;
             var fallback = await service.FetchAsync(provider.Id, force: true);
             Assert.True(fallback.IsStale);
             Assert.Equal("CLI unavailable", fallback.StaleReason);
             Assert.Equal(live.LastConfirmedAt, fallback.LastConfirmedAt);
-            Assert.Same(live.Fetch, fallback.Fetch);
+            Assert.Equal(live.Fetch.FetchedAt, fallback.Fetch!.FetchedAt);
             Assert.Equal(UsageObservationOrigin.FailureFallback, fallback.ObservationOrigin);
             provider.Failure = null;
             Assert.True((await service.FetchAsync(provider.Id)).IsStale);
@@ -105,7 +105,7 @@ namespace TaskbarQuota.Tests
             };
             service.Register(provider);
             var live = await service.FetchAsync(provider.Id);
-            var deadline = provider.ResetAt ?? live.LastConfirmedAt!.Value + UsageResult.FailureFallbackStaleAfter;
+            var deadline = provider.ResetAt ?? live.LastConfirmedAt!.Value + UsageSnapshotStore.MaxRestoreAge;
             now = deadline.AddTicks(-1);
             provider.Failure = ProviderErrorKind.Timeout;
             Assert.True((await service.FetchAsync(provider.Id, force: true)).IsStale);
@@ -113,6 +113,74 @@ namespace TaskbarQuota.Tests
             now = deadline;
             Assert.False(service.TryGetLastSuccessfulLiveResult(provider.Id, out _));
             Assert.False((await service.FetchAsync(provider.Id)).Ok);
+        }
+
+        [Fact]
+        public async Task Antigravity_KeepsDimmedQuotaAfterALongBreak()
+        {
+            var start = DateTimeOffset.UtcNow;
+            var now = start;
+            var service = new UsageService { AntigravityNow = () => now };
+            var provider = new TestAntigravityProvider
+            {
+                Failure = null,
+                ResetAt = start.AddDays(3),
+                FiveHourResetAt = start.AddHours(4),
+            };
+            service.Register(provider);
+            Assert.True((await service.FetchAsync(provider.Id)).Ok);
+
+            now = start.AddMinutes(30);
+            Assert.True(service.TryGetLastSuccessfulLiveResult(provider.Id, out var later));
+            Assert.True(later.IsStale);
+            Assert.Equal("3h 30m", later.Fetch!.Usage.ModelSpecific!.ResetDescription);
+
+            // The 5h window resets first; the weekly one is still true.
+            now = start.AddHours(5);
+            Assert.True(service.TryGetLastSuccessfulLiveResult(provider.Id, out later));
+            Assert.Null(later.Fetch!.Usage.ModelSpecific);
+            Assert.True(later.Fetch.Usage.HasPrimaryWindow);
+            Assert.Equal(25, later.Fetch.Usage.Primary.UsedPercent);
+        }
+
+        [Fact]
+        public async Task Antigravity_RestoresDimmedQuotaAfterRestartUntilAFailureClearsIt()
+        {
+            var directory = Path.Combine(Path.GetTempPath(), "tbq-agy-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var provider = new TestAntigravityProvider { Failure = null, ResetAt = DateTimeOffset.UtcNow.AddDays(3) };
+                var service = new UsageService(directory);
+                service.Register(provider);
+                Assert.True((await service.FetchAsync(provider.Id)).Ok);
+                await WaitForStoredAntigravityAsync(directory, expected: true);
+
+                Assert.True(new UsageService(directory).TryGetLastSuccessfulLiveResult(provider.Id, out var restored));
+                Assert.True(restored.IsStale);
+                Assert.Equal(25, restored.Fetch!.Usage.Primary.UsedPercent);
+
+                provider.Failure = ProviderErrorKind.Other;
+                Assert.False((await service.FetchAsync(provider.Id, force: true)).Ok);
+                await WaitForStoredAntigravityAsync(directory, expected: false);
+                Assert.False(new UsageService(directory).TryGetLastSuccessfulLiveResult(provider.Id, out _));
+            }
+            finally
+            {
+                try { Directory.Delete(directory, recursive: true); } catch (IOException) { }
+            }
+        }
+
+        // Snapshots are written on a background thread.
+        private static async Task WaitForStoredAntigravityAsync(string directory, bool expected)
+        {
+            for (int i = 0; i < 100; i++)
+            {
+                if (File.Exists(Path.Combine(directory, "usage-snapshots.json")) &&
+                    UsageSnapshotStore.Load(directory, id => new UsageService().Get(id)).ContainsKey(ProviderId.Antigravity) == expected)
+                    return;
+                await Task.Delay(50);
+            }
+            Assert.Fail($"Antigravity snapshot stored != {expected}");
         }
 
         private sealed class TestAntigravityProvider : IUsageProvider
@@ -126,10 +194,14 @@ namespace TaskbarQuota.Tests
             public ProviderErrorKind? Failure { get; set; } = ProviderErrorKind.NotInstalled;
             public bool ThrowUnexpected { get; set; }
             public DateTimeOffset? ResetAt { get; init; }
+            public DateTimeOffset? FiveHourResetAt { get; init; }
             public Task<ProviderFetchResult> FetchUsageAsync(CancellationToken ct = default)
                 => ThrowUnexpected ? throw new InvalidOperationException()
                     : Failure is { } kind ? throw new ProviderException(kind, "CLI unavailable")
-                    : Task.FromResult(new ProviderFetchResult(new UsageSnapshot(new RateWindow(25, resetAt: ResetAt)), "CLI"));
+                    : Task.FromResult(new ProviderFetchResult(new UsageSnapshot(new RateWindow(25, resetAt: ResetAt))
+                    {
+                        ModelSpecific = FiveHourResetAt is { } reset ? new RateWindow(40, resetAt: reset) : null,
+                    }, "CLI"));
         }
 
         [Fact]

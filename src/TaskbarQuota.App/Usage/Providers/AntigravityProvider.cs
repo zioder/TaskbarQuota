@@ -443,6 +443,34 @@ namespace TaskbarQuota.Usage.Providers
                 usage.Monthly?.ResetAt <= now ||
                 usage.ExtraRateWindows.Any(extra => extra.Window.ResetAt <= now);
 
+        /// <summary>
+        /// The part of an earlier reading that still holds: windows that have reset since are dropped and the
+        /// remaining countdowns are recomputed. Null when nothing is left.
+        /// </summary>
+        internal static UsageSnapshot? CurrentQuota(UsageSnapshot usage, DateTimeOffset now)
+        {
+            RateWindow? Current(RateWindow? window)
+                => window is null || window.ResetAt <= now ? null
+                    : new RateWindow(window.UsedPercent, window.WindowMinutes, window.ResetAt,
+                        ResetTimeFormatter.FormatCountdown(window.ResetAt, now), window.Label);
+
+            var primary = usage.HasPrimaryWindow ? Current(usage.Primary) : null;
+            var current = new UsageSnapshot(primary ?? new RateWindow(0) { IsIncluded = false })
+            {
+                HasPrimaryWindow = primary is not null,
+                Secondary = Current(usage.Secondary),
+                ModelSpecific = Current(usage.ModelSpecific),
+                Monthly = Current(usage.Monthly),
+                UsageHistory = usage.UsageHistory,
+            };
+            foreach (var extra in usage.ExtraRateWindows)
+                if (Current(extra.Window) is { } window)
+                    current.ExtraRateWindows.Add(new NamedRateWindow(extra.Id, extra.Title, window));
+
+            return primary is null && current.Secondary is null && current.ModelSpecific is null &&
+                current.Monthly is null && current.ExtraRateWindows.Count == 0 ? null : current;
+        }
+
         internal static UsageSnapshot? ParseCliOutput(JsonElement root, DateTimeOffset now)
         {
             if (ReadString(root, "status") != "SUCCESS" ||

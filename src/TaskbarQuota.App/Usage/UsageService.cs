@@ -62,8 +62,7 @@ namespace TaskbarQuota.Usage
             // instead of a placeholder while the first fetch runs (issue #21).
             if (_snapshotDirectory is { } directory)
                 foreach (var (id, result) in UsageSnapshotStore.Load(directory, Get))
-                    if (id != ProviderId.Antigravity)
-                        _lastSuccessfulLiveResults[id] = result;
+                    _lastSuccessfulLiveResults[id] = result;
         }
 
         public void Register(IUsageProvider provider) => _providers[provider.Id] = provider;
@@ -215,9 +214,11 @@ namespace TaskbarQuota.Usage
             {
                 var fallback = previous.AsFailureFallback(sequence, DateTimeOffset.Now, message);
                 Store(provider.Id, fallback, FetchCachePolicy.TtlForFailure(kind));
+                UpdateLastSuccessfulLiveFallback(provider.Id, fallback);
                 return fallback;
             }
 
+            ForgetLastSuccessfulLiveResult(provider.Id);
             var history = UsageHistoryService.TryLoad(provider.Id, out var localHistory) ? localHistory : null;
             var result = UsageResult.QuotaUnavailable(provider, message, kind, history);
             Store(provider.Id, result, FetchCachePolicy.TtlForFailure(kind));
@@ -272,9 +273,6 @@ namespace TaskbarQuota.Usage
 
         private void StoreLastSuccessfulLiveResult(ProviderId id, UsageResult result)
         {
-            if (id == ProviderId.Antigravity)
-                return;
-
             Dictionary<ProviderId, UsageResult> toPersist;
             lock (_lock)
             {
@@ -289,7 +287,9 @@ namespace TaskbarQuota.Usage
                 // stamp that UsageSnapshotStore expiry reads. Skipping forever would let a continuously
                 // confirmed entry age past MaxRestoreAge and be discarded on the next boot. The older
                 // instance stays as the comparison baseline: its age is what triggers the next rewrite.
-                if (_lastSuccessfulLiveResults.TryGetValue(id, out var existing)
+                // Antigravity results never keep that baseline, so they are written on every live fetch.
+                if (id != ProviderId.Antigravity
+                    && _lastSuccessfulLiveResults.TryGetValue(id, out var existing)
                     && SameUsage(existing, result)
                     && existing.Fetch is { } existingFetch
                     && DateTimeOffset.Now - existingFetch.FetchedAt < SnapshotRefreshInterval)
@@ -334,9 +334,6 @@ namespace TaskbarQuota.Usage
 
         private void UpdateLastSuccessfulLiveFallback(ProviderId id, UsageResult fallback)
         {
-            if (id == ProviderId.Antigravity)
-                return;
-
             lock (_lock)
             {
                 if (_lastSuccessfulLiveResults.ContainsKey(id))
@@ -344,22 +341,28 @@ namespace TaskbarQuota.Usage
             }
         }
 
+        /// <summary>Drops the kept values from memory and disk, so they can't come back after a restart.</summary>
+        private void ForgetLastSuccessfulLiveResult(ProviderId id)
+        {
+            Dictionary<ProviderId, UsageResult> toPersist;
+            lock (_lock)
+            {
+                if (!_lastSuccessfulLiveResults.Remove(id) || _snapshotDirectory is null)
+                    return;
+                toPersist = new Dictionary<ProviderId, UsageResult>(_lastSuccessfulLiveResults);
+            }
+
+            QueueSnapshotSave(_snapshotDirectory, toPersist);
+        }
+
         public bool TryGetLastSuccessfulLiveResult(ProviderId id, out UsageResult result)
         {
             lock (_lock)
             {
-                // The poll TTL can expire while the last confirmed quota is still usable.
-                if (id == ProviderId.Antigravity && _cache.TryGetValue(id, out var entry) &&
-                    ReferenceEquals(entry.Result.Provider, _providers[id]) &&
-                    CanReuseAntigravityQuota(entry.Result))
+                if (_lastSuccessfulLiveResults.TryGetValue(id, out var stored) &&
+                    (id == ProviderId.Antigravity ? ReusableAntigravityQuota(stored) : stored.AsMemoryCache()) is { } usable)
                 {
-                    result = entry.Result.AsMemoryCache();
-                    return true;
-                }
-
-                if (_lastSuccessfulLiveResults.TryGetValue(id, out var stored))
-                {
-                    result = stored.AsMemoryCache();
+                    result = usable;
                     return true;
                 }
             }
@@ -373,19 +376,29 @@ namespace TaskbarQuota.Usage
         private DateTimeOffset CacheNow(ProviderId id)
             => id == ProviderId.Antigravity ? AntigravityNow() : DateTimeOffset.Now;
 
-        private bool CanReuseAntigravityQuota(UsageResult result)
+        /// <summary>
+        /// Last confirmed Antigravity quota for the seconds the CLI needs to answer, so the tile never falls
+        /// back to "--". The CLI reports no account, so older values come back stale (dimmed) until a live
+        /// fetch confirms them.
+        /// </summary>
+        private UsageResult? ReusableAntigravityQuota(UsageResult stored)
         {
             var now = AntigravityNow();
-            return result.Fetch is { } fetch &&
-                now - (result.LastConfirmedAt ?? fetch.FetchedAt) < UsageResult.FailureFallbackStaleAfter &&
-                !AntigravityProvider.HasExpiredQuota(fetch.Usage, now);
+            return stored.Fetch is { } fetch && IsRecentAntigravityQuota(stored, fetch, now) &&
+                AntigravityProvider.CurrentQuota(fetch.Usage, now) is { } current
+                    ? stored.AsMemoryCache(now, new ProviderFetchResult(current, fetch.SourceLabel, fetch.FetchedAt))
+                    : null;
         }
+
+        private static bool IsRecentAntigravityQuota(UsageResult result, ProviderFetchResult fetch, DateTimeOffset now)
+            => now - (result.LastConfirmedAt ?? fetch.FetchedAt) < UsageSnapshotStore.MaxRestoreAge;
 
         private bool TryGetValidEntry(ProviderId id, out CacheEntry entry)
         {
             if (_cache.TryGetValue(id, out entry!) && entry.IsValid(CacheNow(id)) &&
-                (id != ProviderId.Antigravity || entry.Result.Fetch is null ||
-                    CanReuseAntigravityQuota(entry.Result)))
+                (id != ProviderId.Antigravity || entry.Result.Fetch is not { } fetch ||
+                    (IsRecentAntigravityQuota(entry.Result, fetch, AntigravityNow()) &&
+                        !AntigravityProvider.HasExpiredQuota(fetch.Usage, AntigravityNow()))))
                 return true;
 
             entry = default;
@@ -726,11 +739,11 @@ namespace TaskbarQuota.Usage
         internal UsageResult AsLiveObservation(long sequence, DateTimeOffset observedAt)
             => WithObservation(UsageObservationOrigin.Live, sequence, observedAt, isStale: false);
 
-        internal UsageResult AsMemoryCache(DateTimeOffset? now = null)
+        internal UsageResult AsMemoryCache(DateTimeOffset? now = null, ProviderFetchResult? fetch = null)
         {
             bool isStale = IsStale;
             string? staleReason = StaleReason;
-            if (!isStale && ObservationOrigin == UsageObservationOrigin.FailureFallback)
+            if (!isStale && (ObservationOrigin == UsageObservationOrigin.FailureFallback || Id == ProviderId.Antigravity))
             {
                 var confirmedAt = LastConfirmedAt ?? Fetch?.FetchedAt;
                 if (confirmedAt.HasValue && (now ?? DateTimeOffset.Now) - confirmedAt.Value >= FailureFallbackStaleAfter)
@@ -750,7 +763,8 @@ namespace TaskbarQuota.Usage
                 ObservationSequence,
                 ObservedAt,
                 isStale,
-                staleReason);
+                staleReason,
+                fetch);
         }
 
         /// <summary>
@@ -775,12 +789,13 @@ namespace TaskbarQuota.Usage
             long sequence,
             DateTimeOffset? observedAt,
             bool isStale,
-            string? staleReason = null)
+            string? staleReason = null,
+            ProviderFetchResult? fetch = null)
             => new()
             {
                 Id = Id,
                 Provider = Provider,
-                Fetch = CurrentFetch(Fetch),
+                Fetch = CurrentFetch(fetch ?? Fetch),
                 Error = Error,
                 ErrorKind = ErrorKind,
                 LocalHistory = LocalHistory,
