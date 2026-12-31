@@ -65,6 +65,8 @@ public static class WidgetSettingsService
     public const string RowModelSpecific = "model";
     public const string RowMonthly = "monthly";
     public const string RowExtra = "extra";
+    /// <summary>Extra workspace quotas reported by the same provider login (for example Codex Personal + Business).</summary>
+    public const string RowWorkspace = "workspace";
     public const string RowCursorGrokBot = CursorProvider.GrokBotWindowId;
     public const string RowUsage = "usage";
     public const string RowBalance = "balance";
@@ -582,7 +584,9 @@ public static class WidgetSettingsService
     public static string RowIdForNamedExtra(ProviderId provider, NamedRateWindow extra)
         => provider == ProviderId.Cursor && extra.Id == RowCursorGrokBot
             ? RowCursorGrokBot
-            : RowExtra;
+            : provider == ProviderId.Codex && extra.Id.StartsWith(CodexProvider.WorkspaceWindowIdPrefix, StringComparison.Ordinal)
+                ? RowWorkspace
+                : RowExtra;
 
     public static bool TryGetRowVisibilityOverride(ProviderId provider, string rowId, out bool visible)
         => RowVisibility.TryGetValue(RowVisibilityKey(provider, rowId), out visible);
@@ -898,6 +902,7 @@ public static class WidgetSettingsService
                 new(RowMonthly, "Monthly"),
                 new(RowCredits, "Credits"),
                 new(RowResetCredits, "Reset credits"),
+                new(RowWorkspace, "Workspace quotas"),
                 new(RowExtra, "Extra model rows"),
             ],
             _ =>
@@ -1437,5 +1442,6 @@ public static class WidgetSettingsService
               || rowId == RowPrimary
               || rowId == RowSecondary
               || rowId == RowCredits
-              || rowId == RowResetCredits;
+              || rowId == RowResetCredits
+              || rowId == RowWorkspace;
 }

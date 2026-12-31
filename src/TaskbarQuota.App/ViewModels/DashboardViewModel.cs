@@ -590,6 +590,9 @@ namespace TaskbarQuota.ViewModels
                 AppendRateWindow(sb, extra.Window);
             }
 
+            foreach (var balance in usage.WorkspaceCredits)
+                sb.Append('|').Append(balance.Workspace).Append('|').Append(balance.Credits.Display);
+
             sb.Append('|').Append(usage.LoginMethod)
               .Append('|').Append(usage.Email)
               .Append('|').Append(usage.Cost?.Label)
@@ -644,7 +647,9 @@ namespace TaskbarQuota.ViewModels
               .Append('|').Append(window.IsIncluded)
               .Append('|').Append(window.ResetDescription)
               .Append('|').Append(window.WindowMinutes)
-              .Append('|').Append(window.ResetAt);
+              .Append('|').Append(window.ResetAt)
+              .Append('|').Append(window.Label)
+              .Append('|').Append(window.ShowCostValue);
         }
 
         public void Dispose()

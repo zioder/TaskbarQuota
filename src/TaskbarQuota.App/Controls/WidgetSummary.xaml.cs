@@ -695,9 +695,16 @@ namespace TaskbarQuota.Controls
                         HasBar: false, IsCodexResetCredit: true));
                 }
 
-                if (WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowExtra))
+                foreach (var extra in usage.ExtraRateWindows)
                 {
-                    rows.AddRange(usage.ExtraRateWindows.Select(w => WindowRow(w.Title, w.Window)));
+                    var rowId = WidgetSettingsService.RowIdForNamedExtra(result.Id, extra);
+                    if (WidgetSettingsService.IsRowVisible(result.Id, rowId))
+                        rows.Add(WindowRow(extra.Title, extra.Window));
+                }
+                if (WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowWorkspace))
+                {
+                    foreach (var balance in usage.WorkspaceCredits)
+                        rows.Add(new WidgetUsageRow(balance.Title, 0, balance.Credits.Display, HasBar: false));
                 }
                 return rows;
             }
@@ -926,7 +933,7 @@ namespace TaskbarQuota.Controls
             }
             if (usage.Secondary != null && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowSecondary))
             {
-                var secondaryLabel = result.Provider?.WeeklyLabel ?? "Usage";
+                var secondaryLabel = usage.Secondary.Label ?? result.Provider?.WeeklyLabel ?? "Usage";
                 rows.Add(WindowRow(secondaryLabel, usage.Secondary));
             }
             if (usage.ModelSpecific != null && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowModelSpecific))
@@ -935,7 +942,7 @@ namespace TaskbarQuota.Controls
             }
             if (usage.Monthly != null && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowMonthly))
             {
-                rows.Add(WindowRow("Monthly", usage.Monthly));
+                rows.Add(WindowRow(usage.Monthly.Label ?? "Monthly", usage.Monthly));
             }
 
             return rows;
@@ -2706,6 +2713,12 @@ namespace TaskbarQuota.Controls
                 AppendRateWindow(parts, extra.Window);
             }
 
+            foreach (var balance in usage.WorkspaceCredits)
+            {
+                parts.Add(balance.Workspace);
+                parts.Add(balance.Credits.Display);
+            }
+
             return string.Join("|", parts);
         }
 
@@ -2721,6 +2734,8 @@ namespace TaskbarQuota.Controls
             parts.Add(window.WindowMinutes?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty);
             parts.Add(window.IsIncluded ? "included" : "not-included");
             parts.Add(window.ResetDescription ?? string.Empty);
+            parts.Add(window.Label ?? string.Empty);
+            parts.Add(window.ShowCostValue ? "cost" : "percent");
         }
 
         private static string FormatPlanLabel(ProviderId id, string displayName, string? loginMethod)
@@ -2884,9 +2899,13 @@ namespace TaskbarQuota.Controls
             _ => "Model",
         };
 
+        private const int MaxCompactWorkspaceLabelLength = 18;
+
         private static string CompactLabel(string label)
         {
             label = label.Trim();
+            if (TryCompactWorkspaceLabel(label, out var workspaceLabel))
+                return workspaceLabel;
             return label switch
             {
                 "Total usage" => "Total",
@@ -2901,6 +2920,25 @@ namespace TaskbarQuota.Controls
                 _ when label.Contains("github copilot", StringComparison.OrdinalIgnoreCase) => "Copilot",
                 _ => label.Length > 12 ? label[..12] : label,
             };
+        }
+
+        // Workspace rows read "<Workspace> · <Window>" and must keep the window name readable
+        // (for example "Business · Monthly") instead of cutting the label at the generic 12 chars.
+        private static bool TryCompactWorkspaceLabel(string label, out string compact)
+        {
+            compact = label;
+            int separator = label.IndexOf(" · ", StringComparison.Ordinal);
+            if (separator <= 0 || separator + 3 >= label.Length)
+                return false;
+            string workspace = label[..separator].Trim();
+            string window = label[(separator + 3)..].Trim();
+            if (workspace.Length == 0 || window.Length == 0)
+                return false;
+            int available = Math.Max(4, MaxCompactWorkspaceLabelLength - 3 - window.Length);
+            if (workspace.Length > available)
+                workspace = workspace[..available].TrimEnd();
+            compact = $"{workspace} · {window}";
+            return true;
         }
 
         public void RaiseDisplayMode(DisplayMode mode) => DisplayModeChanged?.Invoke(mode);
