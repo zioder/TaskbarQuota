@@ -40,4 +40,33 @@ public sealed class PricingIsolationTests
             Directory.Delete(directory, recursive: true);
         }
     }
+
+    [Fact]
+    public void CachedFeedsOlderThanHaiku55StillPriceIt()
+    {
+        var directory = Path.GetFullPath(Path.Combine(Path.GetTempPath(), "TaskbarQuota-pricing-" + Guid.NewGuid().ToString("N")));
+        var pricingDirectory = Path.Combine(directory, "pricing");
+        Directory.CreateDirectory(pricingDirectory);
+        try
+        {
+            using var storageOverride = AppStorage.OverrideAppDataDirectoryForTesting(directory);
+            const string olderCatalog = "{\"claude-haiku-4-5\":{\"i\":1,\"o\":5}}";
+            File.WriteAllText(Path.Combine(pricingDirectory, "litellm.json"), olderCatalog);
+            File.WriteAllText(Path.Combine(pricingDirectory, "modelsdev.json"), olderCatalog);
+            // A fresh state file keeps the store from downloading newer feeds during the test.
+            File.WriteAllText(Path.Combine(pricingDirectory, "state.json"), $"{{\"lastAttemptUtc\":\"{DateTimeOffset.UtcNow:O}\"}}");
+
+            var rates = new PricingCatalogStore().Current().Resolve("claude-haiku-5.5");
+
+            Assert.NotNull(rates);
+            Assert.Equal(0.1, rates.InputPerMillion, 6);
+            Assert.Equal(0.5, rates.OutputPerMillion, 6);
+            Assert.Equal(0.125, rates.CacheWritePerMillion, 6);
+            Assert.Equal(0.01, rates.CacheReadPerMillion, 6);
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
 }

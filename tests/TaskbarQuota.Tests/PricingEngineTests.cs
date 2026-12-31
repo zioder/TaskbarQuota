@@ -324,6 +324,39 @@ namespace TaskbarQuota.Tests
         }
 
         [Theory]
+        [InlineData("claude-haiku-4-5", 1.0, 5.0, 1.25, 0.1)]
+        [InlineData("claude-haiku-4-5-20251001", 1.0, 5.0, 1.25, 0.1)]
+        [InlineData("claude-haiku-4.5", 1.0, 5.0, 1.25, 0.1)]
+        [InlineData("claude-haiku-4-5-thinking", 1.0, 5.0, 1.25, 0.1)]
+        [InlineData("claude-haiku-5-5", 0.1, 0.5, 0.125, 0.01)]
+        [InlineData("claude-haiku-5.5", 0.1, 0.5, 0.125, 0.01)]
+        [InlineData("claude-haiku-5-5-thinking-high", 0.1, 0.5, 0.125, 0.01)]
+        public void ClaudeHaiku_ResolvesTheRatesOfItsOwnVersion(
+            string model, double input, double output, double cacheWrite, double cacheRead)
+        {
+            var rates = PricingEngine.Resolve(model);
+
+            Assert.NotNull(rates);
+            Assert.Equal(input, rates.InputPerMillion, 6);
+            Assert.Equal(output, rates.OutputPerMillion, 6);
+            Assert.Equal(cacheWrite, rates.CacheWritePerMillion, 6);
+            Assert.Equal(cacheRead, rates.CacheReadPerMillion, 6);
+        }
+
+        [Theory]
+        [InlineData("claude-haiku-5-5", 100_000, 0.0125)]
+        [InlineData("claude-haiku-5-5", 100_001, 0.0625005)]
+        [InlineData("claude-haiku-5.5", 100_001, 0.0625005)]
+        [InlineData("claude-haiku-4-5", 100_001, 0.125001)]
+        public void ClaudeHaiku55_BillsPromptsAbove100kAtTheHigherRates(string model, ulong input, double expected)
+        {
+            var cost = PricingEngine.EstimateCostUsd(model, new TokenBreakdown { Input = input, Output = 5_000 });
+
+            Assert.NotNull(cost);
+            Assert.Equal(expected, cost.Value, 9);
+        }
+
+        [Theory]
         [InlineData("grok-4.6", 2.0, 6.0, 0.5)]
         [InlineData("cursor-grok-4.6", 2.0, 6.0, 0.5)]
         [InlineData("grok-4.6-high", 2.0, 6.0, 0.5)]
