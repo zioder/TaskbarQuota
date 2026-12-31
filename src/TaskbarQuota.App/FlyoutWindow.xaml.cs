@@ -223,7 +223,7 @@ namespace TaskbarQuota
         /// </summary>
         public void Prewarm()
         {
-            if (_prewarmed || _closed)
+            if (_prewarmed || _closed || _shown)
                 return;
             _prewarmed = true;
 
