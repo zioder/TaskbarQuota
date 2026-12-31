@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>ዳግም ማስጀመሪያ ክሬዲቶችን ማደስ አልተቻለም። መጨረሻ የተረጋገጠው {0}።</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>ዳግም {0}: የተሰጠ {1}፣ ያበቃል {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} ተጨማሪ ዳግም ማስጀመሪያ ክሬዲቶች</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>ክፍለ ጊዜ</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>ሳምንታዊ</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>ወርሃዊ</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>ዕለታዊ</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>ተንከባላይ</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>ውይይት</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>ክሬዲቶች</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>ዳግም ማስጀመሪያ ክሬዲቶች</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>አጠቃቀም</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>ቀሪ ሂሳብ</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>ሞዴል</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>የAPI አጠቃቀም</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>ማጠናቀቂያዎች</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>ጠቅላላ አጠቃቀም</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build ሞዴሎች</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>የወጪ ገደብ</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>ተጨ. አጠቃቀም</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>ገደብ የለም</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} ተጠቅሟል (ገደብ የለም)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>የክሬዲት ቀሪ ሂሳብ</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>ሌላ</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(በ{0} ውስጥ ዳግም ይጀምራል)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>የ{0} {1} ኮታ {2}% ደርሷል</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>የ{0} ገደብ ታልፏል ({1}%)።{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> በ{0} ውስጥ ዳግም ይጀምራል።</value></data>

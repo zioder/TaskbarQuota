@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>មិនអាចផ្ទុកក្រេឌីតកំណត់ឡើងវិញបានទេ។ បញ្ជាក់ចុងក្រោយ {0}។</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>កំណត់ {0}៖ ផ្តល់ {1}, ផុតកំណត់ {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} ក្រេឌីតកំណត់ឡើងវិញទៀត</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>សម័យ</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>ប្រចាំសប្តាហ៍</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>ប្រចាំខែ</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>ប្រចាំថ្ងៃ</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>រមៀល</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>ជជែក</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>ក្រេឌីត</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>កំណត់ឡើងវិញ</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>ការប្រើប្រាស់</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>សមតុល្យ</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>ម៉ូដែល</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>ការប្រើប្រាស់ API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>ការបំពេញ</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>ការប្រើប្រាស់សរុប</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>ម៉ូដែល Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>កំណត់ចំណាយ</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>ប្រើប្រាស់បន្ថែម</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>គ្មានដែនកំណត់</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>ប្រើប្រាស់ {0} (គ្មានដែនកំណត់)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>សមតុល្យក្រេឌីត</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>ផ្សេងទៀត</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(កំណត់ឡើងវិញក្នុង {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>កូតា {0} {1} ដល់ {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>លើសកម្រិត {0} ({1}%)។{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> កំណត់ឡើងវិញក្នុង {0}។</value></data>

@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>リセットクレジットを更新できませんでした。最終確認: {0}。</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>リセット {0}: 付与 {1}、期限 {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>他 {0} 件のリセットクレジット</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>セッション</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>週間</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>月間</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>日次</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>ローリング</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>チャット</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>クレジット</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>リセット</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>使用量</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>残高</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>モデル</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API 使用量</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>補完</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>合計使用量</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build モデル</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>利用額上限</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>追加使用</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>上限なし</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} 使用（上限なし）</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>クレジット残高</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>その他</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>（{0} 後にリセット）</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} の {1} クォータが {2}% に到達</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} しきい値（{1}%）を超えました。{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value>{0} 後にリセットされます。</value></data>

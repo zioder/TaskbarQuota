@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Не удалось обновить кредиты сброса. Последнее подтверждение: {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Сброс {0}: выдан {1}, истекает {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>ещё +{0} кредитов сброса</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Сессия</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>За неделю</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>За месяц</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>За день</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Скользящее</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Чат</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Кредиты</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Сбросы</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Расход</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Баланс</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Модель</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Расход API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Дополнения</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Общий расход</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Модели Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Лимит затрат</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Доп. расход</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Без лимита</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>Использовано: {0} (без лимита)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Баланс кредитов</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Другое</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(сброс через {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Квота {1} у {0} достигла {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Превышен порог {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Сброс через {0}.</value></data>

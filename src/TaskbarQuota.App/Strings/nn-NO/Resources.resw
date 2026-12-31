@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Kunne ikkje oppdatere nullstillingskredittar. Sist stadfesta {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Nullstilling {0}: gjeve {1}, går ut {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} fleire nullstillingskredittar</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Økt</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Vekesvis</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Månadleg</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Dagleg</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Rullerande</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Kredittar</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Nullstillingar</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Bruk</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API-bruk</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Fullføringar</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Total bruk</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build-modellar</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Forbruksgrense</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Tilleggsbruk</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Ingen grense</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} brukt (Ingen grense)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Kredittsaldo</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Anna</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(nullstiller om {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{1}-kvoten til {0} er på {2} %</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-grense kryssa ({1} %).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Nullstiller om {0}.</value></data>

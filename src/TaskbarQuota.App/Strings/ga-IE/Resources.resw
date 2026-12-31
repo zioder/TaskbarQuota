@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Níorbh fhéidir creidmheasanna athshocraithe a athnuachan. Deimhnithe go deireanach {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Athshocrú {0}: deonaithe {1}, éaga {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} creidmheas athshocraithe eile</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Seisiún</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Seachtainiúil</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Míosúil</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Laethúil</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Rollach</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Comhrá</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Creidmheasanna</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Athshocruithe</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Úsáid</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Iarmhéid</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Samhail</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Úsáid API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Críochnuithe</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Úsáid iomlán</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Samhlacha Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Teorainn caiteachais</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Úsáid bhreise</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Gan uasteorainn</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} úsáidte (Gan uasteorainn)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Iarmhéid creidmheasanna</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Eile</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(athshocraíonn i {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Cuóta {1} de {0} ag {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Sáraíodh tairseach {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Athshocraíonn i {0}.</value></data>

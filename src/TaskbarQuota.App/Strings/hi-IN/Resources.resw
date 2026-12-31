@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>रीसेट क्रेडिट रीफ़्रेश नहीं हो सके। अंतिम पुष्टि: {0}।</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>रीसेट {0}: प्राप्त {1}, समाप्त {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} और रीसेट क्रेडिट</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>सत्र</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>साप्ताहिक</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>मासिक</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>दैनिक</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>रोलिंग</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>चैट</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>क्रेडिट</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>रीसेट</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>उपयोग</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>शेष राशि</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>मॉडल</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API उपयोग</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>कम्प्लीशंस</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>कुल उपयोग</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>बिल्ड मॉडल</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>खर्च सीमा</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>अतिरिक्त उपयोग</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>कोई सीमा नहीं</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} उपयोग किया गया (कोई सीमा नहीं)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>क्रेडिट शेष राशि</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>अन्य</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} में रीसेट)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} कोटा {2}% पर है</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} सीमा पार हो गई ({1}%)।{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} में रीसेट होगा।</value></data>

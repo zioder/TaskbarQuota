@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Il-krediti tar-reset ma setgħux jiġu aġġornati. L-aħħar konferma {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: mogħti {1}, jiskadi {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} krediti oħra tar-reset</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sessjoni</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Fil-ġimgħa</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Fix-xahar</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Kuljum</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Dawwien</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Krediti</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Krediti tar-reset</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Użu</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Bilanċ</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Mudell</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Użu tal-API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Kompletamenti</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Użu totali</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Mudelli Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Limitu tal-infiq</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Użu addizzjonali</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>L-ebda limitu</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} użati (L-ebda limitu)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Bilanċ tal-krediti</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Ieħor</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(jirrisettja fi {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Il-kwota {1} ta' {0} waslet {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Limitu {0} maqbuż ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Jirrisettja fi {0}.</value></data>

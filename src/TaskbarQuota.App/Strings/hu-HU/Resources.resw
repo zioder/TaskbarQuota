@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nem sikerült frissíteni a visszaállítási krediteket. Utolsó megerősítés: {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Visszaállítás {0}: kapott {1}, lejár {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} további visszaállítási kredit</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Munkamenet</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Heti</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Havi</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Napi</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Gördülő</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Csevegés</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Kreditek</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Visszaállítások</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Használat</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Egyenleg</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API-használat</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Kiegészítések</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Teljes használat</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build modellek</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Költési korlát</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>További használat</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Korlát nélkül</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} felhasználva (Korlát nélkül)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Kreditegyenleg</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Egyéb</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(megújul {0} múlva)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvóta: {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} küszöb átlépve ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Megújul {0} múlva.</value></data>

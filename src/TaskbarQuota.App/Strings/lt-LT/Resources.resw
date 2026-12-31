@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nepavyko atnaujinti atstatymo kreditų. Paskutinį kartą patvirtinta {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Atstatymas {0}: suteikta {1}, baigiasi {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} daugiau atstatymo kreditų</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sesija</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Savaitės</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Mėnesio</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Kasdien</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Slenkantis</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Pokalbis</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Kreditai</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Atstatymo kreditai</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Naudojimas</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Likutis</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Modelis</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API naudojimas</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Užbaigimai</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Bendras naudojimas</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build modeliai</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Išlaidų limitas</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Papild. naudojimas</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Be limito</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} panaudota (be limito)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Kreditų likutis</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Kita</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(atsistatys po {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvota pasiekė {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Viršytas slenkstis {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Atsistatys po {0}.</value></data>

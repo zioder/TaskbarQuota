@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>යළි පිහිටුවීමේ ණය නැවුම් කළ නොහැකි විය. අවසන් තහවුරුව {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>යළි {0}: ලැබුණු {1}, කල් ඉකුත් {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} තව යළි පිහිටුවීමේ ණය</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>සැසිය</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>සතිපතා</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>මාසික</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>දිනපතා</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>රෝලිං</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>චැට්</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>ණය</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>යළි පිහිටුවීම්</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>භාවිතය</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>ශේෂය</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>ආකෘතිය</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API භාවිතය</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>සම්පූර්ණ කිරීම්</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>සම්පූර්ණ භාවිතය</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build ආකෘති</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>වියදම් සීමාව</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>අමතර භාවිතය</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>සීමාවක් නැත</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} භාවිත කර ඇත (සීමාවක් නැත)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>ණය ශේෂය</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>වෙනත්</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} කින් යළි පිහිටුවේ)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} කෝටාව {2}% ට ළඟා විය</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} සීමාව ඉක්මවීය ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} කින් යළි පිහිටුවේ.</value></data>

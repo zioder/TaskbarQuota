@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Methu adnewyddu credydau ailosod. Cadarnhawyd ddiwethaf {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Ailosod {0}: rhoddwyd {1}, yn dod i ben {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} credyd ailosod arall</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sesiwn</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Wythnosol</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Misol</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Dyddiol</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Treigl</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Sgwrs</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Credydau</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Credydau ailosod</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Defnydd</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Balans</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Defnydd API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Cwblhadau</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Cyfanswm defnydd</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Modelau Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Terfyn gwariant</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Defnydd ychwanegol</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Dim terfyn</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} wedi'i ddefnyddio (dim terfyn)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Balans credydau</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Arall</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(ailosod mewn {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Cwota {1} {0} ar {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Croeswyd trothwy {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Ailosod mewn {0}.</value></data>

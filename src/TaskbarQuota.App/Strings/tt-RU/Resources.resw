@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Яңарту кредитларын яңартып булмады. Соңгы раслау {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Яңарыш {0}: бирелгән {1}, бетә {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} тагын яңарту кредиты</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Сеанс</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Атналык</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Айлык</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Көнлек</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Тәгәрәүче</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Чат</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Кредитлар</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Яңарту</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Куллану</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Баланс</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Модель</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API куллану</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Тулыландырулар</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Гомуми куллану</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build модельләре</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Чыгым чиге</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Өстәмә куллану</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Чикләү юк</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} кулланылды (чикләү юк)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Кредит балансы</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Башка</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} соң яңара)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} квотасы {2}% җитте</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} чиге узылды ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} соң яңара.</value></data>

@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>రీసెట్ క్రెడిట్లను రిఫ్రెష్ చేయలేకపోయాము. చివరి నిర్ధారణ {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>రీసెట్ {0}: ఇచ్చినది {1}, ముగింపు {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} మరిన్ని రీసెట్ క్రెడిట్లు</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>సెషన్</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>వారాంతపు</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>నెలవారీ</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>రోజువారీ</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>రోలింగ్</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>చాట్</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>క్రెడిట్లు</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>రీసెట్లు</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>వినియోగం</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>బ్యాలెన్స్</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>మోడల్</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API వినియోగం</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>పూర్తిచేతలు</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>మొత్తం వినియోగం</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build మోడల్స్</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>ఖర్చు పరిమితి</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>అదనపు వినియోగం</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>పరిమితి లేదు</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} ఉపయోగించబడింది (పరిమితి లేదు)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>క్రెడిట్ బ్యాలెన్స్</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>ఇతర</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} లో రీసెట్ అవుతుంది)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} కోటా {2}% చేరింది</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} పరిమితి దాటింది ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} లో రీసెట్ అవుతుంది.</value></data>

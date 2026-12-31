@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Reset-Guthaben konnte nicht aktualisiert werden. Zuletzt bestätigt: {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: gewährt {1}, läuft ab {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} weitere Reset-Guthaben</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sitzung</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Wöchentlich</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Monatlich</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Täglich</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Rollierend</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Guthaben</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Reset-Guthaben</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Nutzung</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Kontostand</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API-Nutzung</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Vervollständigungen</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Gesamtnutzung</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build-Modelle</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Ausgabenlimit</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Zusatznutzung</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Kein Limit</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} verbraucht (kein Limit)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Guthabenstand</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Sonstige</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(Zurücksetzung in {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1}-Kontingent bei {2} %</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-Schwelle überschritten ({1} %).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Zurücksetzung in {0}.</value></data>

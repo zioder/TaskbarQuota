@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Não foi possível atualizar os créditos de reposição. Última confirmação às {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reposição {0}: atribuído {1}, expira {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} mais créditos de reposição</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sessão</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Semanal</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Mensal</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Diário</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Móvel</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Créditos</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Reposições</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Utilização</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Modelo</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Utilização da API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Conclusões</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Utilização total</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Modelos Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Limite de despesa</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Utilização adicional</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Sem limite</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} utilizados (Sem limite)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Saldo de créditos</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Outros</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(repõe em {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>A quota {1} de {0} está a {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Limite {0} ultrapassado ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Repõe em {0}.</value></data>

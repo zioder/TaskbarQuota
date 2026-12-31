@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nije moguće osvježiti kredite reseta. Zadnje potvrđeno {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Reset {0}: dodijeljeno {1}, istječe {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} više kredita reseta</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sesija</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Tjedno</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Mjesečno</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Dnevno</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Klizno</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Krediti</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Resetiranja</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Potrošnja</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Stanje</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API potrošnja</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Dovršavanja</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Ukupna potrošnja</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build modeli</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Ograničenje potrošnje</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Dodatna potrošnja</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Bez ograničenja</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} iskorišteno (Bez ograničenja)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Stanje kredita</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Ostalo</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(ponovno postavljanje za {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Kvota {1} za {0} je na {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Prekoračen prag {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Reset za {0}.</value></data>

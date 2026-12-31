@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>无法刷新重置额度。上次确认时间：{0}。</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>重置 {0}：发放于 {1}，过期于 {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>还有 {0} 个重置额度</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>会话</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>每周</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>每月</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>每日</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>滚动</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>聊天</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>额度</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>重置</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>用量</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>余额</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>模型</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API 用量</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>代码补全</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>总用量</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build 模型</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>花费上限</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>额外用量</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>无上限</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>已用 {0}（无上限）</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>额度余额</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>其他</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>（{0} 后重置）</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} 配额已达 {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>已超过 {0} 阈值（{1}%）。{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value>将在 {0} 后重置。</value></data>

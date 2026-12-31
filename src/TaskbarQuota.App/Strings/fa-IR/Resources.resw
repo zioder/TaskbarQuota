@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>بازآوری اعتبار بازنشانی ممکن نشد. آخرین تایید: {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>بازنشانی {0}: اعطا {1}، انقضا {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} اعتبار بازنشانی دیگر</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>نشست</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>هفتگی</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>ماهانه</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>روزانه</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>لغزان</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>گفتگو</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>اعتبار</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>اعتبار بازنشانی</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>مصرف</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>موجودی</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>مدل</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>مصرف API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>تکمیل‌ها</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>کل مصرف</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>مدل‌های Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>سقف هزینه</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>مصرف اضافی</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>بدون سقف</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} مصرف‌شده (بدون سقف)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>موجودی اعتبار</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>سایر</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(بازنشانی در {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>سهمیه {1} در {0} به {2}٪ رسید</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>عبور از آستانه {0} ({1}٪).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> بازنشانی در {0}.</value></data>

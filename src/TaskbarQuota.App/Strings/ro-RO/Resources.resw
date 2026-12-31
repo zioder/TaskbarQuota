@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Nu s-au putut actualiza creditele de resetare. Ultima confirmare la {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Resetare {0}: acordat {1}, expiră {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} mai multe credite de resetare</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sesiune</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Săptămânal</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Lunar</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Zilnic</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Glisant</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Credite</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Resetări</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Utilizare</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Sold</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Utilizare API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Completări</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Utilizare totală</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Modele Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Limită de cheltuieli</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Utilizare suplimentară</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Fără limită</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} utilizate (Fără limită)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Sold credite</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Altele</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(se resetează în {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Cota {1} pentru {0} este la {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Prag {0} depășit ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Se resetează în {0}.</value></data>

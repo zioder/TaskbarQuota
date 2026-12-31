@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Không thể làm mới tín dụng đặt lại. Xác nhận cuối lúc {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Đặt lại {0}: cấp {1}, hết hạn {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} tín dụng đặt lại nữa</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Phiên</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Hàng tuần</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Hàng tháng</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Hàng ngày</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Trượt</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Tín dụng</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Đặt lại</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Mức dùng</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Số dư</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Mô hình</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Mức dùng API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Hoàn thành</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Tổng mức dùng</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Mô hình Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Giới hạn chi tiêu</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Mức dùng bổ sung</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Không giới hạn</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>Đã dùng {0} (không giới hạn)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Số dư tín dụng</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Khác</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(đặt lại sau {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Hạn mức {1} của {0} đạt {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Đã vượt ngưỡng {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Đặt lại sau {0}.</value></data>

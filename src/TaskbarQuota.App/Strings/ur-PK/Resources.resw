@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>ری سیٹ کریڈٹس تازہ نہیں ہو سکے۔ آخری تصدیق {0}۔</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>ری سیٹ {0}: عطا {1}، میعاد {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} مزید ری سیٹ کریڈٹس</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>سیشن</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>ہفتہ وار</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>ماہانہ</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>روزانہ</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>رولنگ</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>چیٹ</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>کریڈٹس</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>ری سیٹ</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>استعمال</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>بیلنس</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>ماڈل</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API استعمال</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>تکمیلات</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>کل استعمال</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build ماڈلز</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>خرچ کی حد</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>اضافی استعمال</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>کوئی حد نہیں</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} استعمال ہوئے (کوئی حد نہیں)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>کریڈٹ بیلنس</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>دیگر</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} میں ری سیٹ)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} کوٹہ {2}% تک پہنچ گیا</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} حد عبور ہو گئی ({1}%)۔{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} میں ری سیٹ ہو گا۔</value></data>

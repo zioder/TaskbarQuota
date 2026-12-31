@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>초기화 크레딧을 새로 고칠 수 없습니다. 마지막 확인: {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>초기화 {0}: 지급 {1}, 만료 {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>초기화 크레딧 +{0}개 더</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>세션</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>주간</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>월간</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>일간</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>롤링</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>채팅</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>크레딧</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>초기화</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>사용량</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>잔액</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>모델</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API 사용량</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>자동 완성</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>총 사용량</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build 모델</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>지출 한도</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>추가 사용</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>한도 없음</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} 사용됨 (한도 없음)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>크레딧 잔액</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>기타</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} 후 초기화)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} 할당량이 {2}%에 도달함</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} 임계값({1}%)을 초과했습니다.{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} 후 초기화됩니다.</value></data>

@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Kon nie herstelkrediete verfris nie. Laas bevestig {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Herstel {0}: toegestaan {1}, verval {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} meer herstelkrediete</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Sessie</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Weekliks</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Maandeliks</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Daagliks</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Rullend</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Klets</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Krediete</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Herstelkrediete</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Gebruik</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API-gebruik</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Voltooings</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Totale gebruik</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build-modelle</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Uitgawelimiet</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Bykom. gebruik</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Geen limiet</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} gebruik (Geen limiet)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Kredietsaldo</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Ander</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(herstel oor {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1}-kwota op {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0}-drempel oorskry ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Herstel oor {0}.</value></data>

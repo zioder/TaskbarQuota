@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>റീസെറ്റ് ക്രെഡിറ്റുകൾ പുതുക്കാനായില്ല. അവസാന സ്ഥിരീകരണം {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>റീസെറ്റ് {0}: നൽകിയത് {1}, കാലാവധി {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} കൂടുതൽ റീസെറ്റ് ക്രെഡിറ്റുകൾ</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>സെഷൻ</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>ആഴ്ചതോറും</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>മാസംതോറും</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>ദിവസേന</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>റോളിംഗ്</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>ചാറ്റ്</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>ക്രെഡിറ്റുകൾ</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>റീസെറ്റ് ക്രെഡിറ്റുകൾ</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>ഉപയോഗം</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>ബാലൻസ്</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>മോഡൽ</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API ഉപയോഗം</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>പൂർത്തീകരണങ്ങൾ</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>ആകെ ഉപയോഗം</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build മോഡലുകൾ</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>ചെലവ് പരിധി</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>അധിക ഉപയോഗം</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>പരിധിയില്ല</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} ഉപയോഗിച്ചു (പരിധിയില്ല)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>ക്രെഡിറ്റ് ബാലൻസ്</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>മറ്റ്</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0}-ൽ പുനഃസജ്ജമാകും)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} കോട്ട {2}% എത്തി</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} പരിധി കടന്നു ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0}-ൽ പുനഃസജ്ജമാകും.</value></data>

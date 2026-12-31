@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Lähtestamiskrediite ei õnnestunud värskendada. Viimati kinnitatud {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Lähtestamine {0}: antud {1}, aegub {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} lähtestamiskrediiti veel</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Seanss</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Nädalane</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Kuine</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Päevane</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Libisev</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Vestlus</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Krediidid</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Lähtestamiskrediidid</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Kasutus</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Mudel</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API kasutus</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Täiendused</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Kogukasutus</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Buildi mudelid</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Kulutuse piir</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Lisakasutus</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Piiranguta</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} kasutatud (piiranguta)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Krediidisaldo</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Muu</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(lähtestub {0} pärast)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kvoot on {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Lävend {0} ületatud ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Lähtestub {0} pärast.</value></data>

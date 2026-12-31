@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Ezin izan dira berrezarpen-kredituak freskatu. Azken berrespena: {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Berrezarpena {0}: emana {1}, iraungitzea {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>+{0} berrezarpen-kreditu gehiago</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Saioa</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Astekoa</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Hilekoa</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Egunekoa</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Mugikorra</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Txat</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Kredituak</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Berrezarpen-kredituak</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Erabilera</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Saldoa</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Eredua</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>API erabilera</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Osatzeak</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Erabilera osoa</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Build modeloak</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Gastu-muga</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Erabilera gehigarria</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Mugarik gabe</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} erabilita (mugarik gabe)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Kreditu-saldoa</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Besteak</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>({0} barru berrezartzen da)</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>{0} {1} kuota %{2}(e)an dago</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>{0} atalasea gaindituta (%{1}).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> {0} barru berrezarriko da.</value></data>

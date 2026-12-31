@@ -383,6 +383,28 @@
   <data name="Widget_ResetCreditsCached" xml:space="preserve"><value>Не вдалося оновити кредити скидання. Останнє підтвердження: {0}.</value></data>
   <data name="Widget_ResetCreditLine" xml:space="preserve"><value>Скидання {0}: видано {1}, минає {2}</value></data>
   <data name="Widget_MoreResetCredits" xml:space="preserve"><value>ще +{0} кредитів скидання</value></data>
+  <data name="Widget_Session" xml:space="preserve"><value>Сесія</value></data>
+  <data name="Widget_Weekly" xml:space="preserve"><value>Тижневий</value></data>
+  <data name="Widget_Monthly" xml:space="preserve"><value>Місячний</value></data>
+  <data name="Widget_Daily" xml:space="preserve"><value>Щоденний</value></data>
+  <data name="Widget_Rolling" xml:space="preserve"><value>Ковзний</value></data>
+  <data name="Widget_Chat" xml:space="preserve"><value>Чат</value></data>
+  <data name="Widget_Credits" xml:space="preserve"><value>Кредити</value></data>
+  <data name="Widget_Resets" xml:space="preserve"><value>Скидання</value></data>
+  <data name="Widget_Usage" xml:space="preserve"><value>Використання</value></data>
+  <data name="Widget_Balance" xml:space="preserve"><value>Баланс</value></data>
+  <data name="Widget_Model" xml:space="preserve"><value>Модель</value></data>
+  <data name="Widget_ApiUsage" xml:space="preserve"><value>Використання API</value></data>
+  <data name="Widget_Completions" xml:space="preserve"><value>Доповнення</value></data>
+  <data name="Widget_TotalUsage" xml:space="preserve"><value>Загальне використання</value></data>
+  <data name="Widget_BuildModels" xml:space="preserve"><value>Моделі Build</value></data>
+  <data name="Widget_SpendLimit" xml:space="preserve"><value>Ліміт витрат</value></data>
+  <data name="Widget_AddlUsage" xml:space="preserve"><value>Дод. використання</value></data>
+  <data name="Widget_NoCap" xml:space="preserve"><value>Без обмежень</value></data>
+  <data name="Widget_CreditsUsedNoCap" xml:space="preserve"><value>{0} використано (без обмежень)</value></data>
+  <data name="Widget_CreditBalance" xml:space="preserve"><value>Баланс кредитів</value></data>
+  <data name="Widget_Other" xml:space="preserve"><value>Інше</value></data>
+  <data name="Widget_ResetsParenthetical" xml:space="preserve"><value>(скидання через {0})</value></data>
   <data name="Alert_ThresholdTitle" xml:space="preserve"><value>Квота {1} у {0} на рівні {2}%</value></data>
   <data name="Alert_ThresholdBody" xml:space="preserve"><value>Перевищено поріг {0} ({1}%).{2}</value></data>
   <data name="Alert_ResetSuffix" xml:space="preserve"><value> Скидання через {0}.</value></data>
