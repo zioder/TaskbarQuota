@@ -325,13 +325,9 @@ namespace TaskbarQuota.ViewModels
                 }
                 else if (r.Id == ProviderId.Antigravity)
                 {
-                    if (u.HasPrimaryWindow) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowPrimary, "Gemini Weekly", u.Primary));
-                    if (u.ModelSpecific != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowModelSpecific, "Gemini 5h", u.ModelSpecific));
-                    if (u.Secondary != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowSecondary, "Other Weekly", u.Secondary));
-                    if (u.Monthly != null) bars.Add(new BarViewModel(r.Id, WidgetSettingsService.RowMonthly, "Other 5h", u.Monthly));
-                    foreach (var extra in u.ExtraRateWindows)
+                    foreach (var (rowId, label, window) in BuildAntigravityBarSpecs(u))
                     {
-                        bars.Add(new BarViewModel(r.Id, extra));
+                        bars.Add(new BarViewModel(r.Id, rowId, label, window));
                     }
                     CostText = u.Cost != null ? $"{u.Cost.Label}: {u.Cost.Display}" : string.Empty;
                 }
@@ -592,6 +588,21 @@ namespace TaskbarQuota.ViewModels
             ProviderId.Copilot => Loc.Get("Card_Completions"),
             _ => Loc.Get("Card_Model"),
         };
+
+        internal static IReadOnlyList<(string WidgetRowId, string Label, RateWindow Window)> BuildAntigravityBarSpecs(UsageSnapshot u)
+        {
+            var specs = new List<(string, string, RateWindow)>();
+            // Keep short-window (5h) above Weekly to match Codex and the taskbar/tooltip ordering.
+            if (u.ModelSpecific != null) specs.Add((WidgetSettingsService.RowModelSpecific, "Gemini 5h", u.ModelSpecific));
+            if (u.HasPrimaryWindow) specs.Add((WidgetSettingsService.RowPrimary, "Gemini Weekly", u.Primary));
+            if (u.Monthly != null) specs.Add((WidgetSettingsService.RowMonthly, "Other 5h", u.Monthly));
+            if (u.Secondary != null) specs.Add((WidgetSettingsService.RowSecondary, "Other Weekly", u.Secondary));
+            foreach (var extra in u.ExtraRateWindows)
+            {
+                specs.Add((WidgetSettingsService.RowIdForNamedExtra(ProviderId.Antigravity, extra), extra.Title, extra.Window));
+            }
+            return specs;
+        }
 
         internal static bool ShouldShowModelBreakdown(ProviderId providerId, int modelCount)
             => providerId != ProviderId.Codex && modelCount > 0;

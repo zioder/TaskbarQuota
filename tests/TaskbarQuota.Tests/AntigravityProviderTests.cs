@@ -2,6 +2,7 @@ using System.Text.Json;
 using TaskbarQuota.Controls;
 using TaskbarQuota.Usage;
 using TaskbarQuota.Usage.Providers;
+using TaskbarQuota.ViewModels;
 
 namespace TaskbarQuota.Tests;
 
@@ -116,9 +117,59 @@ public class AntigravityProviderTests
         Assert.Equal("Other", provider.WeeklyLabel);
 
         var rowOptions = WidgetSettingsService.RowOptions(ProviderId.Antigravity);
-        Assert.Contains(rowOptions, o => o.Id == WidgetSettingsService.RowSecondary && o.Label == "Other Weekly");
-        Assert.Contains(rowOptions, o => o.Id == WidgetSettingsService.RowMonthly && o.Label == "Other 5h");
+        Assert.Equal(
+            new[]
+            {
+                (WidgetSettingsService.RowModelSpecific, "Gemini 5h"),
+                (WidgetSettingsService.RowPrimary, "Gemini Weekly"),
+                (WidgetSettingsService.RowMonthly, "Other 5h"),
+                (WidgetSettingsService.RowSecondary, "Other Weekly"),
+                (WidgetSettingsService.RowExtra, "Argon / extra rows"),
+            },
+            rowOptions.Select(o => (o.Id, o.Label)).ToArray());
         Assert.DoesNotContain(rowOptions, o => o.Label.Contains("Non-Gemini", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public void CardBarSpecs_OrdersFiveHourAboveWeeklyWhilePreservingRowIds()
+    {
+        using var document = JsonDocument.Parse(CliUsage);
+        var usage = Assert.IsType<UsageSnapshot>(AntigravityProvider.ParseCliOutput(document.RootElement, Now));
+
+        var specs = ProviderCardViewModel.BuildAntigravityBarSpecs(usage);
+
+        Assert.Equal(
+            new[]
+            {
+                (WidgetSettingsService.RowModelSpecific, "Gemini 5h", 75d),
+                (WidgetSettingsService.RowPrimary, "Gemini Weekly", 40d),
+                (WidgetSettingsService.RowMonthly, "Other 5h", 0d),
+                (WidgetSettingsService.RowSecondary, "Other Weekly", 100d),
+                (WidgetSettingsService.RowExtra, "Argon Weekly", 30d),
+            },
+            specs.Select(s => (s.WidgetRowId, s.Label, Math.Round(s.Window.UsedPercent, 3))).ToArray());
+    }
+
+    [Fact]
+    public void CardBarSpecs_OmitsMissingWindowsWithoutDisturbingOrder()
+    {
+        var usage = new UsageSnapshot(new RateWindow(0) { IsIncluded = false })
+        {
+            HasPrimaryWindow = false,
+            ModelSpecific = new RateWindow(20, QuotaWindowLength.FiveHours),
+            Secondary = new RateWindow(60, QuotaWindowLength.Weekly),
+            Monthly = null,
+        };
+
+        var specs = ProviderCardViewModel.BuildAntigravityBarSpecs(usage);
+
+        Assert.Equal(
+            new[]
+            {
+                (WidgetSettingsService.RowModelSpecific, "Gemini 5h"),
+                (WidgetSettingsService.RowSecondary, "Other Weekly"),
+            },
+            specs.Select(s => (s.WidgetRowId, s.Label)).ToArray());
     }
 
     [Fact]
