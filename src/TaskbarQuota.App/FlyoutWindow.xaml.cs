@@ -33,12 +33,18 @@ namespace TaskbarQuota
     /// </summary>
     public sealed partial class FlyoutWindow : Window
     {
+        private const int PrewarmOffscreenCoordinate = -32000;
+
         private IntPtr _widgetHandle;
         private TaskbarEdge? _anchorEdge;
         private FlyoutOpenDirection _lastOpenDirection = FlyoutOpenDirection.BottomToTop;
         private Storyboard? _openStoryboard;
         private bool _shown;
+        private bool _closed;
         private bool _prewarmed;
+        private bool _prewarmCloaked;
+        private PointInt32 _prewarmRestorePosition;
+        private bool _hasPrewarmRestorePosition;
         private bool _dashboardLoaded;
         private string? _selectedActivityId;
         private bool _showingActivity;
@@ -58,6 +64,25 @@ namespace TaskbarQuota
         private static readonly TimeSpan BoundsCoalesceDelay = TimeSpan.FromMilliseconds(80);
 
         public bool IsShown => _shown;
+
+        public bool IsAlive
+        {
+            get
+            {
+                if (_closed)
+                    return false;
+
+                try
+                {
+                    var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+                    return hwnd != IntPtr.Zero && User32.IsWindow(hwnd);
+                }
+                catch
+                {
+                    return false;
+                }
+            }
+        }
 
         public FlyoutWindow()
         {
@@ -120,6 +145,9 @@ namespace TaskbarQuota
         /// </summary>
         private void OnClosed(object sender, WindowEventArgs args)
         {
+            _closed = true;
+            _shown = false;
+            _hasPrewarmRestorePosition = false;
             Closed -= OnClosed;
             Activated -= OnActivated;
             ThemeService.Unregister(Root);
@@ -132,6 +160,7 @@ namespace TaskbarQuota
             _dashboardViewModel.DetailContentWidthChanged -= DashboardDetailContentWidthChanged;
             _dashboardViewModel.DetailContentHeightChanged -= DashboardDetailContentHeightChanged;
             _boundsUpdateTimer?.Stop();
+            _activityElapsedTimer.Stop();
             _providerStripItems.Clear();
         }
 
@@ -189,22 +218,140 @@ namespace TaskbarQuota
 
         /// <summary>
         /// Compose the first XAML frame and spin up the acrylic backdrop off-screen once, so the first
-        /// real open doesn't flash a black slab while WinUI warms up composition.
+        /// real open doesn't flash a black slab while WinUI warms up composition. Restores the window
+        /// onto an active display before hiding so Windows continues to deliver DPI changes while hidden.
         /// </summary>
         public void Prewarm()
         {
-            if (_prewarmed)
+            if (_prewarmed || _closed || _shown)
                 return;
             _prewarmed = true;
 
             EnsureDashboardLoaded();
 
             var appWindow = GetAppWindow();
-            appWindow.Move(new PointInt32(-32000, -32000));
+            _prewarmRestorePosition = ResolvePrewarmRestorePosition(appWindow.Position);
+            _hasPrewarmRestorePosition = true;
+            SetPrewarmCloak(true);
+            appWindow.Move(new PointInt32(PrewarmOffscreenCoordinate, PrewarmOffscreenCoordinate));
             appWindow.Show(false);
+
+            // Give Loaded/layout and one compositor turn a chance to complete before restoring the
+            // window back onto a display and hiding it. Leaving a hidden window parked at
+            // (-32000, -32000) causes Windows to skip DPI updates when monitors or scale change.
             DispatcherQueue.TryEnqueue(
-                Microsoft.UI.Dispatching.DispatcherQueuePriority.Low,
-                () => { if (!_shown) appWindow.Hide(); });
+                DispatcherQueuePriority.Low,
+                () => DispatcherQueue.TryEnqueue(
+                    DispatcherQueuePriority.Low,
+                    () =>
+                    {
+                        if (_closed)
+                            return;
+
+                        if (_shown)
+                            return;
+
+                        RestorePrewarmPosition(appWindow);
+                        if (appWindow.IsVisible)
+                            appWindow.Hide();
+                        SetPrewarmCloak(false);
+                    }));
+        }
+
+        private PointInt32 ResolvePrewarmRestorePosition(PointInt32 currentPosition)
+        {
+            bool onMonitor = User32.MonitorFromPoint(
+                new POINT { x = currentPosition.X, y = currentPosition.Y },
+                MonitorFromFlags.MONITOR_DEFAULTTONULL) != IntPtr.Zero;
+            return ChoosePrewarmRestorePosition(currentPosition, onMonitor, GetPrimaryWorkAreaOrigin());
+        }
+
+        internal static PointInt32 ChoosePrewarmRestorePosition(
+            PointInt32 currentPosition,
+            bool currentPositionOnMonitor,
+            PointInt32 primaryWorkOrigin)
+            => currentPositionOnMonitor ? currentPosition : primaryWorkOrigin;
+
+        private static PointInt32 GetPrimaryWorkAreaOrigin()
+        {
+            var monitor = User32.MonitorFromPoint(default, MonitorFromFlags.MONITOR_DEFAULTTOPRIMARY);
+            var info = MONITORINFO.Create();
+            if (monitor != IntPtr.Zero && User32.GetMonitorInfo(monitor, ref info))
+                return new PointInt32(info.rcWork.left, info.rcWork.top);
+
+            return new PointInt32(0, 0);
+        }
+
+        private void RestorePrewarmPosition(AppWindow appWindow)
+        {
+            if (!_hasPrewarmRestorePosition)
+                return;
+
+            appWindow.Move(_prewarmRestorePosition);
+            _hasPrewarmRestorePosition = false;
+        }
+
+        private void SetPrewarmCloak(bool cloaked)
+        {
+            try
+            {
+                var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+                if (hwnd == IntPtr.Zero)
+                    return;
+
+                int value = cloaked ? 1 : 0;
+                if (DwmApi.DwmSetWindowAttribute(hwnd, DwmApi.DWMWA_CLOAK, ref value, sizeof(int)) == 0)
+                    _prewarmCloaked = cloaked;
+            }
+            catch
+            {
+                // Cloaking is a visual warm-up optimization; prewarm still completes off-screen if
+                // DWM rejects the attribute.
+            }
+        }
+
+        /// <summary>
+        /// True when this window's cached Win32 DPI or WinUI rasterization scale disagrees with the
+        /// effective DPI of the monitor it sits on (or the target/primary monitor when off-screen).
+        /// </summary>
+        public bool HasStaleDpi(IntPtr? anchorHandle = null)
+        {
+            if (!IsAlive)
+                return true;
+
+            var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+            if (hwnd == IntPtr.Zero)
+                return true;
+
+            uint windowDpi = User32.GetDpiForWindow(hwnd);
+            double? xamlScale = Root.XamlRoot?.RasterizationScale;
+            var currentMonitor = User32.MonitorFromWindow(hwnd, MonitorFromFlags.MONITOR_DEFAULTTONULL);
+            uint currentMonitorDpi = currentMonitor != IntPtr.Zero
+                ? WindowDpi.GetEffectiveDpiForMonitor(currentMonitor)
+                : 0;
+            uint fallbackExpectedDpi = currentMonitor == IntPtr.Zero
+                ? (anchorHandle is { } anchor && anchor != IntPtr.Zero
+                    ? WindowDpi.GetEffectiveDpiForWindowMonitor(anchor)
+                    : WindowDpi.GetEffectiveDpiForPrimaryMonitor())
+                : 0;
+
+            return IsWindowDpiStale(
+                currentMonitor != IntPtr.Zero,
+                currentMonitorDpi,
+                fallbackExpectedDpi,
+                windowDpi,
+                xamlScale);
+        }
+
+        internal static bool IsWindowDpiStale(
+            bool isOnMonitor,
+            uint currentMonitorDpi,
+            uint fallbackExpectedDpi,
+            uint windowDpi,
+            double? xamlRasterizationScale)
+        {
+            uint expectedDpi = isOnMonitor ? currentMonitorDpi : fallbackExpectedDpi;
+            return WindowDpi.IsDpiMismatch(windowDpi, xamlRasterizationScale, expectedDpi);
         }
 
         private void EnsureDashboardLoaded()
@@ -273,6 +420,9 @@ namespace TaskbarQuota
         private void PresentAbove(bool animateEntrance = true)
         {
             Log.Debug("[cost-flyout] present above");
+            _hasPrewarmRestorePosition = false;
+            if (_prewarmCloaked)
+                SetPrewarmCloak(false);
             _shown = true;
             UpdateSurfaceControls();
             ApplyFlyoutBounds();
@@ -785,7 +935,11 @@ namespace TaskbarQuota
             _applyingBounds = true;
             try
             {
-                var scale = Root.XamlRoot?.RasterizationScale ?? GetWindowScale();
+                uint targetMonitorDpi = WindowDpi.GetEffectiveDpiForWindowMonitor(_widgetHandle);
+                var scale = WindowDpi.ResolveScaleForMonitor(
+                    Root.XamlRoot?.RasterizationScale,
+                    GetWindowDpi(),
+                    targetMonitorDpi);
                 int w = WindowDpi.ToPhysical(
                     FlyoutLayout.ComputeLogicalWidth(_stripIconCount, _dashboardViewModel.DetailContentWidth),
                     scale);
@@ -857,11 +1011,10 @@ namespace TaskbarQuota
             }
         }
 
-        private double GetWindowScale()
+        private uint GetWindowDpi()
         {
             var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
-            var dpi = User32.GetDpiForWindow(hwnd);
-            return dpi > 0 ? dpi / 96d : 1d;
+            return hwnd != IntPtr.Zero ? User32.GetDpiForWindow(hwnd) : 0;
         }
 
         // Work area (taskbar-excluded) of the monitor hosting the given window, in physical pixels.

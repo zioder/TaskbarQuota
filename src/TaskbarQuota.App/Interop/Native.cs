@@ -251,6 +251,18 @@ namespace TaskbarQuota.Interop
         public static extern bool WTSUnRegisterSessionNotification(IntPtr hWnd);
     }
 
+    public static class Shcore
+    {
+        public const int MDT_EFFECTIVE_DPI = 0;
+
+        [DllImport("shcore.dll")]
+        public static extern int GetDpiForMonitor(
+            [In] IntPtr hmonitor,
+            int dpiType,
+            out uint dpiX,
+            out uint dpiY);
+    }
+
     public static class DwmApi
     {
         public const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;

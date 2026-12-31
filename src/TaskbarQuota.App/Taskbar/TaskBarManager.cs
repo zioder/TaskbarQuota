@@ -1101,6 +1101,7 @@ namespace TaskbarQuota.Taskbar
             {
                 Log.Information($"Rebuilding taskbar hosts after {_topologyRecoveryReason}");
                 DisposeAllTaskbarWidgets();
+                ResetFlyoutIfHidden(_topologyRecoveryReason, onlyIfStale: false);
                 MissingTaskbarObservations.Clear();
                 _topologyForceReset = false;
             }
@@ -1118,12 +1119,15 @@ namespace TaskbarQuota.Taskbar
 
         private static void CompleteTopologyRecovery()
         {
+            string reason = _topologyRecoveryReason;
+            bool forceReset = _topologyForceReset;
             _topologyRecoveryTimer?.Stop();
             _topologyRecoveryPending = false;
             _topologyForceReset = false;
             _topologyRecoveryAttempts = 0;
             TopologyStability.Reset();
-            Log.Information($"Taskbar topology recovery completed ({_topologyRecoveryReason})");
+            ResetFlyoutIfHidden(reason, onlyIfStale: !forceReset, rewarm: true);
+            Log.Information($"Taskbar topology recovery completed ({reason})");
             _topologyRecoveryReason = string.Empty;
         }
 
@@ -1283,8 +1287,7 @@ namespace TaskbarQuota.Taskbar
             FlyoutWindow? flyout = null;
             try
             {
-                flyout = _flyout ?? new FlyoutWindow();
-                _flyout = flyout;
+                flyout = GetOrCreateFlyoutForAnchor(anchorHandle);
                 flyout.ToggleAbove(anchorHandle, provider, anchorEdge);
             }
             catch (Exception ex)
@@ -1337,8 +1340,7 @@ namespace TaskbarQuota.Taskbar
             FlyoutWindow? flyout = null;
             try
             {
-                flyout = _flyout ?? new FlyoutWindow();
-                _flyout = flyout;
+                flyout = GetOrCreateFlyoutForAnchor(handle);
                 flyout.ToggleActivityAbove(handle, selectedActivityId, resolvedEdge);
             }
             catch (Exception ex)
@@ -1349,13 +1351,70 @@ namespace TaskbarQuota.Taskbar
             }
         }
 
+        internal static bool ShouldRecreateFlyout(bool exists, bool isAlive, bool isShown, bool hasStaleDpi)
+            => !exists || !isAlive || (!isShown && hasStaleDpi);
+
+        private static FlyoutWindow GetOrCreateFlyoutForAnchor(IntPtr anchorHandle)
+        {
+            var existing = _flyout;
+            bool exists = existing is not null;
+            bool isAlive = existing?.IsAlive == true;
+            bool isShown = existing?.IsShown == true;
+            bool hasStaleDpi = exists && isAlive && !isShown && existing!.HasStaleDpi(anchorHandle);
+            if (!ShouldRecreateFlyout(exists, isAlive, isShown, hasStaleDpi))
+                return existing!;
+
+            if (existing is not null)
+            {
+                Log.Information(isAlive
+                    ? "Recreating hidden flyout window before open due to stale DPI"
+                    : "Recreating flyout window because previous host is no longer alive");
+                CloseFlyout();
+            }
+
+            var flyout = new FlyoutWindow();
+            _flyout = flyout;
+            return flyout;
+        }
+
+        private static void ResetFlyoutIfHidden(string reason, bool onlyIfStale, bool rewarm = false)
+        {
+            var existing = _flyout;
+            if (existing is null || existing.IsShown)
+                return;
+
+            if (onlyIfStale && existing.IsAlive && !existing.HasStaleDpi())
+                return;
+
+            Log.Information($"Resetting hidden flyout window after {reason} (staleOnly={onlyIfStale})");
+            CloseFlyout();
+            if (rewarm && !App.IsQuitting)
+                PrewarmFlyout();
+        }
+
+        private static void CloseFlyout()
+        {
+            var flyout = _flyout;
+            _flyout = null;
+            if (flyout is null)
+                return;
+
+            try { flyout.Close(); }
+            catch (Exception ex) { Log.Warning(ex, "Failed to close flyout window"); }
+        }
+
         private static void PrewarmFlyout()
         {
             _dispatcher?.TryEnqueue(DispatcherQueuePriority.Low, () =>
             {
+                if (App.IsQuitting)
+                    return;
+
                 FlyoutWindow? flyout = null;
                 try
                 {
+                    if (_flyout is { IsAlive: false })
+                        CloseFlyout();
                     flyout = _flyout ?? new FlyoutWindow();
                     _flyout = flyout;
                     flyout.Prewarm();
@@ -1642,8 +1701,7 @@ namespace TaskbarQuota.Taskbar
                 _sessionTopologyWatcher = null;
             }
             StopTrayIcon();
-            try { _flyout?.Close(); } catch { }
-            _flyout = null;
+            CloseFlyout();
             DisposeFloatingWindow();
             DisposeAllTaskbarWidgets();
             _showMainWindow = null;
