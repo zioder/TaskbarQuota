@@ -378,6 +378,26 @@ public sealed class LocalizationTests : IDisposable
     }
 
     [Fact]
+    public void Widget_rows_localize_before_using_the_english_abbreviation()
+    {
+        LocalizationService.SetLanguageForTesting("zh-CN");
+        WidgetSettingsService.ResetRowVisibilityForTesting();
+        try
+        {
+            var usage = new UsageSnapshot(new RateWindow(10, label: "API Usage")) { Secondary = new RateWindow(20) };
+            var provider = new CodexLabelTestProvider();
+            var result = UsageResult.Success(ProviderId.Codex, provider, new ProviderFetchResult(usage, "oauth"));
+
+            Assert.Equal("API", WidgetSummary.BuildRowLabelsForTesting(result, usage)[0]);
+            Assert.Equal(Loc.Get("Widget_ApiUsage"), WidgetSummary.BuildRowDisplayLabelsForTesting(result, usage)[0]);
+        }
+        finally
+        {
+            WidgetSettingsService.ResetRowVisibilityForTesting();
+        }
+    }
+
+    [Fact]
     public void Widget_auxiliary_tooltip_strings_follow_simplified_chinese_language_selection()
     {
         LocalizationService.SetLanguageForTesting("zh-CN");

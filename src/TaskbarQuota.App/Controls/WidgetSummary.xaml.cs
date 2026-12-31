@@ -765,7 +765,7 @@ namespace TaskbarQuota.Controls
         {
             var rows = BuildRows(result, usage);
             return ((hideCodexResetCredits ? WithoutCodexResetCredits(rows) : null) ?? rows)
-                .Select(row => LocalizeWidgetLabel(row.Label)).ToList();
+                .Select(LocalizedRowLabel).ToList();
         }
 
         private static string? FormatResetGrantCountdown(DateTimeOffset? resetAt)
@@ -799,7 +799,8 @@ namespace TaskbarQuota.Controls
                 Pace: pace,
                 PaceTip: paceTip,
                 PaceTickPercent: paceTick,
-                WindowMinutes: window.WindowMinutes);
+                WindowMinutes: window.WindowMinutes,
+                CanonicalLabel: label);
         }
 
         private static string WindowDisplayValue(RateWindow window)
@@ -929,7 +930,8 @@ namespace TaskbarQuota.Controls
                         Pace: primaryPace,
                         PaceTip: primaryPaceTip,
                         PaceTickPercent: primaryPaceTick,
-                        WindowMinutes: usage.Primary.WindowMinutes));
+                        WindowMinutes: usage.Primary.WindowMinutes,
+                        CanonicalLabel: primaryLabel));
                 }
             }
             if (usage.Secondary != null && WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowSecondary))
@@ -1885,14 +1887,13 @@ namespace TaskbarQuota.Controls
         };
 
         internal static string VerticalLabelText(string label, WidgetDensityMode density, int? windowMinutes = null)
-            => VerticalLabelText(label, density, windowMinutes, localize: false);
+            => VerticalLabelText(label, density, windowMinutes, label);
 
         private static string VerticalLabelText(WidgetUsageRow row, WidgetDensityMode density)
-            => VerticalLabelText(row.Label, density, row.WindowMinutes, localize: true);
+            => VerticalLabelText(row.Label, density, row.WindowMinutes, LocalizedRowLabel(row));
 
-        private static string VerticalLabelText(string label, WidgetDensityMode density, int? windowMinutes, bool localize)
+        private static string VerticalLabelText(string label, WidgetDensityMode density, int? windowMinutes, string displayLabel)
         {
-            string displayLabel = localize ? LocalizeWidgetLabel(label) : label;
             if (density == WidgetDensityMode.UltraCompact)
             {
                 return label switch
@@ -2752,7 +2753,7 @@ namespace TaskbarQuota.Controls
 
         private static string FormatTooltipBase(WidgetUsageRow row)
         {
-            string label = LocalizeWidgetLabel(row.Label);
+            string label = LocalizeWidgetLabel(row.CanonicalLabel ?? row.Label);
             if (string.IsNullOrWhiteSpace(row.ResetDescription))
                 return $"{label}: {row.Value}";
 
@@ -2778,16 +2779,15 @@ namespace TaskbarQuota.Controls
             WidgetDisplayMode mode,
             WidgetDensityMode density,
             int? windowMinutes = null)
-            => BaseLabelText(label, mode, density, windowMinutes, localize: false);
+            => BaseLabelText(label, mode, density, windowMinutes, label);
 
         private static string BaseLabelText(
             string label,
             WidgetDisplayMode mode,
             WidgetDensityMode density,
             int? windowMinutes,
-            bool localize)
+            string displayLabel)
         {
-            string displayLabel = localize ? LocalizeWidgetLabel(label) : label;
             return density switch
             {
                 WidgetDensityMode.Normal => mode == WidgetDisplayMode.PercentagesOnly ? displayLabel + ":" : displayLabel,
@@ -2821,7 +2821,23 @@ namespace TaskbarQuota.Controls
         }
 
         private static string BaseLabelText(WidgetUsageRow row, WidgetDisplayMode mode, WidgetDensityMode density)
-            => BaseLabelText(row.Label, mode, density, row.WindowMinutes, localize: true);
+            => BaseLabelText(row.Label, mode, density, row.WindowMinutes, LocalizedRowLabel(row));
+
+        private static string LocalizedRowLabel(WidgetUsageRow row)
+        {
+            string canonical = row.CanonicalLabel ?? row.Label;
+            string translated = LocalizeWidgetLabel(canonical);
+            return translated == canonical ? row.Label : CompactLocalizedWorkspaceLabel(row.Label, translated);
+        }
+
+        private static string CompactLocalizedWorkspaceLabel(string compact, string translated)
+        {
+            int separator = compact.LastIndexOf(" · ", StringComparison.Ordinal);
+            int translatedSeparator = translated.LastIndexOf(" · ", StringComparison.Ordinal);
+            return separator < 0 || translatedSeparator < 0
+                ? translated
+                : compact[..separator] + translated[translatedSeparator..];
+        }
 
         private static string? WidgetLabelKey(string label) => label switch
         {
@@ -2857,6 +2873,10 @@ namespace TaskbarQuota.Controls
 
             if (WidgetLabelKey(label) is { } key)
                 return Loc.Get(key);
+
+            int workspaceSeparator = label.LastIndexOf(" · ", StringComparison.Ordinal);
+            if (workspaceSeparator > 0 && WidgetLabelKey(label[(workspaceSeparator + 3)..]) is { } windowKey)
+                return label[..(workspaceSeparator + 3)] + Loc.Get(windowKey);
 
             const string sessionSuffix = " Session";
             if (label.EndsWith(sessionSuffix, StringComparison.Ordinal) && label.Length > sessionSuffix.Length)
@@ -2998,7 +3018,8 @@ namespace TaskbarQuota.Controls
             string? PaceTip = null,
             double? PaceTickPercent = null,
             bool IsCodexResetCredit = false,
-            int? WindowMinutes = null);
+            int? WindowMinutes = null,
+            string? CanonicalLabel = null);
 
         /// <summary>Pace verdict for a window. Forecast mode marks even pace on the track whenever it can be
         /// calculated; the detail text lives in the tooltip so the tile never grows.</summary>
