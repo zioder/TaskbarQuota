@@ -355,6 +355,10 @@ namespace TaskbarQuota.ViewModels
                         foreach (var extra in u.ExtraRateWindows) bars.Add(new BarViewModel(r.Id, extra));
                     }
 
+                    foreach (var balance in u.WorkspaceCredits)
+                        textMetrics.Add(new TextMetricViewModel(r.Id, WidgetSettingsService.RowWorkspace,
+                            balance.Title, balance.Credits.Display));
+
                     if (u.Cost is { Label: "Credits" } credits)
                     {
                         var remaining = credits.Amount;

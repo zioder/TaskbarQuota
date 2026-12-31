@@ -13,6 +13,7 @@ public class CodexWorkspaceTests
     private const string Token = "test-token";
     private const string PersonalId = "acct-personal";
     private const string BusinessId = "acct-business";
+    private const string TeamId = "acct-team";
     private const string BaseUrl = "https://example.test/backend-api";
 
     private const string PersonalUsage = """
@@ -81,6 +82,42 @@ public class CodexWorkspaceTests
         Assert.Equal(BusinessId, handler.UsageRequests[1].AccountId);
         Assert.Equal("Bearer " + Token, handler.UsageRequests[1].Authorization);
         Assert.DoesNotContain(handler.UsageRequests, r => r.AccountId == BusinessId && r.IsResetCredits);
+    }
+
+    [Fact]
+    public async Task FetchUsage_CreditsOnlyBusinessWorkspace_KeepsBalanceSeparate()
+    {
+        using var handler = new WorkspaceHandler
+        {
+            BusinessResponse = """{"plan_type":"business","rate_limit":null,"credits":{"has_credits":true,"balance":"275.5"}}""",
+        };
+        using var http = new HttpClient(handler);
+        var provider = new CodexProvider(http);
+
+        var fetch = await provider.FetchUsageAsync(new CodexProvider.Credentials(Token, PersonalId), BaseUrl);
+        var usage = fetch.Usage;
+        var balance = Assert.Single(usage.WorkspaceCredits);
+        Assert.Equal("Business · Credits", balance.Title);
+        Assert.Equal(275.5, balance.Credits.Amount);
+        Assert.Null(usage.Cost);
+        Assert.Empty(usage.ExtraRateWindows);
+        var result = UsageResult.Success(ProviderId.Codex, provider, fetch);
+        Assert.Contains(balance.Title, WidgetSummary.BuildRowLabelsForTesting(result, usage));
+    }
+
+    [Fact]
+    public async Task FetchUsage_OptionalRequestTimeout_KeepsSelectedAndSuccessfulWorkspaces()
+    {
+        using var handler = new WorkspaceHandler { StallBusiness = true, IncludeTeam = true };
+        using var http = new HttpClient(handler);
+        var provider = new CodexProvider(http) { WorkspaceLookupTimeout = TimeSpan.FromSeconds(1) };
+
+        using var testDeadline = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        var result = await provider.FetchUsageAsync(new CodexProvider.Credentials(Token, PersonalId), BaseUrl, testDeadline.Token);
+        Assert.Equal(20, result.Usage.Primary.UsedPercent);
+        Assert.Equal("Personal · Session", result.Usage.Primary.Label);
+        Assert.Contains(handler.UsageRequests, request => request.AccountId == BusinessId);
+        Assert.Equal("Team · Monthly", Assert.Single(result.Usage.ExtraRateWindows).Title);
     }
 
     [Fact]
@@ -226,6 +263,9 @@ public class CodexWorkspaceTests
         public bool IncludeBusiness { get; init; } = true;
         public HttpStatusCode AccountsStatus { get; init; } = HttpStatusCode.OK;
         public string? FailingWorkspace { get; init; }
+        public string BusinessResponse { get; init; } = BusinessUsage;
+        public bool StallBusiness { get; init; }
+        public bool IncludeTeam { get; init; }
         public List<CapturedRequest> AccountsRequests { get; } = new();
         public List<CapturedRequest> UsageRequests { get; } = new();
         public List<CapturedRequest> ResetRequests { get; } = new();
@@ -245,6 +285,8 @@ public class CodexWorkspaceTests
                 AccountsRequests.Add(captured);
                 if (AccountsStatus != HttpStatusCode.OK)
                     return Task.FromResult(new HttpResponseMessage(AccountsStatus));
+                if (IncludeTeam)
+                    return Task.FromResult(Json("""{"items":[{"id":"acct-personal","name":"Personal"},{"id":"acct-business","name":"Business"},{"id":"acct-team","name":"Team"}]}"""));
                 return Task.FromResult(Json(IncludeBusiness
                     ? """{"items":[{"id":"acct-personal","name":""},{"id":"acct-business","name":"Business"}]}"""
                     : """{"items":[{"id":"acct-personal","name":""}]}"""));
@@ -255,7 +297,9 @@ public class CodexWorkspaceTests
                 UsageRequests.Add(captured);
                 if (FailingWorkspace is not null && accountId == FailingWorkspace)
                     return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Forbidden));
-                return Task.FromResult(Json(accountId == BusinessId ? BusinessUsage : PersonalUsage));
+                if (accountId == BusinessId && StallBusiness)
+                    return WaitForCancellationAsync(ct);
+                return Task.FromResult(Json(accountId is BusinessId or TeamId ? BusinessResponse : PersonalUsage));
             }
 
             if (path.EndsWith("/wham/rate-limit-reset-credits", StringComparison.Ordinal))
@@ -265,6 +309,12 @@ public class CodexWorkspaceTests
             }
 
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
+        }
+
+        private static async Task<HttpResponseMessage> WaitForCancellationAsync(CancellationToken ct)
+        {
+            await Task.Delay(Timeout.InfiniteTimeSpan, ct);
+            throw new InvalidOperationException("The request should be canceled.");
         }
 
         private static HttpResponseMessage Json(string body) => new(HttpStatusCode.OK)

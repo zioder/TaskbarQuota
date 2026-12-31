@@ -404,7 +404,8 @@ namespace TaskbarQuota.Usage
                 || !SameAdditional(left.AdditionalUsage, right.AdditionalUsage)
                 || !SameResetCredits(left.ResetCredits, right.ResetCredits)
                 || left.UsageDashboardUrl != right.UsageDashboardUrl
-                || left.ExtraRateWindows.Count != right.ExtraRateWindows.Count)
+                || left.ExtraRateWindows.Count != right.ExtraRateWindows.Count
+                || left.WorkspaceCredits.Count != right.WorkspaceCredits.Count)
                 return false;
 
             for (int i = 0; i < left.ExtraRateWindows.Count; i++)
@@ -412,6 +413,14 @@ namespace TaskbarQuota.Usage
                 var l = left.ExtraRateWindows[i];
                 var r = right.ExtraRateWindows[i];
                 if (l.Id != r.Id || l.Title != r.Title || !SameWindow(l.Window, r.Window))
+                    return false;
+            }
+
+            for (int i = 0; i < left.WorkspaceCredits.Count; i++)
+            {
+                var l = left.WorkspaceCredits[i];
+                var r = right.WorkspaceCredits[i];
+                if (l.Workspace != r.Workspace || !SameCost(l.Credits, r.Credits))
                     return false;
             }
 

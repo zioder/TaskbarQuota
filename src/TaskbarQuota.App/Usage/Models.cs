@@ -95,6 +95,11 @@ namespace TaskbarQuota.Usage
                 : Money(Amount);
     }
 
+    internal sealed record WorkspaceCreditBalance(string Workspace, CostSnapshot Credits)
+    {
+        public string Title => $"{Workspace} · Credits";
+    }
+
     /// <summary>Current Z.ai Coding Plan quota coefficient for the active time window.</summary>
     public sealed class UsagePricingSnapshot
     {
@@ -215,6 +220,7 @@ namespace TaskbarQuota.Usage
         public RateWindow? ModelSpecific { get; set; }// e.g. Opus / code review
         public RateWindow? Monthly { get; set; }      // monthly window when available
         public List<NamedRateWindow> ExtraRateWindows { get; } = new();
+        internal List<WorkspaceCreditBalance> WorkspaceCredits { get; } = new();
         public string? LoginMethod { get; set; }
         public string? Email { get; set; }
         public CostSnapshot? Cost { get; set; }

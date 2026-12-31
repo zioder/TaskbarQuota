@@ -701,6 +701,11 @@ namespace TaskbarQuota.Controls
                     if (WidgetSettingsService.IsRowVisible(result.Id, rowId))
                         rows.Add(WindowRow(extra.Title, extra.Window));
                 }
+                if (WidgetSettingsService.IsRowVisible(result.Id, WidgetSettingsService.RowWorkspace))
+                {
+                    foreach (var balance in usage.WorkspaceCredits)
+                        rows.Add(new WidgetUsageRow(balance.Title, 0, balance.Credits.Display, HasBar: false));
+                }
                 return rows;
             }
 
@@ -2706,6 +2711,12 @@ namespace TaskbarQuota.Controls
                 parts.Add(extra.Id);
                 parts.Add(extra.Title);
                 AppendRateWindow(parts, extra.Window);
+            }
+
+            foreach (var balance in usage.WorkspaceCredits)
+            {
+                parts.Add(balance.Workspace);
+                parts.Add(balance.Credits.Display);
             }
 
             return string.Join("|", parts);

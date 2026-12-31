@@ -153,6 +153,15 @@ namespace TaskbarQuota.Usage
                     snapshot.ExtraRateWindows.Add(new NamedRateWindow(extra.Id ?? string.Empty, extra.Title ?? string.Empty, window));
             }
 
+            if (stored.WorkspaceCredits is { } balances)
+            {
+                foreach (var balance in balances)
+                {
+                    if (balance.Workspace is { } name && ToCost(balance.Credits) is { } credits)
+                        snapshot.WorkspaceCredits.Add(new WorkspaceCreditBalance(name, credits));
+                }
+            }
+
             return snapshot;
         }
 
@@ -169,9 +178,10 @@ namespace TaskbarQuota.Usage
             LoginMethod = usage.LoginMethod,
             Email = usage.Email,
             UsageDashboardUrl = usage.UsageDashboardUrl,
-            Cost = usage.Cost is { } c
-                ? new StoredCost { Amount = c.Amount, Currency = c.Currency, Label = c.Label, Limit = c.Limit, ResetsAt = c.ResetsAt, IsUncapped = c.IsUncapped }
-                : null,
+            Cost = FromCost(usage.Cost),
+            WorkspaceCredits = usage.WorkspaceCredits.Count == 0 ? null : usage.WorkspaceCredits
+                .Select(balance => new StoredWorkspaceCredit { Workspace = balance.Workspace, Credits = FromCost(balance.Credits) })
+                .ToList(),
             Pricing = usage.Pricing is { } pricing
                 ? new StoredPricing { Period = pricing.Period, Multiplier = pricing.Multiplier }
                 : null,
@@ -212,6 +222,17 @@ namespace TaskbarQuota.Usage
                     Label = window.Label,
                     ShowCostValue = window.ShowCostValue,
                 };
+
+        private static StoredCost? FromCost(CostSnapshot? cost)
+            => cost is null ? null : new StoredCost
+            {
+                Amount = cost.Amount,
+                Currency = cost.Currency,
+                Label = cost.Label,
+                Limit = cost.Limit,
+                ResetsAt = cost.ResetsAt,
+                IsUncapped = cost.IsUncapped,
+            };
 
         private static CostSnapshot? ToCost(StoredCost? stored)
         {
@@ -255,6 +276,7 @@ namespace TaskbarQuota.Usage
             public StoredWindow? ModelSpecific { get; set; }
             public StoredWindow? Monthly { get; set; }
             public List<StoredNamedWindow>? ExtraRateWindows { get; set; }
+            public List<StoredWorkspaceCredit>? WorkspaceCredits { get; set; }
             public string? LoginMethod { get; set; }
             public string? Email { get; set; }
             public string? UsageDashboardUrl { get; set; }
@@ -262,6 +284,12 @@ namespace TaskbarQuota.Usage
             public StoredPricing? Pricing { get; set; }
             public StoredAdditionalUsage? AdditionalUsage { get; set; }
             public StoredResetCredits? ResetCredits { get; set; }
+        }
+
+        private sealed class StoredWorkspaceCredit
+        {
+            public string? Workspace { get; set; }
+            public StoredCost? Credits { get; set; }
         }
 
         private sealed class StoredWindow

@@ -590,6 +590,9 @@ namespace TaskbarQuota.ViewModels
                 AppendRateWindow(sb, extra.Window);
             }
 
+            foreach (var balance in usage.WorkspaceCredits)
+                sb.Append('|').Append(balance.Workspace).Append('|').Append(balance.Credits.Display);
+
             sb.Append('|').Append(usage.LoginMethod)
               .Append('|').Append(usage.Email)
               .Append('|').Append(usage.Cost?.Label)

@@ -26,7 +26,7 @@ namespace TaskbarQuota.Usage.Providers
         private const string UsagePath = "/wham/usage";
         private const string AccountsPath = "/accounts";
         private const string ResetCreditsPath = "/wham/rate-limit-reset-credits";
-        private static readonly TimeSpan WorkspaceRequestTimeout = TimeSpan.FromSeconds(6);
+        internal TimeSpan WorkspaceLookupTimeout { get; init; } = TimeSpan.FromSeconds(6);
         /// <summary>Prefix for extra windows that belong to another ChatGPT workspace of the same login.</summary>
         internal const string WorkspaceWindowIdPrefix = "workspace:";
         private static readonly TimeSpan ResetCreditsTimeout = TimeSpan.FromSeconds(3);
@@ -64,9 +64,12 @@ namespace TaskbarQuota.Usage.Providers
             // Extra workspaces are additive and best-effort: any failure leaves the primary card as-is.
             if (creds.IsOAuth && !string.IsNullOrWhiteSpace(creds.AccountId))
             {
-                var workspaces = await FetchWorkspacesAsync(creds, baseUrl, ct).ConfigureAwait(false);
+                using var budget = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                budget.CancelAfter(WorkspaceLookupTimeout);
+                var workspaces = await FetchWorkspacesAsync(creds, baseUrl, budget.Token, ct).ConfigureAwait(false);
                 if (workspaces.Count > 1)
-                    await AttachAdditionalWorkspacesAsync(result.Usage, creds, baseUrl, workspaces, ct).ConfigureAwait(false);
+                    await AttachAdditionalWorkspacesAsync(result.Usage, creds, baseUrl, workspaces, budget.Token, ct)
+                        .ConfigureAwait(false);
             }
 
             return result;
@@ -110,7 +113,8 @@ namespace TaskbarQuota.Usage.Providers
 
         internal sealed record Workspace(string AccountId, string Label);
 
-        private async Task<List<Workspace>> FetchWorkspacesAsync(Credentials creds, string baseUrl, CancellationToken ct)
+        private async Task<List<Workspace>> FetchWorkspacesAsync(
+            Credentials creds, string baseUrl, CancellationToken budget, CancellationToken ct)
         {
             try
             {
@@ -121,14 +125,12 @@ namespace TaskbarQuota.Usage.Providers
                 if (!string.IsNullOrWhiteSpace(creds.AccountId))
                     request.Headers.TryAddWithoutValidation("ChatGPT-Account-Id", creds.AccountId);
 
-                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                timeout.CancelAfter(WorkspaceRequestTimeout);
-                using var response = await _http.SendAsync(request, timeout.Token).ConfigureAwait(false);
+                using var response = await _http.SendAsync(request, budget).ConfigureAwait(false);
                 if (!response.IsSuccessStatusCode)
                     return new List<Workspace>();
 
-                using var stream = await response.Content.ReadAsStreamAsync(timeout.Token).ConfigureAwait(false);
-                using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: timeout.Token).ConfigureAwait(false);
+                using var stream = await response.Content.ReadAsStreamAsync(budget).ConfigureAwait(false);
+                using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: budget).ConfigureAwait(false);
                 return ParseWorkspaces(doc.RootElement);
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
@@ -171,25 +173,44 @@ namespace TaskbarQuota.Usage.Providers
         }
 
         private async Task AttachAdditionalWorkspacesAsync(
-            UsageSnapshot primaryUsage, Credentials creds, string baseUrl, List<Workspace> workspaces, CancellationToken ct)
+            UsageSnapshot primaryUsage, Credentials creds, string baseUrl, List<Workspace> workspaces,
+            CancellationToken budget, CancellationToken ct)
         {
             string currentId = creds.AccountId!.Trim();
             var current = workspaces.FirstOrDefault(w =>
                 string.Equals(w.AccountId, currentId, StringComparison.OrdinalIgnoreCase));
-            var additional = new List<(Workspace Workspace, UsageSnapshot Usage)>();
-            foreach (var workspace in workspaces)
+            var candidates = workspaces
+                .Where(w => !string.Equals(w.AccountId, currentId, StringComparison.OrdinalIgnoreCase))
+                .ToArray();
+            var results = await Task.WhenAll(candidates.Select(FetchOptionalAsync)).ConfigureAwait(false);
+
+            bool labeledSelected = false;
+            for (int i = 0; i < candidates.Length; i++)
             {
-                if (string.Equals(workspace.AccountId, currentId, StringComparison.OrdinalIgnoreCase))
+                if (results[i] is not { } usage || (!HasQuotaWindow(usage) && usage.Cost is not { Label: "Credits" }))
                     continue;
+
+                if (!labeledSelected)
+                {
+                    PrefixWorkspaceLabels(primaryUsage, current?.Label ?? "Current");
+                    labeledSelected = true;
+                }
+
+                var workspace = candidates[i];
+                AppendWorkspaceWindows(primaryUsage, workspace.Label, workspace.AccountId, usage);
+                if (usage.Cost is { Label: "Credits" } credits)
+                    primaryUsage.WorkspaceCredits.Add(new WorkspaceCreditBalance(workspace.Label, credits));
+            }
+
+            async Task<UsageSnapshot?> FetchOptionalAsync(Workspace workspace)
+            {
                 try
                 {
-                    using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                    timeout.CancelAfter(WorkspaceRequestTimeout);
+                    budget.ThrowIfCancellationRequested();
                     var fetch = await FetchWorkspaceUsageAsync(
-                        creds with { AccountId = workspace.AccountId }, baseUrl, includeResetCredits: false, timeout.Token)
+                        creds with { AccountId = workspace.AccountId }, baseUrl, includeResetCredits: false, budget)
                         .ConfigureAwait(false);
-                    if (HasQuotaWindow(fetch.Usage))
-                        additional.Add((workspace, fetch.Usage));
+                    return fetch.Usage;
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested)
                 {
@@ -197,17 +218,10 @@ namespace TaskbarQuota.Usage.Providers
                 }
                 catch
                 {
-                    // One inaccessible or temporary-failing workspace must never hide the selected one.
+                    // Keep the selected workspace and other successful reads when one request fails.
+                    return null;
                 }
             }
-
-            if (additional.Count == 0)
-                return;
-
-            // Label the selected workspace too once there is another workspace to tell it apart from.
-            PrefixWorkspaceLabels(primaryUsage, current?.Label ?? "Current");
-            foreach (var (workspace, usage) in additional)
-                AppendWorkspaceWindows(primaryUsage, workspace.Label, workspace.AccountId, usage);
         }
 
         private static bool HasQuotaWindow(UsageSnapshot usage)
