@@ -161,7 +161,6 @@ namespace TaskbarQuota.Tests
 
                 provider.Failure = ProviderErrorKind.Other;
                 Assert.False((await service.FetchAsync(provider.Id, force: true)).Ok);
-                await WaitForStoredAntigravityAsync(directory, expected: false);
                 Assert.False(new UsageService(directory).TryGetLastSuccessfulLiveResult(provider.Id, out _));
             }
             finally

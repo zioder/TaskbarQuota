@@ -29,8 +29,8 @@ namespace TaskbarQuota.Usage
         // on disk, while unchanged polls still avoid a write on almost every tick.
         private static readonly TimeSpan SnapshotRefreshInterval = TimeSpan.FromHours(1);
 
-        // Serializes snapshot writes; see QueueSnapshotSave.
-        private static readonly SemaphoreSlim SnapshotWriteGate = new(1, 1);
+        private static readonly object SnapshotQueueLock = new();
+        private static Task _snapshotWriteTail = Task.CompletedTask;
 
         /// <param name="snapshotDirectory">
         /// Where the last-good snapshots are persisted so the widget can render real numbers at boot
@@ -162,7 +162,7 @@ namespace TaskbarQuota.Usage
             catch (ProviderException pe)
             {
                 if (id == ProviderId.Antigravity)
-                    return StoreAntigravityFailure(provider, pe.Kind, pe.Message, observationSequence);
+                    return await StoreAntigravityFailureAsync(provider, pe.Kind, pe.Message, observationSequence).ConfigureAwait(false);
 
                 if (ShouldReuseLastSuccessfulResult(pe.Kind) && TryGetLastSuccessfulLiveResult(id, out var lastSuccess))
                 {
@@ -191,7 +191,7 @@ namespace TaskbarQuota.Usage
             catch (Exception ex)
             {
                 if (id == ProviderId.Antigravity)
-                    return StoreAntigravityFailure(provider, null, "Could not read Antigravity quota.", observationSequence);
+                    return await StoreAntigravityFailureAsync(provider, null, "Could not read Antigravity quota.", observationSequence).ConfigureAwait(false);
 
                 if (TryCreateLocalHistoryResult(id, provider, out var localResult))
                 {
@@ -205,7 +205,7 @@ namespace TaskbarQuota.Usage
             }
         }
 
-        private UsageResult StoreAntigravityFailure(
+        private async Task<UsageResult> StoreAntigravityFailureAsync(
             IUsageProvider provider, ProviderErrorKind? kind, string message, long sequence)
         {
             // Other and parse failures can also mean the user signed out.
@@ -218,7 +218,7 @@ namespace TaskbarQuota.Usage
                 return fallback;
             }
 
-            ForgetLastSuccessfulLiveResult(provider.Id);
+            await ForgetLastSuccessfulLiveResultAsync(provider.Id).ConfigureAwait(false);
             var history = UsageHistoryService.TryLoad(provider.Id, out var localHistory) ? localHistory : null;
             var result = UsageResult.QuotaUnavailable(provider, message, kind, history);
             Store(provider.Id, result, FetchCachePolicy.TtlForFailure(kind));
@@ -273,7 +273,6 @@ namespace TaskbarQuota.Usage
 
         private void StoreLastSuccessfulLiveResult(ProviderId id, UsageResult result)
         {
-            Dictionary<ProviderId, UsageResult> toPersist;
             lock (_lock)
             {
                 if (_snapshotDirectory is null)
@@ -299,38 +298,22 @@ namespace TaskbarQuota.Usage
                 }
 
                 _lastSuccessfulLiveResults[id] = result;
-                toPersist = new Dictionary<ProviderId, UsageResult>(_lastSuccessfulLiveResults);
+                _ = QueueSnapshotSaveLocked(_snapshotDirectory);
             }
-
-            // Off the fetch path: persistence is best-effort and must never delay a usage update. Writes
-            // are serialized because Save stages through a single shared temp path — two providers
-            // persisting concurrently would otherwise interleave the write/move and could leave a
-            // truncated file or let an older snapshot land on top of a newer one.
-            QueueSnapshotSave(_snapshotDirectory, toPersist);
         }
 
-        /// <summary>
-        /// Persists a snapshot set on a background thread, one write at a time. Callers hand off and
-        /// return immediately; failures are logged rather than surfaced, since losing a snapshot only
-        /// costs the next boot its restored values.
-        /// </summary>
-        private static void QueueSnapshotSave(string directory, IReadOnlyDictionary<ProviderId, UsageResult> toPersist)
-            => _ = Task.Run(async () =>
+        // Capture and enqueue under _lock so writes follow the order of cache changes.
+        private Task QueueSnapshotSaveLocked(string directory)
+        {
+            var snapshot = new Dictionary<ProviderId, UsageResult>(_lastSuccessfulLiveResults);
+            lock (SnapshotQueueLock)
             {
-                await SnapshotWriteGate.WaitAsync().ConfigureAwait(false);
-                try
-                {
-                    UsageSnapshotStore.Save(directory, toPersist);
-                }
-                catch (Exception ex)
-                {
-                    Log.Warning(ex, "Failed to persist the usage snapshot");
-                }
-                finally
-                {
-                    SnapshotWriteGate.Release();
-                }
-            });
+                _snapshotWriteTail = _snapshotWriteTail.ContinueWith(
+                    _ => UsageSnapshotStore.Save(directory, snapshot),
+                    CancellationToken.None, TaskContinuationOptions.None, TaskScheduler.Default);
+                return _snapshotWriteTail;
+            }
+        }
 
         private void UpdateLastSuccessfulLiveFallback(ProviderId id, UsageResult fallback)
         {
@@ -342,17 +325,15 @@ namespace TaskbarQuota.Usage
         }
 
         /// <summary>Drops the kept values from memory and disk, so they can't come back after a restart.</summary>
-        private void ForgetLastSuccessfulLiveResult(ProviderId id)
+        private Task ForgetLastSuccessfulLiveResultAsync(ProviderId id)
         {
-            Dictionary<ProviderId, UsageResult> toPersist;
             lock (_lock)
             {
                 if (!_lastSuccessfulLiveResults.Remove(id) || _snapshotDirectory is null)
-                    return;
-                toPersist = new Dictionary<ProviderId, UsageResult>(_lastSuccessfulLiveResults);
-            }
+                    return Task.CompletedTask;
 
-            QueueSnapshotSave(_snapshotDirectory, toPersist);
+                return QueueSnapshotSaveLocked(_snapshotDirectory);
+            }
         }
 
         public bool TryGetLastSuccessfulLiveResult(ProviderId id, out UsageResult result)
